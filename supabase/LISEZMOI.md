@@ -97,3 +97,17 @@ Réglage à faire une seule fois :
    - nom `SUPABASE_DB_PASSWORD`, valeur = le mot de passe de l'étape 2.
 
 Pour vérifier : GitHub > onglet **Actions** > « Base Supabase » doit être vert après la fusion.
+
+## Jouer à plusieurs (chantier 5) : 2 cases à cocher une seule fois
+
+La base se met à jour toute seule à la fusion (`migrations/20261213220000_jouer_a_plusieurs.sql`).
+Il reste deux réglages que seul le tableau de bord Supabase permet :
+
+1. **Authentication > Sign In / Providers** (en haut : « User Signups ») > cocher **Allow anonymous sign-ins** > Save.
+   Sans ça, un invité qui scanne le QR voit « Les invités ne sont pas encore activés ».
+2. Même page > cocher **Allow manual linking** > Save.
+   Sans ça, l'invité ne peut pas « garder sa partie » en ajoutant son email à la fin.
+
+Invités : un compte provisoire sans email. S'il ne garde pas sa partie, il est effacé au bout de 7 jours
+(tâche planifiée `pg_cron` si l'extension est disponible ; sinon lancer à la main dans SQL Editor :
+`select public.purger_invites_anonymes();`).
