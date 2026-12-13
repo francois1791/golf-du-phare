@@ -92,7 +92,7 @@ function carte(cv,D,n,pts,{marge=26,min=50}={}){
 
 /* ---------- styles (tout le module) ---------- */
 const css=`
-#vipFab{position:fixed;right:10px;top:calc(113px + env(safe-area-inset-top));z-index:8;width:46px;height:46px;min-height:46px;padding:0;border-radius:50%!important;background:var(--ac);border:1.5px solid var(--ik);color:#fff;display:none;place-items:center;box-shadow:0 2px 6px rgba(43,42,38,.2);transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+#vipFab{position:fixed;right:10px;top:calc(113px + env(safe-area-inset-top));z-index:8;width:46px;height:46px;min-height:46px;padding:0;border-radius:50%!important;background:var(--pp);border:1.5px solid var(--ac);color:var(--ac);display:none;place-items:center;box-shadow:0 2px 6px rgba(43,42,38,.2);transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
 body.game.vipr #vipFab{display:grid}body.game.clubs.vipr #vipFab{top:calc(165px + env(safe-area-inset-top))}body.review #vipFab{display:none!important}
 #vipFab.open{background:var(--ik);color:var(--pp);transform:rotate(-20deg)}#vipFab:active{transform:scale(.9)}
 #vipFab i,.vipBadge{position:absolute;top:-6px;right:-8px;min-width:22px;height:22px;border-radius:11px;background:var(--ac);color:#fff;font:600 12px/19px "IBM Plex Mono",monospace;font-style:normal;text-align:center;padding:0 5px;border:2px solid var(--pp)}
@@ -110,6 +110,7 @@ body.game.vipr #vipFab{display:grid}body.game.clubs.vipr #vipFab{top:calc(165px 
 .vGrab{width:40px;height:4px;border-radius:2px;background:var(--mu);opacity:.5;margin:0 auto 8px}
 .vHd{display:flex;align-items:center;gap:8px;margin-bottom:10px}.vHd b{font:600 20px "IBM Plex Mono",monospace;flex:1}
 .vHd button,.vX{min-width:44px;min-height:44px;border:0;background:none;color:var(--ik);display:grid;place-items:center;padding:0}
+.vRow.vDone{opacity:.55}
 .vSeg{display:flex;border:1.5px solid var(--ik)}.vSeg button{flex:1;min-height:42px;border:0;background:none;color:var(--ik);font:600 12.5px "IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase;padding:0 4px}
 .vSeg button.on{background:var(--ik);color:var(--pp)}.vSeg button i{display:inline-block;width:11px;height:11px;border:1.2px solid #2b2a26;margin-right:5px;vertical-align:-1px}
 .vMap{display:block;width:100%;height:170px;border:1.5px solid var(--ik);margin-top:12px;background:#ece4d2}
@@ -305,26 +306,21 @@ async function charger(){MS.busy=true;dm();const c=await client();
   catch(e){MS.msg=errFr(e);}MS.busy=false;dm();}
 function dm(){const m=$('vipM');if(!m||m.hidden)return;const att=MS.list.filter(r=>r.statut==='attente');
   if(MS.det){return detail();}
-  let h=`<div class="vTop"><button id="vMX" aria-label="Fermer">${ic('back',22)}</button><b>Espace master</b><span class="vTagM">MASTER</span></div>
-  <div class="vTabs">${[['dem','Demandes',att.length],['ctr','Contributeurs',0],['cpt','Comptes',0]].map(([k,l,n])=>`<button data-t="${k}" class="${MS.tab===k?'on':''}">${l}${n?`<em>${n}</em>`:''}</button>`).join('')}</div><div class="vPad">`;
+  let h=`<div class="vTop"><button id="vMX" aria-label="Fermer">${ic('back',22)}</button><b>Espace master</b></div>
+  <div class="vTabs">${[['dem','Demandes',att.length],['cpt','Joueurs',0]].map(([k,l,n])=>`<button data-t="${k}" class="${MS.tab===k?'on':''}">${l}${n?`<em>${n}</em>`:''}</button>`).join('')}</div><div class="vPad">`;
   if(MS.msg)h+=`<p class="vMsg">${esc(MS.msg)}</p>`;
-  if(MS.tab==='dem'){const l=MS.vue==='att'?att:MS.list.filter(r=>r.statut!=='attente');
-    h+=`<div class="vSeg"><button data-v="att" class="${MS.vue==='att'?'on':''}">En attente · ${att.length}</button><button data-v="tr" class="${MS.vue==='tr'?'on':''}">Traitées</button></div>`;
-    h+=l.length?l.map(r=>`<button class="vRow" data-r="${r.id}"><canvas data-c="${r.id}"></canvas><span style="flex:1;min-width:0"><b>${r.genre==='depart'?`<i class="vSq" style="background:${TEEC[r.couleur]}"></i>`:''}${esc(quoi(r))} · Trou ${r.trou}</b>
+  if(MS.tab==='dem'){const tr=MS.list.filter(r=>r.statut!=='attente');
+    const rowR=r=>    `<button class="vRow${r.statut!=='attente'?' vDone':''}" data-r="${r.id}"><canvas data-c="${r.id}"></canvas><span style="flex:1;min-width:0"><b>${r.genre==='depart'?`<i class="vSq" style="background:${TEEC[r.couleur]}"></i>`:''}${esc(quoi(r))} · Trou ${r.trou}</b>
       <small>${esc(r.profils?.pseudo||'?')} · ${esc(nomParcours(r.parcours))} · ${quand(r.cree_le)}</small>
-      <span class="vTags"><span class="vTag">${r.ancien_lat!=null?Math.round(dist(r))+' m':'nouveau'}</span><span class="vTag ${r.precision_m>ALERTE?'a':'m'}">±${fr(r.precision_m)} m</span>${r.statut==='valide'?'<span class="vTag ok">Validé</span>':r.statut==='refuse'?'<span class="vTag m">Refusé</span>':''}</span></span>${ic('chev',18)}</button>`).join('')
-      :`<p class="vEmpty">${MS.busy?'Chargement…':MS.vue==='att'?'Aucune demande en attente.':'Aucune demande traitée.'}</p>`;
-    if(MS.vue==='att'&&att.length)h+=`<p class="vNote" style="margin-top:12px">Touchez une demande pour la voir en grand sur la carte avant de répondre.</p>`;}
-  else if(MS.tab==='ctr'){const l=MS.comptes.filter(x=>x.contributeur);
-    h+=l.map(x=>`<div class="vCard"><div style="display:flex;gap:12px;align-items:center">${av(x.pseudo,36,x.id)}<span style="flex:1"><b style="font:600 17px 'IBM Plex Sans Condensed'">${esc(x.pseudo||'Sans pseudo')} ${geo(15,'var(--ac)')}</b><br><small class="vNote">VIP depuis le ${x.vip_depuis?new Date(x.vip_depuis).toLocaleDateString('fr-FR',{day:'numeric',month:'short'}):'?'}${x.dernier?' · dernier relevé '+quand(x.dernier):''}</small></span></div>
-      <div class="vStats"><span><b>${x.valides}</b><span class="vLab">validés</span></span><span><b>${x.refuses}</b><span class="vLab">refusés</span></span><span><b>${x.prec_moy!=null?'±'+fr(x.prec_moy):'–'}</b><span class="vLab">préc. moy.</span></span><span style="flex:1"></span><button class="vB o" style="min-height:40px;font-size:12px" data-off="${x.id}">Retirer</button></div></div>`).join('')
-      ||`<p class="vEmpty">${MS.busy?'Chargement…':'Aucun VIP contributeur pour l’instant.'}</p>`;
-    h+=`<button class="vB" style="width:100%;margin-top:6px" id="vToCpt">+ Nommer un contributeur</button><p class="vNote" style="margin-top:10px">Cherchez le joueur par son pseudo dans l’onglet Comptes.</p>`;}
+      <span class="vTags"><span class="vTag">${r.ancien_lat!=null?Math.round(dist(r))+' m':'nouveau'}</span><span class="vTag ${r.precision_m>ALERTE?'a':'m'}">±${fr(r.precision_m)} m</span>${r.statut==='valide'?'<span class="vTag ok">Validé</span>':r.statut==='refuse'?'<span class="vTag m">Refusé</span>':''}</span></span>${ic('chev',18)}</button>`;
+    h+=att.length?att.map(rowR).join(''):`<p class="vEmpty">${MS.busy?'Chargement…':'Aucune demande en attente.'}</p>`;
+    if(tr.length)h+=`<p class="vLab" style="margin-top:18px">Traitées</p>`+tr.map(rowR).join('');
+}
   else{h+=`<label style="display:flex;align-items:center;gap:10px;border:1.5px solid var(--ik);padding:0 12px;min-height:46px">${ic('search',18,2.2)}<input id="vQ" type="search" placeholder="Rechercher un pseudo" value="${esc(MS.q)}" style="flex:1;border:0;background:none;color:var(--ik);font:16px 'IBM Plex Sans Condensed';min-height:44px;outline:none"></label>`;
     const vip=MS.comptes.filter(x=>x.contributeur),aut=MS.comptes.filter(x=>!x.contributeur);
-    const row=x=>`<div class="vRow">${av(x.pseudo,36,x.id)}<span style="flex:1;min-width:0"><b>${esc(x.pseudo||'Sans pseudo')}</b><small>${x.contributeur?'VIP contributeur · '+x.valides+' relevés':(({gratuit:'Gratuit',abonne:'Abonné',pro:'Pro',master:'Master'})[x.type_compte]||x.type_compte)+' · '+x.parties+' partie'+(x.parties>1?'s':'')}</small></span>
-      ${x.type_compte==='master'?'<span class="vTagM">MASTER</span>':`<button class="vSw${x.contributeur?' on':''}" data-sw="${x.id}" role="switch" aria-checked="${x.contributeur}" aria-label="VIP contributeur : ${esc(x.pseudo||'')}"></button>`}</div>`;
-    h+=(vip.length?`<p class="vLab" style="margin-top:14px">VIP contributeurs · ${vip.length}</p>`+vip.map(row).join(''):'')+`<p class="vLab" style="margin-top:14px">${MS.q?'Résultats':'Tous les comptes'}</p>`+(aut.map(row).join('')||`<p class="vEmpty">${MS.busy?'Chargement…':'Aucun compte trouvé.'}</p>`);}
+    const row=x=>`<div class="vRow">${av(x.pseudo,36,x.id)}<span style="flex:1;min-width:0"><b>${esc(x.pseudo||'Sans pseudo')}</b><small>${x.contributeur?'VIP · '+x.valides+' validé'+(x.valides>1?'s':'')+(x.refuses?' · '+x.refuses+' refusé'+(x.refuses>1?'s':''):'')+(x.prec_moy!=null?' · ±'+fr(x.prec_moy)+' m':''):(({gratuit:'Gratuit',abonne:'Abonné',pro:'Pro',master:'Master'})[x.type_compte]||x.type_compte)+' · '+x.parties+' partie'+(x.parties>1?'s':'')}</small></span>
+      ${x.type_compte==='master'?'':`<button class="vSw${x.contributeur?' on':''}" data-sw="${x.id}" role="switch" aria-checked="${x.contributeur}" aria-label="VIP contributeur : ${esc(x.pseudo||'')}"></button>`}</div>`;
+    h+=(vip.length?`<p class="vLab" style="margin-top:14px">VIP contributeurs</p>`+vip.map(row).join(''):'')+`<p class="vLab" style="margin-top:14px">${MS.q?'Résultats':'Tous les comptes'}</p>`+(aut.map(row).join('')||`<p class="vEmpty">${MS.busy?'Chargement…':'Aucun compte trouvé.'}</p>`);}
   h+='</div>';
   if(MS.conf){const x=MS.comptes.find(y=>y.id===MS.conf.id);const on=MS.conf.on;
     h+=`<div style="position:fixed;inset:0;background:rgba(43,42,38,.35);z-index:4" id="vCfV"></div><div class="vSheet" style="z-index:5"><div class="vGrab"></div>

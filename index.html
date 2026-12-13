@@ -488,6 +488,49 @@ body.game.clubs #toast{left:12px!important;transform:none!important;width:calc(1
 @keyframes cPop{from{transform:scale(0)}}
 @media (prefers-reduced-motion:reduce){#clubMenu .c,#clubFab,#clubVeil,#ball em{transition:none!important;animation:none!important}}
 #shotClub{font-family:"IBM Plex Mono",monospace!important}
+#accTl{visibility:hidden}.accTiles small:empty{display:none}.accLines+.accDelBtn{margin-top:22px}
+.mpChain{gap:6px 8px!important}
+body:has(#gBot.done) #nextTee{top:auto!important;bottom:calc(22px + env(safe-area-inset-bottom))!important;left:auto!important;right:12px!important;width:calc(100% - 162px)!important;min-height:50px!important;z-index:5!important;box-shadow:none!important}
+body:has(#gBot.done) #clubFab,body:has(#gBot.done) #vipFab,body:has(#sheet:not([hidden])) #clubFab,body:has(#sheet:not([hidden])) #vipFab{display:none!important}
+#gBot.done #sLab{color:var(--ac)!important}
+.accTiles #accMP{border:1.5px solid var(--ik)!important}
+#mpX[hidden]{display:none!important}
+#accOk[hidden]{display:none!important}
+/* ===== Épure (déc. 2026) : rien qui ne serve pas au moment présent ===== */
+#mS,.mTop .acctBtn{display:none!important}
+.mTop{margin:0 0 2px}#chg{font-size:12px!important;opacity:.8}
+#startGrid{grid-template-columns:repeat(9,minmax(0,1fr));gap:4px}
+#startGrid button{min-height:36px!important;padding:0!important;font-size:14px}
+#teeMenu button{font-size:12.5px;min-height:34px!important}
+#mjNew,#explore{display:inline-block!important;width:auto!important;min-height:40px!important;margin:6px 0 0!important;padding:0 6px!important;background:transparent!important;border:0!important;color:var(--ik)!important;font:600 14px "IBM Plex Sans Condensed",sans-serif!important;letter-spacing:.02em!important;text-transform:none!important;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+#mjNew[hidden]{display:none!important}
+.mLinks{display:flex;justify-content:center;gap:22px}
+body:not(.explore) #mapTg{display:none!important}
+#gpsPill.demo{display:none!important}
+#pen svg path{fill:none;stroke:currentColor}#pen svg rect,#pen svg circle{fill:currentColor}
+#gBot.done #ball,#gBot.done #pen,#gBot.done .rem{display:none!important}
+#gTop .nav.go{background:transparent!important;color:var(--ik)!important}
+#shotDel{background:transparent!important;border-color:var(--ln)!important;color:var(--ik)!important}
+#sTot:empty{display:none}
+.shh button#closeSheet{width:44px;padding:0!important;border:0!important;background:transparent!important;font-size:0!important}
+.shh button#closeSheet::after{content:"✕";font-size:22px;color:var(--ik)}
+.sc9{display:grid;grid-template-columns:44px repeat(9,1fr) 40px;border-top:1.5px solid var(--ik);margin:10px 0 2px;font:500 13px "IBM Plex Mono",monospace;text-align:center}
+.sc9>*{padding:7px 0;border-bottom:1px solid var(--ln)}
+.sc9 .h{color:var(--mu);font-size:11px}.sc9 .l{text-align:left;font:600 10px "IBM Plex Sans Condensed",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mu);align-self:center}
+.sc9 .t{font-weight:600}.sc9 .u{color:var(--ac)}.sc9 .cur{background:var(--soft)}
+.sc9 b.s{font-weight:600}.sc9 .e{color:var(--ln)}
+.scTot{display:flex;justify-content:space-between;align-items:baseline;margin:12px 0 4px;font:600 13px "IBM Plex Sans Condensed",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mu)}
+.scTot b{font:600 28px "IBM Plex Mono",monospace;color:var(--ik);letter-spacing:0}
+.shRow{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:52px;margin-top:14px;padding:0 2px!important;background:transparent!important;border:0!important;border-top:1px solid var(--ln)!important;border-bottom:1px solid var(--ln)!important;color:var(--ik)!important;font:500 15px "IBM Plex Sans Condensed",sans-serif!important;text-transform:none!important;letter-spacing:0!important}
+.shRow i{width:42px;height:24px;border-radius:12px;background:var(--ln);position:relative}.shRow i::after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:var(--pp);transition:left .2s}
+body.dark .shRow i{background:var(--ac)}body.dark .shRow i::after{left:21px}
+.shf{display:flex;justify-content:space-between;gap:10px;margin-top:6px}
+.shf button{flex:1;min-height:48px!important;background:transparent!important;border:0!important;color:var(--ik)!important;font:600 14px "IBM Plex Sans Condensed",sans-serif!important;letter-spacing:.02em!important;text-transform:none!important;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.shf #bNew{color:var(--ac)!important}
+.end .shf #bQuit{background:var(--ik)!important;color:var(--pp)!important;text-decoration:none;font:600 15px "IBM Plex Mono",monospace!important;letter-spacing:.14em!important;text-transform:uppercase!important;flex:2}
+.end .shf #bNew{color:var(--ik)!important}
+.stats{gap:18px!important;margin:6px 0 0}.stats div{background:transparent!important;border:0!important;padding:0!important;min-width:0!important}
+.pbtn span{font-size:12.5px}
 </style>
 </head>
 <body class="menu">
@@ -503,15 +546,15 @@ body.game.clubs #toast{left:12px!important;transform:none!important;width:calc(1
  <div class="mc">
   <h1 id="mT">Golf du Phare</h1>
   <p class="sub" id="mS">Biarritz · 18 trous · par 69</p>
-  <div class="mTop"><button id="chg">‹ Changer de parcours</button><button class="acctBtn"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span>Compte</span></button></div>
+  <div class="mTop"><button id="chg">‹ Parcours</button><button class="acctBtn"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span>Compte</span></button></div>
   <button id="resume" class="big alt" hidden>Reprendre la partie</button>
-  <p class="lab">Trou de départ</p>
+  <p class="lab">Départ</p>
   <div id="startGrid" class="hgrid"></div>
-  <p class="lab">Couleur de départ</p>
+  <p class="lab">Repères</p>
   <div class="teeRow" id="teeMenu"></div>
   <button id="start" class="big">Nouvelle partie</button>
-  <button id="mjNew" class="big alt" hidden>Jouer à plusieurs</button>
-  <button id="explore" class="ghost">Explorer le parcours</button>
+  <div class="mLinks"><button id="mjNew" class="big alt" hidden>À plusieurs</button>
+  <button id="explore" class="ghost">Explorer</button></div>
  </div>
 </div>
 <aside id="panel">
@@ -562,14 +605,15 @@ body.game.clubs #toast{left:12px!important;transform:none!important;width:calc(1
  <div id="endBox" hidden></div>
  <div id="sTot"></div>
  <div id="score"></div>
+ <button class="shRow" id="shDark">Mode sombre<i></i></button>
  <div class="shf"><button id="bNew" class="big">Nouvelle partie</button>
- <button id="bQuit" class="ghost">Quitter vers l'accueil</button></div>
+ <button id="bQuit" class="ghost">Accueil</button></div>
 </div></div>
 <div id="penDlg" class="dlg" hidden><div class="sh">
  <div class="shh"><h2>Pénalité</h2><button id="penX">Annuler</button></div>
- <button class="pbtn" id="penOB"><b>Hors limites ou balle perdue</b><span>+1 coup. Vous rejouez de l'endroit du coup précédent.</span></button>
- <button class="pbtn" id="penHZ"><b>Zone à pénalité ou balle injouable</b><span>+1 coup. Allez au point de drop, puis touchez « Drop ici ».</span></button>
- <button class="pbtn" id="penPV"><b>Balle provisoire</b><span>Jouez une 2e balle. Sur place, dites si l'originale est trouvée.</span></button>
+ <button class="pbtn" id="penOB"><b>Hors limites ou balle perdue</b><span>+1 · on rejoue du même endroit</span></button>
+ <button class="pbtn" id="penHZ"><b>Zone à pénalité ou balle injouable</b><span>+1 · drop, puis « Drop ici »</span></button>
+ <button class="pbtn" id="penPV"><b>Balle provisoire</b><span>2e balle en attendant de chercher</span></button>
 </div></div>
 <div id="cfm" class="dlg" hidden><div class="sh">
  <div class="shh"><h2 id="cfmH">Nouvelle partie</h2></div>
@@ -949,7 +993,7 @@ function updateDist(){
   const remV=document.getElementById('remV'),remS=document.getElementById('remS');remV.textContent='— m';remS.textContent=REV?'trou pas fini':demoOn?'touchez la carte':'attente du GPS';
   if(mode==='game'&&G&&G.done&&G.done[curHole()]){remV.textContent='Dans le trou';remS.textContent=`${G.strokes[curHole()]} coup${G.strokes[curHole()]>1?'s':''}`;updatePlayer();gameCam();drawStrip();return;}
   if(!player.visible||!h)return;
-  {const [px,pz]=pinOf(h);const d=Math.round(Math.hypot(px-P.x,pz-P.z));remV.textContent=`${d} m`;remSp.userData.draw(`${d} m`);remSp.visible=onHole();
+  {const [px,pz]=pinOf(h);const d=Math.round(Math.hypot(px-P.x,pz-P.z));remV.textContent=`${d} m`;remSp.visible=false;
    remS.textContent=onHole()?'au drapeau':'hors du golf';}
   const [px,pz]=pinOf(h);const d=Math.round(Math.hypot(px-P.x,pz-P.z));const dz=Math.round(hAt(px,pz)-hAt(P.x,P.z));
   distEl.append(d+' m');const sm=document.createElement('small');sm.textContent=`drapeau ${h.n}${Math.abs(dz)>=1?` · ${dz>0?'+':''}${dz} m`:''}`;distEl.append(sm);
@@ -1068,7 +1112,7 @@ function holeView(n){if(mode==='game')return topView(n);const h=holeBy(n);
 
 /* ---------- modes: menu, explore, game ---------- */
 let mode='menu';
-function setMode(m){const was=mode;mode=m;document.body.className=m;dispatchEvent(new CustomEvent('tee:mode',{detail:m}));if(bldMesh)bldMesh.visible=m!=='game';toastEl.hidden=true;controls.enabled=m!=='game';numGrp.visible=m!=='game';if(was==='game'&&m!=='game'){terrain.material.map=tex;camera.up.set(0,1,0);avatar.scale.setScalar(2.2);RB=1;controls.target.copy(GC.tgt);}fitView();}
+function setMode(m){const was=mode;mode=m;document.body.className=m;document.body.classList.toggle('dark',THM.dark);dispatchEvent(new CustomEvent('tee:mode',{detail:m}));if(bldMesh)bldMesh.visible=m!=='game';toastEl.hidden=true;controls.enabled=m!=='game';numGrp.visible=m!=='game';if(was==='game'&&m!=='game'){terrain.material.map=tex;camera.up.set(0,1,0);avatar.scale.setScalar(2.2);RB=1;controls.target.copy(GC.tgt);}fitView();}
 const KEY=CO.key+'.partie.v1';
 let G=null; // {start, i, strokes:{n:count}}
 let REV=null; // partie revue depuis « Mes parties » : lecture seule, rien n'est enregistré
@@ -1109,13 +1153,13 @@ const curHole=()=>order().at(G.i);
 // menu
 let startHole=1;
 const startGrid=document.getElementById('startGrid');
-startGrid.innerHTML=D.holes.map(h=>`<button id="s${h.n}">${h.n}<small>par ${h.par}</small></button>`).join('');
+startGrid.innerHTML=D.holes.map(h=>`<button id="s${h.n}" aria-label="Trou ${h.n}, par ${h.par}">${h.n}</button>`).join('');
 const markStart=()=>D.holes.forEach(h=>document.getElementById('s'+h.n).classList.toggle('on',h.n===startHole));
 D.holes.forEach(h=>document.getElementById('s'+h.n).onclick=()=>{startHole=h.n;markStart();});markStart();
 const resumeB=document.getElementById('resume');
 const startB=document.getElementById('start');
 function showMenu(){if(REV){revBack();return;}MJ.cacher();closeClub();setMode('menu');shotGrp.clear();selShot=-1;shotBar.hidden=true;provBar.hidden=true;focusT=0;focusOn=false;sel=0;FU.uXo.value=0;setHoles();G=load();resumeB.hidden=!G;
-  if(G)resumeB.textContent=`Reprendre la partie (trou ${curHole()})`;
+  if(G)resumeB.textContent=`Reprendre · trou ${curHole()}`;
   resumeB.className=G?'big':'big alt';startB.className=G?'big alt':'big';camOverview();}
 /* confirmation built into the page */
 const cfm=document.getElementById('cfm');
@@ -1152,9 +1196,9 @@ function enterGame(){G.shots=G.shots||{};if(G.tee)teeC=G.tee;if(!G.col){G.col=PC
   if(G.mj&&!REV)MJ.suivre(G.mj);else MJ.cacher();
   let seen=false;try{seen=!!localStorage.getItem('golfPhare.aide');}catch(e){}
   if(!seen&&!REV&&!Object.keys(G.strokes).length)toast("Jouez, marchez jusqu'à votre balle, puis touchez Coup là où elle s'est arrêtée.",'Compris',()=>{try{localStorage.setItem('golfPhare.aide','1');}catch(e){}});}
-function showHole(){closeClub();const n=curHole(),h=holeBy(n);sel=n;selShot=-1;moving=false;shotBar.hidden=true;toastEl.hidden=true;penDlg.hidden=true;document.getElementById('nextH').classList.remove('go');
+function showHole(){closeClub();const n=curHole(),h=holeBy(n);sel=n;selShot=-1;moving=false;shotBar.hidden=true;toastEl.hidden=true;penDlg.hidden=true;document.getElementById('nextH').classList.remove('go');document.getElementById('gBot').classList.remove('done');
   if(demoOn&&!REV){const [tx,tz]=shotsOf(n).length&&!(G.done&&G.done[n])?lastPos(n):teeOf(h);P.x=tx;P.z=tz;P.acc=0;player.visible=true;}
-  gT.textContent=`Trou ${n}`;gSub.textContent=REV?`par ${h.par} · ${REV.quand}`:`par ${h.par} · ${h.dist[teeC]||h.dist[CO.main]||'?'} m · ${G.i+1}/${NH}`;
+  gT.textContent=`Trou ${n}`;gSub.textContent=REV?`par ${h.par} · ${REV.quand}`:`par ${h.par} · ${h.dist[teeC]||h.dist[CO.main]||'?'} m`;
   document.getElementById('prevH').disabled=G.i===0;document.getElementById('nextH').disabled=!!REV&&G.i>=NH-1;
   renderStrokes();setFocus(true);terrain.material.map=holeTexture(h);setStripCam();renderShots();updateDist();gameCam(true);nextTee.hidden=true;gpsPill.hidden=false;markDone();drawOthers();if(G.done&&G.done[n])showDone();}
 function markDone(){const n=curHole(),d=!!(G&&G.done&&G.done[n]);ballB.classList.toggle('done',d);document.getElementById('holed').classList.toggle('on',d);document.getElementById('remV').classList.toggle('small',d);
@@ -1164,7 +1208,7 @@ function syncStrokes(n){const k=strokeCount(n);if(k)G.strokes[n]=k;else delete G
 function renderStrokes(){markDone();const n=curHole();syncStrokes(n);const k=G.strokes[n]||0,pn=penCount(n);sVal.textContent=k;document.getElementById('sLab').textContent=pn?`${pn} pén.`:(k>1?'coups':'coup');
   const played=order().filter(k=>(G.done&&G.done[k])||(G.strokes[k]&&k!==n));const tot=played.reduce((s,k)=>s+G.strokes[k],0),par=played.reduce((s,k)=>s+holeBy(k).par,0);
   const diff=tot-par;sTot.innerHTML='';const b=document.createElement('b');b.textContent=played.length?(diff===0?'par':(diff>0?'+':'')+diff):'—';
-  sTot.append(b,played.length?`${tot} coups sur ${played.length} trou${played.length>1?'s':''} finis`:'aucun trou fini');
+  if(played.length)sTot.append(b,`${tot} coups sur ${played.length} trou${played.length>1?'s':''}`);else sTot.innerHTML='';
   if(!sheet.hidden)renderScore();}
 let lastCoup=0;
 function afterShots(){const n=curHole();syncStrokes(n);selShot=-1;moving=false;shotBar.hidden=true;save();renderStrokes();renderShots();updateDist();}
@@ -1208,7 +1252,7 @@ document.getElementById('holed').onclick=()=>{const n=curHole();G.done=G.done||{
 const scoreWord=d=>({'-3':'Albatros','-2':'Eagle','-1':'Birdie','0':'Par','1':'Bogey','2':'Double bogey'}[d]||(d>0?`+${d}`:`${d}`));
 function showDone(){const n=curHole(),h=holeBy(n),k=G.strokes[n]||0,d=k-h.par;
   const word=k===1?'Trou en un':scoreWord(d);selectShot(-1);toastEl.hidden=true;gpsPill.hidden=true;
-  const head=k===1?'Trou en un !':`${word} en ${k}`;nextTee.textContent=G.i<NH-1?`${head} · trou suivant ›`:`${head} · fin de partie ›`;nextTee.hidden=false;document.getElementById('nextH').classList.add('go');}
+  nextTee.textContent=G.i<NH-1?'Trou suivant ›':'Fin de partie ›';document.getElementById('sLab').textContent=word;nextTee.hidden=false;document.getElementById('nextH').classList.add('go');document.getElementById('gBot').classList.add('done');}
 /* recorded shots of the hole being played */
 const shotGrp=new THREE.Group();scene.add(shotGrp);
 /* les autres joueurs d'une partie à plusieurs : un rond à leur couleur là où est leur dernier coup */
@@ -1304,7 +1348,7 @@ clubFab.onclick=()=>clubOpen?closeClub():openClub(-1);
 clubVeil.onclick=closeClub;
 addEventListener('tee:compte',clubUI);
 document.getElementById('shotDel').onclick=()=>{const n=curHole();const sh=shotsOf(n);const i=selShot;if(i<0||i>=sh.length)return;
-  if(G.done&&G.done[n]&&i===sh.length-1){delete G.done[n];nextTee.hidden=true;document.getElementById('nextH').classList.remove('go');gpsPill.hidden=false;}
+  if(G.done&&G.done[n]&&i===sh.length-1){delete G.done[n];nextTee.hidden=true;document.getElementById('nextH').classList.remove('go');document.getElementById('gBot').classList.remove('done');gpsPill.hidden=false;}
   const k=KIND(sh[i]);let a=i,b=i+1;
   if(k==='p'){if(KIND(sh[i-1]||[])==='x')a=i-1;if(KIND(sh[i+1]||[])==='d')b=i+2;else if(G.drop===n)G.drop=0;}
   else if(k==='x'){if(KIND(sh[i+1]||[])==='p')b=i+2;}
@@ -1341,15 +1385,19 @@ sheet.onclick=e=>{if(e.target===sheet)sheet.hidden=true;};
 document.getElementById('bNew').onclick=()=>{const go=()=>{sheet.hidden=true;G=null;save();showMenu();};
   if(G&&Object.keys(G.strokes).length&&!allDone()){const [h,n]=gameInfo(G);confirmBox('Nouvelle partie',`Abandonner la partie en cours (trou ${h}, ${n} coup${n>1?'s':''}) ? ${lostTxt(G)}`,'Oui, abandonner',go);}else go();};
 document.getElementById('bQuit').onclick=()=>{sheet.hidden=true;showMenu();};
-function renderScore(){const o=order(),cur=curHole(),end=allDone();let tp=0,ts=0;const nine=[[0,0],[0,0]];
-  document.getElementById('sheetH').textContent=end?'Partie terminée':'Options';
-  const rows=o.map(n=>{const h=holeBy(n),s=G.strokes[n],pn=penCount(n);if(s){tp+=h.par;ts+=s;const k=n<=9?0:1;nine[k][0]+=h.par;nine[k][1]+=s;}const c=s?(s<h.par?'u':s>h.par?'o':''):'';
-    return `<tr class="${n===cur&&!end?'cur':''}"><td>${n}</td><td>${h.par}</td><td class="${c}">${s||'·'}${pn?` <span class="pn">(${pn} pén.)</span>`:''}</td></tr>`;}).join('');
-  scoreEl.innerHTML=`<table><thead><tr><th>Trou</th><th>Par</th><th>Coups</th></tr></thead><tbody>${rows}${NH>9?`<tr class="sub"><th>Aller (1-9)</th><th>${nine[0][0]||'·'}</th><th>${nine[0][1]||'·'}</th></tr><tr class="sub"><th>Retour (10-18)</th><th>${nine[1][0]||'·'}</th><th>${nine[1][1]||'·'}</th></tr>`:''}<tr><th>Total</th><th>${tp}</th><th>${ts}</th></tr></tbody></table>`;
+function renderScore(){const o=order(),cur=curHole(),end=allDone();let tp=0,ts=0;
+  document.getElementById('sheetH').textContent=end?'Partie terminée':'Carte de score';sheet.classList.toggle('end',end);
+  const cell=n=>{const h=holeBy(n),s=G.strokes[n];if(s){tp+=h.par;ts+=s;}const c=s?(s<h.par?'u':''):'e';return `<b class="s ${c}${n===cur&&!end?' cur':''}">${s||'·'}</b>`;};
+  const nums=o.slice().sort((a,b)=>a-b),rowsOf=l=>{let p=0,t=0;for(const n of l){p+=holeBy(n).par;t+=G.strokes[n]||0;}
+    return `<span class="l">Trou</span>${l.map(n=>`<span class="h">${n}</span>`).join('')}<span class="h"></span><span class="l">Par</span>${l.map(n=>`<span>${holeBy(n).par}</span>`).join('')}<span class="t">${p}</span><span class="l">Coups</span>${l.map(cell).join('')}<span class="t">${t||'·'}</span>`;};
+  const parts=NH>9?[nums.slice(0,9),nums.slice(9)]:[nums];
+  scoreEl.innerHTML=parts.map(l=>`<div class="sc9">${rowsOf(l)}</div>`).join('')+(ts?`<div class="scTot"><span>Total</span><b>${ts}</b></div>`:'');
   const eb=document.getElementById('endBox');eb.hidden=!end;sTot.hidden=end;
   if(end){const d=ts-tp,cnt=[0,0,0,0,0];for(const h of D.holes){const x=G.strokes[h.n]-h.par;cnt[x<=-2?0:x===-1?1:x===0?2:x===1?3:4]++;}
     const pen=D.holes.reduce((a,h)=>a+penCount(h.n),0);
-    eb.innerHTML=`<div class="endH"><b>${ts}</b><span>${d===0?'Par':(d>0?'+':'')+d} sur le par ${tp}${pen?` · ${pen} pénalité${pen>1?'s':''}`:''}</span></div><div class="stats">${[['Eagle ou mieux',cnt[0]],['Birdies',cnt[1]],['Pars',cnt[2]],['Bogeys',cnt[3]],['Double ou plus',cnt[4]]].map(([l,v])=>`<div><b>${v}</b><small>${l}</small></div>`).join('')}</div>`;}}
+    eb.innerHTML=`<div class="endH"><b>${ts}</b><span>${d===0?'Par':(d>0?'+':'')+d} · par ${tp}${pen?` · ${pen} pénalité${pen>1?'s':''}`:''}</span></div><div class="stats">${[['Eagle ou mieux',cnt[0]],['Birdies',cnt[1]],['Pars',cnt[2]],['Bogeys',cnt[3]],['Doubles et +',cnt[4]]].filter(x=>x[1]).map(([l,v])=>`<div><b>${v}</b><small>${l}</small></div>`).join('')}</div>`;}
+  document.getElementById('shDark').hidden=end;document.getElementById('bNew').textContent=end?'Nouvelle partie':'Abandonner';}
+document.getElementById('shDark').onclick=()=>document.getElementById('tgDark').click();
 function checkZone(){} // the player moves to the next hole himself; the banner stays until then
 
 /* ---------- explore UI ---------- */
