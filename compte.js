@@ -21,6 +21,9 @@ export async function client(){
   sb=createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:'implicit'}});
   return sb;
 }
+export const rafraichir=()=>refresh();
+// invité d'une partie à plusieurs (connexion anonyme) : l'écran Compte lui propose de garder ses parties
+const anon=()=>!!user?.is_anonymous;
 async function refresh(){
   const c=await client();
   const {data}=await c.auth.getSession();user=data?.session?.user||null;
@@ -39,13 +42,14 @@ async function refresh(){
   dispatchEvent(new CustomEvent('tee:compte'));
 }
 function labels(){
-  const t=!ON?'Compte':user?(prof?.pseudo||'Mon compte'):'Se connecter';
-  document.querySelectorAll('.acctBtn').forEach(b=>{b.querySelector('span').textContent=t;b.classList.toggle('in',!!user);});
+  const t=!ON?'Compte':user&&!anon()?(prof?.pseudo||'Mon compte'):'Se connecter';
+  document.querySelectorAll('.acctBtn').forEach(b=>{b.querySelector('span').textContent=t;b.classList.toggle('in',!!user&&!anon());});
 }
 const errFr=e=>{
   const m=(e&&(e.code||e.error_code||e.message))||'';
   if(/rate|429|too_many|over_email/i.test(m))return "Trop de demandes. Attendez une minute puis réessayez.";
   if(/expired|invalid|otp/i.test(m))return "Code incorrect ou expiré. Redemandez un code.";
+  if(/email_exists|already.{0,10}registered/i.test(m))return "Cette adresse a déjà un compte Tee Line : déconnectez-vous du mode invité pour vous y connecter.";
   if(/not.?authorized|not allowed/i.test(m))return "Cette adresse ne peut pas encore recevoir d'email (phase de test).";
   if(/cancel|abort|NotAllowed/i.test(m))return "Opération annulée.";
   if(/passkey_disabled/i.test(m))return "Face ID n'est pas encore activé sur le serveur.";
@@ -64,22 +68,24 @@ const ic=(n,s=20,w=2)=>`<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill
 const steps=n=>`<div class="accSteps">${['Email','Code','Face ID'].map((l,i)=>`<div class="${i<=n?'on':''}${i===n?' cur':''}"><i></i><span>${i+1} · ${l}</span></div>`).join('')}</div>`;
 let sentAt=0,tick=0;
 const depuis=()=>{const d=user?.created_at?new Date(user.created_at):null;return d?d.toLocaleDateString('fr-FR',{month:'short',year:'numeric'}):'';};
+// invité : on ajoute l'email à son compte provisoire (même identifiant, ses parties restent) ; sinon connexion classique
+const envoiCode=c=>anon()?c.auth.updateUser({email:mail},{emailRedirectTo:location.origin+location.pathname}):c.auth.signInWithOtp({email:mail,options:{shouldCreateUser:true,emailRedirectTo:location.origin+location.pathname}});
 function draw(){
   const b=$('accBody');let h='';
   const note=msg?`<p class="accMsg${good?' ok':''}">${esc(msg)}</p>`:'';
   clearInterval(tick);
-  $('accTl').textContent=user?'Mon compte':'Connexion';
+  $('accTl').textContent=user&&!anon()?'Mon compte':'Connexion';
   if(!ON){
     h=`<h2 class="accH">Votre compte<br>Tee Line</h2><p>Les comptes arrivent bientôt. L'app reste entièrement utilisable sans compte : vos parties restent dans ce téléphone.</p>`;
-  }else if(!user&&view==='code'){
+  }else if((!user||anon())&&view==='code'){
     h=`<h2 class="accH">Le code<br>est parti</h2>${steps(1)}
     <p class="accTxt">Vérifiez <b>${esc(mail)}</b> (et les indésirables). Vous pouvez aussi toucher le lien de l'email.</p>
     <label class="accBoxes"><input id="accCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" aria-label="Code à 6 chiffres reçu par email">${'<span></span>'.repeat(6)}</label>
     ${note}<button id="accOk" class="big">Valider</button>
     <div class="accLinks"><button id="accBack" class="accLink">Changer d'adresse</button><button id="accRe" class="accLink"></button></div>`;
-  }else if(!user){
+  }else if(!user||anon()){
     h=`<h2 class="accH">Votre<br>compte Tee Line</h2>${steps(0)}
-    <p class="accTxt">Entrez votre adresse : nous vous envoyons un code à 6 chiffres. Pas de mot de passe à retenir.</p>
+    <p class="accTxt">${anon()?'Vous jouez comme invité. Entrez votre adresse pour garder vos parties : nous vous envoyons un code à 6 chiffres.':'Entrez votre adresse : nous vous envoyons un code à 6 chiffres. Pas de mot de passe à retenir.'}</p>
     <p class="lab">Adresse email</p>
     <input id="accMail" type="email" inputmode="email" autocomplete="email" placeholder="vous@exemple.fr" value="${esc(mail)}" aria-label="Adresse email">
     ${note}<button id="accSend" class="big">Recevoir le code ›</button>
@@ -136,7 +142,7 @@ function draw(){
   on('accSend',()=>act(async()=>{
     mail=($('accMail').value||'').trim();
     if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)){msg="Adresse email invalide.";return;}
-    const c=await client();const {error}=await c.auth.signInWithOtp({email:mail,options:{shouldCreateUser:true,emailRedirectTo:location.origin+location.pathname}});
+    const c=await client();const {error}=await envoiCode(c);
     if(error)throw error;sentAt=Date.now();view='code';}));
   on('accBack',()=>{view='';msg='';draw();});
   const ci=$('accCode');
@@ -145,11 +151,11 @@ function draw(){
     ci.oninput=()=>{paint();if(ci.value.length===6)$('accOk').click();};ci.onfocus=ci.onblur=paint;paint();setTimeout(()=>ci.focus(),60);
     const re=$('accRe'),upd=()=>{const r=60-Math.floor((Date.now()-sentAt)/1000);re.disabled=r>0;re.textContent=r>0?`Renvoyer dans 0:${String(r).padStart(2,'0')}`:'Renvoyer le code';};
     upd();tick=setInterval(upd,1000);
-    re.onclick=()=>act(async()=>{const c=await client();const {error}=await c.auth.signInWithOtp({email:mail,options:{shouldCreateUser:true,emailRedirectTo:location.origin+location.pathname}});if(error)throw error;sentAt=Date.now();msg='Nouveau code envoyé.';good=true;});}
+    re.onclick=()=>act(async()=>{const c=await client();const {error}=await envoiCode(c);if(error)throw error;sentAt=Date.now();msg='Nouveau code envoyé.';good=true;});}
   on('accOk',()=>act(async()=>{
     const code=($('accCode').value||'').replace(/\D/g,'');
     if(code.length<6){msg="Entrez le code à 6 chiffres reçu par email.";return;}
-    const c=await client();const {error}=await c.auth.verifyOtp({email:mail,token:code,type:'email'});
+    const c=await client();const {error}=await c.auth.verifyOtp({email:mail,token:code,type:anon()?'email_change':'email'});
     if(error)throw error;await refresh();view=PASSKEY&&c.auth.passkey&&!keys.length?'face':'';}));
   on('accPk',()=>act(async()=>{const c=await client();const {error}=await c.auth.signInWithPasskey();if(error)throw error;view='';await refresh();}));
   on('accApple',()=>act(async()=>{const c=await client();const {error}=await c.auth.signInWithOAuth({provider:'apple',options:{redirectTo:location.href.split('#')[0]}});if(error)throw error;}));
