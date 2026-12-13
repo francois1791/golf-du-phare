@@ -72,8 +72,10 @@ function dessiner(){
     el.querySelectorAll('.mpRow').forEach(r=>r.onclick=()=>revoir(cur,+r.dataset.trou));return;}
   t.textContent='Mes parties';st.textContent=games.length?`${games.length} partie${games.length>1?'s':''}`:'';bk.hidden=true;
   el.innerHTML=(erreur?`<p class="mpErr">${esc(erreur)}</p>`:'')
+    +(games.length?'<button id="mpStats" class="mpCard mpStats"><span class="mpL1"><b>Statistiques</b><small>›</small></span><small style="display:block;color:var(--mu);font-size:12.5px;margin-top:3px">Fairways, greens, putts, distances par club, évolution</small></button>':'')
     +(games.map(carte).join('')||(charge?'<p class="mpVide">Chargement…</p>':'<p class="mpVide">Aucune partie pour l\'instant. Jouez connecté : chaque coup est gardé, même sans réseau, et la partie apparaît ici.</p>'));
-  el.querySelectorAll('.mpCard').forEach(c=>c.onclick=()=>ouvrirPartie(c.dataset.id));
+  el.querySelectorAll('.mpCard[data-id]').forEach(c=>c.onclick=()=>ouvrirPartie(c.dataset.id));
+  const st=$('mpStats');if(st)st.onclick=()=>import('./statistiques.js').then(m=>m.ouvrir());
 }
 async function ouvrirPartie(id){
   cur=games.find(g=>g.id===id);if(!cur)return;vue='partie';dessiner();$('mpBody').scrollTop=0;
