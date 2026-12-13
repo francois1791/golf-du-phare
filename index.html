@@ -317,13 +317,27 @@ body:not(.game) #credit{display:none}
 #pick h1{font-size:34px;margin:0}
 #pick .sub{margin:0 0 10px}
 #pick .zone{margin:14px 0 2px;padding-bottom:4px;border-bottom:1.5px solid var(--ik)}
-.cbtn{display:flex;align-items:center;gap:12px;text-align:left;padding:12px 14px;min-height:64px;width:100%}
-.cbtn .nm{flex:1;display:grid;gap:2px}
-.cbtn b{font:600 20px/1.1 "IBM Plex Mono",monospace}
-.cbtn small{font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--mu)}
-.cbtn.on small{color:inherit;opacity:.75}
-.cbtn em{font-style:normal;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:var(--ac);color:#fff;padding:3px 6px;white-space:nowrap}
-.cbtn .ar{font:600 22px "IBM Plex Mono",monospace}
+.pZone{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:14px 0 8px;padding-bottom:5px;border-bottom:1.5px solid var(--ik)}
+.pZone b{font:600 13px "IBM Plex Mono",monospace;letter-spacing:.14em;text-transform:uppercase}
+.pZone small{font:500 10.5px "IBM Plex Mono",monospace;letter-spacing:.08em;color:var(--mu)}
+.pCards{display:grid;gap:9px}
+.pCard{position:relative;display:flex;align-items:stretch;text-align:left;padding:0!important;min-height:112px;width:100%;background:var(--soft)!important;color:var(--ik)!important;border:1.5px solid var(--ik)!important}
+.pCard.sel{border-width:2.5px!important}
+.pImg{width:112px;flex:none;border-right:1.5px solid var(--ik);display:grid;place-items:center;padding:7px;background:color-mix(in srgb,var(--ik) 6%,transparent)}
+.pImg img{max-width:98px;max-height:96px;display:block}
+.pTx{flex:1;min-width:0;padding:10px 26px 10px 12px;display:flex;flex-direction:column}
+.pTx>b{font:600 20px/1.08 "IBM Plex Mono",monospace}
+.pTx>i{font-style:normal;font-size:13px;color:var(--mu);margin-top:2px}
+.pSt{display:flex;gap:13px;margin-top:auto;padding-top:6px;font:600 16px "IBM Plex Mono",monospace;white-space:nowrap}
+.pSt span{display:grid}.pSt small{font:600 9.5px "IBM Plex Sans Condensed",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mu)}
+.pCard .ar{position:absolute;right:10px;top:8px;font:600 22px "IBM Plex Mono",monospace}
+.pCard em{position:absolute;left:-1.5px;top:-1.5px;font-style:normal;font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:var(--ac);color:#fff;padding:3px 6px}
+.pRes{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 14px!important;background:var(--ik)!important;color:var(--pp)!important;border-color:var(--ik)!important;margin:2px 0 4px}
+.pRes>span{flex:1;min-width:0;display:grid;gap:2px}
+.pRes small{font:600 11px "IBM Plex Sans Condensed",sans-serif;letter-spacing:.14em;text-transform:uppercase;opacity:.7}
+.pRes b{font:600 16px "IBM Plex Mono",monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pRes i{font-style:normal;font-size:13px;opacity:.8}
+.pRes em{display:flex;align-items:center;gap:6px;flex:none;font:600 12.5px "IBM Plex Mono",monospace;font-style:normal;letter-spacing:.1em;text-transform:uppercase;background:var(--ac);color:#fff;height:40px;padding:0 12px}
 #chg{justify-self:start;min-height:34px;padding:0 10px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin-top:-6px}
 /* compte joueur (facultatif) */
 .pTop,.mTop{display:flex;align-items:center;justify-content:space-between;gap:10px}
@@ -348,6 +362,59 @@ body:not(.game) #credit{display:none}
 .accOkLine{color:var(--ik)!important;font-weight:600}
 .accDanger{color:var(--ac)!important}
 .accGuests{display:grid;gap:6px}
+/* Mon compte / connexion : page plein écran (planches B2 + C1) */
+#acc{position:fixed;inset:0;z-index:50;background:var(--pp);color:var(--ik);overflow-y:auto;-webkit-overflow-scrolling:touch}
+#acc[hidden]{display:none}
+.accPg{width:min(460px,100%);margin:0 auto;padding:calc(8px + env(safe-area-inset-top)) 20px calc(30px + env(safe-area-inset-bottom));min-height:100%;position:relative}
+.accTop{display:flex;align-items:center;justify-content:space-between;min-height:48px}
+#accX{display:flex;align-items:center;gap:4px;border:0;background:none;padding:0 6px 0 0;min-height:44px;font:600 13px "IBM Plex Sans Condensed",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--ik)}
+#accTl{font:600 11.5px "IBM Plex Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--mu)}
+#accBody{display:grid;gap:10px;padding-top:6px}
+#accBody p{margin:0}
+.accH{font:600 34px/1.06 "IBM Plex Mono",monospace;margin:18px 0 0;letter-spacing:-.01em}
+.accTxt{font-size:16px;line-height:1.45}
+.accSteps{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:6px 0 8px}
+.accSteps i{display:block;height:4px;background:var(--ln)}.accSteps .on i{background:var(--ik)}
+.accSteps span{display:block;margin-top:6px;font:600 10.5px "IBM Plex Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--mu)}.accSteps .cur span{color:var(--ik)}
+#accBody .lab{margin:8px 0 -4px}
+#accMail{border-width:2px!important}
+.accBoxes{position:relative;display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin:6px 0 2px}
+.accBoxes span{height:60px;border:1.5px solid var(--ik);background:var(--soft);display:grid;place-items:center;font:600 28px "IBM Plex Mono",monospace}
+.accBoxes span.cur{border:2.5px solid var(--ac)}
+#accBody .accBoxes input{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;border:0;padding:0;caret-color:transparent}
+.accLinks{display:flex;justify-content:space-between;gap:10px}
+.accLink{border:0!important;background:none!important;padding:0!important;min-height:36px;font:500 13.5px "IBM Plex Sans Condensed",sans-serif;color:var(--ik);text-decoration:underline}
+.accLink:disabled{text-decoration:none;color:var(--mu);opacity:1}
+.accFid{display:flex;align-items:center;gap:12px;margin-top:14px;padding-top:16px;border-top:1px solid var(--ln)}
+.accFid span{flex:1;display:grid}.accFid b{font-size:15px}.accFid small{font-size:13px;color:var(--mu)}
+.accFid button{min-height:40px;padding:0 12px;font:600 12px "IBM Plex Sans Condensed",sans-serif;letter-spacing:.07em;text-transform:uppercase}
+.accFoot{margin-top:18px!important;color:var(--mu)}
+.accFace{display:flex;flex-direction:column;align-items:center;text-align:center;border:1.5px solid var(--ik);background:var(--soft);padding:22px 18px;margin-top:4px}
+.accFace b{font:600 20px "IBM Plex Mono",monospace;margin-top:10px}.accFace p{font-size:14.5px;color:var(--mu);margin-top:6px!important;line-height:1.4}
+.accCard{position:relative;overflow:hidden;background:#2b2a26;color:#ece4d2;padding:16px 18px;min-height:190px;display:flex;flex-direction:column;margin-top:8px}
+body.dark .accCard{background:#ece4d2;color:#2b2a26}
+.accTopo{position:absolute;right:-50px;top:-30px;width:260px;height:260px;fill:none;stroke:currentColor;opacity:.2;pointer-events:none}
+.accCardT{display:flex;justify-content:space-between;align-items:center}.accCardT b{font:600 13px "IBM Plex Mono",monospace;letter-spacing:.2em}
+.accCard .accType{border:0;background:transparent;color:inherit;outline:1.5px solid currentColor}
+.accCard .accType.t-master,.accCard .accType.t-abonne{background:#ffc83d;color:#2b2a26;outline:0}.accCard .accType.t-pro{background:var(--ac);color:#fff;outline:0}
+.accCard small{margin-top:26px;font:600 11px "IBM Plex Sans Condensed",sans-serif;letter-spacing:.14em;text-transform:uppercase;opacity:.6}
+.accCard strong{font:600 32px/1.08 "IBM Plex Mono",monospace;overflow-wrap:anywhere}
+.accCardB{margin-top:auto;padding-top:14px;display:flex;justify-content:space-between;gap:10px;font:500 11.5px "IBM Plex Mono",monospace;opacity:.75}
+.accCardB span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.accTiles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.accTile{display:flex;align-items:center;gap:10px;padding:10px 12px!important;border:1.5px solid var(--ik);text-align:left;min-height:62px;background:transparent;color:var(--ik)}
+.accTile span{display:grid;min-width:0}.accTile b{font-size:15px;font-weight:700}.accTile small{font-size:12px;color:var(--mu);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.accTile.off{opacity:.55}
+.accLines{display:grid}
+.accLine{display:flex;align-items:center;gap:12px;min-height:52px;padding:0!important;border:0!important;border-bottom:1px solid var(--ln)!important;background:none!important;color:var(--ik)!important;text-align:left;text-decoration:none;width:100%}
+.accLine span{flex:1;font:600 16px "IBM Plex Sans Condensed",sans-serif;letter-spacing:0;text-transform:none}
+.accLine em{font-style:normal;font-size:14px;color:var(--mu);max-width:45%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.accDelBtn{display:flex;align-items:center;gap:8px;border:0!important;background:none!important;padding:0!important;min-height:44px;margin-top:6px;font:600 14px "IBM Plex Sans Condensed",sans-serif;color:var(--ac)!important;justify-self:start}
+.accDelBox{display:grid;gap:10px;border-top:5px solid var(--ac);padding-top:6px;margin-top:10px}
+.accDelL div{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--ln);font-size:15px}
+.accDelL span{flex:1}.accDelL b{font:600 11.5px "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--mu)}.accDelL b.d{color:var(--ac)}
+#accDelTx{font-family:"IBM Plex Mono",monospace!important;letter-spacing:.1em;text-transform:uppercase}
+#accBody button.big:disabled{opacity:.4}
 /* chantier 3 : sac de clubs, mes parties, choix du club après un coup */
 .accGames{display:grid;border-top:1px solid var(--ln)}
 .accGame{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--ln)}
@@ -421,6 +488,7 @@ body.game.clubs #toast{left:12px!important;transform:none!important;width:calc(1
 <div id="pick" hidden><div class="pc">
  <div class="pTop"><h1>Tee Line</h1><button class="acctBtn"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span>Compte</span></button></div>
  <p class="sub">Côte basque · choisissez un parcours</p>
+ <div id="pickResume"></div>
  <div id="pickList"></div>
 </div></div>
 <div id="load"><div><b id="loadT">Tee Line</b><span id="prog">Chargement du terrain…</span></div></div>
@@ -520,28 +588,41 @@ async function getJSON(url){
 }
 /* ---------- parcours disponibles : un fichier de données par golf ---------- */
 const COURSES={
- phare:{zone:'Biarritz',pk:'18 trous · par 69',file:'data.json',name:'Golf du Phare',short:'Le Phare',sub:'Biarritz · 18 trous · par 69',key:'golfPhare',tees:['white','yellow','blue','red'],main:'white',
+ phare:{nh:18,par:69,len:'5 371 m',lenT:'blancs',full:'Golf du Phare',zone:'Biarritz',pk:'18 trous · par 69',file:'data.json',name:'Golf du Phare',short:'Le Phare',sub:'Biarritz · 18 trous · par 69',key:'golfPhare',tees:['white','yellow','blue','red'],main:'white',
   notes:['Relief : IGN RGE ALTI (sol nu, maille ≈ 2 m), exagéré ×2 pour la lisibilité.','Greens, départs, bunkers, fairways, lignes de jeu, par et distances : OpenStreetMap (© contributeurs, licence ODbL).','Bosquets entre les trous (zones vert foncé) : détourés sur la photo aérienne IGN (± 2 à 3 m).','Trous 14 et 17 (par 3) : pas de fairway dessiné, seule la ligne de jeu apparaît.','Drapeaux, personnage et numéros sont agrandis pour rester lisibles.','Distance au drapeau : à vol d\'oiseau, avec la précision du GPS du téléphone (souvent 3 à 10 m).']},
- ilbarritz:{zone:'Biarritz',pk:'Bidart · 9 trous · par 32',file:'data-ilbarritz.json',name:"Golf d'Ilbarritz",short:'Ilbarritz',sub:'Bidart · 9 trous · par 32',key:'golfIlbarritz',tees:['white','yellow','blue','red'],main:'yellow',
+ ilbarritz:{nh:9,par:32,len:'1 868 m',lenT:'jaunes',full:"Golf d'Ilbarritz · Bidart",zone:'Biarritz',pk:'Bidart · 9 trous · par 32',file:'data-ilbarritz.json',name:"Golf d'Ilbarritz",short:'Ilbarritz',sub:'Bidart · 9 trous · par 32',key:'golfIlbarritz',tees:['white','yellow','blue','red'],main:'yellow',
   notes:['Relief : IGN RGE ALTI (sol nu, maille ≈ 2 m), exagéré ×2 pour la lisibilité.','Greens, départs, bunkers, fairways, obstacles d\'eau et lignes de jeu : OpenStreetMap (© contributeurs, licence ODbL). Les greens et départs du centre d\'entraînement apparaissent aussi.','Par, handicaps et distances (blanc, jaune, bleu, rouge) : carte de score du Golf d\'Ilbarritz.','Pas de repères de départ dans OpenStreetMap : départs placés sur les aires de départ cartographiées, sinon estimés sur la ligne de jeu à la distance de la carte (± 10 à 15 m).','Distance au drapeau : à vol d\'oiseau, avec la précision du GPS du téléphone (souvent 3 à 10 m).']},
- chiberta:{zone:'Anglet',pk:'18 trous · par 70',file:'data-chiberta.json',name:'Golf de Chiberta',short:'Chiberta',sub:'Anglet · 18 trous · par 70',key:'golfChiberta',tees:['white','yellow','blue','red'],main:'yellow',
+ chiberta:{nh:18,par:70,len:'5 236 m',lenT:'jaunes',full:'Golf de Chiberta',zone:'Anglet',pk:'18 trous · par 70',file:'data-chiberta.json',name:'Golf de Chiberta',short:'Chiberta',sub:'Anglet · 18 trous · par 70',key:'golfChiberta',tees:['white','yellow','blue','red'],main:'yellow',
   notes:['Relief : IGN RGE ALTI (sol nu, maille ≈ 2,4 m), exagéré ×2 pour la lisibilité.','Greens, départs, bunkers, fairways, lignes de jeu et repères de départ par couleur : OpenStreetMap (© contributeurs, licence ODbL).','Par, handicaps et distances (blanc, jaune, bleu, rouge) : carte de score du Golf de Chiberta (trou 11 jaune : 347 m retenu, le site indique 247).','Départ rouge du trou 6 estimé sur la ligne de jeu (± 10 à 15 m).','Distance au drapeau : à vol d\'oiseau, avec la précision du GPS du téléphone (souvent 3 à 10 m).']},
- imperatrice:{zone:'Anglet',pk:'Chiberta · 9 trous · par 29',file:'data-imperatrice.json',name:"L'Impératrice",short:"L'Impératrice",sub:'Anglet · Golf de Chiberta · 9 trous · par 29',key:'golfImperatrice',tees:['yellow','red','orange'],main:'yellow',
+ imperatrice:{nh:9,par:29,len:'1 404 m',lenT:'jaunes',full:'Golf de Chiberta',zone:'Anglet',pk:'Chiberta · 9 trous · par 29',file:'data-imperatrice.json',name:"L'Impératrice",short:"L'Impératrice",sub:'Anglet · Golf de Chiberta · 9 trous · par 29',key:'golfImperatrice',tees:['yellow','red','orange'],main:'yellow',
   notes:['Relief : IGN RGE ALTI (sol nu, maille ≈ 1,2 m), exagéré ×2 pour la lisibilité.','Greens, départs, bunkers, fairways, obstacles d\'eau et lignes de jeu : OpenStreetMap (© contributeurs, licence ODbL).','Par, handicaps et distances (jaune, rouge, orange) : carte de score du Golf de Chiberta.','Départs jaunes et rouges placés sur les aires de départ cartographiées ; départs orange des trous 1, 2, 3, 5, 6, 7 et 9 estimés sur la ligne de jeu, à la distance de la carte (± 10 à 15 m).','Distance au drapeau : à vol d\'oiseau, avec la précision du GPS du téléphone (souvent 3 à 10 m).']}
 };
 let CID=null;
 try{if(JSON.parse(localStorage.getItem('golf-theme')||'{}').dark)document.body.classList.add('dark');}catch(e){}
 try{const q=new URLSearchParams(location.search).get('golf');if(q&&COURSES[q])CID=q;}catch(e){}
 /* accueil : les parcours rangés par zone ; rien n'est chargé avant le choix */
+const ZONES={Biarritz:'43°29′N · 1°33′O',Anglet:'43°31′N · 1°31′O'};
+const TEE_FR={white:'blanc',yellow:'jaune',blue:'bleu',red:'rouge',orange:'orange',black:'noir'};
+let AUTO_RESUME=false;
 function pickCourse(){return new Promise(res=>{
   let last=null;try{last=localStorage.getItem('golf.parcours');}catch(e){}
-  const live=id=>{try{return !!localStorage.getItem(COURSES[id].key+'.partie.v1');}catch(e){return false;}};
+  const saved=id=>{try{return JSON.parse(localStorage.getItem(COURSES[id].key+'.partie.v1'));}catch(e){return null;}};
+  const lives=Object.keys(COURSES).filter(id=>saved(id));
   const zones=[...new Set(Object.values(COURSES).map(c=>c.zone))];
-  const el=document.getElementById('pickList');
-  el.innerHTML=zones.map(z=>`<p class="lab zone">${z}</p>`+Object.entries(COURSES).filter(([,c])=>c.zone===z).map(([id,c])=>
-    `<button class="cbtn${id===last?' on':''}" data-g="${id}"><span class="nm"><b>${c.short}</b><small>${c.pk}</small></span>${live(id)?'<em>Partie en cours</em>':''}<span class="ar">›</span></button>`).join('')).join('');
-  const pk=document.getElementById('pick');pk.hidden=false;
-  el.querySelectorAll('button').forEach(b=>b.onclick=()=>{pk.hidden=true;res(b.dataset.g);});});}
+  const pk=document.getElementById('pick'),el=document.getElementById('pickList'),rs=document.getElementById('pickResume');
+  /* bandeau « Reprendre » : la partie du dernier parcours ouvert d'abord */
+  const rid=lives.includes(last)?last:lives[0];
+  if(rid){const c=COURSES[rid],g=saved(rid)||{},nh=c.nh||18;
+    const trou=((+g.start||1)-1+(+g.i||0))%nh+1,coups=Object.values(g.strokes||{}).reduce((a,b)=>a+(+b||0),0);
+    const t0=g.t0?new Date(g.t0):null,heure=t0?` · ${t0.getHours()} h ${String(t0.getMinutes()).padStart(2,'0')}`:'';
+    rs.innerHTML=`<button class="pRes" data-g="${rid}" data-r="1"><span><small>Partie en cours</small><b>${c.short} · trou ${trou}</b><i>${coups} coup${coups>1?'s':''}${g.tee&&TEE_FR[g.tee]?' · départ '+TEE_FR[g.tee]:''}${heure}</i></span><em><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>Reprendre</em></button>`;}
+  else rs.innerHTML='';
+  el.innerHTML=zones.map(z=>`<div class="pZone"><b>${z}</b><small>${ZONES[z]||''}</small></div><div class="pCards">`+Object.entries(COURSES).filter(([,c])=>c.zone===z).map(([id,c])=>
+    `<button class="pCard${id===last?' sel':''}" data-g="${id}"><span class="pImg"><img src="traces/${id}.svg" alt="" loading="lazy"></span><span class="pTx"><b>${c.short}</b><i>${c.full||c.name}</i>
+      <span class="pSt"><span><small>Trous</small>${c.nh}</span><span><small>Par</small>${c.par}</span><span><small>Long. ${c.lenT}</small>${c.len}</span></span></span>
+      <span class="ar" aria-hidden="true">›</span>${lives.includes(id)?'<em>Partie en cours</em>':''}</button>`).join('')+'</div>').join('');
+  pk.hidden=false;
+  pk.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{AUTO_RESUME=!!b.dataset.r;pk.hidden=true;res(b.dataset.g);});});}
 if(!CID)CID=await pickCourse();
 try{localStorage.setItem('golf.parcours',CID);}catch(e){}
 const CO=COURSES[CID];
@@ -1309,11 +1390,11 @@ document.getElementById('revBack').onclick=()=>revBack();
 const RV=revoirData();
 if(!RV)startGps();
 renderTees();
-if(RV)enterReview(RV);else showMenu();
+if(RV)enterReview(RV);else{showMenu();if(AUTO_RESUME&&G)enterGame();}
 }
 </script>
-<div id="acc" class="dlg" hidden><div class="sh">
- <div class="shh"><h2>Mon compte</h2><button id="accX">Fermer</button></div>
+<div id="acc" hidden role="dialog" aria-label="Mon compte"><div class="accPg">
+ <div class="accTop"><button id="accX"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>Retour</button><span id="accTl">Mon compte</span></div>
  <div id="accBody"></div>
 </div></div>
 <div id="mp" hidden role="dialog" aria-label="Mes parties">

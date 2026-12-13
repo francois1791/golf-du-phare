@@ -10,51 +10,53 @@
 @media(prefers-color-scheme:dark){:root{--pp:#171612;--ik:#ece4d2;--mu:#a49d8c;--ln:rgba(236,228,210,.22)}}
 html{background:var(--pp);color:var(--ik)}
 body{margin:0 auto;max-width:680px;padding:calc(24px + env(safe-area-inset-top)) 20px calc(40px + env(safe-area-inset-bottom));font:16px/1.55 Barlow,system-ui,sans-serif}
-h1{font:600 34px/1.1 "IBM Plex Mono",monospace;margin:0 0 4px}
 h2{font:600 15px "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;margin:28px 0 8px;padding-bottom:4px;border-bottom:1.5px solid var(--ik)}
 .sub{color:var(--mu);margin:0 0 18px}
 ul{padding-left:20px}li{margin:4px 0}
 a{color:inherit}
 .todo{background:var(--ac);color:#fff;padding:0 4px}
 .back{display:inline-block;margin-bottom:18px;font:600 13px "IBM Plex Sans Condensed",sans-serif;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;border:1.5px solid var(--ik);padding:8px 12px}
+h1{font:600 32px/1.1 "IBM Plex Mono",monospace;margin:0 0 4px}
+.ess{border:1.5px solid var(--ik);margin:18px 0 8px}
+.ess div{display:flex;gap:14px;padding:14px}.ess div+div{border-top:1px solid var(--ln)}
+.ess i{width:40px;height:40px;flex:none;background:var(--ik);color:var(--pp);display:grid;place-items:center}
+.ess b{display:block;font-size:17px;line-height:1.25}.ess p{margin:3px 0 0;color:var(--mu);font-size:14.5px;line-height:1.4}
+.lab{font:600 11.5px "IBM Plex Sans Condensed",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mu);margin:22px 0 2px}
+details{border-bottom:1px solid var(--ln)}
+summary{list-style:none;display:flex;align-items:center;min-height:50px;font-weight:700;font-size:16.5px;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";width:9px;height:9px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin:0 4px 4px auto;transition:transform .15s}
+details[open] summary::after{transform:rotate(-135deg);margin-bottom:-4px}
+details>div{padding:0 0 12px;font-size:15.5px}details>div p:first-child{margin-top:0}
+.contact{margin-top:18px;color:var(--mu);font-size:14px}
+@media(prefers-reduced-motion:reduce){summary::after{transition:none}}
 </style>
 </head>
 <body>
 <a class="back" href="./">‹ Retour à Tee Line</a>
-<h1>Confidentialité</h1>
-<p class="sub">Tee Line · mise à jour le 13 décembre 2026</p>
-
-<p>Tee Line s'utilise <b>sans compte</b>. Dans ce cas, rien ne quitte votre téléphone : votre position, vos parties et vos réglages restent dans l'appareil.</p>
-<p>Le compte est facultatif. Cette page explique ce qu'il enregistre, où, et comment tout effacer.</p>
-
-<h2>Qui est responsable</h2>
-<p>Tee Line est une application personnelle et non commerciale éditée par FLS. Contact pour toute question sur vos données : <a href="mailto:fls.teeline@proton.me">fls.teeline@proton.me</a>.</p>
-
-<h2>Ce que le compte enregistre</h2>
-<ul>
+<h1>Vos données</h1>
+<p class="sub">Tee Line · confidentialité · mise à jour le 13 décembre 2026</p>
+<div class="ess"><div><i><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg></i><span><b>Sans compte, rien ne sort du téléphone</b><p>Votre position, vos parties et vos réglages restent dans l'appareil.</p></span></div><div><i><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m6 6 12 12"/></svg></i><span><b>Ni pub, ni suivi, ni revente</b><p>Aucun outil de mesure d'audience, aucun cookie de suivi.</p></span></div><div><i><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14"/></svg></i><span><b>Tout effacer en un geste</b><p>« Supprimer mon compte » efface tout, tout de suite et définitivement.</p></span></div></div>
+<p>Le compte est facultatif. Voici ce qu'il enregistre, où, et comment tout effacer.</p>
+<p class="lab">Le détail</p>
+<details open><summary>Ce que le compte enregistre</summary><div><ul>
 <li><b>Votre adresse email</b>, uniquement pour vous envoyer le code de connexion. Elle n'est ni affichée aux autres joueurs, ni utilisée pour de la publicité.</li>
 <li><b>Votre pseudo</b>, si vous en choisissez un.</li>
 <li><b>Le type de compte</b> (gratuit, abonné, pro).</li>
 <li><b>Une clé d'accès Face ID / Touch ID</b>, si vous l'activez. Votre visage ou votre empreinte ne quittent jamais votre téléphone : le serveur ne garde qu'une clé publique, inutilisable seule.</li>
 <li><b>Les noms de vos invités</b>, si vous êtes abonné et en ajoutez.</li>
 <li><b>Vos parties</b>, quand l'enregistrement en ligne sera disponible : le parcours, la couleur de départ et, pour chaque coup, l'endroit où la balle s'est arrêtée.</li>
-</ul>
-
-<h2>Ce que Tee Line n'enregistre pas</h2>
-<ul>
+</ul></div></details>
+<details><summary>Ce que Tee Line n'enregistre pas</summary><div><ul>
 <li>Pas de suivi de votre position en continu : seule la position de chaque coup que vous enregistrez vous-même est gardée.</li>
 <li>Pas de mot de passe.</li>
 <li>Pas de publicité, pas d'outil de mesure d'audience, pas de revente de données.</li>
 <li>Pas de cookies de suivi. L'app utilise seulement le stockage du téléphone pour fonctionner (partie en cours, réglages, session de connexion) : aucun bandeau de consentement n'est donc nécessaire.</li>
-</ul>
-
-<h2>Où sont les données</h2>
-<p>Les comptes sont hébergés par <b>Supabase</b>, sur des serveurs situés <b>dans l'Union européenne</b>. Les emails de connexion sont envoyés par le service d'email de cet hébergeur. Les polices de caractères et la carte sont livrées avec l'app : aucun autre service tiers n'est appelé.</p>
-
-<h2>Combien de temps</h2>
-<p>Les données restent tant que le compte existe. Le bouton <b>Supprimer mon compte</b> (dans « Mon compte ») efface immédiatement et définitivement le compte, les invités, les parties et les coups enregistrés en ligne.</p>
-
-<h2>Vos droits</h2>
-<p>Vous pouvez à tout moment consulter, corriger, récupérer ou effacer vos données, ou vous opposer à leur utilisation, en écrivant au contact ci-dessus. Si une réponse ne vous satisfait pas, vous pouvez saisir la <a href="https://www.cnil.fr/fr/plaintes" rel="noopener">CNIL</a>.</p>
+</ul></div></details>
+<details><summary>Où sont les données</summary><div><p>Les comptes sont hébergés par <b>Supabase</b>, sur des serveurs situés <b>dans l'Union européenne</b>. Les emails de connexion sont envoyés par le service d'email de cet hébergeur. Les polices de caractères et la carte sont livrées avec l'app : aucun autre service tiers n'est appelé.</p></div></details>
+<details><summary>Combien de temps</summary><div><p>Les données restent tant que le compte existe. Le bouton <b>Supprimer mon compte</b> (dans « Mon compte ») efface immédiatement et définitivement le compte, les invités, les parties et les coups enregistrés en ligne.</p></div></details>
+<details><summary>Vos droits</summary><div><p>Vous pouvez à tout moment consulter, corriger, récupérer ou effacer vos données, ou vous opposer à leur utilisation, en écrivant au contact ci-dessus. Si une réponse ne vous satisfait pas, vous pouvez saisir la <a href="https://www.cnil.fr/fr/plaintes" rel="noopener">CNIL</a>.</p></div></details>
+<details><summary>Qui est responsable</summary><div><p>Tee Line est une application personnelle et non commerciale éditée par FLS. Contact pour toute question sur vos données : <a href="mailto:fls.teeline@proton.me">fls.teeline@proton.me</a>.</p></div></details>
+<p class="contact">Contact : <a href="mailto:fls.teeline@proton.me">fls.teeline@proton.me</a></p>
 </body>
 </html>
