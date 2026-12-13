@@ -408,6 +408,14 @@ body.dark .accCard{background:#ece4d2;color:#2b2a26}
 .accTile{display:flex;align-items:center;gap:10px;padding:10px 12px!important;border:1.5px solid var(--ik);text-align:left;min-height:62px;background:transparent;color:var(--ik)}
 .accTile span{display:grid;min-width:0}.accTile b{font-size:15px;font-weight:700}.accTile small{font-size:12px;color:var(--mu);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .accTile.off{opacity:.55}
+/* VIP contributeur : borne géodésique orange sur la carte de membre */
+.accType.accVip{background:var(--ac)!important;color:#fff!important;outline:0!important;display:inline-flex;align-items:center;gap:6px}
+.accGeo{position:absolute;right:22px;top:58px;opacity:.95}.accCard.vip .accVd{color:#f08a68;opacity:1}
+body.dark .accCard.vip .accVd{color:#c4421f}
+.accVst{display:flex;gap:18px;border-top:1.5px solid var(--ik);border-bottom:1.5px solid var(--ik);padding:9px 2px;margin-top:10px}
+.accVst b{display:block;font:600 22px "IBM Plex Mono",monospace;white-space:nowrap}.accVst small{font:600 10px "IBM Plex Sans Condensed",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mu)}
+.accTile.accTV{grid-column:1/3;border:2px solid var(--ac);position:relative}
+.accBdg{position:absolute;top:-8px;right:-6px;min-width:22px;height:22px;border-radius:11px;background:var(--ac);color:#fff;font:600 12px/19px "IBM Plex Mono",monospace;font-style:normal;text-align:center;padding:0 5px;border:2px solid var(--pp)}
 .accLines{display:grid}
 .accLine{display:flex;align-items:center;gap:12px;min-height:52px;padding:0!important;border:0!important;border-bottom:1px solid var(--ln)!important;background:none!important;color:var(--ik)!important;text-align:left;text-decoration:none;width:100%}
 .accLine span{flex:1;font:600 16px "IBM Plex Sans Condensed",sans-serif;letter-spacing:0;text-transform:none}
@@ -492,6 +500,7 @@ body.game.clubs #toast{left:12px!important;transform:none!important;width:calc(1
  <div class="pTop"><h1>Tee Line</h1><button class="acctBtn"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span>Compte</span></button></div>
  <p class="sub">Côte basque · choisissez un parcours</p>
  <button id="pickJoin" class="joinB"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg><span><b>Rejoindre une partie</b><small>Scanner le QR ou taper le code de l’hôte</small></span><em aria-hidden="true">›</em></button>
+ <div id="pickVip"></div>
  <div id="pickResume"></div>
  <div id="pickList"></div>
 </div></div>
@@ -584,6 +593,7 @@ import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {CLUB,court,profilLocal,peutChoisirClub,dessinClub} from './clubs.js';
 import {ranger,joueurConnecte} from './parties.js';
 import * as MJ from './multi.js';
+import * as VIP from './vip.js';
 {
 const prog=document.getElementById('prog');
 try{if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});}catch(e){}
@@ -628,7 +638,7 @@ function pickCourse(){return new Promise(res=>{
     `<button class="pCard${id===last?' sel':''}" data-g="${id}"><span class="pImg"><img src="traces/${id}.svg" alt="" loading="lazy"></span><span class="pTx"><b>${c.short}</b><i>${c.full||c.name}</i>
       <span class="pSt"><span><small>Trous</small>${c.nh}</span><span><small>Par</small>${c.par}</span><span><small>Long. ${c.lenT}</small>${c.len}</span></span></span>
       <span class="ar" aria-hidden="true">›</span>${lives.includes(id)?'<em>Partie en cours</em>':''}</button>`).join('')+'</div>').join('');
-  pk.hidden=false;
+  pk.hidden=false;VIP.bandeau(document.getElementById('pickVip'));
   pk.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{AUTO_RESUME=!!b.dataset.r;pk.hidden=true;res(b.dataset.g);});
   document.getElementById('pickJoin').onclick=async()=>{const r=await MJ.rejoindre({courses:COURSES});if(r){JOIN=r;pk.hidden=true;res(r.parcours);}};});}
 /* lien du QR code d'une partie à plusieurs : ?j=1234 */
@@ -641,6 +651,7 @@ for(const id of ['loadT','mT','eT'])document.getElementById(id).textContent=CO.n
 document.getElementById('mS').textContent=CO.sub;
 document.getElementById('notes').innerHTML=CO.notes.map(t=>`<li>${t}</li>`).join('');
 const D=await getJSON(CO.file);
+VIP.surcharger(D,CID); // départs et drapeaux validés par le master (VIP contributeur), par-dessus le fichier
 const NH=D.holes.length;
 MJ.regler({nh:NH,nom:CO.name,pars:Array.from({length:NH},(_,i)=>(D.holes.find(h=>h.n===i+1)||{}).par||4),autres:l=>{OTH=l||[];drawOthers();}});
 prog.textContent='Construction du plateau…';
@@ -1417,6 +1428,12 @@ document.getElementById('revBack').onclick=()=>revBack();
 const RV=revoirData();
 if(!RV)startGps();
 renderTees();
+/* VIP contributeur : rond orange en partie, surcharges lues pour tous (mise à jour en direct) */
+function majSurcharges(){for(const t of D.tees)if(TEEC[t.c]&&!teeMs.some(m=>m.userData===t)){const m=new THREE.Mesh(teeGeo,new THREE.MeshLambertMaterial({color:TEEC[t.c]}));m.castShadow=true;m.userData=t;holeGrp.add(m);teeMs.push(m);}
+  for(const m of teeMs)if(m.userData.h)m.userData.hole=m.userData.h;
+  if(mode==='game'&&G){setFocus(true);gameCam(true);}else setHoles();}
+VIP.brancher({golf:CID,D,tees:TEES,curHole:()=>G&&mode==='game'?curHole():sel||1,pos:()=>player.visible?{x:P.x,z:P.z,acc:P.acc}:null,applique:majSurcharges});
+VIP.rafraichirSurcharges(D,CID,majSurcharges);
 /* jouer à plusieurs : l'hôte crée la partie depuis le menu (abonnés et master) */
 const mjNew=document.getElementById('mjNew');
 const mjDroit=()=>{mjNew.hidden=!['abonne','master'].includes(profilLocal()?.type);};addEventListener('tee:compte',mjDroit);mjDroit();

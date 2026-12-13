@@ -7,9 +7,10 @@ import {PARCOURS} from './parcours.js';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const TYPES={gratuit:'Gratuit',abonne:'Abonné',pro:'Pro',master:'Master'};
+addEventListener('tee:vip',()=>{if(user&&!$('acc').hidden)refresh().then(draw,()=>{});});
 export const ON=!!(SUPABASE_URL&&SUPABASE_KEY)||!!window.__teeMock;
 const PASSKEY=!!window.PublicKeyCredential;
-let sb=null,user=null,prof=null,keys=[],guests=[],games=[],view='',mail='',busy=false,msg='',good=false;
+let sb=null,user=null,prof=null,keys=[],guests=[],games=[],rel=null,view='',mail='',busy=false,msg='',good=false;
 const GOLFS=Object.fromEntries(Object.entries(PARCOURS).map(([k,v])=>[k,v.nom]));
 
 // la bibliothèque Supabase n'est téléchargée que si on s'en sert
@@ -29,15 +30,19 @@ async function refresh(){
   const {data}=await c.auth.getSession();user=data?.session?.user||null;
   prof=null;keys=[];guests=[];games=[];
   if(user){
-    const r=await c.from('profils').select('pseudo,type_compte').eq('id',user.id).maybeSingle();
+    let r=await c.from('profils').select('pseudo,type_compte,contributeur,vip_depuis').eq('id',user.id).maybeSingle();
+    if(r.error&&!r.data)r=await c.from('profils').select('pseudo,type_compte').eq('id',user.id).maybeSingle(); // base pas encore à jour
     const old=profilLocal();
-    if(r.data)prof=r.data;else if(old&&old.id===user.id)prof={pseudo:old.pseudo,type_compte:old.type}; // hors ligne : on garde ce qu'on savait
+    if(r.data)prof=r.data;else if(old&&old.id===user.id)prof={pseudo:old.pseudo,type_compte:old.type,contributeur:!!old.vip}; // hors ligne : on garde ce qu'on savait
     else prof={pseudo:null,type_compte:'gratuit'};
-    setProfilLocal({id:user.id,type:prof.type_compte,pseudo:prof.pseudo});
+    setProfilLocal({id:user.id,type:prof.type_compte,pseudo:prof.pseudo,vip:!!prof.contributeur});
+    rel=null; // VIP contributeur : ses relevés ; master : les demandes en attente
+    if(prof.contributeur||prof.type_compte==='master'){try{const q=prof.type_compte==='master'?c.from('releves').select('id,statut,precision_m,vu_le,auteur').eq('statut','attente'):c.from('releves').select('id,statut,precision_m,vu_le,auteur').eq('auteur',user.id);
+      const x=await q.limit(300);if(x.data)rel=x.data;}catch(e){}}
     const gr=await c.from('parties').select('id,parcours,debut,fin,total,trous').order('debut',{ascending:false}).limit(10);games=gr.data||[];
     if(PASSKEY&&c.auth.passkey){try{const k=await c.auth.passkey.list();keys=k.data||[];}catch(e){}}
     if(['abonne','master'].includes(prof.type_compte)){const g=await c.from('invites').select('id,pseudo').order('cree_le');guests=g.data||[];}
-  }else setProfilLocal(null);
+  }else{setProfilLocal(null);rel=null;}
   labels();
   dispatchEvent(new CustomEvent('tee:compte'));
 }
@@ -120,13 +125,20 @@ function draw(){
     const row=(id,icn,l,v='',chev=true)=>`<button ${id?`id="${id}"`:''} class="accLine">${ic(icn,19)}<span>${l}</span><em>${v}</em>${chev?ic('chev',17):''}</button>`;
     const wait=Object.values(enAttenteMoi()).length,g=games[0];
     const fmt=d=>new Date(d).toLocaleDateString('fr-FR',{day:'numeric',month:'short'});
-    h=`<div class="accCard"><svg class="accTopo" viewBox="0 0 260 260" aria-hidden="true">${[...Array(9)].map((_,i)=>`<ellipse cx="150" cy="120" rx="${20+i*16}" ry="${12+i*11}" transform="rotate(-25 150 120)"/>`).join('')}</svg>
-      <div class="accCardT"><b>TEE LINE</b><span class="accType t-${ty}">${TYPES[ty]}</span></div>
-      <small>Joueur</small><strong>${esc(prof?.pseudo||'Sans pseudo')}</strong>
-      <div class="accCardB"><span>${esc(user.email||'')}</span><span>${depuis()?'Membre depuis '+esc(depuis()):''}</span></div></div>
+    const vip=!!prof?.contributeur,mst=ty==='master',GEO=(sz,c)=>`<svg viewBox="0 0 24 24" width="${sz}" height="${sz}" aria-hidden="true"><path d="M12 2.5 22 20.5H2z" fill="none" stroke="${c}" stroke-width="${sz>40?1.3:2}" stroke-linejoin="round"/><circle cx="12" cy="14.2" r="2.5" fill="${c}"/></svg>`;
+    const rv=rel||[],nv=rv.filter(x=>x.statut==='valide').length,na=rv.filter(x=>x.statut==='attente').length,nn=rv.filter(x=>x.statut!=='attente'&&!x.vu_le).length;
+    const pm=rv.length?rv.reduce((a,x)=>a+(+x.precision_m||0),0)/rv.length:null;
+    const vd=prof?.vip_depuis?new Date(prof.vip_depuis).toLocaleDateString('fr-FR',{month:'short',year:'numeric'}):'';
+    h=`<div class="accCard${vip?' vip':''}"><svg class="accTopo" viewBox="0 0 260 260" aria-hidden="true">${[...Array(9)].map((_,i)=>`<ellipse cx="150" cy="120" rx="${20+i*16}" ry="${12+i*11}" transform="rotate(-25 150 120)"/>`).join('')}</svg>
+      <div class="accCardT"><b>TEE LINE</b>${vip&&!mst?`<span class="accType accVip">${GEO(13,'#fff')} VIP contributeur</span>`:`<span class="accType t-${ty}">${TYPES[ty]}</span>`}</div>
+      <small>${vip?'Joueur · Releveur':'Joueur'}</small><strong>${esc(prof?.pseudo||'Sans pseudo')}</strong>${vip?`<span class="accGeo">${GEO(70,'#e4572e')}</span>`:''}
+      <div class="accCardB"><span>${esc(user.email||'')}</span><span${vip?' class="accVd"':''}>${vip&&vd?'Contributeur depuis '+esc(vd):depuis()?'Membre depuis '+esc(depuis()):''}</span></div></div>
+    ${vip&&!mst?`<div class="accVst"><span><b>${nv}</b><small>relevés validés</small></span><span><b>${na}</b><small>en attente</small></span><span><b>${pm!=null?'±'+pm.toFixed(1).replace('.',',')+' m':'–'}</b><small>précision moy.</small></span></div>`:''}
     <div class="accTiles">
       <button id="accMP" class="accTile">${ic('list',20)}<span><b>Mes parties</b><small>${g?`Dernière : ${esc(GOLFS[g.parcours]||g.parcours)}, ${fmt(g.debut)}`:wait?'En attente d\'envoi':'Aucune pour l\'instant'}</small></span></button>
-      <button id="accST" class="accTile">${ic('chart',20)}<span><b>Statistiques</b><small>Scores, clubs, distances</small></span></button></div>
+      <button id="accST" class="accTile">${ic('chart',20)}<span><b>Statistiques</b><small>Scores, clubs, distances</small></span></button>
+      ${mst?`<button id="accVM" class="accTile accTV">${GEO(24,'#e4572e')}<span><b>Espace master</b><small>${na?`${na} relevé${na>1?'s':''} à valider`:'Relevés, contributeurs, comptes'}</small></span>${na?`<i class="accBdg">${na}</i>`:''}</button>`:''}
+      ${vip&&!mst?`<button id="accVR" class="accTile accTV">${GEO(24,'#e4572e')}<span><b>Mes relevés</b><small>Proposer un départ ou un drapeau sur le parcours</small></span>${nn?`<i class="accBdg">${nn}</i>`:''}</button>`:''}</div>
     ${wait?`<p class="accSmall accWait">${wait} partie${wait>1?'s':''} en attente d'envoi : elle${wait>1?'s':''} partir${wait>1?'ont':'a'} dès que le réseau revient.</p>`:''}
     <p class="lab">Profil et sécurité</p>
     <div class="accLines">${row('accPs','edit','Pseudo',esc(prof?.pseudo||'À choisir'))}
@@ -174,6 +186,8 @@ function draw(){
   on('accDel',()=>{view='del';msg='';draw();});
   on('accMP',()=>{$('acc').hidden=true;import('./mesparties.js').then(m=>m.ouvrir());});
   on('accST',()=>{$('acc').hidden=true;import('./statistiques.js').then(m=>m.ouvrir()).catch(()=>{$('acc').hidden=false;msg='Les statistiques arrivent bientôt.';good=true;draw();});});
+  on('accVM',()=>{$('acc').hidden=true;import('./vip.js').then(m=>m.ouvrirMaster());});
+  on('accVR',()=>{$('acc').hidden=true;import('./vip.js').then(m=>m.ouvrirMesReleves());});
   on('accDelNo',()=>{view='';msg='';draw();});
   const dt=$('accDelTx');if(dt)dt.oninput=()=>{$('accDelOk').disabled=dt.value.trim().toUpperCase()!=='SUPPRIMER';};
   on('accDelOk',()=>act(async()=>{if(($('accDelTx')?.value||'').trim().toUpperCase()!=='SUPPRIMER')return;const c=await client();const {error}=await c.rpc('supprimer_mon_compte');if(error)throw error;
