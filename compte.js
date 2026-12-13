@@ -120,7 +120,7 @@ function draw(){
       <div class="accCardB"><span>${esc(user.email||'')}</span><span>${depuis()?'Membre depuis '+esc(depuis()):''}</span></div></div>
     <div class="accTiles">
       <button id="accMP" class="accTile">${ic('list',20)}<span><b>Mes parties</b><small>${g?`Dernière : ${esc(GOLFS[g.parcours]||g.parcours)}, ${fmt(g.debut)}`:wait?'En attente d\'envoi':'Aucune pour l\'instant'}</small></span></button>
-      <div class="accTile off">${ic('chart',20)}<span><b>Statistiques</b><small>Bientôt</small></span></div></div>
+      <button id="accST" class="accTile">${ic('chart',20)}<span><b>Statistiques</b><small>Scores, clubs, distances</small></span></button></div>
     ${wait?`<p class="accSmall accWait">${wait} partie${wait>1?'s':''} en attente d'envoi : elle${wait>1?'s':''} partir${wait>1?'ont':'a'} dès que le réseau revient.</p>`:''}
     <p class="lab">Profil et sécurité</p>
     <div class="accLines">${row('accPs','edit','Pseudo',esc(prof?.pseudo||'À choisir'))}
@@ -167,6 +167,7 @@ function draw(){
   on('accOut',()=>act(async()=>{const c=await client();await c.auth.signOut();view='';await refresh();}));
   on('accDel',()=>{view='del';msg='';draw();});
   on('accMP',()=>{$('acc').hidden=true;import('./mesparties.js').then(m=>m.ouvrir());});
+  on('accST',()=>{$('acc').hidden=true;import('./statistiques.js').then(m=>m.ouvrir()).catch(()=>{$('acc').hidden=false;msg='Les statistiques arrivent bientôt.';good=true;draw();});});
   on('accDelNo',()=>{view='';msg='';draw();});
   const dt=$('accDelTx');if(dt)dt.oninput=()=>{$('accDelOk').disabled=dt.value.trim().toUpperCase()!=='SUPPRIMER';};
   on('accDelOk',()=>act(async()=>{if(($('accDelTx')?.value||'').trim().toUpperCase()!=='SUPPRIMER')return;const c=await client();const {error}=await c.rpc('supprimer_mon_compte');if(error)throw error;
