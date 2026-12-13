@@ -47,8 +47,12 @@ async function refresh(){
   dispatchEvent(new CustomEvent('tee:compte'));
 }
 function labels(){
-  const t=!ON?'Compte':user&&!anon()?(prof?.pseudo||'Mon compte'):'Se connecter';
+  const t=!ON?'Compte':user&&!anon()?(prof?.pseudo||'Mon compte'):'Espace membre';
   document.querySelectorAll('.acctBtn').forEach(b=>{b.querySelector('span').textContent=t;b.classList.toggle('in',!!user&&!anon());});
+  // accueil : rond monogramme (silhouette, puis initiale du pseudo une fois connecté)
+  document.querySelectorAll('.memB').forEach(b=>{const i=b.querySelector('i');if(!i.dataset.ic)i.dataset.ic=i.innerHTML;
+    const ini=user&&!anon()&&prof?.pseudo?[...prof.pseudo.trim()][0]?.toUpperCase():'';
+    i.textContent='';if(ini)i.textContent=ini;else i.innerHTML=i.dataset.ic;b.setAttribute('aria-label',user&&!anon()?'Mon compte':'Espace membre');});
 }
 const errFr=e=>{
   const m=(e&&(e.code||e.error_code||e.message))||'';

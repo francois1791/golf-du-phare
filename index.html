@@ -317,27 +317,22 @@ body:not(.game) #credit{display:none}
 #pick h1{font-size:34px;margin:0}
 #pick .sub{margin:0 0 10px}
 #pick .zone{margin:14px 0 2px;padding-bottom:4px;border-bottom:1.5px solid var(--ik)}
-.pZone{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:14px 0 8px;padding-bottom:5px;border-bottom:1.5px solid var(--ik)}
-.pZone b{font:600 13px "IBM Plex Mono",monospace;letter-spacing:.14em;text-transform:uppercase}
-.pZone small{font:500 10.5px "IBM Plex Mono",monospace;letter-spacing:.08em;color:var(--mu)}
-.pCards{display:grid;gap:9px}
-.pCard{position:relative;display:flex;align-items:stretch;text-align:left;padding:0!important;min-height:112px;width:100%;background:var(--soft)!important;color:var(--ik)!important;border:1.5px solid var(--ik)!important}
-.pCard.sel{border-width:2.5px!important}
-.pImg{width:112px;flex:none;border-right:1.5px solid var(--ik);display:grid;place-items:center;padding:7px;background:color-mix(in srgb,var(--ik) 6%,transparent)}
-.pImg img{max-width:98px;max-height:96px;display:block}
-.pTx{flex:1;min-width:0;padding:10px 26px 10px 12px;display:flex;flex-direction:column}
-.pTx>b{font:600 20px/1.08 "IBM Plex Mono",monospace}
-.pTx>i{font-style:normal;font-size:13px;color:var(--mu);margin-top:2px}
-.pSt{display:flex;gap:13px;margin-top:auto;padding-top:6px;font:600 16px "IBM Plex Mono",monospace;white-space:nowrap}
-.pSt span{display:grid}.pSt small{font:600 9.5px "IBM Plex Sans Condensed",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mu)}
-.pCard .ar{position:absolute;right:10px;top:8px;font:600 22px "IBM Plex Mono",monospace}
-.pCard em{position:absolute;left:-1.5px;top:-1.5px;font-style:normal;font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:var(--ac);color:#fff;padding:3px 6px}
-.pRes{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 14px!important;background:var(--ik)!important;color:var(--pp)!important;border-color:var(--ik)!important;margin:2px 0 4px}
-.pRes>span{flex:1;min-width:0;display:grid;gap:2px}
-.pRes small{font:600 11px "IBM Plex Sans Condensed",sans-serif;letter-spacing:.14em;text-transform:uppercase;opacity:.7}
-.pRes b{font:600 16px "IBM Plex Mono",monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pRes i{font-style:normal;font-size:13px;opacity:.8}
-.pRes em{display:flex;align-items:center;gap:6px;flex:none;font:600 12.5px "IBM Plex Mono",monospace;font-style:normal;letter-spacing:.1em;text-transform:uppercase;background:var(--ac);color:#fff;height:40px;padding:0 12px}
+.pWm{font:600 15px "IBM Plex Mono",monospace;letter-spacing:.22em}
+#pick .pc{gap:0!important;margin:0 auto!important}
+#pick .pTop{min-height:44px;margin-bottom:6px}
+.memB{border:0!important;background:none!important;padding:0!important;min-height:44px;min-width:44px;justify-content:flex-end}
+.memB span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.memB i{width:38px;height:38px;border:1px solid var(--ln);border-radius:50%!important;display:grid;place-items:center;color:var(--ik);font:600 16px "IBM Plex Mono",monospace;font-style:normal}
+.memB.in i{background:var(--ik);color:var(--pp);border-color:var(--ik)}
+.pZone{margin:18px 0 10px;font:600 12px "IBM Plex Mono",monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--mu)}
+.pGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pTile{display:block;text-align:left;padding:0!important;border:0!important;background:none!important;color:var(--ik)!important;min-width:0}
+.pTile .pImg{position:relative;display:block;aspect-ratio:1;padding:14px;background:color-mix(in srgb,var(--ik) 7%,var(--pp));border:1.5px solid transparent}
+.pTile.sel .pImg{border-color:var(--ln)}
+.pTile img{width:100%;height:100%;object-fit:contain;display:block}
+.pTile em{position:absolute;top:8px;left:8px;font:700 10px "IBM Plex Sans Condensed",sans-serif;font-style:normal;letter-spacing:.1em;text-transform:uppercase;background:var(--ac);color:#fff;padding:3px 6px}
+.pTile b{display:block;font:600 18px/1.15 "IBM Plex Mono",monospace;margin-top:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#pick .joinB{justify-content:center;gap:10px!important;margin:26px 0 0!important;min-height:46px;padding:0 14px!important;border:1px solid var(--ln)!important;font:600 13px "IBM Plex Sans Condensed",sans-serif;letter-spacing:.1em;text-transform:uppercase}
 #chg{justify-self:start;min-height:34px;padding:0 10px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin-top:-6px}
 /* compte joueur (facultatif) */
 .joinB{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 14px!important;margin:0 0 14px;background:transparent!important;color:var(--ik)!important;border:1.5px solid var(--ik)!important;border-radius:0!important;min-height:58px}
@@ -497,12 +492,10 @@ body.game.clubs #toast{left:12px!important;transform:none!important;width:calc(1
 </head>
 <body class="menu">
 <div id="pick" hidden><div class="pc">
- <div class="pTop"><h1>Tee Line</h1><button class="acctBtn"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span>Compte</span></button></div>
- <p class="sub">Côte basque · choisissez un parcours</p>
- <button id="pickJoin" class="joinB"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg><span><b>Rejoindre une partie</b><small>Scanner le QR ou taper le code de l’hôte</small></span><em aria-hidden="true">›</em></button>
+ <div class="pTop"><b class="pWm">TEE LINE</b><button class="acctBtn memB"><span>Espace membre</span><i><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></i></button></div>
  <div id="pickVip"></div>
- <div id="pickResume"></div>
  <div id="pickList"></div>
+ <button id="pickJoin" class="joinB"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg>Rejoindre une partie</button>
 </div></div>
 <div id="load"><div><b id="loadT">Tee Line</b><span id="prog">Chargement du terrain…</span></div></div>
 <div id="view"></div>
@@ -626,18 +619,10 @@ function pickCourse(){return new Promise(res=>{
   const saved=id=>{try{return JSON.parse(localStorage.getItem(COURSES[id].key+'.partie.v1'));}catch(e){return null;}};
   const lives=Object.keys(COURSES).filter(id=>saved(id));
   const zones=[...new Set(Object.values(COURSES).map(c=>c.zone))];
-  const pk=document.getElementById('pick'),el=document.getElementById('pickList'),rs=document.getElementById('pickResume');
-  /* bandeau « Reprendre » : la partie du dernier parcours ouvert d'abord */
-  const rid=lives.includes(last)?last:lives[0];
-  if(rid){const c=COURSES[rid],g=saved(rid)||{},nh=c.nh||18;
-    const trou=((+g.start||1)-1+(+g.i||0))%nh+1,coups=Object.values(g.strokes||{}).reduce((a,b)=>a+(+b||0),0);
-    const t0=g.t0?new Date(g.t0):null,heure=t0?` · ${t0.getHours()} h ${String(t0.getMinutes()).padStart(2,'0')}`:'';
-    rs.innerHTML=`<button class="pRes" data-g="${rid}" data-r="1"><span><small>Partie en cours</small><b>${c.short} · trou ${trou}</b><i>${coups} coup${coups>1?'s':''}${g.tee&&TEE_FR[g.tee]?' · départ '+TEE_FR[g.tee]:''}${heure}</i></span><em><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>Reprendre</em></button>`;}
-  else rs.innerHTML='';
-  el.innerHTML=zones.map(z=>`<div class="pZone"><b>${z}</b><small>${ZONES[z]||''}</small></div><div class="pCards">`+Object.entries(COURSES).filter(([,c])=>c.zone===z).map(([id,c])=>
-    `<button class="pCard${id===last?' sel':''}" data-g="${id}"><span class="pImg"><img src="traces/${id}.svg" alt="" loading="lazy"></span><span class="pTx"><b>${c.short}</b><i>${c.full||c.name}</i>
-      <span class="pSt"><span><small>Trous</small>${c.nh}</span><span><small>Par</small>${c.par}</span><span><small>Long. ${c.lenT}</small>${c.len}</span></span></span>
-      <span class="ar" aria-hidden="true">›</span>${lives.includes(id)?'<em>Partie en cours</em>':''}</button>`).join('')+'</div>').join('');
+  const pk=document.getElementById('pick'),el=document.getElementById('pickList');
+  /* accueil épuré : le dessin du parcours et son nom ; une fiche « En cours » reprend la partie */
+  el.innerHTML=zones.map(z=>`<p class="pZone">${z}</p><div class="pGrid">`+Object.entries(COURSES).filter(([,c])=>c.zone===z).map(([id,c])=>
+    `<button class="pTile${id===last?' sel':''}" data-g="${id}"${lives.includes(id)?' data-r="1"':''} aria-label="${c.short}${lives.includes(id)?', partie en cours : reprendre':''}"><span class="pImg"><img src="traces/${id}.svg" alt="" loading="lazy">${lives.includes(id)?'<em>En cours</em>':''}</span><b>${c.short}</b></button>`).join('')+'</div>').join('');
   pk.hidden=false;VIP.bandeau(document.getElementById('pickVip'));
   pk.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{AUTO_RESUME=!!b.dataset.r;pk.hidden=true;res(b.dataset.g);});
   document.getElementById('pickJoin').onclick=async()=>{const r=await MJ.rejoindre({courses:COURSES});if(r){JOIN=r;pk.hidden=true;res(r.parcours);}};});}
