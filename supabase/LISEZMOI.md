@@ -83,11 +83,17 @@ L'expéditeur d'emails fourni par Supabase n'envoie qu'aux membres de l'équipe 
 
 Demande un compte Apple Developer (99 $ par an). Une fois pris, mettre `APPLE = true` dans `config.js` et suivre le guide « Login with Apple » de Supabase.
 
-## Chantier 3 : choix du club et parties enregistrées
+## Changements de base automatiques (depuis le chantier 3)
 
-1. Supabase > **SQL Editor** > **New query**.
-2. Colle tout le contenu de `supabase/chantier3.sql`, puis **Run**. On peut le relancer sans risque.
-3. C'est tout : l'app envoie ensuite toute seule les parties des joueurs connectés.
+Les changements de base sont dans `supabase/migrations/`. À chaque fusion sur `main`, GitHub les applique
+tout seul sur Supabase (fichier `.github/workflows/supabase.yml`). Plus besoin de SQL Editor.
 
-Tant que ce SQL n'est pas passé, l'app marche quand même : les parties restent en attente dans le téléphone
-et partent dès que le serveur est prêt.
+Réglage à faire une seule fois :
+1. Supabase > ton avatar > **Account preferences** > **Access Tokens** > **Generate new token**. Copie-le.
+2. Supabase > projet tee-line > **Project Settings** > **Database** > **Reset database password**. Copie le nouveau
+   mot de passe (l'app ne s'en sert pas, rien ne casse).
+3. GitHub > dépôt golf-du-phare > **Settings** > **Secrets and variables** > **Actions** > **New repository secret** :
+   - nom `SUPABASE_ACCESS_TOKEN`, valeur = le jeton de l'étape 1 ;
+   - nom `SUPABASE_DB_PASSWORD`, valeur = le mot de passe de l'étape 2.
+
+Pour vérifier : GitHub > onglet **Actions** > « Base Supabase » doit être vert après la fusion.
