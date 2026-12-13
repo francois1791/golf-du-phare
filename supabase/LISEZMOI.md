@@ -82,3 +82,12 @@ L'expéditeur d'emails fourni par Supabase n'envoie qu'aux membres de l'équipe 
 ## Plus tard : « Se connecter avec Apple »
 
 Demande un compte Apple Developer (99 $ par an). Une fois pris, mettre `APPLE = true` dans `config.js` et suivre le guide « Login with Apple » de Supabase.
+
+## Chantier 3 : choix du club et parties enregistrées
+
+1. Supabase > **SQL Editor** > **New query**.
+2. Colle tout le contenu de `supabase/chantier3.sql`, puis **Run**. On peut le relancer sans risque.
+3. C'est tout : l'app envoie ensuite toute seule les parties des joueurs connectés.
+
+Tant que ce SQL n'est pas passé, l'app marche quand même : les parties restent en attente dans le téléphone
+et partent dès que le serveur est prêt ; le sac de clubs reste gardé dans le téléphone.

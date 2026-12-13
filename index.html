@@ -348,6 +348,36 @@ body:not(.game) #credit{display:none}
 .accOkLine{color:var(--ik)!important;font-weight:600}
 .accDanger{color:var(--ac)!important}
 .accGuests{display:grid;gap:6px}
+/* chantier 3 : sac de clubs, mes parties, choix du club après un coup */
+.accSac{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.accSac button,.cbList button{display:grid;place-items:center;align-content:center;gap:1px;min-height:54px;padding:4px 0;border:1.5px solid var(--ln);background:var(--pp);color:var(--ik)}
+.accSac button b,.cbList button b{font:600 19px/1 "IBM Plex Mono",monospace}
+.accSac button small,.cbList button small{font:600 8.5px/1 "IBM Plex Sans Condensed",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mu)}
+.accSac button.on,.cbList button.on{border-color:var(--ik)}
+.accSac button.on small,.cbList button.on small{color:inherit}
+.accSac button:not(.on){opacity:.55}
+.accGames{display:grid;border-top:1px solid var(--ln)}
+.accGame{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--ln)}
+.accGame span{flex:1;display:grid}.accGame span b{font-weight:600}.accGame small{font-size:12px;color:var(--mu)}
+.accGame em{font:600 22px/1 "IBM Plex Mono",monospace;font-style:normal;text-align:right;display:grid}.accGame em small{font:600 10px "IBM Plex Sans Condensed",sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.accWait{border-left:4px solid var(--ac);padding-left:8px}
+#clubBar{position:fixed;left:0;width:100%;bottom:calc(176px + env(safe-area-inset-bottom));z-index:6;background:var(--pp);color:var(--ik);border-top:1.5px solid var(--ik);padding:8px 0 10px;animation:cbIn .18s ease-out}
+#clubBar[hidden]{display:none}
+@keyframes cbIn{from{transform:translateY(14px);opacity:0}}
+@media (prefers-reduced-motion:reduce){#clubBar{animation:none}}
+.cbH{display:flex;align-items:baseline;gap:10px;padding:0 10px 8px 14px}
+.cbH b{font:600 17px "IBM Plex Mono",monospace}.cbH span{flex:1;font:600 11px "IBM Plex Sans Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mu)}
+.cbH button{min-height:34px;padding:0 12px;border-color:transparent;font:600 12px "IBM Plex Sans Condensed",sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.cbList{display:flex;gap:6px;overflow-x:auto;padding:0 14px;scroll-padding:0 14px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.cbList::-webkit-scrollbar{display:none}
+.cbList button{flex:none;width:56px;min-height:60px;border-color:var(--ik);position:relative}
+.cbList button.sug{border:2.5px solid var(--ac);background:color-mix(in srgb,var(--ac) 10%,var(--pp))}
+.cbList button.sug::after{content:"";position:absolute;top:4px;right:4px;width:6px;height:6px;background:var(--ac);border-radius:50%}
+.cbList button.on{background:var(--ik)!important;color:var(--pp)!important}
+.cbList button:active{transform:scale(.94)}
+#clubBar .cbTime{position:absolute;left:0;bottom:0;height:2px;background:var(--ac);width:100%;transform-origin:left;animation:cbT 10s linear forwards}
+@keyframes cbT{to{transform:scaleX(0)}}
+#shotClub{font-family:"IBM Plex Mono",monospace!important}
 </style>
 </head>
 <body class="menu">
@@ -399,10 +429,12 @@ body:not(.game) #credit{display:none}
 <div id="provBar" class="bar" hidden><p id="provT">Balle provisoire en jeu. Une fois sur place, la balle d'origine est-elle trouvée ?</p><button id="provFound">Trouvée</button><button id="provLost">Perdue</button></div>
 <div id="shotBar" class="bar" hidden>
  <b id="shotT">Coup 1</b><span id="shotS"></span>
+ <button id="shotClub" hidden>Club</button>
  <button id="shotMove">Déplacer</button>
  <button id="shotDel" aria-label="Supprimer ce coup"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M9 3h6l1 2h4v2H4V5h4l1-2zm-3 6h12l-1 12H7L6 9zm4 2v8h2v-8h-2zm4 0v8h2v-8h-2z"/></svg></button>
  <button id="shotX" aria-label="Fermer">✕</button>
 </div>
+<div id="clubBar" hidden role="dialog" aria-label="Choix du club"><div class="cbH"><b id="cbT">Coup 1</b><span>Quel club ?</span><button id="cbSkip">Passer</button></div><div id="cbList" class="cbList"></div><i class="cbTime"></i></div>
 <div id="strip" aria-label="Avancée sur le trou"><canvas id="stripC"></canvas></div>
 <div id="gBot" class="bar">
  <div class="sv cnt"><b id="sVal">0</b><small id="sLab">coup</small></div>
@@ -437,6 +469,8 @@ body:not(.game) #credit{display:none}
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
+import {CLUB,court,monSac,profilLocal,peutChoisirClub,noterDistance,distanceClub} from './clubs.js';
+import {ranger,joueurConnecte} from './parties.js';
 {
 const prog=document.getElementById('prog');
 try{if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});}catch(e){}
@@ -889,7 +923,7 @@ function drawStrip(){if(mode!=='game'||!G)return;const dpr=Math.min(devicePixelR
     if(dash){q.setLineDash([4*dpr,4*dpr]);q.strokeStyle='#fff';q.lineWidth=2*dpr;q.stroke();q.setLineDash([]);}else{q.strokeStyle=K.ink;q.lineWidth=5*dpr;q.stroke();q.strokeStyle=K.acc;q.lineWidth=2.6*dpr;q.stroke();}
     const m=cv3.getPoint(0.5);const [lx,ly]=PJ(m.x,m.y,m.z);return [lx,ly,Math.hypot(P2.at(-1)[0]-P2[0][0],P2.at(-1)[1]-P2[0][1])];}
   const labs=[];
-  for(let i=1;i<pts.length;i++){if(Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1])<3)continue;const dr=KIND(pts[i])==='d';const [mx,my,dd]=arc2(pts[i-1],pts[i],dr);const m=Math.round(Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]));if(!dr&&dd>34*dpr)labs.push([mx,my-9*dpr,`${m} m`]);}
+  for(let i=1;i<pts.length;i++){if(Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1])<3)continue;const dr=KIND(pts[i])==='d';const [mx,my,dd]=arc2(pts[i-1],pts[i],dr);const m=Math.round(Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]));if(!dr&&dd>34*dpr)labs.push([mx,my-9*dpr,`${pts[i][3]&&dd>60*dpr?court(pts[i][3])+' ':''}${m} m`]);}
   if(live){const a=pts.at(-1);if(Math.hypot(P.x-a[0],P.z-a[1])>3)arc2(a,[P.x,P.z],true);}
   q.font=font(12);q.textAlign='center';q.textBaseline='middle';
   for(const [x,y,t] of labs){const w=q.measureText(t).width+10*dpr;q.fillStyle=K.paper;q.beginPath();q.roundRect(x-w/2,y-8*dpr,w,16*dpr,3*dpr);q.fill();q.fillStyle=K.ink;q.fillText(t,x,y+1*dpr);}
@@ -911,7 +945,25 @@ function setMode(m){const was=mode;mode=m;document.body.className=m;if(bldMesh)b
 const KEY=CO.key+'.partie.v1';
 let G=null; // {start, i, strokes:{n:count}}
 const load=()=>{try{return JSON.parse(localStorage.getItem(KEY));}catch(e){return null;}};
-const save=()=>{try{G?localStorage.setItem(KEY,JSON.stringify(G)):localStorage.removeItem(KEY);}catch(e){}};
+const save=()=>{const c=G?cloudPrep():null;try{G?localStorage.setItem(KEY,JSON.stringify(G)):localStorage.removeItem(KEY);}catch(e){}if(c)ranger(...c);};
+/* ---------- partie enregistrée sur le compte (si le joueur est connecté) ---------- */
+const uuid=()=>crypto.randomUUID?crypto.randomUUID():'10000000-1000-4000-8000-100000000000'.replace(/[018]/g,c=>(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16));
+const GENRE={'':'coup',p:'penalite',x:'perdu',d:'drop',q:'originale',v:'provisoire'};
+const toLL=(x,z)=>[+(proj.lon0+x/proj.mx).toFixed(7),+(proj.lat0-z/proj.my).toFixed(7)];
+const iso=t=>t?new Date(t).toISOString():null;
+function cloudPrep(){ // returns [partie, coups] to send, or null
+  if(!G.id)G.id=uuid();if(!G.t0)G.t0=Date.now();
+  const me=joueurConnecte();if(!me||(G.owner&&G.owner!==me))return null;
+  const coups=[];let total=0,trous=0;
+  for(const n of order()){const sh=G.shots[n]||[],done=!!(G.done&&G.done[n]);if(done)trous++;
+    sh.forEach((e,i)=>{const k=KIND(e);if(k!=='d')total++;const [lon,lat]=toLL(e[0],e[1]);
+      coups.push({trou:n,numero:i+1,genre:done&&i===sh.length-1?'trou':GENRE[k]||'coup',lat,lon,club:e[3]||null,joue_le:iso(e[4])});});}
+  if(!coups.length)return null;
+  G.owner=me;const end=D.holes.every(h=>G.done&&G.done[h.n]);G.fin=end?(G.fin||Date.now()):null;
+  return [{id:G.id,parcours:CID,depart:G.tee||teeC,trou_debut:G.start,debut:iso(G.t0),fin:iso(G.fin),total,trous},coups];}
+addEventListener('tee:compte',()=>{if(G&&mode==='game')save();});
+// message quand une partie en cours va être remplacée
+const lostTxt=g=>g&&g.owner&&g.owner===joueurConnecte()?'Elle restera dans « Mes parties ».':'Elle sera effacée.';
 const order=()=>Array.from({length:NH},(_,i)=>(G.start-1+i)%NH+1);
 const curHole=()=>order().at(G.i);
 
@@ -923,7 +975,7 @@ const markStart=()=>D.holes.forEach(h=>document.getElementById('s'+h.n).classLis
 D.holes.forEach(h=>document.getElementById('s'+h.n).onclick=()=>{startHole=h.n;markStart();});markStart();
 const resumeB=document.getElementById('resume');
 const startB=document.getElementById('start');
-function showMenu(){setMode('menu');shotGrp.clear();selShot=-1;shotBar.hidden=true;provBar.hidden=true;focusT=0;focusOn=false;sel=0;FU.uXo.value=0;setHoles();G=load();resumeB.hidden=!G;
+function showMenu(){closeClub();setMode('menu');shotGrp.clear();selShot=-1;shotBar.hidden=true;provBar.hidden=true;focusT=0;focusOn=false;sel=0;FU.uXo.value=0;setHoles();G=load();resumeB.hidden=!G;
   if(G)resumeB.textContent=`Reprendre la partie (trou ${curHole()})`;
   resumeB.className=G?'big':'big alt';startB.className=G?'big alt':'big';camOverview();}
 /* confirmation built into the page */
@@ -933,9 +985,9 @@ function confirmBox(title,text,ok,fn){document.getElementById('cfmH').textConten
 document.getElementById('cfmNo').onclick=()=>{cfm.hidden=true;};
 cfm.onclick=e=>{if(e.target===cfm)cfm.hidden=true;};
 function gameInfo(g){const n=Object.values(g.strokes||{}).reduce((a,b)=>a+b,0);const o=Array.from({length:NH},(_,i)=>(g.start-1+i)%NH+1);return [o[g.i||0],n];}
-function newGame(){G={start:startHole,i:0,strokes:{},shots:{},tee:teeC};save();enterGame();}
+function newGame(){G={start:startHole,i:0,strokes:{},shots:{},tee:teeC,id:uuid(),t0:Date.now()};save();enterGame();}
 startB.onclick=()=>{const old=load();if(old&&Object.keys(old.strokes||{}).length){const [h,n]=gameInfo(old);
-  confirmBox('Nouvelle partie',`Une partie est en cours (trou ${h}, ${n} coup${n>1?'s':''}). La remplacer par une nouvelle partie ? Elle sera effacée.`,'Oui, effacer et recommencer',newGame);}else newGame();};
+  confirmBox('Nouvelle partie',`Une partie est en cours (trou ${h}, ${n} coup${n>1?'s':''}). La remplacer par une nouvelle partie ? ${lostTxt(old)}`,old.owner?'Oui, recommencer':'Oui, effacer et recommencer',newGame);}else newGame();};
 resumeB.onclick=()=>{G=load();if(G)enterGame();};
 document.getElementById('explore').onclick=()=>{setMode('explore');sel=0;focusOn=false;focusT=0;setHoles();renderCard();updateDist();camOverview();};
 document.querySelectorAll('.toMenu').forEach(b=>b.onclick=showMenu);
@@ -960,7 +1012,7 @@ function enterGame(){G.shots=G.shots||{};if(G.tee)teeC=G.tee;if(!G.col){G.col=PC
   discM.color.set(G.col);ring.material.color.set(G.col);setMode('game');showHole();
   let seen=false;try{seen=!!localStorage.getItem('golfPhare.aide');}catch(e){}
   if(!seen&&!Object.keys(G.strokes).length)toast("Jouez, marchez jusqu'à votre balle, puis touchez Coup là où elle s'est arrêtée.",'Compris',()=>{try{localStorage.setItem('golfPhare.aide','1');}catch(e){}});}
-function showHole(){const n=curHole(),h=holeBy(n);sel=n;selShot=-1;moving=false;shotBar.hidden=true;toastEl.hidden=true;penDlg.hidden=true;document.getElementById('nextH').classList.remove('go');
+function showHole(){closeClub();const n=curHole(),h=holeBy(n);sel=n;selShot=-1;moving=false;shotBar.hidden=true;toastEl.hidden=true;penDlg.hidden=true;document.getElementById('nextH').classList.remove('go');
   if(demoOn){const [tx,tz]=shotsOf(n).length&&!(G.done&&G.done[n])?lastPos(n):teeOf(h);P.x=tx;P.z=tz;P.acc=0;player.visible=true;}
   gT.textContent=`Trou ${n}`;gSub.textContent=`par ${h.par} · ${h.dist[teeC]||h.dist[CO.main]||'?'} m · ${G.i+1}/${NH}`;
   document.getElementById('prevH').disabled=G.i===0;
@@ -979,14 +1031,14 @@ function afterShots(){const n=curHole();syncStrokes(n);selShot=-1;moving=false;s
 function addShot(force){const n=curHole();if(G.done&&G.done[n])return;
   if(!player.visible||!onHole()){toast(!player.visible?(demoOn?'Touchez la carte pour placer votre balle.':'Position GPS pas encore trouvée.'):'Vous êtes hors du golf.');return;}
   const pos=[rnd1(P.x),rnd1(P.z)],sh=(G.shots[n]=G.shots[n]||[]);
-  if(G.drop===n){sh.push([...pos,'d']);G.drop=0;afterShots();toast('Balle droppée. Jouez, puis touchez Coup là où elle s\'arrête.');return;}
+  if(G.drop===n){sh.push([...pos,'d',null,Date.now()]);G.drop=0;afterShots();toast('Balle droppée. Jouez, puis touchez Coup là où elle s\'arrête.');return;}
   const now=performance.now();if(!force&&now-lastCoup<1000)return;lastCoup=now;
   const ref=lastPos(n),dd=Math.hypot(ref[0]-pos[0],ref[1]-pos[1]);
   if(!force&&!sh.length&&dd<10){toast("Vous êtes encore au départ. Touchez Coup là où votre balle s'est arrêtée.",'Enregistrer quand même',()=>addShot(true));return;}
   if(!force&&sh.length&&dd<5){toast('Une balle est déjà enregistrée ici.','Ajouter quand même',()=>addShot(true));return;}
-  sh.push(G.prov===n&&sh.some(e=>KIND(e)==='q')?[...pos,'v']:pos);try{localStorage.setItem('golfPhare.aide','1');}catch(e){}
-  afterShots();}
-ballB.onclick=()=>addShot(false);
+  sh.push([...pos,G.prov===n&&sh.some(e=>KIND(e)==='q')?'v':'',null,Date.now()]);try{localStorage.setItem('golfPhare.aide','1');}catch(e){}
+  afterShots();askClub(n,sh.length-1);}
+ballB.onclick=()=>{closeClub();addShot(false);};
 /* penalties */
 penB.onclick=()=>{const n=curHole();if(G.done&&G.done[n])return;selectShot(-1);penDlg.hidden=false;};
 document.getElementById('penX').onclick=()=>{penDlg.hidden=true;};
@@ -1006,13 +1058,13 @@ document.getElementById('penPV').onclick=()=>{const n=curHole(),sh=(G.shots[n]=G
 /* provisional ball: found -> the original counts from where it lies, lost -> stroke and distance, the provisional stays in play */
 function resolveProv(found){const n=curHole(),sh=shotsOf(n),qi=sh.findIndex(e=>KIND(e)==='q');G.prov=0;if(qi<0){afterShots();return;}
   if(found){if(!needPlayer()){G.prov=n;return;}const pos=[rnd1(P.x),rnd1(P.z)];G.shots[n]=[...sh.slice(0,qi),pos,...sh.slice(qi+1).filter(e=>KIND(e)!=='v')];afterShots();toast('Balle d\'origine trouvée : la provisoire est effacée.');}
-  else{const q=sh[qi];G.shots[n]=[...sh.slice(0,qi),[q[0],q[1],'x'],[q[0],q[1],'p'],...sh.slice(qi+1).map(e=>KIND(e)==='v'?[e[0],e[1]]:e)];afterShots();toast('+1 : balle d\'origine perdue. Vous continuez avec la provisoire.');}}
+  else{const q=sh[qi];G.shots[n]=[...sh.slice(0,qi),[q[0],q[1],'x'],[q[0],q[1],'p'],...sh.slice(qi+1).map(e=>KIND(e)==='v'?[e[0],e[1],'',...e.slice(3)]:e)];afterShots();toast('+1 : balle d\'origine perdue. Vous continuez avec la provisoire.');}}
 document.getElementById('provFound').onclick=()=>resolveProv(true);
 document.getElementById('provLost').onclick=()=>resolveProv(false);
 document.getElementById('holed').onclick=()=>{const n=curHole();G.done=G.done||{};
   if(G.done[n]){showDone();return;}
   if(G.prov===n)resolveProv(false);if(G.drop===n)G.drop=0;
-  const [px,pz]=pinOf(holeBy(n));(G.shots[n]=G.shots[n]||[]).push([px,pz]);G.done[n]=true;afterShots();showDone();};
+  const [px,pz]=pinOf(holeBy(n));closeClub();const sh=(G.shots[n]=G.shots[n]||[]);sh.push([px,pz,'',null,Date.now()]);G.done[n]=true;afterShots();showDone();askClub(n,sh.length-1);};
 const scoreWord=d=>({'-3':'Albatros','-2':'Eagle','-1':'Birdie','0':'Par','1':'Bogey','2':'Double bogey'}[d]||(d>0?`+${d}`:`${d}`));
 function showDone(){const n=curHole(),h=holeBy(n),k=G.strokes[n]||0,d=k-h.par;
   const word=k===1?'Trou en un':scoreWord(d);selectShot(-1);toastEl.hidden=true;gpsPill.hidden=true;
@@ -1053,7 +1105,8 @@ function renderShots(){
     {const o=new THREE.Mesh(new THREE.TubeGeometry(cv,40,(thin?0.45:1.0)*z,8),arcOut);o.renderOrder=5;shotGrp.add(o);}
     if(!thin){const w=new THREE.Mesh(new THREE.TubeGeometry(cv,40,0.55*z,8),k==='v'?arcProv:arcIn);w.renderOrder=6;shotGrp.add(w);}
     if(k==='d')continue;
-    const m=cv.getPoint(0.5);const tg=tag(`${Math.round(d)} m`,70,isLive?K.ink:K.paper,isLive?K.acc:K.ink);tg.position.copy(m);tg.position.y+=3;shotGrp.add(tg);}
+    const cl=!isLive&&pts[i][3]?court(pts[i][3])+' · ':'',tt=`${cl}${Math.round(d)} m`;
+    const m=cv.getPoint(0.5);const tg=tag(tt,Math.max(70,tt.length*13+14),isLive?K.ink:K.paper,isLive?K.acc:K.ink);tg.position.copy(m);tg.position.y+=3;shotGrp.add(tg);}
   const labs=entryLabels(sh,done);
   sh.forEach(([x,zz],i)=>{const L=labs[i];if(!L)return;const y=H(x,zz)+2.6;
     if(L.ball){const b=new THREE.Mesh(ballG,ballM);b.scale.setScalar(z);b.position.set(x,y,zz);shotGrp.add(b);}
@@ -1063,20 +1116,46 @@ function renderShots(){
     if(on){const r=new THREE.Mesh(selG,selM);r.scale.setScalar(z);r.renderOrder=8;r.position.set(x,y,zz);shotGrp.add(r);}});
   drawStrip();
 }
-function selectShot(i){if(!G)return;const was=selShot;selShot=i;moving=false;shotBar.classList.remove('moving');const sh=shotsOf(curHole());
+function selectShot(i){if(!G)return;if(i>=0)closeClub();const was=selShot;selShot=i;moving=false;shotBar.classList.remove('moving');const sh=shotsOf(curHole());
   if(i<0||i>=sh.length){selShot=-1;shotBar.hidden=true;if(was>=0)renderShots();return;}
   const k=KIND(sh[i]),num=sh.slice(0,i+1).filter(e=>KIND(e)!=='d').length;
   document.getElementById('shotT').textContent={p:'Pénalité',x:'Balle perdue',d:'Drop',q:'Balle d\'origine',v:`Coup ${num} (prov.)`}[k]||`Coup ${num}`;
   const pv=i?sh[i-1]:teeOf(holeBy(curHole()));document.getElementById('shotS').textContent=k==='p'?'+1 coup':k==='x'?'+1 coup':`${Math.round(Math.hypot(pv[0]-sh[i][0],pv[1]-sh[i][1]))} m`;
+  const sc=document.getElementById('shotClub');sc.hidden=!peutChoisirClub(profilLocal())||!(k===''||k==='v');sc.textContent=sh[i][3]?CLUB[sh[i][3]]?.nom||sh[i][3]:'Club';
   document.getElementById('shotMove').hidden=k==='p'||k==='x';
   shotBar.hidden=false;renderShots();}
 document.getElementById('shotX').onclick=()=>selectShot(-1);
+document.getElementById('shotClub').onclick=()=>{const i=selShot;selectShot(-1);askClub(curHole(),i,true);};
+/* ---------- choix du club : juste après chaque coup (abonnés) ---------- */
+const clubBar=document.getElementById('clubBar'),cbList=document.getElementById('cbList');let cbTimer=0,cbAt=null;
+const GREENS=D.areas.filter(a=>a.k==='green');
+const onGreen=(x,z)=>GREENS.some(a=>inPoly(x,z,a.p));
+function suggestClub(n,i,bag){const sh=shotsOf(n),e=sh[i],pv=i?sh[i-1]:teeOf(holeBy(n)),d=Math.hypot(e[0]-pv[0],e[1]-pv[1]);
+  if(bag.includes('PT')&&(onGreen(pv[0],pv[1])||(G.done&&G.done[n]&&i===sh.length-1&&d<20)))return 'PT';
+  let best=null,bd=1e9;for(const c of bag){if(c==='PT')continue;const x=Math.abs(distanceClub(c)-d);if(x<bd){bd=x;best=c;}}return best;}
+function closeClub(){clearTimeout(cbTimer);clubBar.hidden=true;cbAt=null;}
+function askClub(n,i,manual){if(!peutChoisirClub(profilLocal())||!G)return;const sh=shotsOf(n),e=sh[i];if(!e||!(KIND(e)===''||KIND(e)==='v'))return;
+  const bag=monSac(),sug=e[3]?null:suggestClub(n,i,bag),num=sh.slice(0,i+1).filter(x=>KIND(x)!=='d').length;
+  const pv=i?sh[i-1]:teeOf(holeBy(n)),d=Math.round(Math.hypot(e[0]-pv[0],e[1]-pv[1]));
+  document.getElementById('cbT').textContent=`Coup ${num} · ${d} m`;
+  cbList.innerHTML=bag.map(c=>{const k=CLUB[c];return `<button data-c="${c}" class="${e[3]===c?'on':''}${sug===c?' sug':''}" aria-label="${k.nom}${sug===c?' (proposé)':''}"><b>${k.gros}</b><small>${k.leg}</small></button>`;}).join('');
+  cbAt={n,i,d};clubBar.hidden=false;
+  const t=clubBar.querySelector('.cbTime');t.style.animation='none';void t.offsetWidth;t.style.animation='';t.hidden=!!manual;
+  const on=cbList.querySelector('.on,.sug');if(on)cbList.scrollLeft=Math.max(0,on.offsetLeft-cbList.clientWidth/2+on.offsetWidth/2);
+  clearTimeout(cbTimer);if(!manual)cbTimer=setTimeout(closeClub,10000);
+  cbList.querySelectorAll('button').forEach(b=>b.onclick=()=>pickClub(b.dataset.c));}
+function pickClub(c){if(!cbAt)return;const {n,i,d}=cbAt,sh=shotsOf(n),e=sh[i];if(!e)return closeClub();
+  const first=!e[3];while(e.length<3)e.push('');e[3]=c;if(first)noterDistance(c,d);
+  cbList.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.c===c));
+  save();renderShots();clearTimeout(cbTimer);cbTimer=setTimeout(closeClub,260);}
+document.getElementById('cbSkip').onclick=closeClub;
+cbList.addEventListener('scroll',()=>{if(cbAt){clearTimeout(cbTimer);clubBar.querySelector('.cbTime').hidden=true;}},{passive:true});
 document.getElementById('shotDel').onclick=()=>{const n=curHole();const sh=shotsOf(n);const i=selShot;if(i<0||i>=sh.length)return;
   if(G.done&&G.done[n]&&i===sh.length-1){delete G.done[n];nextTee.hidden=true;document.getElementById('nextH').classList.remove('go');gpsPill.hidden=false;}
   const k=KIND(sh[i]);let a=i,b=i+1;
   if(k==='p'){if(KIND(sh[i-1]||[])==='x')a=i-1;if(KIND(sh[i+1]||[])==='d')b=i+2;else if(G.drop===n)G.drop=0;}
   else if(k==='x'){if(KIND(sh[i+1]||[])==='p')b=i+2;}
-  else if(k==='q'){for(let j=i+1;j<sh.length;j++)if(KIND(sh[j])==='v')sh[j]=[sh[j][0],sh[j][1]];G.prov=0;}
+  else if(k==='q'){for(let j=i+1;j<sh.length;j++)if(KIND(sh[j])==='v')sh[j]=[sh[j][0],sh[j][1],'',...sh[j].slice(3)];G.prov=0;}
   sh.splice(a,b-a);selShot=-1;afterShots();};
 document.getElementById('shotMove').onclick=()=>{moving=!moving;shotBar.classList.toggle('moving',moving);document.getElementById('shotS').textContent=moving?'touchez le nouvel endroit':'';};
 function moveSel(x,z){if(!inCourse(x,z)){toast('Hors du golf : touchez un endroit du parcours.');return;}const n=curHole(),e=G.shots[n][selShot];G.shots[n][selShot]=[rnd1(x),rnd1(z),...e.slice(2)];
@@ -1107,7 +1186,7 @@ document.getElementById('bOpt').onclick=openSheet;
 document.getElementById('closeSheet').onclick=()=>{sheet.hidden=true;};
 sheet.onclick=e=>{if(e.target===sheet)sheet.hidden=true;};
 document.getElementById('bNew').onclick=()=>{const go=()=>{sheet.hidden=true;G=null;save();showMenu();};
-  if(G&&Object.keys(G.strokes).length&&!allDone()){const [h,n]=gameInfo(G);confirmBox('Nouvelle partie',`Abandonner la partie en cours (trou ${h}, ${n} coup${n>1?'s':''}) ? Elle sera effacée.`,'Oui, abandonner',go);}else go();};
+  if(G&&Object.keys(G.strokes).length&&!allDone()){const [h,n]=gameInfo(G);confirmBox('Nouvelle partie',`Abandonner la partie en cours (trou ${h}, ${n} coup${n>1?'s':''}) ? ${lostTxt(G)}`,'Oui, abandonner',go);}else go();};
 document.getElementById('bQuit').onclick=()=>{sheet.hidden=true;showMenu();};
 function renderScore(){const o=order(),cur=curHole(),end=allDone();let tp=0,ts=0;const nine=[[0,0],[0,0]];
   document.getElementById('sheetH').textContent=end?'Partie terminée':'Options';
