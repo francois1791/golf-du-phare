@@ -47,7 +47,7 @@ async function refresh(){
   dispatchEvent(new CustomEvent('tee:compte'));
 }
 function labels(){
-  const t=!ON?'Compte':user&&!anon()?(prof?.pseudo||'Mon compte'):'Se connecter';
+  const t=!ON?'Compte':user&&!anon()?(prof?.pseudo||'Mon compte'):'Espace membre';
   document.querySelectorAll('.acctBtn').forEach(b=>{b.querySelector('span').textContent=t;b.classList.toggle('in',!!user&&!anon());});
 }
 const errFr=e=>{
