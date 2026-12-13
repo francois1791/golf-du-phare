@@ -320,9 +320,10 @@ body:not(.game) #credit{display:none}
 .pWm{font:600 15px "IBM Plex Mono",monospace;letter-spacing:.22em}
 #pick .pc{gap:0!important;margin:0 auto!important}
 #pick .pTop{min-height:44px;margin-bottom:6px}
-.memB{border:0!important;background:none!important;padding:0!important;gap:8px!important;font:500 13px "IBM Plex Sans Condensed",sans-serif!important;letter-spacing:0!important;text-transform:none!important;color:var(--mu)!important;min-height:44px}
-.memB i{width:32px;height:32px;border:1px solid var(--ln);border-radius:50%!important;display:grid;place-items:center;color:var(--ik)}
-.memB.in span{color:var(--ik)}
+.memB{border:0!important;background:none!important;padding:0!important;min-height:44px;min-width:44px;justify-content:flex-end}
+.memB span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.memB i{width:38px;height:38px;border:1px solid var(--ln);border-radius:50%!important;display:grid;place-items:center;color:var(--ik);font:600 16px "IBM Plex Mono",monospace;font-style:normal}
+.memB.in i{background:var(--ik);color:var(--pp);border-color:var(--ik)}
 .pZone{margin:18px 0 10px;font:600 12px "IBM Plex Mono",monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--mu)}
 .pGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .pTile{display:block;text-align:left;padding:0!important;border:0!important;background:none!important;color:var(--ik)!important;min-width:0}
