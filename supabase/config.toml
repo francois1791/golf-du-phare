@@ -1,0 +1,2 @@
+# Réglages minimum pour l'outil Supabase (utilisé par l'automatisation GitHub).
+project_id = "tee-line"

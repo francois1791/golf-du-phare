@@ -1,17 +1,19 @@
 // Tee Line : compte joueur (facultatif). Connexion par code reçu par email,
 // puis Face ID / Touch ID (clé d'accès). Aucune donnée GPS envoyée ici.
 import {SUPABASE_URL,SUPABASE_KEY,APPLE} from './config.js';
+import {profilLocal,setProfilLocal} from './clubs.js';
 
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const TYPES={gratuit:'Gratuit',abonne:'Abonné',pro:'Pro',master:'Master'};
-const ON=!!(SUPABASE_URL&&SUPABASE_KEY)||!!window.__teeMock;
+export const ON=!!(SUPABASE_URL&&SUPABASE_KEY)||!!window.__teeMock;
 const PASSKEY=!!window.PublicKeyCredential;
-let sb=null,user=null,prof=null,keys=[],guests=[],view='',mail='',busy=false,msg='',good=false;
+let sb=null,user=null,prof=null,keys=[],guests=[],games=[],view='',mail='',busy=false,msg='',good=false;
+const GOLFS={phare:'Golf du Phare',imperatrice:"L'Impératrice",ilbarritz:'Ilbarritz',chiberta:'Chiberta'};
 
 // la bibliothèque Supabase n'est téléchargée que si on s'en sert
 const hasSession=()=>{try{return Object.keys(localStorage).some(k=>/^sb-.*-auth-token$/.test(k));}catch(e){return false;}};
-async function client(){
+export async function client(){
   if(sb)return sb;
   if(window.__teeMock)return sb=window.__teeMock;
   const {createClient}=await import('./vendor/supabase.js');
@@ -21,13 +23,19 @@ async function client(){
 async function refresh(){
   const c=await client();
   const {data}=await c.auth.getSession();user=data?.session?.user||null;
-  prof=null;keys=[];guests=[];
+  prof=null;keys=[];guests=[];games=[];
   if(user){
-    const r=await c.from('profils').select('pseudo,type_compte').eq('id',user.id).maybeSingle();prof=r.data||{pseudo:null,type_compte:'gratuit'};
+    const r=await c.from('profils').select('pseudo,type_compte').eq('id',user.id).maybeSingle();
+    const old=profilLocal();
+    if(r.data)prof=r.data;else if(old&&old.id===user.id)prof={pseudo:old.pseudo,type_compte:old.type}; // hors ligne : on garde ce qu'on savait
+    else prof={pseudo:null,type_compte:'gratuit'};
+    setProfilLocal({id:user.id,type:prof.type_compte,pseudo:prof.pseudo});
+    const gr=await c.from('parties').select('id,parcours,debut,fin,total,trous').order('debut',{ascending:false}).limit(10);games=gr.data||[];
     if(PASSKEY&&c.auth.passkey){try{const k=await c.auth.passkey.list();keys=k.data||[];}catch(e){}}
     if(['abonne','master'].includes(prof.type_compte)){const g=await c.from('invites').select('id,pseudo').order('cree_le');guests=g.data||[];}
-  }
+  }else setProfilLocal(null);
   labels();
+  dispatchEvent(new CustomEvent('tee:compte'));
 }
 function labels(){
   const t=!ON?'Compte':user?(prof?.pseudo||'Mon compte'):'Se connecter';
@@ -76,6 +84,7 @@ function draw(){
     ${['abonne','master'].includes(ty)?`<p class="lab">Invités (sans compte)</p>
       <div class="accGuests">${guests.map(g=>`<div class="accRow"><span>${esc(g.pseudo)}</span><button data-gdel="${g.id}" aria-label="Retirer ${esc(g.pseudo)}">Retirer</button></div>`).join('')||'<p class="accSmall">Aucun invité pour l\'instant.</p>'}</div>
       <div class="accRow"><input id="accGuest" maxlength="30" placeholder="Nom de l'invité"><button id="accGAdd">Ajouter</button></div>`:''}
+    ${partiesHtml()}
     ${note}
     <button id="accOut" class="ghost">Se déconnecter</button>
     <button id="accDel" class="ghost accDanger">Supprimer mon compte</button>
@@ -109,9 +118,18 @@ function draw(){
   on('accDelOk',()=>act(async()=>{const c=await client();const {error}=await c.rpc('supprimer_mon_compte');if(error)throw error;
     await c.auth.signOut({scope:'local'});view='';await refresh();msg="Votre compte a été supprimé.";good=true;}));
 }
+function partiesHtml(){
+  const wait=Object.values(enAttenteMoi());
+  const fmt=d=>new Date(d).toLocaleDateString('fr-FR',{day:'numeric',month:'short'});
+  const rows=games.map(g=>`<div class="accGame"><span><b>${esc(GOLFS[g.parcours]||g.parcours)}</b><small>${fmt(g.debut)}${g.fin?'':' · en cours'}</small></span><em>${g.total??'·'}<small>${g.trous??0} trou${(g.trous||0)>1?'s':''}</small></em></div>`).join('');
+  return `<p class="lab">Mes parties</p>
+  ${wait.length?`<p class="accSmall accWait">${wait.length} partie${wait.length>1?'s':''} en attente d'envoi : elle${wait.length>1?'s':''} partir${wait.length>1?'ont':'a'} dès que le réseau revient.</p>`:''}
+  <div class="accGames">${rows||'<p class="accSmall">Aucune partie enregistrée en ligne pour l\'instant. Jouez connecté : chaque coup est gardé, même sans réseau.</p>'}</div>`;}
+function enAttenteMoi(){try{const o=JSON.parse(localStorage.getItem('tee.envoi.v1'))||{};return Object.fromEntries(Object.entries(o).filter(([,e])=>e.owner===user?.id));}catch(e){return {};}}
+addEventListener('tee:envoi',async()=>{if($('acc').hidden||!user||busy)return;try{const c=await client();const gr=await c.from('parties').select('id,parcours,debut,fin,total,trous').order('debut',{ascending:false}).limit(10);if(gr.data)games=gr.data;}catch(e){}draw();});
 async function open(){
   $('acc').hidden=false;msg='';
-  if(ON&&!sb){busy=true;draw();try{await refresh();}catch(e){msg=errFr(e);}busy=false;}
+  if(ON&&(!sb||user)){busy=true;draw();try{await refresh();}catch(e){msg=errFr(e);}busy=false;} // relit « Mes parties » à chaque ouverture
   draw();
 }
 $('accX').onclick=()=>{$('acc').hidden=true;};

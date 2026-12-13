@@ -82,3 +82,18 @@ L'expéditeur d'emails fourni par Supabase n'envoie qu'aux membres de l'équipe 
 ## Plus tard : « Se connecter avec Apple »
 
 Demande un compte Apple Developer (99 $ par an). Une fois pris, mettre `APPLE = true` dans `config.js` et suivre le guide « Login with Apple » de Supabase.
+
+## Changements de base automatiques (depuis le chantier 3)
+
+Les changements de base sont dans `supabase/migrations/`. À chaque fusion sur `main`, GitHub les applique
+tout seul sur Supabase (fichier `.github/workflows/supabase.yml`). Plus besoin de SQL Editor.
+
+Réglage à faire une seule fois :
+1. Supabase > ton avatar > **Account preferences** > **Access Tokens** > **Generate new token**. Copie-le.
+2. Supabase > projet tee-line > **Project Settings** > **Database** > **Reset database password**. Copie le nouveau
+   mot de passe (l'app ne s'en sert pas, rien ne casse).
+3. GitHub > dépôt golf-du-phare > **Settings** > **Secrets and variables** > **Actions** > **New repository secret** :
+   - nom `SUPABASE_ACCESS_TOKEN`, valeur = le jeton de l'étape 1 ;
+   - nom `SUPABASE_DB_PASSWORD`, valeur = le mot de passe de l'étape 2.
+
+Pour vérifier : GitHub > onglet **Actions** > « Base Supabase » doit être vert après la fusion.

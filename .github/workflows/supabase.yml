@@ -1,0 +1,22 @@
+# Applique automatiquement les changements de base (dossier supabase/migrations)
+# sur le serveur Supabase à chaque fusion sur main. Plus de copier-coller.
+# Réglage unique : 2 secrets du dépôt, SUPABASE_ACCESS_TOKEN et SUPABASE_DB_PASSWORD.
+name: Base Supabase
+on:
+  push:
+    branches: [main]
+    paths: ['supabase/migrations/**']
+  workflow_dispatch:
+jobs:
+  appliquer:
+    runs-on: ubuntu-latest
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: supabase/setup-cli@v1
+        with:
+          version: latest
+      - run: supabase link --project-ref pprrexxjizskuwvkaoar
+      - run: supabase db push
