@@ -24,7 +24,8 @@ export const ENVOI='tee.envoi.v1';
 export function enAttente(){try{return JSON.parse(localStorage.getItem(ENVOI))||{};}catch(e){return {};}}
 export function setEnAttente(o){try{localStorage.setItem(ENVOI,JSON.stringify(o));}catch(e){}}
 
-// mini illustration de la famille du club (silhouette pleine, viewBox 48)
+// mini illustration de la famille du club : couleurs de matière en pastel papier (viewBox 48)
+// [forme de la tête, attache du manche x, y, haut du manche x]
 const TETE={
   driver:['M7 33C7 25 15 21 25 22L35 24C40 25 41 31 38 34C33 39 13 40 7 33Z',35,24],
   bois:['M10 35C10 30 16 27 24 28L34 29C38 30 38 35 35 37C31 39 14 40 10 35Z',34,29],
@@ -32,5 +33,7 @@ const TETE={
   fer:['M10 33L34 28L38 30L37 39L12 41C9 41 9 38 10 33Z',35,28.6],
   wedge:['M10 29L33 23L37 26L36 39L13 41C9 41 9 36 10 29Z',34,23.5],
   putter:['M8 35L40 35L40 41L8 41Z',24,35,30]};
+// carbone, vert anglais, bleu acier, chrome, bronze, orange Tee Line (adoucis)
+const MATIERE={driver:'#5b5850',bois:'#8fae94',hybride:'#9cb3cc',fer:'#c9cdd1',wedge:'#d8b48c',putter:'#f0a083'};
 export function dessinClub(code){const f=CLUB[code]?.leg||'fer',[d,hx,hy,tx]=TETE[f];
-  return `<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M${hx} ${hy}L${tx||44} 4" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="${d}" fill="currentColor"/></svg>`;}
+  return `<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M${hx} ${hy}L${tx||44} 4" stroke="#a49d8c" stroke-width="2.4" stroke-linecap="round"/><path d="${d}" fill="${MATIERE[f]}" stroke="#2b2a26" stroke-width="1.3" stroke-linejoin="round"/></svg>`;}

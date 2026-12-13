@@ -366,7 +366,7 @@ body.game.clubs #toast{left:12px!important;transform:none!important;width:calc(1
 #clubMenu .c{position:fixed;z-index:8;width:46px;height:46px;min-height:46px;padding:0;border-radius:50%!important;background:var(--pp);border:1.5px solid var(--ik);color:var(--ik);display:grid;place-items:center;align-content:center;font:600 15px/1 "IBM Plex Mono",monospace;box-shadow:0 4px 10px rgba(0,0,0,.18);opacity:0;transform:translate(0,0) scale(.2);transition:transform .45s cubic-bezier(.3,1.5,.5,1),opacity .2s}
 #clubMenu .c svg{width:26px;height:26px;display:block;margin-top:2px}#clubMenu .c b{font:600 11px/1 "IBM Plex Mono",monospace;margin-top:-1px}
 #clubMenu .c small{font:600 7.5px/1.2 "IBM Plex Sans Condensed",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mu)}
-#clubMenu .c.sel{background:var(--ac)!important;border-color:var(--ac);color:#fff}#clubMenu .c.sel small{color:#fff}
+#clubMenu .c.sel{outline:3px solid var(--ac);outline-offset:2px}
 #clubMenu .c.x{border-style:dashed;font-size:9px;line-height:1.1}
 #ball em{display:none;font:600 14px "IBM Plex Mono",monospace;font-style:normal;background:var(--ac);color:#fff;padding:2px 6px;animation:cPop .4s cubic-bezier(.3,1.6,.5,1)}
 #ball.club em{display:inline-block}#ball.club svg.bi{display:none}
@@ -1126,7 +1126,7 @@ document.getElementById('shotClub').onclick=()=>{const i=selShot;selectShot(-1);
 /* ---------- club du prochain coup : facultatif, choisi AVANT de taper (abonnés) ----------
    petit rond sous le bouton nuit -> les clubs tombent en cascade ; le prochain « Coup » prend ce club */
 const clubFab=document.getElementById('clubFab'),clubVeil=document.getElementById('clubVeil'),clubMenu=document.getElementById('clubMenu');
-const CASC=[['DR','B3','B5','B7','H3','H4','H5'],['F4','F5','F6','F7','F8','F9','none'],['PW','GW','SW','LW','PT']];
+const CASC=[['DR','B3','B5','B7','H3','H4','H5'],['F4','F5','F6','F7','F8','F9'],['PW','GW','SW','LW','PT']];
 const CLUBSVG='<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 2.5 10 17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M10.4 16.2 4.2 16.8c-.9.1-1.5 1-1.2 1.9l.3.9c.2.6.8 1 1.4.9l6.6-.9z" fill="currentColor"/><circle cx="18" cy="20" r="1.7" fill="currentColor"/></svg>';
 let clubOpen=false,clubFor=-1; // -1 = next shot, otherwise index of a recorded shot being edited
 const canClub=()=>peutChoisirClub(profilLocal());
@@ -1139,11 +1139,10 @@ function openClub(i=-1){if(!G||!canClub())return;clubFor=i;clubOpen=true;clubVei
   const r=clubFab.getBoundingClientRect(),cx=r.left+r.width/2-23,cy=r.top+r.height/2-23;
   const cur=i>=0?(shotsOf(curHole())[i]||[])[3]:G.nextClub;let h='';
   CASC.forEach((col,ci)=>col.forEach((k,j)=>{const x=-ci*54,y=56+j*52,d=(j*.035+ci*.05).toFixed(3);
-    h+=k==='none'?`<button class="c x" data-k="" style="left:${cx}px;top:${cy}px;--x:${x}px;--y:${y}px;transition-delay:${d}s">sans<br>club</button>`
-      :`<button class="c${k===cur?' sel':''}" data-k="${k}" role="menuitem" aria-label="${CLUB[k].nom}" style="left:${cx}px;top:${cy}px;--x:${x}px;--y:${y}px;transition-delay:${d}s">${dessinClub(k)}<b>${court(k)}</b></button>`;}));
+    h+=`<button class="c${k===cur?' sel':''}" data-k="${k}" role="menuitem" aria-label="${CLUB[k].nom}" style="left:${cx}px;top:${cy}px;--x:${x}px;--y:${y}px;transition-delay:${d}s">${dessinClub(k)}<b>${court(k)}</b></button>`;}));
   clubMenu.innerHTML=h;
   requestAnimationFrame(()=>requestAnimationFrame(()=>clubMenu.querySelectorAll('.c').forEach(b=>{b.style.transform=`translate(${b.style.getPropertyValue('--x')},${b.style.getPropertyValue('--y')}) scale(1)`;b.style.opacity=1;})));
-  clubMenu.querySelectorAll('.c').forEach(b=>b.onclick=()=>pickClub(b.dataset.k||null));}
+  clubMenu.querySelectorAll('.c').forEach(b=>b.onclick=()=>pickClub(b.dataset.k===cur?null:b.dataset.k));} // retoucher le club choisi l'enlève ; fermer = sans club
 function closeClub(){if(!clubOpen)return;clubOpen=false;clubVeil.classList.remove('on');
   clubMenu.querySelectorAll('.c').forEach(b=>{b.style.transitionDelay='0s';b.style.transform='translate(0,0) scale(.2)';b.style.opacity=0;});
   setTimeout(()=>{if(!clubOpen)clubMenu.innerHTML='';},280);clubUI();}
