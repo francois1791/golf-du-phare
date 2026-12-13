@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Golf du Phare en 3D</title>
-<meta name="claude:search" content="Application façon jeu de golf du parcours du Phare à Biarritz, pensée pour le téléphone. On lance une nouvelle partie en choisissant le trou de départ et la couleur de départ, puis chaque trou s affiche seul vu du dessus, avec la position GPS du joueur, les mètres restants au drapeau, un bouton balle de golf pour enregistrer chaque coup et une carte de score. Un mode exploration montre tout le parcours en 3D.">
+<meta name="claude:search" content="Application façon jeu de golf pour deux parcours, le Phare à Biarritz et l Impératrice à Anglet, pensée pour le téléphone. On choisit le parcours, on lance une nouvelle partie en choisissant le trou de départ et la couleur de départ, puis chaque trou s affiche seul vu du dessus, avec la position GPS du joueur, les mètres restants au drapeau, un bouton balle de golf pour enregistrer chaque coup et une carte de score. Un mode exploration montre tout le parcours en 3D.">
 <meta name="theme-color" content="#ece4d2">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -117,6 +117,7 @@ body:not(.menu) #menu{display:none}
 .rem{flex:1;text-align:right}.rem b{display:block;font:800 44px/1 "Barlow Condensed",sans-serif;color:var(--lime)}.rem small{color:var(--mut);font-size:12.5px}
 .teeRow{display:flex;gap:6px;margin-bottom:8px}
 .teeRow button{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;font-weight:700;font-size:13px;min-height:40px}
+.courseRow button{flex-direction:column;gap:0;line-height:1.15;padding:6px 4px}.courseRow small{font-size:11px;font-weight:600;opacity:.75}
 .teeRow i{flex:none;width:14px;height:14px;border-radius:50%;background:var(--c);border:1px solid rgba(255,255,255,.7)}
 body.game #dist{display:none}
 #score{margin-top:6px;overflow-x:auto}
@@ -314,12 +315,14 @@ body:not(.game) #credit{display:none}
 </style>
 </head>
 <body class="menu">
-<div id="load"><div><b>Golf du Phare</b><span id="prog">Chargement du terrain…</span></div></div>
+<div id="load"><div><b id="loadT">Golf du Phare</b><span id="prog">Chargement du terrain…</span></div></div>
 <div id="view"></div>
 <div id="menu">
  <div class="mc">
-  <h1>Golf du Phare</h1>
-  <p class="sub">Biarritz · 18 trous · par 69</p>
+  <h1 id="mT">Golf du Phare</h1>
+  <p class="sub" id="mS">Biarritz · 18 trous · par 69</p>
+  <p class="lab">Parcours</p>
+  <div class="teeRow courseRow" id="courseRow"></div>
   <button id="resume" class="big alt" hidden>Reprendre la partie</button>
   <p class="lab">Trou de départ</p>
   <div id="startGrid" class="hgrid"></div>
@@ -333,20 +336,13 @@ body:not(.game) #credit{display:none}
  <button id="tog">Réduire</button>
  <div id="gps"><i class="dot"></i><div><b id="gpsT">Position du joueur</b><span id="gpsS"></span></div><div id="dist"></div></div>
  <section id="ex">
-  <h1>Golf du Phare</h1>
+  <h1 id="eT">Golf du Phare</h1>
   <div id="grid" class="hgrid"></div>
   <div id="card"></div>
   <div class="row"><button id="all">Vue d'ensemble</button><button class="toMenu">Menu</button></div>
   <details>
    <summary>Sources et approximations</summary>
-   <ul>
-    <li>Relief : IGN RGE ALTI (sol nu, maille ≈ 2 m), exagéré ×2 pour la lisibilité.</li>
-    <li>Greens, départs, bunkers, fairways, lignes de jeu, par et distances : OpenStreetMap (© contributeurs, licence ODbL).</li>
-    <li>Bosquets entre les trous (zones vert foncé) : détourés sur la photo aérienne IGN (± 2 à 3 m).</li>
-    <li>Trous 14 et 17 (par 3) : pas de fairway dessiné, seule la ligne de jeu apparaît.</li>
-    <li>Drapeaux, personnage et numéros sont agrandis pour rester lisibles.</li>
-    <li>Distance au drapeau : à vol d'oiseau, avec la précision du GPS du téléphone (souvent 3 à 10 m).</li>
-   </ul>
+   <ul id="notes"></ul>
   </details>
  </section>
 </aside>
@@ -409,7 +405,23 @@ async function getJSON(url){
   for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);n+=value.length;prog.textContent=`Chargement du terrain… ${(n/1048576).toFixed(1)} Mo`;}
   return JSON.parse(await new Blob(parts).text());
 }
-const D=await getJSON('data.json');
+/* ---------- parcours disponibles : un fichier de données par golf ---------- */
+const COURSES={
+ phare:{file:'data.json',name:'Golf du Phare',short:'Le Phare',sub:'Biarritz · 18 trous · par 69',key:'golfPhare',tees:['white','yellow','blue','red'],main:'white',
+  notes:['Relief : IGN RGE ALTI (sol nu, maille ≈ 2 m), exagéré ×2 pour la lisibilité.','Greens, départs, bunkers, fairways, lignes de jeu, par et distances : OpenStreetMap (© contributeurs, licence ODbL).','Bosquets entre les trous (zones vert foncé) : détourés sur la photo aérienne IGN (± 2 à 3 m).','Trous 14 et 17 (par 3) : pas de fairway dessiné, seule la ligne de jeu apparaît.','Drapeaux, personnage et numéros sont agrandis pour rester lisibles.','Distance au drapeau : à vol d\'oiseau, avec la précision du GPS du téléphone (souvent 3 à 10 m).']},
+ imperatrice:{file:'data-imperatrice.json',name:"L'Impératrice",short:"L'Impératrice",sub:'Anglet · Golf de Chiberta · 9 trous · par 29',key:'golfImperatrice',tees:['yellow','red','orange'],main:'yellow',
+  notes:['Relief : IGN RGE ALTI (sol nu, maille ≈ 1,2 m), exagéré ×2 pour la lisibilité.','Greens, départs, bunkers, fairways, obstacles d\'eau et lignes de jeu : OpenStreetMap (© contributeurs, licence ODbL).','Par, handicaps et distances (jaune, rouge, orange) : carte de score du Golf de Chiberta.','Départs jaunes et rouges placés sur les aires de départ cartographiées ; départs orange des trous 1, 2, 3, 5, 6, 7 et 9 estimés sur la ligne de jeu, à la distance de la carte (± 10 à 15 m).','Distance au drapeau : à vol d\'oiseau, avec la précision du GPS du téléphone (souvent 3 à 10 m).']}
+};
+let CID='phare';
+try{const q=new URLSearchParams(location.search).get('golf');CID=(q&&COURSES[q])?q:(localStorage.getItem('golf.parcours')||'phare');if(q&&COURSES[q])localStorage.setItem('golf.parcours',q);}catch(e){}
+if(!COURSES[CID])CID='phare';
+const CO=COURSES[CID];
+document.title=`${CO.name} en 3D`;
+for(const id of ['loadT','mT','eT'])document.getElementById(id).textContent=CO.name;
+document.getElementById('mS').textContent=CO.sub;
+document.getElementById('notes').innerHTML=CO.notes.map(t=>`<li>${t}</li>`).join('');
+const D=await getJSON(CO.file);
+const NH=D.holes.length;
 prog.textContent='Construction du plateau…';
 await new Promise(r=>setTimeout(r,30));
 
@@ -624,8 +636,8 @@ let treeCut=false;
 function setTrees(){for(const {im,tr,pts} of kinds){pts.forEach(([x,z,s,,k],i)=>{Q.setFromAxisAngle(Y,(x*13+z*7)%6.28);const v=treeCut&&segD(x,z)>FU.uR.value+12?0.0001:1;S.set(s*v,s*k*v,s*v);V.set(x,H(x,z)-0.3,z);M.compose(V,Q,S);im.setMatrixAt(i,M);tr.setMatrixAt(i,M);});im.instanceMatrix.needsUpdate=tr.instanceMatrix.needsUpdate=true;}}
 
 /* ---------- holes: lines, numbered flags, cups, tees, labels ---------- */
-const TEEC={white:'#ffffff',yellow:'#ffd43b',blue:'#2f7df0',red:'#ef3e32'};
-const TEEN={white:'Blanc',yellow:'Jaune',blue:'Bleu',red:'Rouge'};
+const TEEC={white:'#ffffff',yellow:'#ffd43b',blue:'#2f7df0',red:'#ef3e32',orange:'#ff8c1a'};
+const TEEN={white:'Blanc',yellow:'Jaune',blue:'Bleu',red:'Rouge',orange:'Orange'};
 function canvasTex(draw,w=128,h=128){const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'));const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;}
 function label(txt){const t=canvasTex(q=>{q.fillStyle=K.ink;q.beginPath();q.arc(64,64,56,0,7);q.fill();q.lineWidth=8;q.strokeStyle='#fff';q.stroke();
   q.fillStyle='#fff';q.font='800 62px "IBM Plex Mono", monospace';q.textAlign='center';q.textBaseline='middle';q.fillText(txt,64,70);});
@@ -648,13 +660,14 @@ const teeGeo=new THREE.BoxGeometry(1.6,1.6,1.6);
 const teeMs=D.tees.filter(t=>TEEC[t.c]).map(t=>{const m=new THREE.Mesh(teeGeo,new THREE.MeshLambertMaterial({color:TEEC[t.c]}));m.castShadow=true;m.userData=t;holeGrp.add(m);return m;});
 function densify(p){const out=[];for(let i=1;i<p.length;i++){const [ax,az]=p[i-1],[bx,bz]=p[i];const L=Math.hypot(bx-ax,bz-az),n=Math.max(1,Math.ceil(L/4));for(let k=0;k<n;k++)out.push([ax+(bx-ax)*k/n,az+(bz-az)*k/n]);}out.push(p[p.length-1]);return out;}
 let sel=0;          // hole shown in the panel / being played
-const TEES=['white','yellow','blue','red'];
-let teeC='white';
-try{teeC=localStorage.getItem('golfPhare.tee')||'white';}catch(e){}
+const TEES=CO.tees;
+let teeC=CO.main;
+try{teeC=localStorage.getItem(CO.key+'.tee')||CO.main;}catch(e){}
+if(!TEES.includes(teeC))teeC=CO.main;
 let focusOn=false;  // other holes hidden
 const pinOf=h=>h.p[h.p.length-1];
 const holeBy=n=>D.holes.find(h=>h.n===n);
-for(const m of teeMs){const [x,z]=m.userData.p;let b=null,bd=60;for(const h of D.holes){const [tx,tz]=h.p[0];const d=Math.hypot(tx-x,tz-z);if(d<bd){bd=d;b=h.n;}}m.userData.hole=b;}
+for(const m of teeMs){if(m.userData.h){m.userData.hole=m.userData.h;continue;}const [x,z]=m.userData.p;let b=null,bd=60;for(const h of D.holes){const [tx,tz]=h.p[0];const d=Math.hypot(tx-x,tz-z);if(d<bd){bd=d;b=h.n;}}m.userData.hole=b;}
 function teeOf(h){const m=teeMs.find(m=>m.userData.hole===h.n&&m.userData.c===teeC);return m?m.userData.p:h.p[0];}
 function playLine(h){return focusOn?[teeOf(h),...h.p.slice(1)]:h.p;}
 function setHoles(){
@@ -762,7 +775,8 @@ setAll();
 /* ---------- camera moves ---------- */
 const anim={t:1};
 function fly(pos,tgt){anim.p0=camera.position.clone();anim.t0=controls.target.clone();anim.p1=pos;anim.t1=tgt;anim.t=0;anim.s=performance.now();}
-const camOverview=()=>fly(new THREE.Vector3(XC-150,640,ZC+900),new THREE.Vector3(XC,10,ZC+30));
+const OVS=Math.max(WM,HM)/1211,OVK=OVS<0.9?Math.min(1,OVS*1.45):OVS; // 1 for the Phare, smaller courses get a closer overview
+const camOverview=()=>fly(new THREE.Vector3(XC-150*OVK,640*OVK,ZC+900*OVK),new THREE.Vector3(XC,10,ZC+30*OVK));
 function topView(n){const h=holeBy(n);const [tx,tz]=teeOf(h),[px,pz]=pinOf(h);const dx=px-tx,dz=pz-tz,L=Math.hypot(dx,dz),ux=dx/L,uz=dz/L;
   const avail=Math.max(200,innerHeight-(document.getElementById('gTop').offsetHeight+document.getElementById('gBot').offsetHeight+60));
   const wfit=(L+40)/2/Math.tan(THREE.MathUtils.degToRad(camera.fov/2))*innerHeight/avail;
@@ -838,11 +852,11 @@ function holeView(n){if(mode==='game')return topView(n);const h=holeBy(n);
 /* ---------- modes: menu, explore, game ---------- */
 let mode='menu';
 function setMode(m){const was=mode;mode=m;document.body.className=m;if(bldMesh)bldMesh.visible=m!=='game';toastEl.hidden=true;controls.enabled=m!=='game';numGrp.visible=m!=='game';if(was==='game'&&m!=='game'){terrain.material.map=tex;camera.up.set(0,1,0);avatar.scale.setScalar(2.2);RB=1;controls.target.copy(GC.tgt);}fitView();}
-const KEY='golfPhare.partie.v1';
+const KEY=CO.key+'.partie.v1';
 let G=null; // {start, i, strokes:{n:count}}
 const load=()=>{try{return JSON.parse(localStorage.getItem(KEY));}catch(e){return null;}};
 const save=()=>{try{G?localStorage.setItem(KEY,JSON.stringify(G)):localStorage.removeItem(KEY);}catch(e){}};
-const order=()=>Array.from({length:18},(_,i)=>(G.start-1+i)%18+1);
+const order=()=>Array.from({length:NH},(_,i)=>(G.start-1+i)%NH+1);
 const curHole=()=>order().at(G.i);
 
 // menu
@@ -862,7 +876,7 @@ function confirmBox(title,text,ok,fn){document.getElementById('cfmH').textConten
   cfm.hidden=false;document.getElementById('cfmOk').onclick=()=>{cfm.hidden=true;fn();};}
 document.getElementById('cfmNo').onclick=()=>{cfm.hidden=true;};
 cfm.onclick=e=>{if(e.target===cfm)cfm.hidden=true;};
-function gameInfo(g){const n=Object.values(g.strokes||{}).reduce((a,b)=>a+b,0);const o=Array.from({length:18},(_,i)=>(g.start-1+i)%18+1);return [o[g.i||0],n];}
+function gameInfo(g){const n=Object.values(g.strokes||{}).reduce((a,b)=>a+b,0);const o=Array.from({length:NH},(_,i)=>(g.start-1+i)%NH+1);return [o[g.i||0],n];}
 function newGame(){G={start:startHole,i:0,strokes:{},shots:{},tee:teeC};save();enterGame();}
 startB.onclick=()=>{const old=load();if(old&&Object.keys(old.strokes||{}).length){const [h,n]=gameInfo(old);
   confirmBox('Nouvelle partie',`Une partie est en cours (trou ${h}, ${n} coup${n>1?'s':''}). La remplacer par une nouvelle partie ? Elle sera effacée.`,'Oui, effacer et recommencer',newGame);}else newGame();};
@@ -892,7 +906,7 @@ function enterGame(){G.shots=G.shots||{};if(G.tee)teeC=G.tee;if(!G.col){G.col=PC
   if(!seen&&!Object.keys(G.strokes).length)toast("Jouez, marchez jusqu'à votre balle, puis touchez Coup là où elle s'est arrêtée.",'Compris',()=>{try{localStorage.setItem('golfPhare.aide','1');}catch(e){}});}
 function showHole(){const n=curHole(),h=holeBy(n);sel=n;selShot=-1;moving=false;shotBar.hidden=true;toastEl.hidden=true;penDlg.hidden=true;document.getElementById('nextH').classList.remove('go');
   if(demoOn){const [tx,tz]=shotsOf(n).length&&!(G.done&&G.done[n])?lastPos(n):teeOf(h);P.x=tx;P.z=tz;P.acc=0;player.visible=true;}
-  gT.textContent=`Trou ${n}`;gSub.textContent=`par ${h.par} · ${h.dist[teeC]||h.dist.white||'?'} m · ${G.i+1}/18`;
+  gT.textContent=`Trou ${n}`;gSub.textContent=`par ${h.par} · ${h.dist[teeC]||h.dist[CO.main]||'?'} m · ${G.i+1}/${NH}`;
   document.getElementById('prevH').disabled=G.i===0;
   renderStrokes();setFocus(true);terrain.material.map=holeTexture(h);setStripCam();renderShots();updateDist();gameCam(true);nextTee.hidden=true;gpsPill.hidden=false;markDone();if(G.done&&G.done[n])showDone();}
 function markDone(){const n=curHole(),d=!!(G&&G.done&&G.done[n]);ballB.classList.toggle('done',d);document.getElementById('holed').classList.toggle('on',d);document.getElementById('remV').classList.toggle('small',d);
@@ -946,7 +960,7 @@ document.getElementById('holed').onclick=()=>{const n=curHole();G.done=G.done||{
 const scoreWord=d=>({'-3':'Albatros','-2':'Eagle','-1':'Birdie','0':'Par','1':'Bogey','2':'Double bogey'}[d]||(d>0?`+${d}`:`${d}`));
 function showDone(){const n=curHole(),h=holeBy(n),k=G.strokes[n]||0,d=k-h.par;
   const word=k===1?'Trou en un':scoreWord(d);selectShot(-1);toastEl.hidden=true;gpsPill.hidden=true;
-  const head=k===1?'Trou en un !':`${word} en ${k}`;nextTee.textContent=G.i<17?`${head} · trou suivant ›`:`${head} · fin de partie ›`;nextTee.hidden=false;document.getElementById('nextH').classList.add('go');}
+  const head=k===1?'Trou en un !':`${word} en ${k}`;nextTee.textContent=G.i<NH-1?`${head} · trou suivant ›`:`${head} · fin de partie ›`;nextTee.hidden=false;document.getElementById('nextH').classList.add('go');}
 /* recorded shots of the hole being played */
 const shotGrp=new THREE.Group();scene.add(shotGrp);
 const ballG=new THREE.SphereGeometry(1.5,20,14),ballM=new THREE.MeshLambertMaterial({color:'#ffffff'});
@@ -1023,12 +1037,17 @@ function onMapTap(){ // returns true when the tap was used by the shot tools
   const i=pickShot();if(i>=0){selectShot(i);return true;}
   if(selShot>=0){selectShot(-1);return true;}
   return false;}
+/* course picker: another course reloads the app with its own data file */
+{const el=document.getElementById('courseRow');
+ el.innerHTML=Object.entries(COURSES).map(([id,c])=>`<button data-g="${id}" class="${id===CID?'on':''}">${c.short}<small>${c.sub.split(' · ').slice(-2).join(' · ')}</small></button>`).join('');
+ el.querySelectorAll('button').forEach(b=>b.onclick=()=>{const id=b.dataset.g;if(id===CID)return;try{localStorage.setItem('golf.parcours',id);}catch(e){}
+   b.classList.add('on');document.body.style.opacity=.6;location.replace(location.pathname);});}
 /* tee colour: chosen once, on the start screen */
 function renderTees(){const el=document.getElementById('teeMenu');el.innerHTML=TEES.map(c=>`<button data-c="${c}" class="${c===teeC?'on':''}"><i style="--c:${TEEC[c]}"></i>${TEEN[c]}</button>`).join('');
-  el.querySelectorAll('button').forEach(b=>b.onclick=()=>{teeC=b.dataset.c;try{localStorage.setItem('golfPhare.tee',teeC);}catch(e){}renderTees();});}
+  el.querySelectorAll('button').forEach(b=>b.onclick=()=>{teeC=b.dataset.c;try{localStorage.setItem(CO.key+'.tee',teeC);}catch(e){}renderTees();});}
 document.getElementById('prevH').onclick=()=>{if(G.i>0){G.i--;save();showHole();}};
-document.getElementById('nextH').onclick=()=>{if(G.i<17){G.i++;save();showHole();}else openSheet();};
-nextTee.onclick=()=>{if(G.i<17){G.i++;save();showHole();}else openSheet();};
+document.getElementById('nextH').onclick=()=>{if(G.i<NH-1){G.i++;save();showHole();}else openSheet();};
+nextTee.onclick=()=>{if(G.i<NH-1){G.i++;save();showHole();}else openSheet();};
 const allDone=()=>G&&D.holes.every(h=>G.done&&G.done[h.n]);
 function openSheet(){selectShot(-1);sheet.hidden=false;renderStrokes();renderScore();sheet.querySelector('.sh').scrollTop=0;}
 document.getElementById('bOpt').onclick=openSheet;
@@ -1041,7 +1060,7 @@ function renderScore(){const o=order(),cur=curHole(),end=allDone();let tp=0,ts=0
   document.getElementById('sheetH').textContent=end?'Partie terminée':'Options';
   const rows=o.map(n=>{const h=holeBy(n),s=G.strokes[n],pn=penCount(n);if(s){tp+=h.par;ts+=s;const k=n<=9?0:1;nine[k][0]+=h.par;nine[k][1]+=s;}const c=s?(s<h.par?'u':s>h.par?'o':''):'';
     return `<tr class="${n===cur&&!end?'cur':''}"><td>${n}</td><td>${h.par}</td><td class="${c}">${s||'·'}${pn?` <span class="pn">(${pn} pén.)</span>`:''}</td></tr>`;}).join('');
-  scoreEl.innerHTML=`<table><thead><tr><th>Trou</th><th>Par</th><th>Coups</th></tr></thead><tbody>${rows}<tr class="sub"><th>Aller (1-9)</th><th>${nine[0][0]||'·'}</th><th>${nine[0][1]||'·'}</th></tr><tr class="sub"><th>Retour (10-18)</th><th>${nine[1][0]||'·'}</th><th>${nine[1][1]||'·'}</th></tr><tr><th>Total</th><th>${tp}</th><th>${ts}</th></tr></tbody></table>`;
+  scoreEl.innerHTML=`<table><thead><tr><th>Trou</th><th>Par</th><th>Coups</th></tr></thead><tbody>${rows}${NH>9?`<tr class="sub"><th>Aller (1-9)</th><th>${nine[0][0]||'·'}</th><th>${nine[0][1]||'·'}</th></tr><tr class="sub"><th>Retour (10-18)</th><th>${nine[1][0]||'·'}</th><th>${nine[1][1]||'·'}</th></tr>`:''}<tr><th>Total</th><th>${tp}</th><th>${ts}</th></tr></tbody></table>`;
   const eb=document.getElementById('endBox');eb.hidden=!end;sTot.hidden=end;
   if(end){const d=ts-tp,cnt=[0,0,0,0,0];for(const h of D.holes){const x=G.strokes[h.n]-h.par;cnt[x<=-2?0:x===-1?1:x===0?2:x===1?3:4]++;}
     const pen=D.holes.reduce((a,h)=>a+penCount(h.n),0);
@@ -1054,11 +1073,11 @@ grid.innerHTML=D.holes.map(h=>`<button id="h${h.n}" aria-label="Trou ${h.n}">${h
 D.holes.forEach(h=>document.getElementById('h'+h.n).onclick=()=>{sel=h.n;setHoles();renderCard();updateDist();holeView(h.n);});
 function renderCard(){
   D.holes.forEach(h=>document.getElementById('h'+h.n).classList.toggle('on',h.n===sel));
-  if(!sel){const tot=D.holes.reduce((s,h)=>s+(h.dist.white||0),0),par=D.holes.reduce((s,h)=>s+h.par,0);
-    card.innerHTML=`<h2>Le parcours</h2><div>${D.holes.length} trous, par ${par}, ${tot.toLocaleString('fr-FR')} m des départs blancs. Choisissez un trou pour le survoler.</div>`;return;}
+  if(!sel){const tot=D.holes.reduce((s,h)=>s+(h.dist[CO.main]||0),0),par=D.holes.reduce((s,h)=>s+h.par,0);
+    card.innerHTML=`<h2>Le parcours</h2><div>${D.holes.length} trous, par ${par}, ${tot.toLocaleString('fr-FR')} m des départs ${TEEN[CO.main].toLowerCase()}s. Choisissez un trou pour le survoler.</div>`;return;}
   const h=holeBy(sel);
   card.innerHTML=`<h2>Trou ${h.n} · par ${h.par}</h2><div style="color:var(--mut);font-size:13px;margin-bottom:6px">Handicap ${h.hcp}${h.fwcov<0.3&&h.par>3?' · fairway non cartographié':''}</div>
-  <div class="tees">${['white','yellow','blue','red'].filter(c=>h.dist[c]).map(c=>`<span style="--c:${TEEC[c]}">${TEEN[c]} ${h.dist[c]} m</span>`).join('')}</div>`;
+  <div class="tees">${TEES.filter(c=>h.dist[c]).map(c=>`<span style="--c:${TEEC[c]}">${TEEN[c]} ${h.dist[c]} m</span>`).join('')}</div>`;
 }
 renderCard();
 document.getElementById('all').onclick=()=>{sel=0;setHoles();renderCard();updateDist();camOverview();};
