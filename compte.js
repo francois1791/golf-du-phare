@@ -2,6 +2,7 @@
 // puis Face ID / Touch ID (clé d'accès). Aucune donnée GPS envoyée ici.
 import {SUPABASE_URL,SUPABASE_KEY,APPLE} from './config.js';
 import {profilLocal,setProfilLocal} from './clubs.js';
+import {PARCOURS} from './parcours.js';
 
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -9,7 +10,7 @@ const TYPES={gratuit:'Gratuit',abonne:'Abonné',pro:'Pro',master:'Master'};
 export const ON=!!(SUPABASE_URL&&SUPABASE_KEY)||!!window.__teeMock;
 const PASSKEY=!!window.PublicKeyCredential;
 let sb=null,user=null,prof=null,keys=[],guests=[],games=[],view='',mail='',busy=false,msg='',good=false;
-const GOLFS={phare:'Golf du Phare',imperatrice:"L'Impératrice",ilbarritz:'Ilbarritz',chiberta:'Chiberta'};
+const GOLFS=Object.fromEntries(Object.entries(PARCOURS).map(([k,v])=>[k,v.nom]));
 
 // la bibliothèque Supabase n'est téléchargée que si on s'en sert
 const hasSession=()=>{try{return Object.keys(localStorage).some(k=>/^sb-.*-auth-token$/.test(k));}catch(e){return false;}};
@@ -114,17 +115,18 @@ function draw(){
     const {error}=await c.from('invites').delete().eq('id',x.dataset.gdel);if(error)throw error;await refresh();}));
   on('accOut',()=>act(async()=>{const c=await client();await c.auth.signOut();view='';await refresh();}));
   on('accDel',()=>{view='del';msg='';draw();});
+  on('accMP',()=>{$('acc').hidden=true;import('./mesparties.js').then(m=>m.ouvrir());});
   on('accDelNo',()=>{view='';msg='';draw();});
   on('accDelOk',()=>act(async()=>{const c=await client();const {error}=await c.rpc('supprimer_mon_compte');if(error)throw error;
     await c.auth.signOut({scope:'local'});view='';await refresh();msg="Votre compte a été supprimé.";good=true;}));
 }
 function partiesHtml(){
-  const wait=Object.values(enAttenteMoi());
+  const wait=Object.values(enAttenteMoi()),g=games[0];
   const fmt=d=>new Date(d).toLocaleDateString('fr-FR',{day:'numeric',month:'short'});
-  const rows=games.map(g=>`<div class="accGame"><span><b>${esc(GOLFS[g.parcours]||g.parcours)}</b><small>${fmt(g.debut)}${g.fin?'':' · en cours'}</small></span><em>${g.total??'·'}<small>${g.trous??0} trou${(g.trous||0)>1?'s':''}</small></em></div>`).join('');
   return `<p class="lab">Mes parties</p>
   ${wait.length?`<p class="accSmall accWait">${wait.length} partie${wait.length>1?'s':''} en attente d'envoi : elle${wait.length>1?'s':''} partir${wait.length>1?'ont':'a'} dès que le réseau revient.</p>`:''}
-  <div class="accGames">${rows||'<p class="accSmall">Aucune partie enregistrée en ligne pour l\'instant. Jouez connecté : chaque coup est gardé, même sans réseau.</p>'}</div>`;}
+  ${g||wait.length?`<button id="accMP" class="accGame"><span><b>Voir mes parties</b><small>${g?`Dernière : ${esc(GOLFS[g.parcours]||g.parcours)}, ${fmt(g.debut)}`:'Partie en attente d\'envoi'}</small></span><em>›</em></button>`
+    :'<p class="accSmall">Aucune partie enregistrée en ligne pour l\'instant. Jouez connecté : chaque coup est gardé, même sans réseau.</p>'}`;}
 function enAttenteMoi(){try{const o=JSON.parse(localStorage.getItem('tee.envoi.v1'))||{};return Object.fromEntries(Object.entries(o).filter(([,e])=>e.owner===user?.id));}catch(e){return {};}}
 addEventListener('tee:envoi',async()=>{if($('acc').hidden||!user||busy)return;try{const c=await client();const gr=await c.from('parties').select('id,parcours,debut,fin,total,trous').order('debut',{ascending:false}).limit(10);if(gr.data)games=gr.data;}catch(e){}draw();});
 async function open(){
