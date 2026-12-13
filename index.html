@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Golf du Phare en 3D</title>
-<meta name="claude:search" content="Application façon jeu de golf pour quatre parcours de la côte basque (Le Phare et Ilbarritz à Biarritz, Chiberta et l Impératrice à Anglet), pensée pour le téléphone. L accueil range les parcours par zone ; on lance une partie, on suit chaque trou en 3D et on note ses coups. Style carte topographique, papier crème et encre.">
+<title>Tee Line</title>
+<meta name="claude:search" content="Tee Line, application façon jeu de golf pour quatre parcours de la côte basque (Le Phare et Ilbarritz à Biarritz, Chiberta et l Impératrice à Anglet), pensée pour le téléphone. L accueil range les parcours par zone ; on lance une partie, on suit chaque trou en 3D et on note ses coups. Style carte topographique, papier crème et encre.">
 <meta name="theme-color" content="#ece4d2">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Golf du Phare">
+<meta name="apple-mobile-web-app-title" content="Tee Line">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
@@ -330,11 +330,11 @@ body:not(.game) #credit{display:none}
 </head>
 <body class="menu">
 <div id="pick" hidden><div class="pc">
- <h1>Golf 3D</h1>
+ <h1>Tee Line</h1>
  <p class="sub">Côte basque · choisissez un parcours</p>
  <div id="pickList"></div>
 </div></div>
-<div id="load"><div><b id="loadT">Golf du Phare</b><span id="prog">Chargement du terrain…</span></div></div>
+<div id="load"><div><b id="loadT">Tee Line</b><span id="prog">Chargement du terrain…</span></div></div>
 <div id="view"></div>
 <div id="menu">
  <div class="mc">
@@ -450,7 +450,7 @@ function pickCourse(){return new Promise(res=>{
 if(!CID)CID=await pickCourse();
 try{localStorage.setItem('golf.parcours',CID);}catch(e){}
 const CO=COURSES[CID];
-document.title=`${CO.name} en 3D`;
+document.title=`${CO.name} · Tee Line`;
 for(const id of ['loadT','mT','eT'])document.getElementById(id).textContent=CO.name;
 document.getElementById('mS').textContent=CO.sub;
 document.getElementById('notes').innerHTML=CO.notes.map(t=>`<li>${t}</li>`).join('');
