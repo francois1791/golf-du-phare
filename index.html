@@ -349,34 +349,30 @@ body:not(.game) #credit{display:none}
 .accDanger{color:var(--ac)!important}
 .accGuests{display:grid;gap:6px}
 /* chantier 3 : sac de clubs, mes parties, choix du club après un coup */
-.accSac{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
-.accSac button,.cbList button{display:grid;place-items:center;align-content:center;gap:1px;min-height:54px;padding:4px 0;border:1.5px solid var(--ln);background:var(--pp);color:var(--ik)}
-.accSac button b,.cbList button b{font:600 19px/1 "IBM Plex Mono",monospace}
-.accSac button small,.cbList button small{font:600 8.5px/1 "IBM Plex Sans Condensed",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mu)}
-.accSac button.on,.cbList button.on{border-color:var(--ik)}
-.accSac button.on small,.cbList button.on small{color:inherit}
-.accSac button:not(.on){opacity:.55}
 .accGames{display:grid;border-top:1px solid var(--ln)}
 .accGame{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--ln)}
 .accGame span{flex:1;display:grid}.accGame span b{font-weight:600}.accGame small{font-size:12px;color:var(--mu)}
 .accGame em{font:600 22px/1 "IBM Plex Mono",monospace;font-style:normal;text-align:right;display:grid}.accGame em small{font:600 10px "IBM Plex Sans Condensed",sans-serif;letter-spacing:.08em;text-transform:uppercase}
 .accWait{border-left:4px solid var(--ac);padding-left:8px}
-#clubBar{position:fixed;left:0;width:100%;bottom:calc(176px + env(safe-area-inset-bottom));z-index:6;background:var(--pp);color:var(--ik);border-top:1.5px solid var(--ik);padding:8px 0 10px;animation:cbIn .18s ease-out}
-#clubBar[hidden]{display:none}
-@keyframes cbIn{from{transform:translateY(14px);opacity:0}}
-@media (prefers-reduced-motion:reduce){#clubBar{animation:none}}
-.cbH{display:flex;align-items:baseline;gap:10px;padding:0 10px 8px 14px}
-.cbH b{font:600 17px "IBM Plex Mono",monospace}.cbH span{flex:1;font:600 11px "IBM Plex Sans Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mu)}
-.cbH button{min-height:34px;padding:0 12px;border-color:transparent;font:600 12px "IBM Plex Sans Condensed",sans-serif;letter-spacing:.1em;text-transform:uppercase}
-.cbList{display:flex;gap:6px;overflow-x:auto;padding:0 14px;scroll-padding:0 14px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-.cbList::-webkit-scrollbar{display:none}
-.cbList button{flex:none;width:56px;min-height:60px;border-color:var(--ik);position:relative}
-.cbList button.sug{border:2.5px solid var(--ac);background:color-mix(in srgb,var(--ac) 10%,var(--pp))}
-.cbList button.sug::after{content:"";position:absolute;top:4px;right:4px;width:6px;height:6px;background:var(--ac);border-radius:50%}
-.cbList button.on{background:var(--ik)!important;color:var(--pp)!important}
-.cbList button:active{transform:scale(.94)}
-#clubBar .cbTime{position:absolute;left:0;bottom:0;height:2px;background:var(--ac);width:100%;transform-origin:left;animation:cbT 10s linear forwards}
-@keyframes cbT{to{transform:scaleX(0)}}
+/* rond « club du prochain coup » : sous le bouton nuit, menu en cascade */
+#clubFab{position:fixed;right:10px;top:calc(113px + env(safe-area-inset-top));z-index:8;width:42px;height:42px;min-height:42px;padding:0;border-radius:50%!important;background:var(--pp);border:1.5px solid var(--ik);color:var(--ik);display:none;place-items:center;font:600 15px "IBM Plex Mono",monospace;transition:transform .35s cubic-bezier(.3,1.6,.5,1),background .2s}
+body.game.clubs #clubFab{display:grid}
+body.game.clubs #toast{left:12px!important;transform:none!important;width:calc(100% - 76px)!important}
+#clubFab.armed{background:var(--ac)!important;border-color:var(--ac);color:#fff}
+#clubFab.open{background:var(--ik)!important;border-color:var(--ik);color:var(--pp);transform:rotate(-20deg)}
+#clubFab:active{transform:scale(.9)}
+#clubVeil{position:fixed;inset:0;z-index:7;background:rgba(43,42,38,.18);opacity:0;pointer-events:none;transition:opacity .3s}
+#clubVeil.on{opacity:1;pointer-events:auto}
+#clubMenu .c{position:fixed;z-index:8;width:46px;height:46px;min-height:46px;padding:0;border-radius:50%!important;background:var(--pp);border:1.5px solid var(--ik);color:var(--ik);display:grid;place-items:center;align-content:center;font:600 15px/1 "IBM Plex Mono",monospace;box-shadow:0 4px 10px rgba(0,0,0,.18);opacity:0;transform:translate(0,0) scale(.2);transition:transform .45s cubic-bezier(.3,1.5,.5,1),opacity .2s}
+#clubMenu .c svg{width:26px;height:26px;display:block;margin-top:2px}#clubMenu .c b{font:600 11px/1 "IBM Plex Mono",monospace;margin-top:-1px}
+#clubMenu .c small{font:600 7.5px/1.2 "IBM Plex Sans Condensed",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mu)}
+#clubMenu .c.sel{background:var(--ac)!important;border-color:var(--ac);color:#fff}#clubMenu .c.sel small{color:#fff}
+#clubMenu .c.x{border-style:dashed;font-size:9px;line-height:1.1}
+#ball em{display:none;font:600 14px "IBM Plex Mono",monospace;font-style:normal;background:var(--ac);color:#fff;padding:2px 6px;animation:cPop .4s cubic-bezier(.3,1.6,.5,1)}
+#ball.club em{display:inline-block}#ball.club svg.bi{display:none}
+#ball.drop em{display:none!important}
+@keyframes cPop{from{transform:scale(0)}}
+@media (prefers-reduced-motion:reduce){#clubMenu .c,#clubFab,#clubVeil,#ball em{transition:none!important;animation:none!important}}
 #shotClub{font-family:"IBM Plex Mono",monospace!important}
 </style>
 </head>
@@ -434,11 +430,12 @@ body:not(.game) #credit{display:none}
  <button id="shotDel" aria-label="Supprimer ce coup"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M9 3h6l1 2h4v2H4V5h4l1-2zm-3 6h12l-1 12H7L6 9zm4 2v8h2v-8h-2zm4 0v8h2v-8h-2z"/></svg></button>
  <button id="shotX" aria-label="Fermer">✕</button>
 </div>
-<div id="clubBar" hidden role="dialog" aria-label="Choix du club"><div class="cbH"><b id="cbT">Coup 1</b><span>Quel club ?</span><button id="cbSkip">Passer</button></div><div id="cbList" class="cbList"></div><i class="cbTime"></i></div>
+<button id="clubFab" aria-label="Club du prochain coup (facultatif)"></button>
+<div id="clubVeil"></div><div id="clubMenu" role="menu" aria-label="Choix du club"></div>
 <div id="strip" aria-label="Avancée sur le trou"><canvas id="stripC"></canvas></div>
 <div id="gBot" class="bar">
  <div class="sv cnt"><b id="sVal">0</b><small id="sLab">coup</small></div>
- <button id="ball" aria-label="Enregistrer le coup"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M12 1.5v4M12 18.5v4M1.5 12h4M18.5 12h4"/></svg><b class="dr">Drop ici</b><span>Coup</span></button>
+ <button id="ball" aria-label="Enregistrer le coup"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M12 1.5v4M12 18.5v4M1.5 12h4M18.5 12h4"/></svg><b class="dr">Drop ici</b><span>Coup</span><em id="ballClub"></em></button>
  <button id="holed" aria-label="Balle dans le trou"><svg class="fl" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><rect x="9" y="4" width="2.6" height="24" rx="1" fill="currentColor"/><path d="M11.6 4.5 L25 9.5 L11.6 14.5z" fill="#e4572e"/></svg><svg class="ck" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
  <button id="pen" aria-label="Pénalité"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 3L2 20.5h20z" fill="#ffc83d" stroke="#ffc83d" stroke-width="1.5" stroke-linejoin="round"/><rect x="11" y="9" width="2.2" height="6.5" rx="1" fill="#1a1033"/><circle cx="12.1" cy="17.8" r="1.25" fill="#1a1033"/></svg></button>
  <div class="rem"><b id="remV">— m</b><small id="remS">au drapeau</small></div>
@@ -469,7 +466,7 @@ body:not(.game) #credit{display:none}
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
-import {CLUB,court,monSac,profilLocal,peutChoisirClub,noterDistance,distanceClub} from './clubs.js';
+import {CLUB,court,profilLocal,peutChoisirClub,dessinClub} from './clubs.js';
 import {ranger,joueurConnecte} from './parties.js';
 {
 const prog=document.getElementById('prog');
@@ -1009,7 +1006,7 @@ function toast(t,btn,fn){toastT.textContent=t;toastB.hidden=!btn;if(btn){toastB.
   toastEl.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>{toastEl.hidden=true;},btn?8000:4500);}
 const provBar=document.getElementById('provBar'),penDlg=document.getElementById('penDlg'),ballB=document.getElementById('ball'),penB=document.getElementById('pen');
 function enterGame(){G.shots=G.shots||{};if(G.tee)teeC=G.tee;if(!G.col){G.col=PCOL.at(Math.floor(Math.random()*PCOL.length));save();}
-  discM.color.set(G.col);ring.material.color.set(G.col);setMode('game');showHole();
+  discM.color.set(G.col);ring.material.color.set(G.col);setMode('game');showHole();clubUI();
   let seen=false;try{seen=!!localStorage.getItem('golfPhare.aide');}catch(e){}
   if(!seen&&!Object.keys(G.strokes).length)toast("Jouez, marchez jusqu'à votre balle, puis touchez Coup là où elle s'est arrêtée.",'Compris',()=>{try{localStorage.setItem('golfPhare.aide','1');}catch(e){}});}
 function showHole(){closeClub();const n=curHole(),h=holeBy(n);sel=n;selShot=-1;moving=false;shotBar.hidden=true;toastEl.hidden=true;penDlg.hidden=true;document.getElementById('nextH').classList.remove('go');
@@ -1036,8 +1033,8 @@ function addShot(force){const n=curHole();if(G.done&&G.done[n])return;
   const ref=lastPos(n),dd=Math.hypot(ref[0]-pos[0],ref[1]-pos[1]);
   if(!force&&!sh.length&&dd<10){toast("Vous êtes encore au départ. Touchez Coup là où votre balle s'est arrêtée.",'Enregistrer quand même',()=>addShot(true));return;}
   if(!force&&sh.length&&dd<5){toast('Une balle est déjà enregistrée ici.','Ajouter quand même',()=>addShot(true));return;}
-  sh.push([...pos,G.prov===n&&sh.some(e=>KIND(e)==='q')?'v':'',null,Date.now()]);try{localStorage.setItem('golfPhare.aide','1');}catch(e){}
-  afterShots();askClub(n,sh.length-1);}
+  sh.push([...pos,G.prov===n&&sh.some(e=>KIND(e)==='q')?'v':'',useClub(),Date.now()]);try{localStorage.setItem('golfPhare.aide','1');}catch(e){}
+  afterShots();}
 ballB.onclick=()=>{closeClub();addShot(false);};
 /* penalties */
 penB.onclick=()=>{const n=curHole();if(G.done&&G.done[n])return;selectShot(-1);penDlg.hidden=false;};
@@ -1064,7 +1061,7 @@ document.getElementById('provLost').onclick=()=>resolveProv(false);
 document.getElementById('holed').onclick=()=>{const n=curHole();G.done=G.done||{};
   if(G.done[n]){showDone();return;}
   if(G.prov===n)resolveProv(false);if(G.drop===n)G.drop=0;
-  const [px,pz]=pinOf(holeBy(n));closeClub();const sh=(G.shots[n]=G.shots[n]||[]);sh.push([px,pz,'',null,Date.now()]);G.done[n]=true;afterShots();showDone();askClub(n,sh.length-1);};
+  const [px,pz]=pinOf(holeBy(n));closeClub();const sh=(G.shots[n]=G.shots[n]||[]);sh.push([px,pz,'',useClub(),Date.now()]);G.done[n]=true;afterShots();showDone();};
 const scoreWord=d=>({'-3':'Albatros','-2':'Eagle','-1':'Birdie','0':'Par','1':'Bogey','2':'Double bogey'}[d]||(d>0?`+${d}`:`${d}`));
 function showDone(){const n=curHole(),h=holeBy(n),k=G.strokes[n]||0,d=k-h.par;
   const word=k===1?'Trou en un':scoreWord(d);selectShot(-1);toastEl.hidden=true;gpsPill.hidden=true;
@@ -1125,31 +1122,38 @@ function selectShot(i){if(!G)return;if(i>=0)closeClub();const was=selShot;selSho
   document.getElementById('shotMove').hidden=k==='p'||k==='x';
   shotBar.hidden=false;renderShots();}
 document.getElementById('shotX').onclick=()=>selectShot(-1);
-document.getElementById('shotClub').onclick=()=>{const i=selShot;selectShot(-1);askClub(curHole(),i,true);};
-/* ---------- choix du club : juste après chaque coup (abonnés) ---------- */
-const clubBar=document.getElementById('clubBar'),cbList=document.getElementById('cbList');let cbTimer=0,cbAt=null;
-const GREENS=D.areas.filter(a=>a.k==='green');
-const onGreen=(x,z)=>GREENS.some(a=>inPoly(x,z,a.p));
-function suggestClub(n,i,bag){const sh=shotsOf(n),e=sh[i],pv=i?sh[i-1]:teeOf(holeBy(n)),d=Math.hypot(e[0]-pv[0],e[1]-pv[1]);
-  if(bag.includes('PT')&&(onGreen(pv[0],pv[1])||(G.done&&G.done[n]&&i===sh.length-1&&d<20)))return 'PT';
-  let best=null,bd=1e9;for(const c of bag){if(c==='PT')continue;const x=Math.abs(distanceClub(c)-d);if(x<bd){bd=x;best=c;}}return best;}
-function closeClub(){clearTimeout(cbTimer);clubBar.hidden=true;cbAt=null;}
-function askClub(n,i,manual){if(!peutChoisirClub(profilLocal())||!G)return;const sh=shotsOf(n),e=sh[i];if(!e||!(KIND(e)===''||KIND(e)==='v'))return;
-  const bag=monSac(),sug=e[3]?null:suggestClub(n,i,bag),num=sh.slice(0,i+1).filter(x=>KIND(x)!=='d').length;
-  const pv=i?sh[i-1]:teeOf(holeBy(n)),d=Math.round(Math.hypot(e[0]-pv[0],e[1]-pv[1]));
-  document.getElementById('cbT').textContent=`Coup ${num} · ${d} m`;
-  cbList.innerHTML=bag.map(c=>{const k=CLUB[c];return `<button data-c="${c}" class="${e[3]===c?'on':''}${sug===c?' sug':''}" aria-label="${k.nom}${sug===c?' (proposé)':''}"><b>${k.gros}</b><small>${k.leg}</small></button>`;}).join('');
-  cbAt={n,i,d};clubBar.hidden=false;
-  const t=clubBar.querySelector('.cbTime');t.style.animation='none';void t.offsetWidth;t.style.animation='';t.hidden=!!manual;
-  const on=cbList.querySelector('.on,.sug');if(on)cbList.scrollLeft=Math.max(0,on.offsetLeft-cbList.clientWidth/2+on.offsetWidth/2);
-  clearTimeout(cbTimer);if(!manual)cbTimer=setTimeout(closeClub,10000);
-  cbList.querySelectorAll('button').forEach(b=>b.onclick=()=>pickClub(b.dataset.c));}
-function pickClub(c){if(!cbAt)return;const {n,i,d}=cbAt,sh=shotsOf(n),e=sh[i];if(!e)return closeClub();
-  const first=!e[3];while(e.length<3)e.push('');e[3]=c;if(first)noterDistance(c,d);
-  cbList.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.c===c));
-  save();renderShots();clearTimeout(cbTimer);cbTimer=setTimeout(closeClub,260);}
-document.getElementById('cbSkip').onclick=closeClub;
-cbList.addEventListener('scroll',()=>{if(cbAt){clearTimeout(cbTimer);clubBar.querySelector('.cbTime').hidden=true;}},{passive:true});
+document.getElementById('shotClub').onclick=()=>{const i=selShot;selectShot(-1);openClub(i);};
+/* ---------- club du prochain coup : facultatif, choisi AVANT de taper (abonnés) ----------
+   petit rond sous le bouton nuit -> les clubs tombent en cascade ; le prochain « Coup » prend ce club */
+const clubFab=document.getElementById('clubFab'),clubVeil=document.getElementById('clubVeil'),clubMenu=document.getElementById('clubMenu');
+const CASC=[['DR','B3','B5','B7','H3','H4','H5'],['F4','F5','F6','F7','F8','F9','none'],['PW','GW','SW','LW','PT']];
+const CLUBSVG='<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 2.5 10 17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M10.4 16.2 4.2 16.8c-.9.1-1.5 1-1.2 1.9l.3.9c.2.6.8 1 1.4.9l6.6-.9z" fill="currentColor"/><circle cx="18" cy="20" r="1.7" fill="currentColor"/></svg>';
+let clubOpen=false,clubFor=-1; // -1 = next shot, otherwise index of a recorded shot being edited
+const canClub=()=>peutChoisirClub(profilLocal());
+function useClub(){const c=G.nextClub||null;if(c){G.nextClub=null;clubUI();}return c;}
+function clubUI(){document.body.classList.toggle('clubs',canClub());const c=G&&G.nextClub;
+  clubFab.className=(c?'armed':'')+(clubOpen?' open':'');clubFab.innerHTML=clubOpen?'<span style="font-size:22px;line-height:1">×</span>':c?court(c):CLUBSVG;
+  clubFab.setAttribute('aria-label',c?`Prochain coup : ${CLUB[c].nom}. Toucher pour changer`:'Club du prochain coup (facultatif)');
+  const em=document.getElementById('ballClub');em.textContent=c?court(c):'';ballB.classList.toggle('club',!!c);}
+function openClub(i=-1){if(!G||!canClub())return;clubFor=i;clubOpen=true;clubVeil.classList.add('on');clubUI();
+  const r=clubFab.getBoundingClientRect(),cx=r.left+r.width/2-23,cy=r.top+r.height/2-23;
+  const cur=i>=0?(shotsOf(curHole())[i]||[])[3]:G.nextClub;let h='';
+  CASC.forEach((col,ci)=>col.forEach((k,j)=>{const x=-ci*54,y=56+j*52,d=(j*.035+ci*.05).toFixed(3);
+    h+=k==='none'?`<button class="c x" data-k="" style="left:${cx}px;top:${cy}px;--x:${x}px;--y:${y}px;transition-delay:${d}s">sans<br>club</button>`
+      :`<button class="c${k===cur?' sel':''}" data-k="${k}" role="menuitem" aria-label="${CLUB[k].nom}" style="left:${cx}px;top:${cy}px;--x:${x}px;--y:${y}px;transition-delay:${d}s">${dessinClub(k)}<b>${court(k)}</b></button>`;}));
+  clubMenu.innerHTML=h;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>clubMenu.querySelectorAll('.c').forEach(b=>{b.style.transform=`translate(${b.style.getPropertyValue('--x')},${b.style.getPropertyValue('--y')}) scale(1)`;b.style.opacity=1;})));
+  clubMenu.querySelectorAll('.c').forEach(b=>b.onclick=()=>pickClub(b.dataset.k||null));}
+function closeClub(){if(!clubOpen)return;clubOpen=false;clubVeil.classList.remove('on');
+  clubMenu.querySelectorAll('.c').forEach(b=>{b.style.transitionDelay='0s';b.style.transform='translate(0,0) scale(.2)';b.style.opacity=0;});
+  setTimeout(()=>{if(!clubOpen)clubMenu.innerHTML='';},280);clubUI();}
+function pickClub(c){if(!G)return;
+  if(clubFor>=0){const e=shotsOf(curHole())[clubFor];if(e){while(e.length<3)e.push('');e[3]=c;save();renderShots();toast(c?`Coup enregistré avec : ${CLUB[c].nom}.`:'Club retiré de ce coup.');}}
+  else{G.nextClub=c;save();toast(c?`${CLUB[c].nom} pour le prochain coup.`:'Prochain coup sans club.');}
+  closeClub();}
+clubFab.onclick=()=>clubOpen?closeClub():openClub(-1);
+clubVeil.onclick=closeClub;
+addEventListener('tee:compte',clubUI);
 document.getElementById('shotDel').onclick=()=>{const n=curHole();const sh=shotsOf(n);const i=selShot;if(i<0||i>=sh.length)return;
   if(G.done&&G.done[n]&&i===sh.length-1){delete G.done[n];nextTee.hidden=true;document.getElementById('nextH').classList.remove('go');gpsPill.hidden=false;}
   const k=KIND(sh[i]);let a=i,b=i+1;

@@ -1,14 +1,14 @@
 // Tee Line : compte joueur (facultatif). Connexion par code reçu par email,
 // puis Face ID / Touch ID (clé d'accès). Aucune donnée GPS envoyée ici.
 import {SUPABASE_URL,SUPABASE_KEY,APPLE} from './config.js';
-import {CLUBS,SAC_MAX,monSac,profilLocal,setProfilLocal,peutChoisirClub} from './clubs.js';
+import {profilLocal,setProfilLocal} from './clubs.js';
 
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const TYPES={gratuit:'Gratuit',abonne:'Abonné',pro:'Pro',master:'Master'};
 export const ON=!!(SUPABASE_URL&&SUPABASE_KEY)||!!window.__teeMock;
 const PASSKEY=!!window.PublicKeyCredential;
-let sb=null,user=null,prof=null,keys=[],guests=[],games=[],sac=null,view='',mail='',busy=false,msg='',good=false;
+let sb=null,user=null,prof=null,keys=[],guests=[],games=[],view='',mail='',busy=false,msg='',good=false;
 const GOLFS={phare:'Golf du Phare',imperatrice:"L'Impératrice",ilbarritz:'Ilbarritz',chiberta:'Chiberta'};
 
 // la bibliothèque Supabase n'est téléchargée que si on s'en sert
@@ -25,13 +25,11 @@ async function refresh(){
   const {data}=await c.auth.getSession();user=data?.session?.user||null;
   prof=null;keys=[];guests=[];games=[];
   if(user){
-    let r=await c.from('profils').select('pseudo,type_compte,sac').eq('id',user.id).maybeSingle();
-    if(r.error&&!/fetch|network/i.test(r.error.message||''))r=await c.from('profils').select('pseudo,type_compte').eq('id',user.id).maybeSingle(); // colonne sac pas encore créée
+    const r=await c.from('profils').select('pseudo,type_compte').eq('id',user.id).maybeSingle();
     const old=profilLocal();
-    if(r.data)prof=r.data;else if(old&&old.id===user.id)prof={pseudo:old.pseudo,type_compte:old.type,sac:old.sac}; // hors ligne : on garde ce qu'on savait
+    if(r.data)prof=r.data;else if(old&&old.id===user.id)prof={pseudo:old.pseudo,type_compte:old.type}; // hors ligne : on garde ce qu'on savait
     else prof={pseudo:null,type_compte:'gratuit'};
-    const keepSac=old&&old.id===user.id&&old.sacLocal?old.sac:null;
-    setProfilLocal({id:user.id,type:prof.type_compte,pseudo:prof.pseudo,sac:keepSac||prof.sac||null,sacLocal:!!keepSac});
+    setProfilLocal({id:user.id,type:prof.type_compte,pseudo:prof.pseudo});
     const gr=await c.from('parties').select('id,parcours,debut,fin,total,trous').order('debut',{ascending:false}).limit(10);games=gr.data||[];
     if(PASSKEY&&c.auth.passkey){try{const k=await c.auth.passkey.list();keys=k.data||[];}catch(e){}}
     if(['abonne','master'].includes(prof.type_compte)){const g=await c.from('invites').select('id,pseudo').order('cree_le');guests=g.data||[];}
@@ -86,7 +84,6 @@ function draw(){
     ${['abonne','master'].includes(ty)?`<p class="lab">Invités (sans compte)</p>
       <div class="accGuests">${guests.map(g=>`<div class="accRow"><span>${esc(g.pseudo)}</span><button data-gdel="${g.id}" aria-label="Retirer ${esc(g.pseudo)}">Retirer</button></div>`).join('')||'<p class="accSmall">Aucun invité pour l\'instant.</p>'}</div>
       <div class="accRow"><input id="accGuest" maxlength="30" placeholder="Nom de l'invité"><button id="accGAdd">Ajouter</button></div>`:''}
-    ${peutChoisirClub({type:ty})?sacHtml():''}
     ${partiesHtml()}
     ${note}
     <button id="accOut" class="ghost">Se déconnecter</button>
@@ -115,24 +112,12 @@ function draw(){
     const {error}=await c.from('invites').insert({hote:user.id,pseudo:p});if(error)throw error;await refresh();}));
   b.querySelectorAll('[data-gdel]').forEach(x=>x.onclick=()=>act(async()=>{const c=await client();
     const {error}=await c.from('invites').delete().eq('id',x.dataset.gdel);if(error)throw error;await refresh();}));
-  b.querySelectorAll('[data-club]').forEach(x=>x.onclick=()=>{const k=x.dataset.club;sac=sac||monSac();
-    if(sac.includes(k))sac=sac.filter(c=>c!==k);else if(sac.length<SAC_MAX)sac=[...sac,k];else{msg=`${SAC_MAX} clubs au maximum (règle du golf).`;good=false;draw();return;}
-    msg='';draw();});
-  on('accSacOk',()=>act(async()=>{if(!sac)return;const s=CLUBS.map(c=>c[0]).filter(c=>sac.includes(c));
-    const p=profilLocal()||{id:user.id,type:prof.type_compte};setProfilLocal({...p,sac:s,sacLocal:true});
-    const c=await client();const {error}=await c.from('profils').update({sac:s}).eq('id',user.id);
-    if(error){msg="Sac gardé dans ce téléphone. Il sera aussi enregistré en ligne une fois le serveur mis à jour.";good=true;sac=null;return;}
-    setProfilLocal({...p,sac:s,sacLocal:false});prof.sac=s;sac=null;msg='Sac enregistré.';good=true;}));
   on('accOut',()=>act(async()=>{const c=await client();await c.auth.signOut();view='';await refresh();}));
   on('accDel',()=>{view='del';msg='';draw();});
   on('accDelNo',()=>{view='';msg='';draw();});
   on('accDelOk',()=>act(async()=>{const c=await client();const {error}=await c.rpc('supprimer_mon_compte');if(error)throw error;
     await c.auth.signOut({scope:'local'});view='';await refresh();msg="Votre compte a été supprimé.";good=true;}));
 }
-function sacHtml(){const s=sac||monSac(),dirty=!!sac;
-  return `<p class="lab">Mon sac · ${s.length}/${SAC_MAX}</p><p class="accSmall">Les clubs proposés après chaque coup.</p>
-  <div class="accSac">${CLUBS.map(([k,nom,g,leg])=>`<button data-club="${k}" class="${s.includes(k)?'on':''}" aria-pressed="${s.includes(k)}" aria-label="${nom}"><b>${g}</b><small>${leg}</small></button>`).join('')}</div>
-  ${dirty?'<button id="accSacOk" class="big">Enregistrer mon sac</button>':''}`;}
 function partiesHtml(){
   const wait=Object.values(enAttenteMoi());
   const fmt=d=>new Date(d).toLocaleDateString('fr-FR',{day:'numeric',month:'short'});
@@ -143,7 +128,7 @@ function partiesHtml(){
 function enAttenteMoi(){try{const o=JSON.parse(localStorage.getItem('tee.envoi.v1'))||{};return Object.fromEntries(Object.entries(o).filter(([,e])=>e.owner===user?.id));}catch(e){return {};}}
 addEventListener('tee:envoi',async()=>{if($('acc').hidden||!user||busy)return;try{const c=await client();const gr=await c.from('parties').select('id,parcours,debut,fin,total,trous').order('debut',{ascending:false}).limit(10);if(gr.data)games=gr.data;}catch(e){}draw();});
 async function open(){
-  $('acc').hidden=false;msg='';sac=null;
+  $('acc').hidden=false;msg='';
   if(ON&&(!sb||user)){busy=true;draw();try{await refresh();}catch(e){msg=errFr(e);}busy=false;} // relit « Mes parties » à chaque ouverture
   draw();
 }

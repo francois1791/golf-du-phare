@@ -90,4 +90,4 @@ Demande un compte Apple Developer (99 $ par an). Une fois pris, mettre `APPLE = 
 3. C'est tout : l'app envoie ensuite toute seule les parties des joueurs connectés.
 
 Tant que ce SQL n'est pas passé, l'app marche quand même : les parties restent en attente dans le téléphone
-et partent dès que le serveur est prêt ; le sac de clubs reste gardé dans le téléphone.
+et partent dès que le serveur est prêt.

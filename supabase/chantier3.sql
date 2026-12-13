@@ -1,21 +1,13 @@
--- Tee Line : chantier 3 (choix du club + parties enregistrées)
+-- Tee Line : chantier 3 (club facultatif par coup + parties enregistrées)
 -- À coller tel quel dans Supabase > SQL Editor > New query, puis « Run ».
 -- On peut le relancer sans risque : il ne modifie que ce qui manque.
 
--- 1. Le sac de clubs du joueur (liste de codes : DR, B3, H4, F7, PW, PT...)
-alter table public.profils add column if not exists sac text[];
-alter table public.profils drop constraint if exists profils_sac_14;
-alter table public.profils add constraint profils_sac_14 check (sac is null or cardinality(sac) <= 14);
--- le joueur peut modifier son pseudo et son sac, rien d'autre
-revoke update on public.profils from authenticated, anon;
-grant  update (pseudo, sac) on public.profils to authenticated;
-
--- 2. Résumé de la partie (pour l'historique sans relire tous les coups)
+-- 1. Résumé de la partie (pour l'historique sans relire tous les coups)
 alter table public.parties add column if not exists total int;          -- coups joués, pénalités comprises
 alter table public.parties add column if not exists trous int;          -- trous terminés
 alter table public.parties add column if not exists maj   timestamptz;  -- dernier envoi depuis le téléphone
 
--- 3. Enregistrement d'une partie en un seul appel, depuis le téléphone.
+-- 2. Enregistrement d'une partie en un seul appel, depuis le téléphone.
 -- Le téléphone garde la partie hors ligne et l'envoie quand le réseau revient.
 -- L'appel remplace toute la partie (on peut le renvoyer autant de fois que voulu).
 -- Il tourne avec les droits du joueur : les règles RLS s'appliquent.
@@ -47,5 +39,5 @@ end $$;
 revoke all on function public.enregistrer_partie(jsonb, jsonb) from public, anon;
 grant execute on function public.enregistrer_partie(jsonb, jsonb) to authenticated;
 
--- 4. Supprimer une de mes parties (depuis « Mes parties »)
+-- 3. Supprimer une de mes parties (depuis « Mes parties »)
 -- (la règle « parties: les miennes » le permet déjà ; rien à ajouter)
