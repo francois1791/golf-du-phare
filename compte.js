@@ -15,7 +15,7 @@ async function client(){
   if(sb)return sb;
   if(window.__teeMock)return sb=window.__teeMock;
   const {createClient}=await import('./vendor/supabase.js');
-  sb=createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
+  sb=createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:'implicit'}});
   return sb;
 }
 async function refresh(){
@@ -51,7 +51,7 @@ function draw(){
   if(!ON){
     h=`<p>Les comptes arrivent bientôt. L'app reste entièrement utilisable sans compte : vos parties restent dans ce téléphone.</p>`;
   }else if(!user&&view==='code'){
-    h=`<p>Un code à 6 chiffres a été envoyé à <b>${esc(mail)}</b>. Il peut mettre une minute à arriver (pensez aux indésirables).</p>
+    h=`<p>Un email a été envoyé à <b>${esc(mail)}</b> (il peut mettre une minute, pensez aux indésirables). Entrez le code qu'il contient, ou touchez simplement son lien.</p>
     <input id="accCode" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="······" aria-label="Code reçu par email">
     ${note}<button id="accOk" class="big">Valider</button>
     <button id="accBack" class="ghost">Changer d'adresse</button>`;
@@ -86,7 +86,7 @@ function draw(){
   on('accSend',()=>act(async()=>{
     mail=($('accMail').value||'').trim();
     if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)){msg="Adresse email invalide.";return;}
-    const c=await client();const {error}=await c.auth.signInWithOtp({email:mail,options:{shouldCreateUser:true}});
+    const c=await client();const {error}=await c.auth.signInWithOtp({email:mail,options:{shouldCreateUser:true,emailRedirectTo:location.origin+location.pathname}});
     if(error)throw error;view='code';}));
   on('accBack',()=>{view='';msg='';draw();});
   on('accOk',()=>act(async()=>{
@@ -118,4 +118,6 @@ $('accX').onclick=()=>{$('acc').hidden=true;};
 $('acc').onclick=e=>{if(e.target.id==='acc')$('acc').hidden=true;};
 document.querySelectorAll('.acctBtn').forEach(b=>b.onclick=open);
 labels();
-if(ON&&(hasSession()||window.__teeMock))refresh().catch(()=>{});
+// retour depuis le lien de l'email : la session arrive dans l'adresse de la page
+const fromLink=/access_token=|[?&]code=|error_description=/.test(location.hash+location.search);
+if(ON&&(hasSession()||fromLink||window.__teeMock))refresh().then(()=>{if(fromLink&&user)open();}).catch(()=>{});
