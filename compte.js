@@ -54,61 +54,112 @@ const errFr=e=>{
 };
 async function act(fn){if(busy)return;busy=true;msg='';good=false;$('accBody').classList.add('busy');try{await fn();}catch(e){msg=errFr(e);console.warn(e);}busy=false;draw();}
 
+const I={
+  face:'<path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M9 9v1M15 9v1M12 9v4h-1M9 16c1.8 1.3 4.2 1.3 6 0"/>',
+  chev:'<path d="m9 6 6 6-6 6"/>',edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/>',users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c1-3.5 3.5-5 6.5-5s5.5 1.5 6.5 5M16 4.5a3.5 3.5 0 0 1 0 7M18 15c2 .6 3.2 2.3 3.8 5"/>',
+  shield:'<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/>',out:'<path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h11"/>',trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14"/>',
+  list:'<path d="M8 6h13M8 12h13M8 18h13M3 6h1M3 12h1M3 18h1"/>',chart:'<path d="M4 20V4M4 20h16M8 16v-4M12 16V8M16 16v-6"/>',phone:'<rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/>',
+  mail:'<rect x="3" y="5" width="18" height="14" rx="1"/><path d="m3 7 9 6 9-6"/>',lock:'<rect x="4" y="11" width="16" height="10" rx="1"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>'};
+const ic=(n,s=20,w=2)=>`<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[n]}</svg>`;
+const steps=n=>`<div class="accSteps">${['Email','Code','Face ID'].map((l,i)=>`<div class="${i<=n?'on':''}${i===n?' cur':''}"><i></i><span>${i+1} · ${l}</span></div>`).join('')}</div>`;
+let sentAt=0,tick=0;
+const depuis=()=>{const d=user?.created_at?new Date(user.created_at):null;return d?d.toLocaleDateString('fr-FR',{month:'short',year:'numeric'}):'';};
 function draw(){
   const b=$('accBody');let h='';
   const note=msg?`<p class="accMsg${good?' ok':''}">${esc(msg)}</p>`:'';
+  clearInterval(tick);
+  $('accTl').textContent=user?'Mon compte':'Connexion';
   if(!ON){
-    h=`<p>Les comptes arrivent bientôt. L'app reste entièrement utilisable sans compte : vos parties restent dans ce téléphone.</p>`;
+    h=`<h2 class="accH">Votre compte<br>Tee Line</h2><p>Les comptes arrivent bientôt. L'app reste entièrement utilisable sans compte : vos parties restent dans ce téléphone.</p>`;
   }else if(!user&&view==='code'){
-    h=`<p>Un email a été envoyé à <b>${esc(mail)}</b> (il peut mettre une minute, pensez aux indésirables). Entrez le code qu'il contient, ou touchez simplement son lien.</p>
-    <input id="accCode" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="······" aria-label="Code reçu par email">
+    h=`<h2 class="accH">Le code<br>est parti</h2>${steps(1)}
+    <p class="accTxt">Vérifiez <b>${esc(mail)}</b> (et les indésirables). Vous pouvez aussi toucher le lien de l'email.</p>
+    <label class="accBoxes"><input id="accCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" aria-label="Code à 6 chiffres reçu par email">${'<span></span>'.repeat(6)}</label>
     ${note}<button id="accOk" class="big">Valider</button>
-    <button id="accBack" class="ghost">Changer d'adresse</button>`;
+    <div class="accLinks"><button id="accBack" class="accLink">Changer d'adresse</button><button id="accRe" class="accLink"></button></div>`;
   }else if(!user){
-    h=`<p>Facultatif. Un compte gardera vos parties et vos stats d'un téléphone à l'autre, et servira plus tard pour jouer à plusieurs.</p>
-    ${PASSKEY?`<button id="accPk" class="big alt"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M9 9v1M15 9v1M12 9v4h-1M9 16c1.8 1.3 4.2 1.3 6 0"/></svg> Se connecter avec Face ID</button><p class="accOr">ou, la première fois</p>`:''}
-    ${APPLE?`<button id="accApple" class="big apple">Se connecter avec Apple</button>`:''}
-    <input id="accMail" type="email" inputmode="email" autocomplete="email" placeholder="Votre adresse email" value="${esc(mail)}" aria-label="Adresse email">
-    ${note}<button id="accSend" class="big">Recevoir un code par email</button>
-    <p class="accSmall">Pas de mot de passe. L'adresse sert seulement à vous connecter. <a href="confidentialite.html" target="_blank">Confidentialité</a></p>`;
+    h=`<h2 class="accH">Votre<br>compte Tee Line</h2>${steps(0)}
+    <p class="accTxt">Entrez votre adresse : nous vous envoyons un code à 6 chiffres. Pas de mot de passe à retenir.</p>
+    <p class="lab">Adresse email</p>
+    <input id="accMail" type="email" inputmode="email" autocomplete="email" placeholder="vous@exemple.fr" value="${esc(mail)}" aria-label="Adresse email">
+    ${note}<button id="accSend" class="big">Recevoir le code ›</button>
+    ${APPLE?`<button id="accApple" class="big alt">Se connecter avec Apple</button>`:''}
+    ${PASSKEY?`<div class="accFid">${ic('face',28,1.6)}<span><b>Déjà un compte sur ce téléphone ?</b><small>Entrez directement avec Face ID</small></span><button id="accPk">Face ID</button></div>`:''}
+    <p class="accSmall accFoot">Facultatif : sans compte, tout reste dans ce téléphone. <a href="confidentialite.html" target="_blank">Confidentialité et données</a></p>`;
+  }else if(view==='face'){
+    h=`<h2 class="accH">Bienvenue,<br>vous êtes connecté</h2>${steps(2)}
+    <div class="accFace">${ic('face',84,1.1)}<b>Activer Face ID</b><p>La prochaine fois, entrez d'un regard, sans email ni code.</p></div>
+    ${note}<button id="accAddPk" class="big">${ic('face',20)} Activer Face ID</button>
+    <button id="accLater" class="ghost">Plus tard</button>
+    <p class="accSmall" style="text-align:center">Votre visage ne quitte jamais le téléphone.</p>`;
   }else if(view==='del'){
-    h=`<p>Votre compte, vos invités, vos parties et vos coups enregistrés en ligne seront effacés définitivement. Les parties gardées dans ce téléphone ne sont pas touchées.</p>
-    ${note}<button id="accDelOk" class="big danger">Oui, supprimer mon compte</button>
-    <button id="accDelNo" class="ghost">Annuler</button>`;
+    const L=[['Votre compte et votre pseudo',1],[guests.length?`Vos invités (${guests.map(g=>g.pseudo).join(', ')})`:'Vos invités',1],['Vos parties et leurs coups en ligne',1],['Votre clé Face ID',1],['Les parties gardées dans ce téléphone',0]];
+    h=`<div class="accDelBox"><p class="lab accDanger">Action définitive</p><h2 class="accH" style="margin-top:4px">Supprimer<br>le compte ?</h2>
+    <div class="accDelL">${L.map(([t,d])=>`<div>${ic(d?'trash':'phone',17)}<span>${esc(t)}</span><b class="${d?'d':''}">${d?'Effacé':'Gardé'}</b></div>`).join('')}</div>
+    <p class="accTxt">Pour confirmer, tapez <b>SUPPRIMER</b> :</p>
+    <input id="accDelTx" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Tapez SUPPRIMER pour confirmer">
+    ${note}<button id="accDelOk" class="big danger" disabled>${ic('trash',18)} Supprimer définitivement</button>
+    <button id="accDelNo" class="ghost">Annuler</button></div>`;
+  }else if(view==='ps'){
+    h=`<h2 class="accH">Pseudo</h2><p class="accTxt">Le nom affiché aux autres joueurs. Votre email n'est jamais montré.</p>
+    <input id="accPseudo" maxlength="30" autocomplete="nickname" placeholder="Votre nom de joueur" value="${esc(prof?.pseudo||'')}">
+    ${note}<button id="accPsOk" class="big">Enregistrer</button><button id="accHome" class="ghost">Annuler</button>`;
+  }else if(view==='inv'){
+    h=`<h2 class="accH">Invités</h2><p class="accTxt">Des joueurs sans compte que vous pourrez ajouter à vos parties.</p>
+    <div class="accGuests">${guests.map(g=>`<div class="accRow"><span>${esc(g.pseudo)}</span><button data-gdel="${g.id}" aria-label="Retirer ${esc(g.pseudo)}">Retirer</button></div>`).join('')||'<p class="accSmall">Aucun invité pour l\'instant.</p>'}</div>
+    <div class="accRow"><input id="accGuest" maxlength="30" placeholder="Nom de l'invité"><button id="accGAdd">Ajouter</button></div>
+    ${note}<button id="accHome" class="ghost">‹ Retour au compte</button>`;
   }else{
-    const ty=prof?.type_compte||'gratuit';
-    h=`<div class="accHead"><span class="accType t-${ty}">${TYPES[ty]}</span><span class="accMail">${esc(user.email||'')}</span></div>
-    <p class="lab">Pseudo</p>
-    <div class="accRow"><input id="accPseudo" maxlength="30" autocomplete="nickname" placeholder="Votre nom de joueur" value="${esc(prof?.pseudo||'')}"><button id="accPsOk">Enregistrer</button></div>
-    ${PASSKEY?(keys.length?`<p class="accOkLine">✓ Face ID activé sur ${keys.length>1?keys.length+' appareils':'cet appareil'}</p>`
-      :`<button id="accAddPk" class="big alt">Activer Face ID pour la prochaine fois</button>`):''}
-    ${['abonne','master'].includes(ty)?`<p class="lab">Invités (sans compte)</p>
-      <div class="accGuests">${guests.map(g=>`<div class="accRow"><span>${esc(g.pseudo)}</span><button data-gdel="${g.id}" aria-label="Retirer ${esc(g.pseudo)}">Retirer</button></div>`).join('')||'<p class="accSmall">Aucun invité pour l\'instant.</p>'}</div>
-      <div class="accRow"><input id="accGuest" maxlength="30" placeholder="Nom de l'invité"><button id="accGAdd">Ajouter</button></div>`:''}
-    ${partiesHtml()}
-    ${note}
-    <button id="accOut" class="ghost">Se déconnecter</button>
-    <button id="accDel" class="ghost accDanger">Supprimer mon compte</button>
-    <p class="accSmall"><a href="confidentialite.html" target="_blank">Confidentialité et données</a></p>`;
+    const ty=prof?.type_compte||'gratuit',inv=['abonne','master'].includes(ty);
+    const row=(id,icn,l,v='',chev=true)=>`<button ${id?`id="${id}"`:''} class="accLine">${ic(icn,19)}<span>${l}</span><em>${v}</em>${chev?ic('chev',17):''}</button>`;
+    const wait=Object.values(enAttenteMoi()).length,g=games[0];
+    const fmt=d=>new Date(d).toLocaleDateString('fr-FR',{day:'numeric',month:'short'});
+    h=`<div class="accCard"><svg class="accTopo" viewBox="0 0 260 260" aria-hidden="true">${[...Array(9)].map((_,i)=>`<ellipse cx="150" cy="120" rx="${20+i*16}" ry="${12+i*11}" transform="rotate(-25 150 120)"/>`).join('')}</svg>
+      <div class="accCardT"><b>TEE LINE</b><span class="accType t-${ty}">${TYPES[ty]}</span></div>
+      <small>Joueur</small><strong>${esc(prof?.pseudo||'Sans pseudo')}</strong>
+      <div class="accCardB"><span>${esc(user.email||'')}</span><span>${depuis()?'Membre depuis '+esc(depuis()):''}</span></div></div>
+    <div class="accTiles">
+      <button id="accMP" class="accTile">${ic('list',20)}<span><b>Mes parties</b><small>${g?`Dernière : ${esc(GOLFS[g.parcours]||g.parcours)}, ${fmt(g.debut)}`:wait?'En attente d\'envoi':'Aucune pour l\'instant'}</small></span></button>
+      <div class="accTile off">${ic('chart',20)}<span><b>Statistiques</b><small>Bientôt</small></span></div></div>
+    ${wait?`<p class="accSmall accWait">${wait} partie${wait>1?'s':''} en attente d'envoi : elle${wait>1?'s':''} partir${wait>1?'ont':'a'} dès que le réseau revient.</p>`:''}
+    <p class="lab">Profil et sécurité</p>
+    <div class="accLines">${row('accPs','edit','Pseudo',esc(prof?.pseudo||'À choisir'))}
+    ${PASSKEY?(keys.length?row('','face','Face ID',`✓ Activé${keys.length>1?' ('+keys.length+')':''}`,false):row('accAddPk','face','Face ID','Activer')):''}
+    ${inv?row('accInv','users','Invités',esc(guests.map(g=>g.pseudo).join(', ')||'Aucun')):''}</div>
+    <p class="lab">Données</p>
+    <div class="accLines"><a class="accLine" href="confidentialite.html" target="_blank">${ic('shield',19)}<span>Confidentialité et données</span><em></em>${ic('chev',17)}</a>
+    ${row('accOut','out','Se déconnecter','',false)}</div>
+    ${note}<button id="accDel" class="accDelBtn">${ic('trash',16)} Supprimer mon compte</button>`;
   }
-  b.innerHTML=h;b.classList.toggle('busy',busy);
+  b.innerHTML=h;b.classList.toggle('busy',busy);b.parentElement.scrollTop=0;
   const on=(id,f)=>{const e=$(id);if(e)e.onclick=f;};
   on('accSend',()=>act(async()=>{
     mail=($('accMail').value||'').trim();
     if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)){msg="Adresse email invalide.";return;}
     const c=await client();const {error}=await c.auth.signInWithOtp({email:mail,options:{shouldCreateUser:true,emailRedirectTo:location.origin+location.pathname}});
-    if(error)throw error;view='code';}));
+    if(error)throw error;sentAt=Date.now();view='code';}));
   on('accBack',()=>{view='';msg='';draw();});
+  const ci=$('accCode');
+  if(ci){const sp=[...b.querySelectorAll('.accBoxes span')];
+    const paint=()=>{ci.value=ci.value.replace(/\D/g,'').slice(0,6);sp.forEach((e,i)=>{e.textContent=ci.value[i]||'';e.classList.toggle('cur',i===Math.min(ci.value.length,5)&&document.activeElement===ci);});};
+    ci.oninput=()=>{paint();if(ci.value.length===6)$('accOk').click();};ci.onfocus=ci.onblur=paint;paint();setTimeout(()=>ci.focus(),60);
+    const re=$('accRe'),upd=()=>{const r=60-Math.floor((Date.now()-sentAt)/1000);re.disabled=r>0;re.textContent=r>0?`Renvoyer dans 0:${String(r).padStart(2,'0')}`:'Renvoyer le code';};
+    upd();tick=setInterval(upd,1000);
+    re.onclick=()=>act(async()=>{const c=await client();const {error}=await c.auth.signInWithOtp({email:mail,options:{shouldCreateUser:true,emailRedirectTo:location.origin+location.pathname}});if(error)throw error;sentAt=Date.now();msg='Nouveau code envoyé.';good=true;});}
   on('accOk',()=>act(async()=>{
     const code=($('accCode').value||'').replace(/\D/g,'');
     if(code.length<6){msg="Entrez le code à 6 chiffres reçu par email.";return;}
     const c=await client();const {error}=await c.auth.verifyOtp({email:mail,token:code,type:'email'});
-    if(error)throw error;view='';await refresh();}));
+    if(error)throw error;await refresh();view=PASSKEY&&c.auth.passkey&&!keys.length?'face':'';}));
   on('accPk',()=>act(async()=>{const c=await client();const {error}=await c.auth.signInWithPasskey();if(error)throw error;view='';await refresh();}));
   on('accApple',()=>act(async()=>{const c=await client();const {error}=await c.auth.signInWithOAuth({provider:'apple',options:{redirectTo:location.href.split('#')[0]}});if(error)throw error;}));
-  on('accAddPk',()=>act(async()=>{const c=await client();const {error}=await c.auth.registerPasskey();if(error)throw error;await refresh();}));
+  on('accAddPk',()=>act(async()=>{const c=await client();const {error}=await c.auth.registerPasskey();if(error)throw error;view='';await refresh();msg='Face ID est activé sur ce téléphone.';good=true;}));
+  on('accLater',()=>{view='';msg='';draw();});
+  on('accHome',()=>{view='';msg='';draw();});
+  on('accPs',()=>{view='ps';msg='';draw();});
+  on('accInv',()=>{view='inv';msg='';draw();});
   on('accPsOk',()=>act(async()=>{const p=$('accPseudo').value.trim();if(!p){msg="Choisissez un pseudo.";return;}
-    const c=await client();const {error}=await c.from('profils').update({pseudo:p}).eq('id',user.id);if(error)throw error;await refresh();msg='';}));
+    const c=await client();const {error}=await c.from('profils').update({pseudo:p}).eq('id',user.id);if(error)throw error;await refresh();view='';}));
   on('accGAdd',()=>act(async()=>{const p=$('accGuest').value.trim();if(!p)return;const c=await client();
     const {error}=await c.from('invites').insert({hote:user.id,pseudo:p});if(error)throw error;await refresh();}));
   b.querySelectorAll('[data-gdel]').forEach(x=>x.onclick=()=>act(async()=>{const c=await client();
@@ -117,16 +168,10 @@ function draw(){
   on('accDel',()=>{view='del';msg='';draw();});
   on('accMP',()=>{$('acc').hidden=true;import('./mesparties.js').then(m=>m.ouvrir());});
   on('accDelNo',()=>{view='';msg='';draw();});
-  on('accDelOk',()=>act(async()=>{const c=await client();const {error}=await c.rpc('supprimer_mon_compte');if(error)throw error;
+  const dt=$('accDelTx');if(dt)dt.oninput=()=>{$('accDelOk').disabled=dt.value.trim().toUpperCase()!=='SUPPRIMER';};
+  on('accDelOk',()=>act(async()=>{if(($('accDelTx')?.value||'').trim().toUpperCase()!=='SUPPRIMER')return;const c=await client();const {error}=await c.rpc('supprimer_mon_compte');if(error)throw error;
     await c.auth.signOut({scope:'local'});view='';await refresh();msg="Votre compte a été supprimé.";good=true;}));
 }
-function partiesHtml(){
-  const wait=Object.values(enAttenteMoi()),g=games[0];
-  const fmt=d=>new Date(d).toLocaleDateString('fr-FR',{day:'numeric',month:'short'});
-  return `<p class="lab">Mes parties</p>
-  ${wait.length?`<p class="accSmall accWait">${wait.length} partie${wait.length>1?'s':''} en attente d'envoi : elle${wait.length>1?'s':''} partir${wait.length>1?'ont':'a'} dès que le réseau revient.</p>`:''}
-  ${g||wait.length?`<button id="accMP" class="accGame"><span><b>Voir mes parties</b><small>${g?`Dernière : ${esc(GOLFS[g.parcours]||g.parcours)}, ${fmt(g.debut)}`:'Partie en attente d\'envoi'}</small></span><em>›</em></button>`
-    :'<p class="accSmall">Aucune partie enregistrée en ligne pour l\'instant. Jouez connecté : chaque coup est gardé, même sans réseau.</p>'}`;}
 function enAttenteMoi(){try{const o=JSON.parse(localStorage.getItem('tee.envoi.v1'))||{};return Object.fromEntries(Object.entries(o).filter(([,e])=>e.owner===user?.id));}catch(e){return {};}}
 addEventListener('tee:envoi',async()=>{if($('acc').hidden||!user||busy)return;try{const c=await client();const gr=await c.from('parties').select('id,parcours,debut,fin,total,trous').order('debut',{ascending:false}).limit(10);if(gr.data)games=gr.data;}catch(e){}draw();});
 async function open(){
@@ -134,8 +179,7 @@ async function open(){
   if(ON&&(!sb||user)){busy=true;draw();try{await refresh();}catch(e){msg=errFr(e);}busy=false;} // relit « Mes parties » à chaque ouverture
   draw();
 }
-$('accX').onclick=()=>{$('acc').hidden=true;};
-$('acc').onclick=e=>{if(e.target.id==='acc')$('acc').hidden=true;};
+$('accX').onclick=()=>{if(user&&view&&view!=='face'){view='';msg='';draw();}else{$('acc').hidden=true;view=view==='code'?'code':'';}};
 document.querySelectorAll('.acctBtn').forEach(b=>b.onclick=open);
 labels();
 // retour depuis le lien de l'email : la session arrive dans l'adresse de la page
