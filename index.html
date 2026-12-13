@@ -13,8 +13,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800&family=Barlow:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="fonts/fonts.css">
 <style>
 :root{color-scheme:dark;--pan:#1a1033;--ink:#f4f9ef;--mut:#bcd3c2;--lime:#ffc83d;--acc:#ff6f59;--sky:#9fd8f5;--line:rgba(255,255,255,.15)}
 *{box-sizing:border-box;min-width:0}
@@ -326,11 +325,34 @@ body:not(.game) #credit{display:none}
 .cbtn em{font-style:normal;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:var(--ac);color:#fff;padding:3px 6px;white-space:nowrap}
 .cbtn .ar{font:600 22px "IBM Plex Mono",monospace}
 #chg{justify-self:start;min-height:34px;padding:0 10px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin-top:-6px}
+/* compte joueur (facultatif) */
+.pTop,.mTop{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.mTop{margin-top:-6px}.mTop #chg{margin:0}
+.acctBtn{display:flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;font:600 12.5px "IBM Plex Sans Condensed",sans-serif;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;max-width:55%;overflow:hidden;text-overflow:ellipsis}
+.acctBtn span{overflow:hidden;text-overflow:ellipsis}
+.acctBtn.in{background:var(--ik);color:var(--pp);border-color:var(--ik)}
+#accBody{display:grid;gap:10px}
+#accBody.busy{opacity:.55;pointer-events:none}
+#accBody input{font:500 17px Barlow,system-ui,sans-serif;width:100%;min-height:48px;padding:0 12px;border:1.5px solid var(--ik);background:var(--soft);color:var(--ik);border-radius:0;-webkit-user-select:text;user-select:text}
+#accCode{font:600 26px "IBM Plex Mono",monospace!important;letter-spacing:.35em;text-align:center}
+#accBody .big{display:flex;align-items:center;justify-content:center;gap:8px}
+.accOr{text-align:center;font-size:12px!important;letter-spacing:.08em;text-transform:uppercase}
+.accSmall{font-size:12.5px!important}.accSmall a,#accBody a{color:inherit}
+.accMsg{color:var(--ac)!important;font-weight:700}.accMsg.ok{color:var(--ik)!important}
+.accRow{display:flex;gap:8px;align-items:center}.accRow input{flex:1}.accRow button{padding:0 14px;font-weight:700;min-height:48px}
+.accRow span{flex:1;font-weight:600}
+.accHead{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.accType{font:600 12px "IBM Plex Mono",monospace;letter-spacing:.1em;text-transform:uppercase;padding:4px 8px;border:1.5px solid var(--ik)}
+.accType.t-abonne,.accType.t-master{background:var(--ik);color:var(--pp)}.accType.t-pro{background:var(--ac);border-color:var(--ac);color:#fff}
+.accMail{font-size:13px;color:var(--mu)}
+.accOkLine{color:var(--ik)!important;font-weight:600}
+.accDanger{color:var(--ac)!important}
+.accGuests{display:grid;gap:6px}
 </style>
 </head>
 <body class="menu">
 <div id="pick" hidden><div class="pc">
- <h1>Tee Line</h1>
+ <div class="pTop"><h1>Tee Line</h1><button class="acctBtn"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span>Compte</span></button></div>
  <p class="sub">Côte basque · choisissez un parcours</p>
  <div id="pickList"></div>
 </div></div>
@@ -340,7 +362,7 @@ body:not(.game) #credit{display:none}
  <div class="mc">
   <h1 id="mT">Golf du Phare</h1>
   <p class="sub" id="mS">Biarritz · 18 trous · par 69</p>
-  <button id="chg">‹ Changer de parcours</button>
+  <div class="mTop"><button id="chg">‹ Changer de parcours</button><button class="acctBtn"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span>Compte</span></button></div>
   <button id="resume" class="big alt" hidden>Reprendre la partie</button>
   <p class="lab">Trou de départ</p>
   <div id="startGrid" class="hgrid"></div>
@@ -1147,5 +1169,10 @@ renderTees();
 showMenu();
 }
 </script>
+<div id="acc" class="dlg" hidden><div class="sh">
+ <div class="shh"><h2>Mon compte</h2><button id="accX">Fermer</button></div>
+ <div id="accBody"></div>
+</div></div>
+<script type="module" src="compte.js"></script>
 </body>
 </html>

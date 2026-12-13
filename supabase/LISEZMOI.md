@@ -1,0 +1,84 @@
+# Comptes Tee Line : mise en route (à faire une seule fois)
+
+Tant que `config.js` est vide, l'app marche comme avant, sans comptes.
+Compter 20 minutes. Tout est gratuit.
+
+## 1. Créer le serveur (Supabase, gratuit)
+
+1. Aller sur https://supabase.com, « Start your project », se connecter avec GitHub.
+2. « New project » :
+   - Name : `tee-line`
+   - Database password : cliquer « Generate a password », le garder dans le trousseau iCloud (Claude n'en a pas besoin).
+   - Region : **West EU (Paris)**. C'est ce qui garde les données en Europe.
+   - Plan : Free.
+3. Attendre 2 minutes que le projet soit prêt.
+
+Bon à savoir : sur l'offre gratuite, un projet sans aucune connexion pendant 7 jours est mis en pause (rien n'est perdu, un clic sur « Restore » le relance).
+
+## 2. Créer les tables
+
+1. Menu de gauche : **SQL Editor** puis « New query ».
+2. Copier tout le contenu de `supabase/schema.sql`, le coller, cliquer **Run**.
+3. Le message « Success. No rows returned » veut dire que c'est bon.
+
+## 3. Régler la connexion
+
+**Authentication > Sign In / Providers > Email** :
+- Enable Email provider : oui
+- Confirm email : oui
+- Email OTP length : 6
+
+**Authentication > URL Configuration** :
+- Site URL : `https://francois1791.github.io/golf-du-phare/`
+
+**Authentication > Passkeys** (Face ID) :
+- Activer
+- RP Display Name : `Tee Line`
+- RP ID : `francois1791.github.io`
+- RP Origins : `https://francois1791.github.io`
+
+Attention : si l'adresse du site change un jour (nom de domaine à soi), les Face ID déjà enregistrés ne marcheront plus. Les joueurs se reconnectent alors une fois par email.
+
+**Authentication > Emails > Templates** : dans **Confirm signup** ET **Magic Link**, remplacer le contenu par :
+
+- Subject : `Votre code Tee Line`
+- Body :
+
+```html
+<h2>Tee Line</h2>
+<p>Votre code de connexion :</p>
+<p style="font-size:32px;font-weight:bold;letter-spacing:6px">{{ .Token }}</p>
+<p>Il expire dans une heure. Si vous n'avez rien demandé, ignorez cet email.</p>
+```
+
+Le code se tape dans l'app : un lien ne marcherait pas bien depuis l'app installée sur l'écran d'accueil de l'iPhone.
+
+## 4. Donner les clés à Claude
+
+**Project Settings > API Keys** : copier
+- le **Project URL** (`https://xxxx.supabase.co`)
+- la **Publishable key** (`sb_publishable_…`)
+
+et les envoyer dans le fil. Ces deux valeurs sont publiques (elles finissent dans l'app), ce n'est pas un secret.
+Ne jamais envoyer la **secret key** ni le mot de passe de la base.
+
+## 5. Devenir « master »
+
+Après s'être inscrit une première fois dans l'app, dans **SQL Editor** :
+
+```sql
+update public.profils set type_compte = 'master'
+  where id = (select id from auth.users where email = 'ton.adresse@exemple.fr');
+```
+
+Pour passer quelqu'un en abonné ou pro, même chose avec `'abonne'` ou `'pro'`.
+
+## Limite des emails en phase de test
+
+L'expéditeur d'emails fourni par Supabase n'envoie qu'aux membres de l'équipe du projet, et 2 emails par heure au maximum.
+- Pour tester avec un 2e téléphone : **Organization > Team > Invite** avec l'adresse de l'autre personne.
+- Avant d'ouvrir à tout le monde : brancher un expéditeur gratuit comme Brevo (français, 300 emails par jour) dans **Authentication > Emails > SMTP Settings**.
+
+## Plus tard : « Se connecter avec Apple »
+
+Demande un compte Apple Developer (99 $ par an). Une fois pris, mettre `APPLE = true` dans `config.js` et suivre le guide « Login with Apple » de Supabase.
