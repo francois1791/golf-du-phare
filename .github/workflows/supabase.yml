@@ -19,4 +19,4 @@ jobs:
         with:
           version: latest
       - run: supabase link --project-ref pprrexxjizskuwvkaoar
-      - run: supabase db push
+      - run: supabase db push --remote --yes
