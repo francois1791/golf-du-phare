@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Golf du Phare en 3D</title>
-<meta name="claude:search" content="Application façon jeu de golf pour deux parcours, le Phare à Biarritz et l Impératrice à Anglet, pensée pour le téléphone. On choisit le parcours, on lance une nouvelle partie en choisissant le trou de départ et la couleur de départ, puis chaque trou s affiche seul vu du dessus, avec la position GPS du joueur, les mètres restants au drapeau, un bouton balle de golf pour enregistrer chaque coup et une carte de score. Un mode exploration montre tout le parcours en 3D.">
+<title>Tee Line</title>
+<meta name="claude:search" content="Tee Line, application façon jeu de golf pour quatre parcours de la côte basque (Le Phare et Ilbarritz à Biarritz, Chiberta et l Impératrice à Anglet), pensée pour le téléphone. L accueil range les parcours par zone ; on lance une partie, on suit chaque trou en 3D et on note ses coups. Style carte topographique, papier crème et encre.">
 <meta name="theme-color" content="#ece4d2">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Golf du Phare">
+<meta name="apple-mobile-web-app-title" content="Tee Line">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
@@ -117,7 +117,6 @@ body:not(.menu) #menu{display:none}
 .rem{flex:1;text-align:right}.rem b{display:block;font:800 44px/1 "Barlow Condensed",sans-serif;color:var(--lime)}.rem small{color:var(--mut);font-size:12.5px}
 .teeRow{display:flex;gap:6px;margin-bottom:8px}
 .teeRow button{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;font-weight:700;font-size:13px;min-height:40px}
-.courseRow button{flex-direction:column;gap:0;line-height:1.15;padding:6px 4px}.courseRow small{font-size:11px;font-weight:600;opacity:.75}
 .teeRow i{flex:none;width:14px;height:14px;border-radius:50%;background:var(--c);border:1px solid rgba(255,255,255,.7)}
 body.game #dist{display:none}
 #score{margin-top:6px;overflow-x:auto}
@@ -312,17 +311,36 @@ body:not(.game) #credit{display:none}
 .endH b{color:var(--ac)!important;font-weight:600!important}
 .stats div{background:var(--soft)!important;border:1px solid var(--ln)}
 @media(orientation:landscape) and (max-height:500px){body.game::after{background:var(--pp)!important;color:var(--ik)!important;font-family:"IBM Plex Mono",monospace!important;font-style:normal!important}}
+/* accueil : choix du parcours, rangé par zone */
+#pick{position:fixed;inset:0;z-index:6;background:var(--pp);color:var(--ik);overflow-y:auto;-webkit-overflow-scrolling:touch;display:flex;padding:calc(20px + env(safe-area-inset-top)) 18px calc(20px + env(safe-area-inset-bottom))}
+#pick[hidden]{display:none}
+#pick .pc{width:min(440px,100%);margin:auto;display:grid;gap:8px}
+#pick h1{font-size:34px;margin:0}
+#pick .sub{margin:0 0 10px}
+#pick .zone{margin:14px 0 2px;padding-bottom:4px;border-bottom:1.5px solid var(--ik)}
+.cbtn{display:flex;align-items:center;gap:12px;text-align:left;padding:12px 14px;min-height:64px;width:100%}
+.cbtn .nm{flex:1;display:grid;gap:2px}
+.cbtn b{font:600 20px/1.1 "IBM Plex Mono",monospace}
+.cbtn small{font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--mu)}
+.cbtn.on small{color:inherit;opacity:.75}
+.cbtn em{font-style:normal;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:var(--ac);color:#fff;padding:3px 6px;white-space:nowrap}
+.cbtn .ar{font:600 22px "IBM Plex Mono",monospace}
+#chg{justify-self:start;min-height:34px;padding:0 10px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin-top:-6px}
 </style>
 </head>
 <body class="menu">
-<div id="load"><div><b id="loadT">Golf du Phare</b><span id="prog">Chargement du terrain…</span></div></div>
+<div id="pick" hidden><div class="pc">
+ <h1>Tee Line</h1>
+ <p class="sub">Côte basque · choisissez un parcours</p>
+ <div id="pickList"></div>
+</div></div>
+<div id="load"><div><b id="loadT">Tee Line</b><span id="prog">Chargement du terrain…</span></div></div>
 <div id="view"></div>
 <div id="menu">
  <div class="mc">
   <h1 id="mT">Golf du Phare</h1>
   <p class="sub" id="mS">Biarritz · 18 trous · par 69</p>
-  <p class="lab">Parcours</p>
-  <div class="teeRow courseRow" id="courseRow"></div>
+  <button id="chg">‹ Changer de parcours</button>
   <button id="resume" class="big alt" hidden>Reprendre la partie</button>
   <p class="lab">Trou de départ</p>
   <div id="startGrid" class="hgrid"></div>
@@ -407,16 +425,32 @@ async function getJSON(url){
 }
 /* ---------- parcours disponibles : un fichier de données par golf ---------- */
 const COURSES={
- phare:{file:'data.json',name:'Golf du Phare',short:'Le Phare',sub:'Biarritz · 18 trous · par 69',key:'golfPhare',tees:['white','yellow','blue','red'],main:'white',
+ phare:{zone:'Biarritz',pk:'18 trous · par 69',file:'data.json',name:'Golf du Phare',short:'Le Phare',sub:'Biarritz · 18 trous · par 69',key:'golfPhare',tees:['white','yellow','blue','red'],main:'white',
   notes:['Relief : IGN RGE ALTI (sol nu, maille ≈ 2 m), exagéré ×2 pour la lisibilité.','Greens, départs, bunkers, fairways, lignes de jeu, par et distances : OpenStreetMap (© contributeurs, licence ODbL).','Bosquets entre les trous (zones vert foncé) : détourés sur la photo aérienne IGN (± 2 à 3 m).','Trous 14 et 17 (par 3) : pas de fairway dessiné, seule la ligne de jeu apparaît.','Drapeaux, personnage et numéros sont agrandis pour rester lisibles.','Distance au drapeau : à vol d\'oiseau, avec la précision du GPS du téléphone (souvent 3 à 10 m).']},
- imperatrice:{file:'data-imperatrice.json',name:"L'Impératrice",short:"L'Impératrice",sub:'Anglet · Golf de Chiberta · 9 trous · par 29',key:'golfImperatrice',tees:['yellow','red','orange'],main:'yellow',
+ ilbarritz:{zone:'Biarritz',pk:'Bidart · 9 trous · par 32',file:'data-ilbarritz.json',name:"Golf d'Ilbarritz",short:'Ilbarritz',sub:'Bidart · 9 trous · par 32',key:'golfIlbarritz',tees:['white','yellow','blue','red'],main:'yellow',
+  notes:['Relief : IGN RGE ALTI (sol nu, maille ≈ 2 m), exagéré ×2 pour la lisibilité.','Greens, départs, bunkers, fairways, obstacles d\'eau et lignes de jeu : OpenStreetMap (© contributeurs, licence ODbL). Les greens et départs du centre d\'entraînement apparaissent aussi.','Par, handicaps et distances (blanc, jaune, bleu, rouge) : carte de score du Golf d\'Ilbarritz.','Pas de repères de départ dans OpenStreetMap : départs placés sur les aires de départ cartographiées, sinon estimés sur la ligne de jeu à la distance de la carte (± 10 à 15 m).','Distance au drapeau : à vol d\'oiseau, avec la précision du GPS du téléphone (souvent 3 à 10 m).']},
+ chiberta:{zone:'Anglet',pk:'18 trous · par 70',file:'data-chiberta.json',name:'Golf de Chiberta',short:'Chiberta',sub:'Anglet · 18 trous · par 70',key:'golfChiberta',tees:['white','yellow','blue','red'],main:'yellow',
+  notes:['Relief : IGN RGE ALTI (sol nu, maille ≈ 2,4 m), exagéré ×2 pour la lisibilité.','Greens, départs, bunkers, fairways, lignes de jeu et repères de départ par couleur : OpenStreetMap (© contributeurs, licence ODbL).','Par, handicaps et distances (blanc, jaune, bleu, rouge) : carte de score du Golf de Chiberta (trou 11 jaune : 347 m retenu, le site indique 247).','Départ rouge du trou 6 estimé sur la ligne de jeu (± 10 à 15 m).','Distance au drapeau : à vol d\'oiseau, avec la précision du GPS du téléphone (souvent 3 à 10 m).']},
+ imperatrice:{zone:'Anglet',pk:'Chiberta · 9 trous · par 29',file:'data-imperatrice.json',name:"L'Impératrice",short:"L'Impératrice",sub:'Anglet · Golf de Chiberta · 9 trous · par 29',key:'golfImperatrice',tees:['yellow','red','orange'],main:'yellow',
   notes:['Relief : IGN RGE ALTI (sol nu, maille ≈ 1,2 m), exagéré ×2 pour la lisibilité.','Greens, départs, bunkers, fairways, obstacles d\'eau et lignes de jeu : OpenStreetMap (© contributeurs, licence ODbL).','Par, handicaps et distances (jaune, rouge, orange) : carte de score du Golf de Chiberta.','Départs jaunes et rouges placés sur les aires de départ cartographiées ; départs orange des trous 1, 2, 3, 5, 6, 7 et 9 estimés sur la ligne de jeu, à la distance de la carte (± 10 à 15 m).','Distance au drapeau : à vol d\'oiseau, avec la précision du GPS du téléphone (souvent 3 à 10 m).']}
 };
-let CID='phare';
-try{const q=new URLSearchParams(location.search).get('golf');CID=(q&&COURSES[q])?q:(localStorage.getItem('golf.parcours')||'phare');if(q&&COURSES[q])localStorage.setItem('golf.parcours',q);}catch(e){}
-if(!COURSES[CID])CID='phare';
+let CID=null;
+try{if(JSON.parse(localStorage.getItem('golf-theme')||'{}').dark)document.body.classList.add('dark');}catch(e){}
+try{const q=new URLSearchParams(location.search).get('golf');if(q&&COURSES[q])CID=q;}catch(e){}
+/* accueil : les parcours rangés par zone ; rien n'est chargé avant le choix */
+function pickCourse(){return new Promise(res=>{
+  let last=null;try{last=localStorage.getItem('golf.parcours');}catch(e){}
+  const live=id=>{try{return !!localStorage.getItem(COURSES[id].key+'.partie.v1');}catch(e){return false;}};
+  const zones=[...new Set(Object.values(COURSES).map(c=>c.zone))];
+  const el=document.getElementById('pickList');
+  el.innerHTML=zones.map(z=>`<p class="lab zone">${z}</p>`+Object.entries(COURSES).filter(([,c])=>c.zone===z).map(([id,c])=>
+    `<button class="cbtn${id===last?' on':''}" data-g="${id}"><span class="nm"><b>${c.short}</b><small>${c.pk}</small></span>${live(id)?'<em>Partie en cours</em>':''}<span class="ar">›</span></button>`).join('')).join('');
+  const pk=document.getElementById('pick');pk.hidden=false;
+  el.querySelectorAll('button').forEach(b=>b.onclick=()=>{pk.hidden=true;res(b.dataset.g);});});}
+if(!CID)CID=await pickCourse();
+try{localStorage.setItem('golf.parcours',CID);}catch(e){}
 const CO=COURSES[CID];
-document.title=`${CO.name} en 3D`;
+document.title=`${CO.name} · Tee Line`;
 for(const id of ['loadT','mT','eT'])document.getElementById(id).textContent=CO.name;
 document.getElementById('mS').textContent=CO.sub;
 document.getElementById('notes').innerHTML=CO.notes.map(t=>`<li>${t}</li>`).join('');
@@ -1037,11 +1071,8 @@ function onMapTap(){ // returns true when the tap was used by the shot tools
   const i=pickShot();if(i>=0){selectShot(i);return true;}
   if(selShot>=0){selectShot(-1);return true;}
   return false;}
-/* course picker: another course reloads the app with its own data file */
-{const el=document.getElementById('courseRow');
- el.innerHTML=Object.entries(COURSES).map(([id,c])=>`<button data-g="${id}" class="${id===CID?'on':''}">${c.short}<small>${c.sub.split(' · ').slice(-2).join(' · ')}</small></button>`).join('');
- el.querySelectorAll('button').forEach(b=>b.onclick=()=>{const id=b.dataset.g;if(id===CID)return;try{localStorage.setItem('golf.parcours',id);}catch(e){}
-   b.classList.add('on');document.body.style.opacity=.6;location.replace(location.pathname);});}
+/* back to the start screen to pick another course (reload: each course has its own data file) */
+document.getElementById('chg').onclick=()=>{document.body.style.opacity=.6;location.replace(location.pathname);};
 /* tee colour: chosen once, on the start screen */
 function renderTees(){const el=document.getElementById('teeMenu');el.innerHTML=TEES.map(c=>`<button data-c="${c}" class="${c===teeC?'on':''}"><i style="--c:${TEEC[c]}"></i>${TEEN[c]}</button>`).join('');
   el.querySelectorAll('button').forEach(b=>b.onclick=()=>{teeC=b.dataset.c;try{localStorage.setItem(CO.key+'.tee',teeC);}catch(e){}renderTees();});}
