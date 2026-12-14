@@ -803,10 +803,10 @@ function pickCourse(){return new Promise(res=>{
   /* accueil épuré : le dessin du parcours et son nom ; une fiche « En cours » reprend la partie */
   el.innerHTML=zones.map(z=>`<p class="pZone">${z}</p><div class="pGrid">`+Object.entries(COURSES).filter(([,c])=>c.zone===z).map(([id,c])=>
     `<button class="pTile${id===last?' sel':''}" data-g="${id}"${lives.includes(id)?' data-r="1"':''} aria-label="${c.short}${lives.includes(id)?', partie en cours : reprendre':''}"><span class="pImg"><img src="traces/${id}.svg" alt="" loading="lazy">${lives.includes(id)?'<em>En cours</em>':''}</span><b>${c.short}</b></button>`).join('')+'</div>').join('');
-  pk.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{AUTO_RESUME=!!b.dataset.r&&!!saved(b.dataset.g);pk.hidden=true;removeEventListener('tee:compte',draw);res(b.dataset.g);});};
+  pk.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{AUTO_RESUME=!!b.dataset.r&&!!saved(b.dataset.g);window.TEE_CID=b.dataset.g;pk.hidden=true;removeEventListener('tee:compte',draw);res(b.dataset.g);});};
   draw();addEventListener('tee:compte',draw); // connexion / déconnexion : « En cours » suit le compte
   pk.hidden=false;VIP.bandeau(document.getElementById('pickVip'));
-  document.getElementById('pickJoin').onclick=async()=>{const r=await MJ.rejoindre({courses:COURSES});if(r){JOIN=r;pk.hidden=true;removeEventListener('tee:compte',draw);res(r.parcours);}};});}
+  document.getElementById('pickJoin').onclick=async()=>{const r=await MJ.rejoindre({courses:COURSES});if(r){JOIN=r;window.TEE_CID=r.parcours;pk.hidden=true;removeEventListener('tee:compte',draw);res(r.parcours);}};});}
 /* lien du QR code d'une partie à plusieurs : ?j=1234 */
 {const jq=new URLSearchParams(location.search).get('j');if(jq&&/^\d{4}$/.test(jq)){history.replaceState(history.state,'',location.pathname);const r=await MJ.rejoindre({code:jq,courses:COURSES});if(r){JOIN=r;CID=r.parcours;}}}
 if(!CID)CID=await pickCourse();
@@ -1600,16 +1600,8 @@ function onMapTap(){ // returns true when the tap was used by the shot tools
   if(selShot>=0){selectShot(-1);return true;}
   return false;}
 /* back to the start screen to pick another course (reload: each course has its own data file) */
-document.getElementById('chg').onclick=()=>{document.body.style.opacity=.6;teeGo(location.pathname);};
-/* bouton retour du navigateur (nav.js) : ce qui est ouvert sur la carte, puis l'écran d'avant */
-window.TEE_BACK=()=>{
-  if(clubOpen){closeClub();return true;}
-  const vf=document.getElementById('vipFab');if(vf&&vf.classList.contains('open')){document.getElementById('vipVeil').click();return true;}
-  if(mode==='game'&&!shotBar.hidden){if(moving)document.getElementById('shotMove').click();else selectShot(-1);return true;}
-  if(mode==='game'||mode==='explore'){showMenu();return true;}
-  if(mode==='menu'&&!mPick.hidden){pickOpen(false);return true;}
-  if(mode==='menu'){document.getElementById('chg').click();return true;}
-  return false;};
+const toPick=()=>{if(!teeBack(d=>d.s==='pick')){document.body.style.opacity=.6;teeGo(location.pathname);}};
+document.getElementById('chg').onclick=toPick;
 /* tee colour: chosen once, on the start screen */
 function renderTees(){const el=document.getElementById('teeMenu');el.innerHTML=TEES.map(c=>`<button data-c="${c}" role="option" aria-label="${TEEN[c]}" aria-selected="${c===teeC}" class="${c===teeC?'on':''}"><i style="--c:${TEEC[c]}"></i><small>${TEEN[c]}</small></button>`).join('');
   el.querySelectorAll('button').forEach(b=>b.onclick=()=>{teeC=b.dataset.c;try{localStorage.setItem(CO.key+'.tee',teeC);}catch(e){}renderTees();menuUI();});}
@@ -1623,7 +1615,7 @@ document.getElementById('closeSheet').onclick=()=>{sheet.hidden=true;};
 sheet.onclick=e=>{if(e.target===sheet)sheet.hidden=true;};
 document.getElementById('bNew').onclick=()=>{const go=()=>{sheet.hidden=true;G=null;save();showMenu();};
   if(G&&Object.keys(G.strokes).length&&!allDone()){const [h,n]=gameInfo(G);confirmBox('Nouvelle partie',`Abandonner la partie en cours (trou ${h}, ${n} coup${n>1?'s':''}) ? ${lostTxt(G)}`,'Oui, abandonner',go);}else go();};
-document.getElementById('bQuit').onclick=()=>{sheet.hidden=true;document.body.style.opacity=.6;teeGo(location.pathname);};
+document.getElementById('bQuit').onclick=()=>{sheet.hidden=true;toPick();};
 function renderScore(){const o=order(),cur=curHole(),end=allDone();let tp=0,ts=0;
   document.getElementById('sheetH').textContent=end?'Partie terminée':'Carte de score';sheet.classList.toggle('end',end);
   const cell=n=>{const h=holeBy(n),s=G.strokes[n];if(s){tp+=h.par;ts+=s;}const c=s?(s<h.par?'u':''):'e';return `<b class="s ${c}${n===cur&&!end?' cur':''}">${s||'·'}</b>`;};
@@ -1693,7 +1685,7 @@ renderer.setAnimationLoop(()=>{
 /* ---------- revoir une partie de « Mes parties » sur la carte, trou par trou (lecture seule) ---------- */
 function revoirData(){const q=new URLSearchParams(location.search);const id=q.get('revoir');if(!id)return null;
   try{const r=JSON.parse(localStorage.getItem('tee.revoir'));return r&&r.id===id&&r.parcours===CID?{...r,trou:+q.get('trou')||0}:null;}catch(e){return null;}}
-function revBack(){document.body.style.opacity=.6;teeGo(location.pathname+'?mp='+encodeURIComponent(REV.id));}
+function revBack(){document.body.style.opacity=.6;if(!teeBack(d=>d.L==='mp'&&d.m===REV.id))teeGo(location.pathname+'?mp='+encodeURIComponent(REV.id));}
 const KINDOF={coup:'',trou:'',penalite:'p',perdu:'x',drop:'d',originale:'q',provisoire:'v'};
 function enterReview(r){const shots={},done={},strokes={};
   for(const c of [...r.coups].sort((a,b)=>a.trou-b.trou||a.numero-b.numero)){
@@ -1719,6 +1711,26 @@ const mjDroit=()=>{mjNew.hidden=!['abonne','master'].includes(profilLocal()?.typ
 mjNew.onclick=()=>{const go=async()=>{const r=await MJ.creer({parcours:CID,nom:CO.name,trou:startHole,depart:teeC});if(r)startMJ(r);};
   const old=load();if(old&&Object.keys(old.strokes||{}).length){const [h,n]=gameInfo(old);confirmBox('Partie à plusieurs',`Une partie est en cours (trou ${h}, ${n} coup${n>1?'s':''}). La remplacer ? ${lostTxt(old)}`,'Oui, jouer à plusieurs',go);}else go();};
 if(RV)enterReview(RV);else{showMenu();if(JOIN){const j=JOIN;JOIN=null;MJ.attendre(j).then(r=>{if(r)startMJ(r);});}else if(AUTO_RESUME&&G)enterGame();}
+/* précédent / suivant (nav.js) : l'écran en cours, et comment y revenir */
+window.TEE_NAV={cid:CID,rev:()=>REV?REV.id:'',
+  snap(){const fab=document.getElementById('vipFab');
+    const t=clubOpen?'club':mode==='game'&&!shotBar.hidden&&selShot>=0?(moving?'mv':'shot')+selShot:mode==='menu'&&!mPick.hidden?'chg':fab&&fab.classList.contains('open')?'fab':'';
+    return {s:REV?'rev':mode,g:CID,r:REV?REV.id:'',h:REV&&G?curHole():mode==='explore'?sel:0,t};},
+  go(d){
+    if(d.s==='rev'){if(REV&&d.h&&d.h!==curHole()){const i=order().indexOf(d.h);if(i>=0){G.i=i;showHole();}}}
+    else if(d.s==='game'){if(mode!=='game'){const g=load();if(g){G=g;enterGame();}}}
+    else if(d.s==='explore'){if(mode!=='explore')document.getElementById('explore').click();
+      if(d.h&&d.h!==sel)repGo(d.h);else if(!d.h&&sel){sel=0;setHoles();renderCard();updateDist();camMenu();}}
+    else if(mode!=='menu')showMenu();
+    const t=d.t||'',fab=document.getElementById('vipFab');
+    if(clubOpen&&t!=='club')closeClub();
+    if(fab&&fab.classList.contains('open')&&t!=='fab')document.getElementById('vipVeil').click();
+    if(mode==='menu'&&mPick.hidden===(t==='chg'))pickOpen(t==='chg');
+    if(mode==='game'){const m=/^(shot|mv)(\d+)$/.exec(t);
+      if(moving&&!(m&&m[1]==='mv'))document.getElementById('shotMove').click();
+      if(m){const i=+m[2];if(selShot!==i&&i<shotsOf(curHole()).length)selectShot(i);if(m[1]==='mv'&&!moving&&selShot===i)document.getElementById('shotMove').click();}
+      else if(selShot>=0)selectShot(-1);}}};
+dispatchEvent(new Event('tee:pret'));
 }
 </script>
 <div id="acc" hidden role="dialog" aria-label="Mon compte"><div class="accPg">
