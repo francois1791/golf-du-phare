@@ -1408,7 +1408,8 @@ D.holes.forEach(h=>document.getElementById('s'+h.n).onclick=()=>{startHole=h.n;m
   for(const b of startGrid.children){const d=Math.abs(b.offsetLeft+b.offsetWidth/2-c);if(d<bd){bd=d;best=+b.id.slice(1);}}if(best!==startHole){startHole=best;markStart();}});},{passive:true});}
 /* molette et repères toujours visibles quand aucune partie n'est en cours */
 /* ligne du haut : le départ choisi, ou la partie en cours */
-function menuUI(){const g=mode==='menu'?G:null;document.getElementById('mSum').hidden=!!g;document.getElementById('mRun').hidden=!g;resumeB.hidden=!g;
+function menuUI(){const g=mode==='menu'?G:null;document.getElementById('mSum').hidden=!!g;document.getElementById('mRun').hidden=!g;resumeB.hidden=true;document.getElementById('start').hidden=!!g;
+  {const c=document.getElementById('chg');c.setAttribute('aria-label',g?'Reprendre la partie':'Retour');}
   const wasP=mPick.hidden;mPick.hidden=!!g;menuEl.classList.toggle('open',!g);if(!g&&wasP)requestAnimationFrame(()=>markStart('instant'));
   if(g){const [h,n]=gameInfo(g);document.getElementById('mRunH').textContent=`Trou ${h}`;document.getElementById('mRunN').textContent=`· ${n} coup${n>1?'s':''}`;}
   document.getElementById('mHole').textContent=`Trou ${startHole}`;document.getElementById('mDot').style.setProperty('--c',TEEC[teeC]);document.getElementById('mTee').textContent=TEEN[teeC];}
@@ -1659,7 +1660,8 @@ function onMapTap(){ // returns true when the tap was used by the shot tools
   if(selShot>=0){selectShot(-1);return true;}
   return false;}
 /* back to the start screen to pick another course (reload: each course has its own data file) */
-document.getElementById('chg').onclick=()=>{document.body.style.opacity=.6;teeGo(location.pathname);};
+/* partie en cours : la flèche ramène dans la partie (plus de bouton Reprendre) */
+document.getElementById('chg').onclick=()=>{if(mode==='menu'&&G){enterGame();return;}document.body.style.opacity=.6;teeGo(location.pathname);};
 /* bouton retour du navigateur (nav.js) : ce qui est ouvert sur la carte, puis l'écran d'avant */
 window.TEE_BACK=()=>{
   if(clubOpen){closeClub();return true;}
