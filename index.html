@@ -1724,7 +1724,9 @@ function onMapTap(){ // returns true when the tap was used by the shot tools
 /* back to the start screen to pick another course (reload: each course has its own data file) */
 const toPick=()=>{if(!teeBack(d=>d.s==='pick')){document.body.style.opacity=.6;teeGo(location.pathname);}};
 /* partie en cours : la flèche ramène dans la partie (plus de bouton Reprendre) */
-document.getElementById('chg').onclick=()=>{if(mode==='menu'&&G){if(!teeBack(d=>d.s==='game'))enterGame();return;}toPick();};
+/* Repérage (hors partie) : la flèche ramène à l'écran de départ du parcours, à travers les trous survolés */
+document.getElementById('chg').onclick=()=>{if(mode==='menu'&&G){if(!teeBack(d=>d.s==='game'))enterGame();return;}
+  if(mode==='explore'){if(!teeBack(d=>d.s==='menu',d=>d.s==='explore'))showMenu();return;}toPick();};
 /* tee colour: chosen once, on the start screen */
 function renderTees(){const el=document.getElementById('teeMenu');el.innerHTML=TEES.map(c=>`<button data-c="${c}" role="option" aria-label="${TEEN[c]}" aria-selected="${c===teeC}" class="${c===teeC?'on':''}"><i style="--c:${TEEC[c]}"></i><small>${TEEN[c]}</small></button>`).join('');
   el.querySelectorAll('button').forEach(b=>b.onclick=()=>{teeC=b.dataset.c;try{localStorage.setItem(CO.key+'.tee',teeC);}catch(e){}renderTees();menuUI();});}

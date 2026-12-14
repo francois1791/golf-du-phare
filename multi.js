@@ -339,7 +339,7 @@ function vivant(){if(!MJ||!S)return;
     const mt=js.find(x=>x.joueur===moi)?.r?.t,sub=off?'● hors ligne':r.fin?'fini':r.t&&r.t!==mt?`trou ${r.t}`:'';
     return `<div class="${me?'moi':''}">${dot(j,26)}<div style="min-width:0"><b>${r.n?vs(r.vsPar):''}</b><small class="${off?'off':''}">${esc(sub)}</small></div></div>`;}).join('');
   band.hidden=!document.body.classList.contains('game');
-  band.onclick=()=>ouvrirClassement('lb');
+  band.onclick=()=>ouvrirClassement('lb',false,null);
   // ronds des autres sur la carte : position de leur dernier coup
   ctx.autres?.((S.joueurs||[]).filter(j=>j.joueur!==moi&&j.etat?.d&&!j.etat?.f).map(j=>({id:j.joueur,col:j.couleur,ini:(j.prenom||'?')[0].toUpperCase(),t:j.etat.d.t,x:j.etat.d.x,z:j.etat.d.z})));
   // bulle quand quelqu'un vient de jouer
@@ -355,8 +355,8 @@ function montrerBulle(j,d){if(!document.body.classList.contains('game'))return;
 addEventListener('tee:mode',e=>{if(!MJ)return;const g=e.detail==='game';band.hidden=!g;if(!g)bulle.hidden=true;});
 
 // C3 classement en direct / C1 carte de score
-let lbHtml='';
-export function ouvrirClassement(v='lb',maj){
+let lbHtml='',clBack=null; // clBack : l'écran d'où l'on vient (fin de partie), que la flèche rouvre
+export function ouvrirClassement(v='lb',maj,back){if(back!==undefined)clBack=back;
   const js=classement(),nh=ctx.nh||18,ordre=ordreTrous(S?.salon?.trou_debut,nh),P=pars();
   const cls=(s,p)=>s==null?'':s<p?'b':s===p?'p':s===p+1?'o':'d';
   let h='';
@@ -380,7 +380,7 @@ export function ouvrirClassement(v='lb',maj){
   h+=`<div class="mjTabs"><button data-tab="lb" class="${v==='lb'?'sel':''}">Classement</button><button data-tab="sc" class="${v==='sc'?'sel':''}">Carte de score</button></div>`;
   if(maj&&h===lbHtml&&!root.hidden)return;lbHtml=h; // rien n'a changé : on ne redessine pas (le doigt garde sa cible)
   const y=root.scrollTop;ouvrir(h);root.dataset.v=v;if(maj)root.scrollTop=y;
-  root.querySelector('[data-x]').onclick=()=>{delete root.dataset.v;fermer();};
+  root.querySelector('[data-x]').onclick=()=>{delete root.dataset.v;const b=clBack;clBack=null;if(b)b();else fermer();};
   root.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>ouvrirClassement(b.dataset.tab));}
 function dernier(js){let best=null;for(const j of js){const d=j.etat?.d;if(d&&(!best||d.at>best.d.at))best={j,d};}
   if(!best)return '';const {j,d}=best;
@@ -419,7 +419,7 @@ export async function ouvrirFin(){if(!S)return;
     <div class="mjLab" style="margin-top:18px">Trou par trou · écart au par</div><div style="margin-top:6px">${courbe()}</div>
     <p class="mjNote" style="margin-top:10px">Votre carte est enregistrée dans « Mes parties ».</p></div>
     <div class="mjBas" style="grid-template-columns:1fr 1fr"><button class="mjBtn o" id="mjSc" style="letter-spacing:.05em">Carte de score</button><button class="mjBtn" id="mjOk" style="letter-spacing:.05em">Fermer</button></div></div>`);
-  root.querySelector('[data-x]').onclick=fermer;$('mjOk').onclick=fermer;$('mjSc').onclick=()=>ouvrirClassement('sc');}
+  root.querySelector('[data-x]').onclick=fermer;$('mjOk').onclick=fermer;$('mjSc').onclick=()=>ouvrirClassement('sc',false,ouvrirFin);}
 
 function garder(j,js,vue='mail',mail='',msg=''){
   const r=j.r,place=js.indexOf(j)+1;
