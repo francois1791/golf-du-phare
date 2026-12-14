@@ -41,7 +41,7 @@ async function refresh(){
     if(prof.contributeur||prof.type_compte==='master'){try{const q=prof.type_compte==='master'?c.from('releves').select('id,statut,precision_m,vu_le,auteur').eq('statut','attente'):c.from('releves').select('id,statut,precision_m,vu_le,auteur').eq('auteur',user.id);
       const x=await q.limit(300);if(x.data)rel=x.data;}catch(e){}}
     nRet=0; // master : retours « Signaler un problème » pas encore lus
-    if(prof.type_compte==='master'){try{const x=await c.from('retours').select('id,lu_le').order('cree_le',{ascending:false}).limit(300);if(x.data)nRet=x.data.filter(r=>!r.lu_le).length;}catch(e){}}
+    if(prof.type_compte==='master'){try{const x=await c.from('retours').select('id',{count:'exact',head:true}).is('lu_le',null);if(!x.error)nRet=x.count||0;}catch(e){}}
     const gr=await c.from('parties').select('id,parcours,debut,fin,total,trous').order('debut',{ascending:false}).limit(10);games=gr.data||[];
     if(PASSKEY&&c.auth.passkey){try{const k=await c.auth.passkey.list();keys=k.data||[];}catch(e){}}
     if(estAbonne(profilLocal())){const g=await c.from('invites').select('id,pseudo').order('cree_le');guests=g.data||[];}
@@ -201,7 +201,7 @@ function draw(){
   const bt=$('accBugT');if(bt){bt.oninput=()=>{bugTxt=bt.value;};setTimeout(()=>bt.focus(),60);}
   on('accBugOk',()=>act(async()=>{const t=($('accBugT').value||'').trim();if(!t){msg='Écrivez quelques mots.';return;}
     const ctx=[window.TEE_CID||'',(navigator.userAgent.match(/iPhone OS [\d_]+|Android [\d.]+/)||[''])[0].replace(/_/g,'.'),(document.querySelector('script[data-v]')?.dataset.v)||''].filter(Boolean).join(' · ');
-    const c=await client();const {error}=await c.from('retours').insert({auteur:user.id,texte:t.slice(0,2000),contexte:ctx||null});if(error)throw error;
+    const c=await client();const {error}=await c.from('retours').insert({auteur:user.id,texte:t.slice(0,2000),contexte:ctx.slice(0,300)||null});if(error)throw error;
     bugTxt='';view='';msg='Merci, c’est envoyé.';good=true;}));
   on('accPsOk',()=>act(async()=>{const p=$('accPseudo').value.trim();if(!p){msg="Choisissez un pseudo.";return;}
     const c=await client();const {error}=await c.from('profils').update({pseudo:p}).eq('id',user.id);if(error)throw error;await refresh();view='';}));
