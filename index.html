@@ -758,6 +758,40 @@ body:has(#sheet:not([hidden])) #explore,body:has(#sheet:not([hidden])) #gpsPill{
 @media (max-height:740px){#shChr b{font-size:48px}#shChr b.acc{font-size:32px}.shSt b{font-size:17px}#sheet .sc9>*{padding:5px 0}#sheet .shf button{min-height:48px!important}}
 </style>
 <style>
+/* Barre de jeu « Deux temps » : un seul bouton (toucher = coup, appui long = trou fini), +1, fin de trou en filet dans la barre */
+#gBot{justify-content:space-between!important}
+#gBot #ball{position:relative;width:70px!important;height:70px!important;min-height:70px!important;padding:0!important;border-radius:50%!important;border:0!important;background:var(--ik)!important;color:var(--pp)!important;display:grid!important;place-items:center;gap:0!important;flex:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation;transition:transform .12s}
+#gBot #ball:active{transform:scale(.96)}
+#gBot #ball>*{grid-area:1/1}
+#gBot #ball span{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#gBot #ball svg.bi,#gBot #ball svg.bf{display:block!important;width:26px!important;height:26px!important;transition:opacity .15s}
+#gBot #ball svg.bf{opacity:0;color:var(--ac)}
+#gBot #ball.hold svg.bi{opacity:0}#gBot #ball.hold svg.bf{opacity:1}
+#gBot #ball .rg{position:absolute;inset:-5px;width:calc(100% + 10px);height:calc(100% + 10px);transform:rotate(-90deg);overflow:visible;pointer-events:none}
+#gBot #ball .rg circle{fill:none;stroke:var(--ac);stroke-width:3;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--f,0));stroke-opacity:calc(var(--f,0)*50)}
+#gBot #ball em{position:absolute;left:50%;bottom:9px;transform:translateX(-50%);font:600 10px "IBM Plex Mono",monospace!important;letter-spacing:.02em;white-space:nowrap;color:var(--ac)!important}
+#gBot #ball.club svg.bi{transform:translateY(-5px)}
+#gBot #ball.hold em{opacity:0}
+#gBot #ball.drop{background:var(--ac)!important}
+#gBot #ball.drop svg.bi{display:none!important}#gBot #ball.drop.hold svg.bf{color:#fff}
+#gBot #ball .dr{display:none;font:600 13px "IBM Plex Mono",monospace!important;letter-spacing:.12em!important;color:#fff!important;text-transform:uppercase}
+#gBot #ball.drop .dr{display:block}#gBot #ball.drop.hold .dr{opacity:0}
+#gBot #ball.prov{background:transparent!important;color:var(--ik)!important;border:1px dashed var(--ik)!important}
+#gBot #pen{width:44px!important;height:44px!important;min-height:44px!important;font:500 15px "IBM Plex Mono",monospace!important;letter-spacing:-.02em;color:var(--ik)!important;text-transform:none}
+#gBot #holed{display:none!important}
+#gBot.done #holed{display:grid!important;background:var(--ik)!important;border-color:var(--ik)!important;color:var(--pp)!important}
+#gBot #holed .fl{display:none}#gBot #holed .ck{display:block}
+#gBot .cnt,#gBot .rem{flex:1 1 0!important;min-width:0}#gBot .rem{text-align:right}
+#gBot:not(.done) #ball{margin-right:52px!important}
+#gBot.done{gap:12px!important;justify-content:flex-start!important}
+body.game #gBot #nextTee{position:static!important;inset:auto!important;transform:none!important;flex:1;width:auto!important;min-width:0;height:52px!important;min-height:52px!important;margin:0!important;padding:0 16px 0 18px!important;display:flex!important;align-items:center;justify-content:space-between;background:none!important;color:var(--ik)!important;border:1px solid var(--ik)!important;border-radius:0!important;box-shadow:none!important;font:500 14px "IBM Plex Sans Condensed",sans-serif!important;letter-spacing:.16em!important;text-transform:uppercase;z-index:auto!important;transition:background .2s,color .2s}
+body.game #gBot #nextTee[hidden]{display:none!important}
+body.game #gBot #nextTee:active{background:var(--ik)!important;color:var(--pp)!important}
+#nextTee span{white-space:nowrap}
+#nextTee .arr{display:block;width:28px;height:9px;flex:0 0 28px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 9'%3E%3Cpath d='M0 4.5h27M23 1l4 3.5L23 8' fill='none' stroke='black' stroke-width='1'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 9'%3E%3Cpath d='M0 4.5h27M23 1l4 3.5L23 8' fill='none' stroke='black' stroke-width='1'/%3E%3C/svg%3E") center/contain no-repeat}
+@media (prefers-reduced-motion:reduce){#gBot #ball,#gBot #ball svg{transition:none}}
+</style>
+<style>
 /* Fondu papier entre deux écrans principaux (retour à l'accueil, au départ du parcours…) */
 #veil{position:fixed;inset:0;z-index:9999;background:var(--pp);opacity:0;pointer-events:none;transition:opacity .28s ease}
 #veil.on{opacity:1;pointer-events:auto}#veil.now{transition:none}#veil.out{transition:opacity .45s ease .04s}
@@ -827,7 +861,6 @@ html.rise #pick>.pc,html.rise #menu{animation:teeRise .6s cubic-bezier(.2,.7,.2,
  <button id="revBack" class="opt" aria-label="Retour à la partie"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
  <button id="bOpt" class="opt" aria-label="Réglages"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.1"/><circle cx="12" cy="12" r="6.4"/><path d="M12 2.8v2.6M12 18.6v2.6M2.8 12h2.6M18.6 12h2.6M5.5 5.5l1.9 1.9M16.6 16.6l1.9 1.9M5.5 18.5l1.9-1.9M16.6 7.4l1.9-1.9"/></svg></button>
 </div>
-<button id="nextTee" class="pill" hidden></button>
 <button id="gRep" aria-label="Repérage du parcours"><svg viewBox="0 0 40 40" width="30" height="30" fill="none" stroke="currentColor" aria-hidden="true"><g stroke-width="1.5" stroke-linejoin="round"><rect x="11" y="18.4" width="7.4" height="10.8" rx="3.1"/><rect x="21.6" y="18.4" width="7.4" height="10.8" rx="3.1"/><rect x="12.7" y="13" width="4.1" height="5.4" rx="1"/><rect x="23.2" y="13" width="4.1" height="5.4" rx="1"/><path d="M18.4 21.4h3.2M18.4 24.4h3.2"/></g></svg></button>
 <button id="repBack" hidden><span>Reprendre</span><small id="repBackT"></small></button>
 <div id="gpsPill" hidden></div>
@@ -846,10 +879,11 @@ html.rise #pick>.pc,html.rise #menu{animation:teeRise .6s cubic-bezier(.2,.7,.2,
 <div id="strip" aria-label="Avancée sur le trou"><canvas id="stripC"></canvas></div>
 <div id="gBot" class="bar">
  <div class="sv cnt"><b id="sVal">0</b><small id="sLab">coup</small></div>
- <button id="ball" aria-label="Enregistrer le coup"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M12 1.5v4M12 18.5v4M1.5 12h4M18.5 12h4"/></svg><b class="dr">Drop ici</b><span>Coup</span><em id="ballClub"></em></button>
+ <button id="pen" aria-label="Pénalité">+1</button>
+ <button id="ball" aria-label="Coup. Appui long : balle dans le trou"><svg class="rg" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="38" pathLength="1"/></svg><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M12 1.5v4M12 18.5v4M1.5 12h4M18.5 12h4"/></svg><svg class="bf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21.5V2.8"/><path d="M8 3.4l10.5 3.9L8 11.2z" fill="currentColor"/></svg><b class="dr">Drop</b><span>Coup</span><em id="ballClub"></em></button>
  <button id="holed" aria-label="Balle dans le trou"><svg class="fl" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21.5V2.8"/><path d="M8 3.4l10.5 3.9L8 11.2z" fill="var(--ac)" stroke="var(--ac)"/></svg><svg class="ck" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.6l4.6 4.6L19.6 6.6"/></svg></button>
- <button id="pen" aria-label="Pénalité"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2l9.6 16.8H2.4z"/><path d="M12 9.4v5.2"/><path d="M12 17.3v.1" stroke-width="2"/></svg></button>
  <div class="rem"><b id="remV">— m</b><small id="remS">au drapeau</small></div>
+ <button id="nextTee" class="pill" hidden></button>
 </div>
 <div id="sheet" hidden>
  <div class="shTop"><div class="shWx" id="shWx">
@@ -1602,7 +1636,19 @@ function addShot(force){const n=curHole();if(G.done&&G.done[n])return;
   if(!force&&sh.length&&dd<5){toast('Une balle est déjà enregistrée ici.','Ajouter quand même',()=>addShot(true));return;}
   sh.push([...pos,G.prov===n&&sh.some(e=>KIND(e)==='q')?'v':'',useClub(),Date.now()]);try{localStorage.setItem('golfPhare.aide','1');}catch(e){}
   afterShots();}
-ballB.onclick=()=>{closeClub();addShot(false);};
+ballB.onclick=()=>{if(ballB._held){ballB._held=false;return;}closeClub();addShot(false);};
+/* Deux temps : toucher = coup, appui long (0,7 s) = balle dans le trou ; l'anneau se remplit, lâcher avant annule */
+{let base=0,dir=0,ts=0,raf=0;const now=()=>performance.now();
+ const cur=()=>Math.max(0,Math.min(1,base+dir*(now()-ts)/(dir<0?280:700)));
+ const show=f=>{ballB.style.setProperty('--f',f.toFixed(3));ballB.classList.toggle('hold',f>.12);};
+ const step=()=>{const f=cur();show(f);
+  if(dir===1&&f>=1){dir=0;base=0;ballB._held=true;try{navigator.vibrate&&navigator.vibrate(18);}catch(e){}document.getElementById('holed').click();setTimeout(()=>show(0),60);return;}
+  if(dir===-1&&f<=0){dir=0;base=0;return;}raf=requestAnimationFrame(step);};
+ const go=d=>{base=cur();ts=now();dir=d;cancelAnimationFrame(raf);raf=requestAnimationFrame(step);};
+ const stop=()=>{if(dir===1)go(-1);};
+ ballB.addEventListener('pointerdown',e=>{if(e.button>0||ballB.classList.contains('done')||REV)return;ballB._held=false;go(1);});
+ ['pointerup','pointercancel','pointerleave'].forEach(k=>ballB.addEventListener(k,stop));
+ ballB.addEventListener('contextmenu',e=>e.preventDefault());}
 /* penalties */
 penB.onclick=()=>{const n=curHole();if(G.done&&G.done[n])return;selectShot(-1);penDlg.hidden=false;};
 document.getElementById('penX').onclick=()=>{penDlg.hidden=true;};
@@ -1632,7 +1678,7 @@ document.getElementById('holed').onclick=()=>{const n=curHole();G.done=G.done||{
 const scoreWord=d=>({'-3':'Albatros','-2':'Eagle','-1':'Birdie','0':'Par','1':'Bogey','2':'Double bogey'}[d]||(d>0?`+${d}`:`${d}`));
 function showDone(){const n=curHole(),h=holeBy(n),k=G.strokes[n]||0,d=k-h.par;
   const word=k===1?'Trou en un':scoreWord(d);selectShot(-1);toastEl.hidden=true;gpsPill.hidden=true;
-  nextTee.textContent=G.i<GL()-1?'Trou suivant ›':'Fin de partie ›';document.getElementById('sLab').textContent=word;nextTee.hidden=false;document.getElementById('nextH').classList.add('go');document.getElementById('gBot').classList.add('done');}
+  nextTee.innerHTML=`<span>${G.i<GL()-1?'Trou '+order().at(G.i+1):'Fin de partie'}</span><i class="arr" aria-hidden="true"></i>`;document.getElementById('sLab').textContent=word;nextTee.hidden=false;document.getElementById('nextH').classList.add('go');document.getElementById('gBot').classList.add('done');}
 /* recorded shots of the hole being played */
 const shotGrp=new THREE.Group();scene.add(shotGrp);
 /* les autres joueurs d'une partie à plusieurs : un rond à leur couleur là où est leur dernier coup */
