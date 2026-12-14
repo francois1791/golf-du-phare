@@ -541,6 +541,13 @@ body.dark .shRow i{background:var(--ac)}body.dark .shRow i::after{left:21px}
 #shotHint span{display:inline-block;padding:6px 10px;background:var(--pp);color:var(--ik);border:1.5px solid var(--ik);font:600 11px "IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase}
 #shotBar.moving{outline:0!important}
 #shotBar.moving #shotMove{background:var(--ik)!important;color:var(--pp)!important;border-color:var(--ik)!important}
+/* bande d'avancée : glisser vers le bas pour la ranger, vers le haut pour la sortir (mémorisé) */
+#strip{touch-action:none}
+#strip::before{content:"";position:absolute;left:50%;top:5px;width:30px;height:3px;margin-left:-15px;border-radius:2px;background:var(--ik);opacity:.25;z-index:1;pointer-events:none}
+html.stripOff #strip{height:22px!important}html.stripOff #strip canvas{display:none}
+html.stripOff #strip::before{top:9px;opacity:.45}
+html.stripOff #shotBar,html.stripOff #provBar{bottom:calc(114px + env(safe-area-inset-bottom))!important}
+html.stripOff #credit{bottom:calc(134px + env(safe-area-inset-bottom))}
 </style>
 </head>
 <body class="menu">
@@ -1051,6 +1058,16 @@ renderer.domElement.addEventListener('pointerup',e=>{const wasMulti=multi;ptEnd(
 });
 let tapXY=null;
 function tryPlace(x,z){if(mode==='game'&&!inCourse(x,z)){toast('Hors du golf : touchez un endroit du parcours.');return false;}placePlayer(x,z,0);return true;}
+/* bande d'avancée repliable : glisser vers le bas = ranger, vers le haut (ou toucher la poignée) = sortir */
+function stripOff(){return document.documentElement.classList.contains('stripOff');}
+function setStrip(off){document.documentElement.classList.toggle('stripOff',off);try{localStorage.setItem('tee.strip',off?'off':'on');}catch(e){}fitView();}
+try{if(localStorage.getItem('tee.strip')==='off')document.documentElement.classList.add('stripOff');}catch(e){}
+{const el=document.getElementById('strip');let s0=null;
+ el.addEventListener('pointerdown',e=>{s0=[e.clientX,e.clientY];});
+ el.addEventListener('pointerup',e=>{if(!s0)return;const dx=e.clientX-s0[0],dy=e.clientY-s0[1];s0=null;
+   if(dy>24&&Math.abs(dy)>Math.abs(dx)&&!stripOff())setStrip(true);
+   else if(stripOff()&&(dy<-24||Math.hypot(dx,dy)<8))setStrip(false);});
+ el.addEventListener('pointercancel',()=>{s0=null;});}
 {const sc=document.getElementById('stripC');let sd=null;
  sc.addEventListener('pointerdown',e=>{sd=[e.clientX,e.clientY];});
  sc.addEventListener('pointerup',e=>{if(!sd||Math.hypot(e.clientX-sd[0],e.clientY-sd[1])>6||mode!=='game'||!stripBox)return;
@@ -1102,7 +1119,7 @@ function stepGameCam(dt){const k=reduce?1:1-Math.exp(-dt*3.5);GC.tgt.lerp(GC.gt,
   camera.position.copy(GC.pos);camera.up.copy(GC.up);camera.lookAt(GC.tgt);}
 /* bottom strip: the whole hole laid flat, tee on the left, flag on the right, with every shot */
 const stripCam=new THREE.OrthographicCamera(-1,1,1,-1,1,8000);let stripBox=null;
-function setStripCam(){if(mode!=='game'||!G)return;const el=document.getElementById('strip');stripBox=el.getBoundingClientRect();if(!stripBox.width)return;
+function setStripCam(){if(mode!=='game'||!G)return;const el=document.getElementById('strip');stripBox=stripOff()?null:el.getBoundingClientRect();if(!stripBox||!stripBox.width)return;
   const h=holeBy(curHole()),T=teeOf(h),Pn=pinOf(h),R0=FU.uR.value;let ux=Pn[0]-T[0],uz=Pn[1]-T[1];const L=Math.hypot(ux,uz);ux/=L;uz/=L;const nx=uz,nz=-ux;
   const line=densify(playLine(h));let mx=0,mz=0;for(const [x,z] of line){mx+=x;mz+=z;}mx/=line.length;mz/=line.length;const my=H(mx,mz),e=0.7071,D=1500;
   // seen from the side at 45 degrees, tee on the left and flag on the right
