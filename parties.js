@@ -10,9 +10,9 @@ export const nbEnAttente=()=>{const me=profilLocal()?.id;return Object.values(en
 export const joueurConnecte=()=>ON?profilLocal()?.id||null:null;
 
 // Partie gardée dans le téléphone : elle appartient au compte qui l'a lancée (g.owner).
-// Sans compte (invité), elle ne vit que 30 min après le dernier geste, et disparaît
+// Sans compte (invité), elle vit 24 h après le dernier geste (iOS recharge souvent l'app pendant une pause), et disparaît
 // dès qu'on se connecte. Une partie de compte reste cachée quand on est déconnecté.
-export const INVITE_MS=30*60e3,INVITE_FIN_MS=24*3600e3;
+export const INVITE_MS=24*3600e3,INVITE_FIN_MS=24*3600e3;
 export function partieVisible(g){
   if(!g)return false;const me=joueurConnecte();
   if(g.owner)return g.owner===me;

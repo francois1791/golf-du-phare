@@ -1,0 +1,62 @@
+# Sauvegarde de la base Tee Line, chaque nuit (l'offre gratuite de Supabase n'en fait pas).
+# 1. Un petit appel au serveur : la base reste « active » et Supabase ne la met pas en pause.
+# 2. Export complet (structure, données, comptes), chiffré avec la phrase secrète
+#    SAUVEGARDE_PHRASE (secret du dépôt), gardé 30 jours dans l'onglet Actions.
+#    Le dépôt est public : la sauvegarde n'est jamais stockée en clair.
+# Restaurer : voir supabase/LISEZMOI.md, section « Sauvegardes ».
+name: Sauvegarde de la base
+on:
+  schedule:
+    - cron: '23 2 * * *'   # chaque nuit vers 3 h 23 (heure de Paris)
+  workflow_dispatch:
+concurrency:
+  group: base-supabase
+  cancel-in-progress: false
+jobs:
+  reveil:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Signe de vie (évite la mise en pause)
+        run: |
+          curl -fsS -o /dev/null \
+            -H "apikey: sb_publishable_PwRXDlS8iHXNRgFDvvdoww_i1sW-cdB" \
+            "https://pprrexxjizskuwvkaoar.supabase.co/rest/v1/surcharges?select=parcours&limit=1"
+          echo "Base active."
+  sauvegarde:
+    runs-on: ubuntu-latest
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
+      PHRASE: ${{ secrets.SAUVEGARDE_PHRASE }}
+    steps:
+      - name: Phrase secrète présente ?
+        run: |
+          if [ -z "$PHRASE" ]; then
+            echo "::error::Ajouter le secret SAUVEGARDE_PHRASE dans Settings > Secrets and variables > Actions."
+            exit 1
+          fi
+      - uses: actions/checkout@v4
+      - uses: supabase/setup-cli@v1
+        with:
+          version: latest
+      - run: supabase link --project-ref pprrexxjizskuwvkaoar
+      - name: Export (structure, données, rôles)
+        run: |
+          mkdir -p sauvegarde
+          supabase db dump --linked -f sauvegarde/structure.sql
+          supabase db dump --linked --data-only --use-copy -f sauvegarde/donnees.sql
+          supabase db dump --linked --role-only -f sauvegarde/roles.sql
+          ls -l sauvegarde
+      - name: Chiffrement
+        run: |
+          nom="tee-line-$(date -u +%Y-%m-%d).tar.gz.gpg"
+          tar czf - sauvegarde | gpg --batch --yes --pinentry-mode loopback --passphrase "$PHRASE" \
+            --symmetric --cipher-algo AES256 -o "$nom"
+          rm -rf sauvegarde
+          echo "NOM=$nom" >> "$GITHUB_ENV"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.NOM }}
+          path: ${{ env.NOM }}
+          retention-days: 30
+          if-no-files-found: error

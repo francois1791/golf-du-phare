@@ -71,7 +71,7 @@ update public.profils set type_compte = 'master'
   where id = (select id from auth.users where email = 'ton.adresse@exemple.fr');
 ```
 
-Pour passer quelqu'un en abonné ou pro, même chose avec `'abonne'` ou `'pro'`.
+Pour passer quelqu'un en abonné, même chose avec `'abonne'`. (Le type « pro » existe encore dans la base mais ne donne aucun droit : ne pas l'utiliser.)
 
 ## Limite des emails en phase de test
 
@@ -111,3 +111,23 @@ Il reste deux réglages que seul le tableau de bord Supabase permet :
 Invités : un compte provisoire sans email. S'il ne garde pas sa partie, il est effacé au bout de 7 jours
 (tâche planifiée `pg_cron` si l'extension est disponible ; sinon lancer à la main dans SQL Editor :
 `select public.purger_invites_anonymes();`).
+
+## Sauvegardes
+
+L'offre gratuite de Supabase ne sauvegarde pas la base. Le workflow « Sauvegarde de la base »
+(`.github/workflows/sauvegarde.yml`) le fait chaque nuit :
+
+- il appelle le serveur, ce qui compte comme de l'activité : la base n'est pas mise en pause ;
+- il exporte la structure, les données et les rôles, chiffre le tout et le garde 30 jours
+  (onglet **Actions** du dépôt, puis le dernier passage, section *Artifacts*).
+
+**Réglage unique** : dans GitHub, *Settings > Secrets and variables > Actions > New repository secret*,
+nom `SAUVEGARDE_PHRASE`, valeur = une longue phrase secrète. Garde-la aussi dans ton gestionnaire
+de mots de passe : sans elle, une sauvegarde est illisible.
+
+**Restaurer** (sur un ordinateur, avec l'aide de Claude) :
+
+```
+gpg -d tee-line-AAAA-MM-JJ.tar.gz.gpg | tar xzf -
+psql "<adresse de la base>" -f sauvegarde/roles.sql -f sauvegarde/structure.sql -f sauvegarde/donnees.sql
+```

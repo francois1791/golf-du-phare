@@ -7,6 +7,10 @@ on:
     branches: [main]
     paths: ['supabase/migrations/**']
   workflow_dispatch:
+# jamais deux changements de base en même temps (ni pendant la sauvegarde de la nuit)
+concurrency:
+  group: base-supabase
+  cancel-in-progress: false
 jobs:
   appliquer:
     runs-on: ubuntu-latest

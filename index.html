@@ -943,7 +943,7 @@ async function drawLines(id){try{const t=await (await fetch(`traces/${id}.svg`))
   setLoad(.06);}catch(e){}}
 try{if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});}catch(e){}
 async function getJSON(url,total){
-  const r=await fetch(url);const rd=r.body.getReader();const parts=[];let n=0;
+  const r=await fetch(url);if(!r.ok)throw new Error('HTTP '+r.status);const rd=r.body.getReader();const parts=[];let n=0;
   for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);n+=value.length;setLoad(.9*n/(total||1.5e6));}
   return JSON.parse(await new Blob(parts).text());
 }
@@ -989,7 +989,12 @@ document.title=`${CO.name} · Tee Line`;
 for(const id of ['mT','eT'])document.getElementById(id).textContent=CO.name;
 document.getElementById('mS').textContent=CO.sub;
 document.getElementById('notes').innerHTML=CO.notes.map(t=>`<li>${t}</li>`).join('');
-const D=await getJSON(CO.file,{'data.json':927526,'data-ilbarritz.json':591044,'data-chiberta.json':1474776,'data-imperatrice.json':544074}[CO.file]);
+/* parcours introuvable (réseau coupé, erreur du serveur) : un message et Réessayer, plutôt qu'une animation sans fin */
+function pasDeReseau(){const l=document.getElementById('load');l.classList.remove('out');l.setAttribute('aria-label','Pas de réseau');
+  l.innerHTML=`<b style="margin:0">Pas de réseau</b><button id="lRetry" style="font:600 15px 'IBM Plex Mono',monospace;padding:14px 28px;border:1.5px solid currentColor;background:none;color:inherit;border-radius:0">Réessayer</button><button id="lHome" style="font:500 14px 'IBM Plex Sans Condensed',sans-serif;background:none;border:0;color:inherit;opacity:.7;text-decoration:underline">Accueil</button>`;
+  document.getElementById('lRetry').onclick=()=>{location.href=location.pathname+'?golf='+CID;};document.getElementById('lHome').onclick=()=>{location.href=location.pathname;};}
+let D;try{D=await getJSON(CO.file,{'data.json':927526,'data-ilbarritz.json':591044,'data-chiberta.json':1474776,'data-imperatrice.json':544074}[CO.file]);}
+catch(e){console.warn('chargement du parcours',e);pasDeReseau();await new Promise(()=>{});} // on s'arrête là : le bouton recharge la page
 VIP.surcharger(D,CID); // départs et drapeaux validés par le master (VIP contributeur), par-dessus le fichier
 const NH=D.holes.length;
 MJ.regler({nh:NH,nom:CO.name,pars:Array.from({length:NH},(_,i)=>(D.holes.find(h=>h.n===i+1)||{}).par||4),autres:l=>{OTH=l||[];drawOthers();}});
@@ -1515,7 +1520,7 @@ function build(){ // [partie, coups] de la partie G, ou null s'il n'y a aucun co
       coups.push({trou:n,numero:i+1,genre:done&&i===sh.length-1?'trou':GENRE[k]||'coup',lat,lon,club:e[3]||null,metres,joue_le:iso(e[4])});});}
   if(!coups.length)return null;
   return [{id:G.id,parcours:CID,depart:G.tee||teeC,trou_debut:G.start,debut:iso(G.t0),fin:iso(G.fin),total,trous,scores},coups];}
-/* connexion ou déconnexion : on ne garde que les parties du compte connecté (ou celle de l'invité, 30 min) */
+/* connexion ou déconnexion : on ne garde que les parties du compte connecté (ou celle de l'invité, 24 h) */
 const purgeInvites=()=>Object.values(COURSES).forEach(c=>lirePartie(c.key+'.partie.v1'));
 function majReprendre(){if(REV)return;if(mode==='game'&&G){if(partieVisible(G))save();else{G=null;showMenu();}return;}
   if(mode==='menu'){G=load();menuUI();sel=G&&!G.fin?curHole():startHole;setHoles();}}
@@ -1944,8 +1949,14 @@ addEventListener('keydown',e=>{if(e.target.tagName==='BUTTON'&&(e.key==='Enter'|
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const ease=t=>t<.5?2*t*t:1-(-2*t+2)**2/2;
 let lastF=performance.now();
+/* batterie : en partie, quand rien ne bouge (pas de geste depuis 2 s, caméra arrivée), on ne dessine que 15 images par seconde au lieu de 60 */
+let actif=performance.now();
+for(const ev of ['pointerdown','pointermove','pointerup','wheel','touchstart','touchmove','keydown'])addEventListener(ev,()=>{actif=performance.now();},{passive:true,capture:true});
+const camBouge=()=>GC.pos.distanceToSquared(GC.gp)>0.04||GC.tgt.distanceToSquared(GC.gt)>0.04||Math.abs(focusT-FU.uFocus.value)>0.001;
 renderer.setAnimationLoop(()=>{
-  const now=performance.now(),t=now/1000,dt=Math.min((now-lastF)/1000,0.1);lastF=now;
+  const now=performance.now();
+  if(mode==='game'&&now-actif>2000&&now-lastF<62&&!camBouge())return;
+  const t=now/1000,dt=Math.min((now-lastF)/1000,0.1);lastF=now;
   if(mode==='game')stepGameCam(dt);
   else if(anim.t<1){anim.t=reduce?1:Math.min(1,(performance.now()-anim.s)/1800);const k=ease(anim.t);camera.position.lerpVectors(anim.p0,anim.p1,k);controls.target.lerpVectors(anim.t0,anim.t1,k);}
   else if(mode==='menu'&&!reduce){const a=0.0008;const dx=camera.position.x-controls.target.x,dz=camera.position.z-controls.target.z;camera.position.x=controls.target.x+dx*Math.cos(a)-dz*Math.sin(a);camera.position.z=controls.target.z+dx*Math.sin(a)+dz*Math.cos(a);}
