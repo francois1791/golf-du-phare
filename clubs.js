@@ -37,3 +37,4 @@ const TETE={
 const MATIERE={driver:'#5b5850',bois:'#8fae94',hybride:'#9cb3cc',fer:'#c9cdd1',wedge:'#d8b48c',putter:'#f0a083'};
 export function dessinClub(code){const f=CLUB[code]?.leg||'fer',[d,hx,hy,tx]=TETE[f];
   return `<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M${hx} ${hy}L${tx||44} 4" stroke="#a49d8c" stroke-width="2.4" stroke-linecap="round"/><path d="${d}" fill="${MATIERE[f]}" stroke="#2b2a26" stroke-width="1.3" stroke-linejoin="round"/></svg>`;}
+export const matiere=code=>MATIERE[CLUB[code]?.leg||'fer'];
