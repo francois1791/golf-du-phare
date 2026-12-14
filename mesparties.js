@@ -82,7 +82,7 @@ async function ouvrirPartie(id){
 function revoir(g,trou){
   try{localStorage.setItem('tee.revoir',JSON.stringify({id:g.id,parcours:g.parcours,depart:g.depart,trou_debut:g.trou_debut,debut:g.debut,coups:coupsDe[g.id]||[]}));}catch(e){return;}
   document.body.style.opacity=.6;
-  location.replace(`${location.pathname}?golf=${encodeURIComponent(g.parcours)}&revoir=${encodeURIComponent(g.id)}&trou=${trou}`);
+  teeGo(`${location.pathname}?golf=${encodeURIComponent(g.parcours)}&revoir=${encodeURIComponent(g.id)}&trou=${trou}`);
 }
 export async function ouvrir(id){
   if(!ON)return;
@@ -95,4 +95,4 @@ $('mpBack').onclick=()=>{vue='liste';cur=null;dessiner();};
 addEventListener('tee:envoi',()=>{if(!$('mp').hidden&&vue==='liste')charger();});
 // retour de la carte (« revoir ») : la partie se rouvre
 {const q=new URLSearchParams(location.search).get('mp');
- if(q){history.replaceState(null,'',location.pathname);ouvrir(q);}}
+ if(q){history.replaceState(history.state,'',location.pathname);ouvrir(q);}}
