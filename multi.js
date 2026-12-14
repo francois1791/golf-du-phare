@@ -4,7 +4,7 @@
 // Chacun note ses coups sur son téléphone ; un résumé (scores, trou, dernier coup) est partagé en direct.
 // Hors ligne : le dernier résumé est gardé et repart dès que le réseau revient.
 import {ON,client,rafraichir} from './compte.js';
-import {profilLocal,setProfilLocal,court} from './clubs.js';
+import {profilLocal,setProfilLocal,court,CLUB} from './clubs.js';
 
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -23,7 +23,7 @@ const vs=v=>v==null?'–':v>0?'+'+v:v<0?'−'+(-v):'E';
 const ordreTrous=(deb,nh)=>Array.from({length:nh},(_,i)=>((deb||1)-1+i)%nh+1);
 function errFr(e){const m=((e&&(e.code||e.error_code||''))+' '+(e&&e.message||'')).toLowerCase();
   if(/anonymous_provider_disabled|anonymous sign-ins are disabled/.test(m))return "Les invités ne sont pas encore activés sur le serveur Tee Line.";
-  if(/code inconnu|p0002/.test(m))return "Ce code ne correspond à aucune partie en cours.";
+  if(/code inconnu|p0002/.test(m))return "Ce code ne correspond à aucune partie en attente de départ.";
   if(/complète|53400/.test(m))return "La partie est complète (4 joueurs).";
   if(/réservé|42501/.test(m))return "Créer une partie à plusieurs est réservé aux membres Tee Line.";
   if(/email_exists|already been registered|already registered/.test(m))return "Cette adresse a déjà un compte Tee Line. Votre partie d'invité reste dans ce téléphone.";
@@ -206,7 +206,16 @@ function alerte(t){const m=root.querySelector('.mjMsg')||Object.assign(document.
 /* ---------- direct : Realtime + relecture régulière (filet de sécurité) ---------- */
 let vuJson='';
 async function relire(id){try{const c=await client();const {data,error}=await c.rpc('etat_salon',{p_salon:id});if(error)throw error;
-  if(data){const j=JSON.stringify(data);if(j===vuJson)return;vuJson=j;S=data;if(onChange)onChange();}}catch(e){}}
+  if(data){const j=JSON.stringify(data);if(j===vuJson)return;vuJson=j;S=propre(data);if(onChange)onChange();}}catch(e){}}
+/* le résumé d'un autre joueur vient d'un autre téléphone : on le reconstruit avec des nombres et des clubs connus seulement,
+   pour qu'aucun texte envoyé par quelqu'un ne puisse finir dans la page (il y est affiché sans échappement) */
+const nb=v=>typeof v==='number'&&Number.isFinite(v)?v:null;
+function etatPropre(e){if(!e||typeof e!=='object')return {};const s={};
+  if(e.s&&typeof e.s==='object')for(const [t,v] of Object.entries(e.s)){const n=nb(v);if(/^\d{1,2}$/.test(t)&&n!=null&&n>=0&&n<100)s[t]=Math.round(n);}
+  const d=e.d&&typeof e.d==='object'?{t:nb(e.d.t),n:nb(e.d.n),c:typeof e.d.c==="string"&&Object.hasOwn(CLUB,e.d.c)?e.d.c:null,m:nb(e.d.m),x:nb(e.d.x),z:nb(e.d.z),at:nb(e.d.at),trou:e.d.trou===true}:null;
+  return {s,t:nb(e.t),k:nb(e.k),f:e.f===true,d:d&&d.t!=null&&d.x!=null&&d.z!=null?d:null};}
+function propre(data){const joueurs=Array.isArray(data.joueurs)?data.joueurs.map(j=>({...j,prenom:String(j.prenom||''),couleur:/^#[0-9a-fA-F]{6}$/.test(j.couleur)?j.couleur:'#888888',ordre:nb(j.ordre)||0,etat:etatPropre(j.etat)})):[];
+  return {...data,joueurs};}
 let relT=0;const relireBientot=id=>{clearTimeout(relT);relT=setTimeout(()=>relire(id),300);};
 async function ecouter(id,fn){arreter();onChange=fn;vuJson='';relire(id);
   try{const c=await client();if(c.channel){chan=c.channel('salon-'+id)
@@ -258,7 +267,7 @@ async function invitation(code,courses,fin,retour){
   ouvrir(`<div class="mjPg">${top('Tee Line','')}<div class="mjPad"><p class="mjNote">Recherche de la partie ${esc(code)}…</p></div></div>`);
   root.querySelector('[data-x]').onclick=()=>fin(null);
   let info=null,err='';
-  try{const c=await client();const {data,error}=await c.rpc('infos_salon',{p_code:code});if(error)throw error;info=Array.isArray(data)?data[0]:data;if(!info)err='Ce code ne correspond à aucune partie en cours.';}
+  try{const c=await client();const {data,error}=await c.rpc('infos_salon',{p_code:code});if(error)throw error;info=Array.isArray(data)?data[0]:data;if(!info)err='Ce code ne correspond à aucune partie en attente de départ.';}
   catch(e){err=errFr(e);}
   if(!info||!courses[info.parcours]){if(retour)return saisirCode(courses,fin,err||'Partie introuvable.');
     ouvrir(`<div class="mjPg">${top('Tee Line','')}<div class="mjPad"><p class="mjMsg">${esc(err||'Partie introuvable.')}</p></div><div class="mjBas"><button class="mjBtn o" id="mjAutre">Taper un code</button></div></div>`);
