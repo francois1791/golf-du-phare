@@ -90,6 +90,7 @@ export async function ouvrir(id){
   await charger();
   if(id&&games.some(g=>g.id===id))await ouvrirPartie(id);
 }
+window.TEE_MP=()=>vue==='partie'&&cur?cur.id:''; // précédent / suivant (nav.js)
 $('mpX').onclick=()=>{$('mp').hidden=true;};
 $('mpBack').onclick=()=>{vue='liste';cur=null;dessiner();};
 addEventListener('tee:envoi',()=>{if(!$('mp').hidden&&vue==='liste')charger();});
