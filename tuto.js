@@ -42,8 +42,8 @@ const G=[
   {id:'menu2',sel:'#teeMenu',t:'Votre couleur de départ.'},
   {id:'menu3',sel:'#explore svg, #explore',pad:6,t:'Repérage : visitez les trous.'}]},
  {id:'jeu',when:()=>B.classList.contains('game'),steps:[
-  {id:'jeu1',sel:'#ball',t:'Sur votre balle, touchez Coup.',s:'Le coup est noté là où vous êtes.'},
-  {id:'jeu2',sel:'#holed',pad:5,t:'Balle dans le trou : touchez le drapeau.'}],
+  {id:'jeu1',sel:'#ball',t:'Sur votre balle, touchez ce rond.',s:'Le coup est noté là où vous êtes.'},
+  {id:'jeu2',sel:'#ball',t:'Balle dans le trou : gardez le doigt appuyé.',s:'Le cercle se remplit, le trou est fini.'}],
   },
  {id:'coup',when:()=>B.classList.contains('game')&&strokes()>=1,steps:[
   {id:'coup1',sel:'#clubFab',pad:5,t:'Le club de ce coup.',s:'Touchez pour le choisir.',skipIf:()=>!vis($('#clubFab'))},
