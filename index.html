@@ -490,6 +490,7 @@ body.game.clubs #toast{left:12px!important;transform:none!important;width:calc(1
 #shotClub{font-family:"IBM Plex Mono",monospace!important}
 #accTl{visibility:hidden}.accTiles small:empty{display:none}.accLines+.accDelBtn{margin-top:22px}
 .mpChain{gap:6px 8px!important}
+body:has(#sheet:not([hidden])) #nextTee{display:none!important}
 body:has(#gBot.done) #nextTee{top:auto!important;bottom:calc(22px + env(safe-area-inset-bottom))!important;left:auto!important;right:12px!important;width:calc(100% - 162px)!important;min-height:50px!important;z-index:5!important;box-shadow:none!important}
 body:has(#gBot.done) #clubFab,body:has(#gBot.done) #vipFab,body:has(#sheet:not([hidden])) #clubFab,body:has(#sheet:not([hidden])) #vipFab{display:none!important}
 #gBot.done #sLab{color:var(--ac)!important}
@@ -1478,7 +1479,7 @@ function clubUI(){document.body.classList.toggle('clubs',canClub()&&!REV);const 
   clubFab.setAttribute('aria-label',c?`Prochain coup : ${CLUB[c].nom}. Toucher pour changer`:'Club du prochain coup (facultatif)');
   const em=document.getElementById('ballClub');em.textContent=c?court(c):'';ballB.classList.toggle('club',!!c);}
 function openClub(i=-1){if(!G||!canClub())return;toastEl.hidden=true;clubFor=i;clubOpen=true;clubVeil.classList.add('on');clubUI();
-  const r=clubFab.getBoundingClientRect(),cx=r.left+r.width/2-23,cy=r.top+r.height/2-23;
+  const r0=clubFab.getBoundingClientRect(),gt=document.getElementById('gTop').getBoundingClientRect(),r=r0.width?r0:{left:innerWidth-58,top:gt.bottom+12,width:46,height:46},cx=r.left+r.width/2-23,cy=r.top+r.height/2-23;
   const cur=i>=0?(shotsOf(curHole())[i]||[])[3]:G.nextClub;let h='';
   const vf=document.getElementById('vipFab'),y0=vf&&vf.getBoundingClientRect().height?Math.round(vf.getBoundingClientRect().bottom-r.top-r.height/2+31):56; // sous le rond VIP s'il est là
   CASC.forEach((col,ci)=>col.forEach((k,j)=>{const x=-ci*54,y=y0+j*52,d=(j*.035+ci*.05).toFixed(3);
