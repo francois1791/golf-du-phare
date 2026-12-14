@@ -669,11 +669,19 @@ body.menu #explore.mRep,body.explore #explore.mRep{display:grid!important}
 .mNb button.on:after{content:"";position:absolute;left:12px;right:12px;bottom:6px;height:1px;background:var(--ik)}
 #menu #mjNew.mPlus{margin:0 0 0 auto!important;width:44px!important;height:44px;min-height:44px!important;padding:0!important;display:grid!important;place-items:center;background:none!important;border:0!important;box-shadow:none!important;color:var(--ik)!important}
 #menu #mjNew.mPlus[hidden]{display:none!important}
-#startGrid{height:56px}
-#startGrid button{height:52px!important;font-size:17px!important}
-#startGrid button.on{font-size:36px!important}
+/* molette du trou à gauche, repères à droite, sur une seule ligne */
+#mPick{display:flex!important;align-items:center;gap:0}
+#mPick[hidden]{display:none!important}
+#mPick>#startGrid{width:56%;max-width:56%;flex:none;height:48px;padding:0 calc(28% - 24px)!important}
+#startGrid button{flex:0 0 48px!important;height:44px!important;font-size:15px!important}
+#startGrid button.on{font-size:28px!important}
+#mPick::after{left:28%!important;top:45px!important}
+#mPick>#teeMenu{width:44%;flex:none;justify-content:space-evenly!important;gap:0!important;margin:0!important}
 #teeMenu small{display:none!important}
-#teeMenu{margin:2px 0 4px!important}
+#teeMenu button{min-width:24px;min-height:44px!important;align-content:center}
+#teeMenu i{width:18px!important;height:18px!important}
+#teeMenu button.on i{box-shadow:inset 0 0 0 1px var(--ik),0 0 0 3px var(--pp),0 0 0 4px var(--ik)!important}
+#menu .mc{padding-bottom:calc(40px + env(safe-area-inset-bottom))!important;gap:10px!important}
 #menu button.big{background:none!important;color:var(--ik)!important;border:1px solid var(--ik)!important;border-radius:0!important;box-shadow:none!important;height:54px;min-height:54px!important;display:flex!important;align-items:center;justify-content:space-between;padding:0 18px 0 20px!important;font:500 15px "IBM Plex Sans Condensed",sans-serif!important;letter-spacing:.14em!important;text-transform:uppercase!important;transition:background .2s,color .2s}
 #menu button.big:after{content:"";width:28px;height:9px;flex:0 0 28px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 9'%3E%3Cpath d='M0 4.5h27M23 1l4 3.5L23 8' fill='none' stroke='black' stroke-width='1'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 9'%3E%3Cpath d='M0 4.5h27M23 1l4 3.5L23 8' fill='none' stroke='black' stroke-width='1'/%3E%3C/svg%3E") center/contain no-repeat}
 #menu button.big[hidden]{display:none!important}
@@ -711,7 +719,7 @@ body.inGame #repCard{padding-bottom:calc(86px + env(safe-area-inset-bottom))}
    <div id="startGrid" class="wheel" role="listbox" aria-label="Trou de départ"></div>
    <div class="teeDots" id="teeMenu" role="listbox" aria-label="Repères"></div>
   </div>
-  <div class="mAct"><button id="resume" class="big" hidden>Reprendre</button><button id="start" class="big">Nouvelle partie</button></div>
+  <div class="mAct"><button id="resume" class="big" hidden>Reprendre</button><button id="start" class="big">Départ</button></div>
  </div>
 </div>
 <div id="repCard" hidden><div class="rHd"><button id="repPrev" aria-label="Trou précédent"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button><div class="rT"><b id="repT">Trou 1</b><span class="lab" id="repP">Par 4</span></div><button id="repNext" class="rNx" aria-label="Trou suivant"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button></div><div class="rD" id="repD"></div></div>
@@ -1408,7 +1416,8 @@ D.holes.forEach(h=>document.getElementById('s'+h.n).onclick=()=>{startHole=h.n;m
   for(const b of startGrid.children){const d=Math.abs(b.offsetLeft+b.offsetWidth/2-c);if(d<bd){bd=d;best=+b.id.slice(1);}}if(best!==startHole){startHole=best;markStart();}});},{passive:true});}
 /* molette et repères toujours visibles quand aucune partie n'est en cours */
 /* ligne du haut : le départ choisi, ou la partie en cours */
-function menuUI(){const g=mode==='menu'?G:null;document.getElementById('mSum').hidden=!!g;document.getElementById('mRun').hidden=!g;resumeB.hidden=!g;
+function menuUI(){const g=mode==='menu'?G:null;document.getElementById('mSum').hidden=!!g;document.getElementById('mRun').hidden=!g;resumeB.hidden=true;document.getElementById('start').hidden=!!g;
+  {const c=document.getElementById('chg');c.setAttribute('aria-label',g?'Reprendre la partie':'Retour');}
   const wasP=mPick.hidden;mPick.hidden=!!g;menuEl.classList.toggle('open',!g);if(!g&&wasP)requestAnimationFrame(()=>markStart('instant'));
   if(g){const [h,n]=gameInfo(g);document.getElementById('mRunH').textContent=`Trou ${h}`;document.getElementById('mRunN').textContent=`· ${n} coup${n>1?'s':''}`;}
   document.getElementById('mHole').textContent=`Trou ${startHole}`;document.getElementById('mDot').style.setProperty('--c',TEEC[teeC]);document.getElementById('mTee').textContent=TEEN[teeC];}
@@ -1659,7 +1668,8 @@ function onMapTap(){ // returns true when the tap was used by the shot tools
   if(selShot>=0){selectShot(-1);return true;}
   return false;}
 /* back to the start screen to pick another course (reload: each course has its own data file) */
-document.getElementById('chg').onclick=()=>{document.body.style.opacity=.6;teeGo(location.pathname);};
+/* partie en cours : la flèche ramène dans la partie (plus de bouton Reprendre) */
+document.getElementById('chg').onclick=()=>{if(mode==='menu'&&G){enterGame();return;}document.body.style.opacity=.6;teeGo(location.pathname);};
 /* bouton retour du navigateur (nav.js) : ce qui est ouvert sur la carte, puis l'écran d'avant */
 window.TEE_BACK=()=>{
   if(clubOpen){closeClub();return true;}
