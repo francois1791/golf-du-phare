@@ -9,6 +9,23 @@ export const derniereErreur=()=>lastErr;
 export const nbEnAttente=()=>{const me=profilLocal()?.id;return Object.values(enAttente()).filter(e=>e.owner===me).length;};
 export const joueurConnecte=()=>ON?profilLocal()?.id||null:null;
 
+// Partie gardée dans le téléphone : elle appartient au compte qui l'a lancée (g.owner).
+// Sans compte (invité), elle ne vit que 30 min après le dernier geste, et disparaît
+// dès qu'on se connecte. Une partie de compte reste cachée quand on est déconnecté.
+export const INVITE_MS=30*60e3;
+export function partieVisible(g){
+  if(!g)return false;const me=joueurConnecte();
+  if(g.owner)return g.owner===me;
+  if(g.mj)return true; // partie à plusieurs : le compte (même anonyme) est rattaché au premier envoi
+  return !me&&Date.now()-(g.vu||g.t0||0)<INVITE_MS;
+}
+export function lirePartie(key){
+  let g=null;try{g=JSON.parse(localStorage.getItem(key));}catch(e){}
+  if(!g)return null;if(partieVisible(g))return g;
+  if(!g.owner&&!g.mj){try{localStorage.removeItem(key);}catch(e){}} // partie invité expirée ou remplacée par un compte
+  return null;
+}
+
 // range la dernière version de la partie et programme l'envoi
 export function ranger(partie,coups){
   const me=joueurConnecte();if(!me)return;

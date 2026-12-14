@@ -707,7 +707,7 @@ import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {CLUB,court,profilLocal,peutChoisirClub,matiere} from './clubs.js';
-import {ranger,joueurConnecte} from './parties.js';
+import {ranger,joueurConnecte,lirePartie,partieVisible} from './parties.js';
 import * as MJ from './multi.js';
 import * as VIP from './vip.js';
 {
@@ -740,16 +740,17 @@ let AUTO_RESUME=false;
 let JOIN=null; // partie à plusieurs rejointe (QR ou code), en attente du départ
 function pickCourse(){return new Promise(res=>{
   let last=null;try{last=localStorage.getItem('golf.parcours');}catch(e){}
-  const saved=id=>{try{return JSON.parse(localStorage.getItem(COURSES[id].key+'.partie.v1'));}catch(e){return null;}};
-  const lives=Object.keys(COURSES).filter(id=>saved(id));
+  const saved=id=>lirePartie(COURSES[id].key+'.partie.v1');
   const zones=[...new Set(Object.values(COURSES).map(c=>c.zone))];
   const pk=document.getElementById('pick'),el=document.getElementById('pickList');
+  const draw=()=>{const lives=Object.keys(COURSES).filter(id=>saved(id));
   /* accueil épuré : le dessin du parcours et son nom ; une fiche « En cours » reprend la partie */
   el.innerHTML=zones.map(z=>`<p class="pZone">${z}</p><div class="pGrid">`+Object.entries(COURSES).filter(([,c])=>c.zone===z).map(([id,c])=>
     `<button class="pTile${id===last?' sel':''}" data-g="${id}"${lives.includes(id)?' data-r="1"':''} aria-label="${c.short}${lives.includes(id)?', partie en cours : reprendre':''}"><span class="pImg"><img src="traces/${id}.svg" alt="" loading="lazy">${lives.includes(id)?'<em>En cours</em>':''}</span><b>${c.short}</b></button>`).join('')+'</div>').join('');
+  pk.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{AUTO_RESUME=!!b.dataset.r&&!!saved(b.dataset.g);pk.hidden=true;removeEventListener('tee:compte',draw);res(b.dataset.g);});};
+  draw();addEventListener('tee:compte',draw); // connexion / déconnexion : « En cours » suit le compte
   pk.hidden=false;VIP.bandeau(document.getElementById('pickVip'));
-  pk.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{AUTO_RESUME=!!b.dataset.r;pk.hidden=true;res(b.dataset.g);});
-  document.getElementById('pickJoin').onclick=async()=>{const r=await MJ.rejoindre({courses:COURSES});if(r){JOIN=r;pk.hidden=true;res(r.parcours);}};});}
+  document.getElementById('pickJoin').onclick=async()=>{const r=await MJ.rejoindre({courses:COURSES});if(r){JOIN=r;pk.hidden=true;removeEventListener('tee:compte',draw);res(r.parcours);}};});}
 /* lien du QR code d'une partie à plusieurs : ?j=1234 */
 {const jq=new URLSearchParams(location.search).get('j');if(jq&&/^\d{4}$/.test(jq)){history.replaceState(history.state,'',location.pathname);const r=await MJ.rejoindre({code:jq,courses:COURSES});if(r){JOIN=r;CID=r.parcours;}}}
 if(!CID)CID=await pickCourse();
@@ -1237,8 +1238,8 @@ function setMode(m){const was=mode;mode=m;document.body.className=m;document.bod
 const KEY=CO.key+'.partie.v1';
 let G=null; // {start, i, strokes:{n:count}}
 let REV=null; // partie revue depuis « Mes parties » : lecture seule, rien n'est enregistré
-const load=()=>{try{return JSON.parse(localStorage.getItem(KEY));}catch(e){return null;}};
-const save=()=>{if(REV)return;const c=G?cloudPrep():null;try{G?localStorage.setItem(KEY,JSON.stringify(G)):localStorage.removeItem(KEY);}catch(e){}if(c)ranger(...c);if(G&&G.mj&&!REV)MJ.publier(G.mj,etatMJ());};
+const load=()=>lirePartie(KEY);
+const save=()=>{if(REV)return;if(G)G.vu=Date.now();const c=G?cloudPrep():null;try{G?localStorage.setItem(KEY,JSON.stringify(G)):localStorage.removeItem(KEY);}catch(e){}if(c)ranger(...c);if(G&&G.mj&&!REV)MJ.publier(G.mj,etatMJ());};
 /* partie à plusieurs : résumé partagé avec les autres joueurs (scores des trous finis, trou en cours, dernier coup) */
 function etatMJ(){const s={};let f=true;for(const h of D.holes){if(G.done&&G.done[h.n])s[h.n]=strokeCount(h.n);else f=false;}
   const n=curHole(),all=shotsOf(n);let d=null;
@@ -1246,7 +1247,7 @@ function etatMJ(){const s={};let f=true;for(const h of D.holes){if(G.done&&G.don
     d={t:n,n:all.slice(0,i+1).filter(x=>KIND(x)!=='d').length,c:e[3]||null,m:Math.round(Math.hypot(e[0]-prev[0],e[1]-prev[1])),x:e[0],z:e[1],at:e[4]||i,trou:!!(G.done&&G.done[n]&&i===all.length-1)};break;}
   return {s,t:n,k:strokeCount(n),f,d};}
 function startMJ(r){const old=load();if(old&&old.mj&&old.mj.s===r.id){G=old;enterGame();return;}
-  G={start:r.trou_debut||1,i:0,strokes:{},shots:{},tee:TEES.includes(r.depart)?r.depart:teeC,id:uuid(),t0:Date.now(),col:r.couleur,mj:{s:r.id,code:r.code}};save();enterGame();}
+  G={start:r.trou_debut||1,i:0,strokes:{},shots:{},tee:TEES.includes(r.depart)?r.depart:teeC,id:uuid(),t0:Date.now(),owner:joueurConnecte(),col:r.couleur,mj:{s:r.id,code:r.code}};save();enterGame();}
 /* ---------- partie enregistrée sur le compte (si le joueur est connecté) ---------- */
 const uuid=()=>crypto.randomUUID?crypto.randomUUID():'10000000-1000-4000-8000-100000000000'.replace(/[018]/g,c=>(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16));
 const GENRE={'':'coup',p:'penalite',x:'perdu',d:'drop',q:'originale',v:'provisoire'};
@@ -1254,7 +1255,7 @@ const toLL=(x,z)=>[+(proj.lon0+x/proj.mx).toFixed(7),+(proj.lat0-z/proj.my).toFi
 const iso=t=>t?new Date(t).toISOString():null;
 function cloudPrep(){ // returns [partie, coups] to send, or null
   if(!G.id)G.id=uuid();if(!G.t0)G.t0=Date.now();
-  const me=joueurConnecte();if(!me||(G.owner&&G.owner!==me))return null;
+  const me=joueurConnecte();if(!me||(G.owner?G.owner!==me:!G.mj))return null; // une partie lancée en invité n'est jamais versée dans un compte
   const coups=[];let total=0,trous=0;
   const scores=D.holes.map(()=>null);
   for(const n of order()){const sh=G.shots[n]||[],done=!!(G.done&&G.done[n]);if(done){trous++;scores[n-1]=strokeCount(n);}
@@ -1265,7 +1266,12 @@ function cloudPrep(){ // returns [partie, coups] to send, or null
   if(!coups.length)return null;
   G.owner=me;const end=D.holes.every(h=>G.done&&G.done[h.n]);G.fin=end?(G.fin||Date.now()):null;
   return [{id:G.id,parcours:CID,depart:G.tee||teeC,trou_debut:G.start,debut:iso(G.t0),fin:iso(G.fin),total,trous,scores},coups];}
-addEventListener('tee:compte',()=>{if(G&&mode==='game')save();});
+/* connexion ou déconnexion : on ne garde que les parties du compte connecté (ou celle de l'invité, 30 min) */
+const purgeInvites=()=>Object.values(COURSES).forEach(c=>lirePartie(c.key+'.partie.v1'));
+function majReprendre(){if(REV)return;if(mode==='game'&&G){if(partieVisible(G))save();else{G=null;showMenu();}return;}
+  if(mode==='menu'){G=load();resumeB.hidden=!G;if(G)resumeB.textContent=`Reprendre · trou ${curHole()}`;resumeB.className=G?'big':'big alt';startB.className=G?'big alt':'big';}}
+addEventListener('tee:compte',()=>{purgeInvites();majReprendre();});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&mode==='menu')majReprendre();});
 // message quand une partie en cours va être remplacée
 const lostTxt=g=>g&&g.owner&&g.owner===joueurConnecte()?'Elle restera dans « Mes parties ».':'Elle sera effacée.';
 const order=()=>Array.from({length:NH},(_,i)=>(G.start-1+i)%NH+1);
@@ -1289,10 +1295,10 @@ function confirmBox(title,text,ok,fn){document.getElementById('cfmH').textConten
 document.getElementById('cfmNo').onclick=()=>{cfm.hidden=true;};
 cfm.onclick=e=>{if(e.target===cfm)cfm.hidden=true;};
 function gameInfo(g){const n=Object.values(g.strokes||{}).reduce((a,b)=>a+b,0);const o=Array.from({length:NH},(_,i)=>(g.start-1+i)%NH+1);return [o[g.i||0],n];}
-function newGame(){G={start:startHole,i:0,strokes:{},shots:{},tee:teeC,id:uuid(),t0:Date.now()};save();enterGame();}
+function newGame(){G={start:startHole,i:0,strokes:{},shots:{},tee:teeC,id:uuid(),t0:Date.now(),owner:joueurConnecte()};save();enterGame();}
 startB.onclick=()=>{const old=load();if(old&&Object.keys(old.strokes||{}).length){const [h,n]=gameInfo(old);
   confirmBox('Nouvelle partie',`Une partie est en cours (trou ${h}, ${n} coup${n>1?'s':''}). La remplacer par une nouvelle partie ? ${lostTxt(old)}`,old.owner?'Oui, recommencer':'Oui, effacer et recommencer',newGame);}else newGame();};
-resumeB.onclick=()=>{G=load();if(G)enterGame();};
+resumeB.onclick=()=>{G=load();if(G)enterGame();else majReprendre();};
 document.getElementById('explore').onclick=()=>{setMode('explore');sel=0;focusOn=false;focusT=0;setHoles();renderCard();updateDist();camOverview();};
 document.querySelectorAll('.toMenu').forEach(b=>b.onclick=showMenu);
 
