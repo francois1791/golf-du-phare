@@ -608,6 +608,61 @@ html.stripOff #credit{bottom:calc(134px + env(safe-area-inset-bottom))}
 #shotBar.moving #shotMove{background:var(--ik)!important;color:var(--pp)!important}
 #shotHint span{border:1px solid var(--hl)!important;font-weight:500!important;border-radius:14px;padding:5px 12px!important}
 #provBar{border-top:1px solid var(--ln)!important}
+
+/* Écran de départ M1 + Repérage (2026-12-14) : plus de titre, flèche retour et jumelles dans les coins, ligne de départ + molette, parcours en grand derrière */
+#menu{display:block!important;background:none!important;padding:0!important;pointer-events:none;overflow:visible!important}
+body:not(.menu) #menu{display:none!important}
+#menu .mc{pointer-events:auto;position:absolute!important;left:0;right:0;bottom:0;top:auto;margin:0!important;width:100%!important;max-width:560px;margin-inline:auto!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:var(--pp)!important;padding:16px 22px calc(18px + env(safe-area-inset-bottom))!important;display:grid;gap:12px}
+#menu .mc::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:60px;background:linear-gradient(color-mix(in srgb,var(--pp) 0%,transparent),var(--pp));pointer-events:none}
+@media(min-width:600px){#menu .mc{left:50%;transform:translateX(-50%)}}
+.mCorner{position:fixed;z-index:4;top:calc(env(safe-area-inset-top) + 8px);display:none;background:none!important;border:0!important;color:var(--ik)!important;padding:0!important;min-height:0!important;box-shadow:none!important;filter:drop-shadow(0 0 3px var(--pp)) drop-shadow(0 0 7px var(--pp))}
+body.menu .mCorner,body.explore .mCorner{display:grid}
+.mBack{left:6px;width:48px;height:48px;place-items:center}
+.mRep{right:8px;width:76px;justify-items:center;gap:3px;font:500 9.5px/1 "IBM Plex Mono",monospace!important;letter-spacing:.14em;text-transform:uppercase}
+.mRep svg{display:block}
+body.explore .mRep .jR{fill:var(--ik)}body.explore .mRep g{stroke:var(--pp)}
+.mSum[hidden],.mRun[hidden]{display:none!important}
+body.explore #mapTg{display:none!important}
+.mSum,.mRun{display:flex;align-items:center;gap:10px;min-height:40px;padding:0 2px}
+.mSum .lab,.mRun .lab{margin:0!important}
+#mHole,#mRunH{font:600 15px "IBM Plex Mono",monospace}#mTee{font-weight:600;font-size:15px}
+.mRun small{color:var(--mu);font-size:14px}
+.mDot{width:11px;height:11px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px var(--ik);margin-left:6px;flex:none}
+.mLink{margin-left:auto;display:flex!important;align-items:center;gap:6px;background:none!important;border:0!important;color:var(--mu)!important;font:600 13px "IBM Plex Sans Condensed",sans-serif!important;letter-spacing:0!important;text-transform:none!important;min-height:44px!important;padding:0 2px!important;width:auto!important}
+#menu.open .mLink{color:var(--ik)!important}
+#mPick{display:grid;gap:10px}#mPick[hidden]{display:none}
+#startGrid{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-mask:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent);mask:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent);padding:0 calc(50% - 33px)!important;gap:0!important;position:relative;height:66px;align-items:center}
+#startGrid::-webkit-scrollbar{display:none}
+#startGrid button{flex:0 0 66px;scroll-snap-align:center;height:62px!important;min-height:0!important;background:none!important;border:0!important;color:var(--ik)!important;font:500 20px "IBM Plex Mono",monospace!important;padding:0!important;transition:font-size .15s,opacity .15s;opacity:.2;box-shadow:none!important;border-radius:0!important}
+#startGrid button.n1{opacity:.45}
+#startGrid button.on{opacity:1;font-size:44px!important;font-weight:600!important;background:none!important;color:var(--ik)!important}
+#mPick{position:relative}
+#mPick::after{content:"";position:absolute;left:50%;top:62px;width:20px;height:2px;margin-left:-10px;background:var(--ac)}
+#teeMenu{display:flex!important;justify-content:center;gap:26px;margin:4px 0 2px!important}
+#teeMenu button{display:grid!important;justify-items:center;gap:7px;background:none!important;border:0!important;padding:0!important;min-height:0!important;width:auto!important;color:var(--ik)!important;font:600 12px "IBM Plex Sans Condensed",sans-serif!important;letter-spacing:0!important;text-transform:none!important}
+#teeMenu i{width:22px;height:22px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px var(--ik)}
+#teeMenu button.on i{box-shadow:inset 0 0 0 1px var(--ik),0 0 0 4px var(--pp),0 0 0 5px var(--ik)}
+#teeMenu small{font:inherit;visibility:hidden}#teeMenu button.on small{visibility:visible}
+.mAct{display:flex;gap:8px}
+.mAct .big{flex:1;margin:0!important;min-height:54px!important;letter-spacing:.3em!important;font-size:15px!important;font-family:"IBM Plex Mono",monospace!important}
+.mAct .big[hidden]{display:none!important}
+#menu #mjNew.mSq{flex:0 0 54px;width:54px!important;height:54px;min-height:54px!important;margin:0!important;padding:0!important;display:grid!important;place-items:center;background:none!important;border:1px solid var(--ik)!important;color:var(--ik)!important;border-radius:0!important}
+#menu #mjNew.mSq[hidden]{display:none!important}
+#resume:not([hidden])~#start,#resume:not([hidden])~#mjNew{display:none!important}
+body.explore #panel{display:none!important}
+#explore.mRep{display:none!important;width:76px!important;min-height:0!important;margin:0!important;padding:0!important;font:500 9.5px/1 "IBM Plex Mono",monospace!important;letter-spacing:.14em!important;text-transform:uppercase!important}
+body.menu #explore.mRep,body.explore #explore.mRep{display:grid!important}
+#chg.mBack{opacity:1!important;font-size:0!important}
+#repCard{position:fixed;left:0;right:0;bottom:0;z-index:3;background:var(--pp);color:var(--ik);padding:12px 18px calc(18px + env(safe-area-inset-bottom));display:grid;gap:12px;max-width:560px;margin:0 auto}
+#repCard[hidden],body:not(.explore) #repCard{display:none}
+#repCard::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:56px;background:linear-gradient(color-mix(in srgb,var(--pp) 0%,transparent),var(--pp));pointer-events:none}
+.rHd{display:flex;align-items:center}.rHd button{width:48px;height:48px;min-height:0!important;padding:0!important;display:grid;place-items:center;background:none!important;border:0!important;color:var(--mu)!important}
+.rHd .rNx svg{transform:scaleX(-1)}
+.rT{flex:1;text-align:center;display:flex;justify-content:center;align-items:baseline;gap:10px}
+#repT{font:600 24px "IBM Plex Mono",monospace}.rT .lab{margin:0!important}
+.rD{display:flex;justify-content:space-around;gap:6px}
+.rD span{display:flex;align-items:center;gap:7px;font:500 14px "IBM Plex Mono",monospace;white-space:nowrap}
+.rD i{width:11px;height:11px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px var(--ik)}
 </style>
 </head>
 <body class="menu">
@@ -620,21 +675,21 @@ html.stripOff #credit{bottom:calc(134px + env(safe-area-inset-bottom))}
 </div></div>
 <div id="load" role="status" aria-label="Chargement"><div class="lMark"><svg viewBox="0 0 120 120" width="120" height="120" fill="none" stroke-linecap="round" aria-hidden="true"><circle class="lRing" cx="60" cy="60" r="52" stroke="currentColor" stroke-width="1"/><path class="lPole" d="M60 84V30" stroke="currentColor" stroke-width="1.5"/><path class="lFlag" d="M60.8 31l20 7.4-20 7.4z" fill="var(--ac)"/><ellipse cx="60" cy="85" rx="6" ry="1.8" fill="currentColor" opacity=".35"/></svg></div><div class="lBar"><i id="loadP"></i></div><span id="prog" class="lTxt">Tee Line</span></div>
 <div id="view"></div>
+<button id="chg" class="mCorner mBack" aria-label="Retour"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button>
+<button id="explore" class="mCorner mRep" aria-label="Repérage"><svg viewBox="0 0 40 40" width="40" height="40" fill="none" stroke="currentColor" aria-hidden="true"><circle class="jR" cx="20" cy="20" r="19.5" stroke-width="1"/><g stroke-width="1.15" stroke-linejoin="round"><rect x="11" y="18.4" width="7.4" height="10.8" rx="3.1"/><rect x="21.6" y="18.4" width="7.4" height="10.8" rx="3.1"/><rect x="12.7" y="13" width="4.1" height="5.4" rx="1"/><rect x="23.2" y="13" width="4.1" height="5.4" rx="1"/><path d="M18.4 21.4h3.2M18.4 24.4h3.2"/></g></svg><span>Repérage</span></button>
 <div id="menu">
  <div class="mc">
-  <h1 id="mT">Golf du Phare</h1>
-  <p class="sub" id="mS">Biarritz · 18 trous · par 69</p>
-  <div class="mTop"><button id="chg">‹ Parcours</button><button class="acctBtn"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span>Compte</span></button></div>
-  <button id="resume" class="big alt" hidden>Reprendre la partie</button>
-  <p class="lab">Départ</p>
-  <div id="startGrid" class="hgrid"></div>
-  <p class="lab">Repères</p>
-  <div class="teeRow" id="teeMenu"></div>
-  <button id="start" class="big">Nouvelle partie</button>
-  <div class="mLinks"><button id="mjNew" class="big alt" hidden>À plusieurs</button>
-  <button id="explore" class="ghost">Explorer</button></div>
+  <div hidden><h1 id="mT"></h1><p id="mS"></p><button class="acctBtn"><span>Compte</span></button></div>
+  <div class="mSum" id="mSum"><span class="lab" id="mLab">Départ</span><b id="mHole">Trou 1</b><i class="mDot" id="mDot"></i><b id="mTee">Blanc</b><button id="mChg" class="mLink"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16z"/></svg><span>Changer</span></button></div>
+  <div class="mRun" id="mRun" hidden><span class="lab">En cours</span><b id="mRunH">Trou 1</b><small id="mRunN"></small><button id="mNew" class="mLink"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Nouvelle</span></button></div>
+  <div id="mPick" hidden>
+   <div id="startGrid" class="wheel" role="listbox" aria-label="Trou de départ"></div>
+   <div class="teeDots" id="teeMenu" role="listbox" aria-label="Repères"></div>
+  </div>
+  <div class="mAct"><button id="resume" class="big" hidden>Reprendre</button><button id="start" class="big">Nouvelle partie</button><button id="mjNew" class="mSq" hidden aria-label="Jouer à plusieurs"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 19.5c.9-3.4 3.2-5.2 6-5.2s5.1 1.8 6 5.2"/><circle cx="16.5" cy="9" r="2.6"/><path d="M16.8 13.6c2.2.2 3.7 1.8 4.4 4.6"/></svg></button></div>
  </div>
 </div>
+<div id="repCard" hidden><div class="rHd"><button id="repPrev" aria-label="Trou précédent"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button><div class="rT"><b id="repT">Trou 1</b><span class="lab" id="repP">Par 4</span></div><button id="repNext" class="rNx" aria-label="Trou suivant"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button></div><div class="rD" id="repD"></div></div>
 <aside id="panel">
  <button id="tog">Réduire</button>
  <div id="gps"><i class="dot"></i><div><b id="gpsT">Position du joueur</b><span id="gpsS"></span></div><div id="dist"></div></div>
@@ -988,8 +1043,8 @@ function setTrees(){for(const {im,tr,pts} of kinds){pts.forEach(([x,z,s,,k],i)=>
 const TEEC={white:'#ffffff',yellow:'#ffd43b',blue:'#2f7df0',red:'#ef3e32',orange:'#ff8c1a'};
 const TEEN={white:'Blanc',yellow:'Jaune',blue:'Bleu',red:'Rouge',orange:'Orange'};
 function canvasTex(draw,w=128,h=128){const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'));const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;}
-function label(txt){const t=canvasTex(q=>{q.fillStyle=K.ink;q.beginPath();q.arc(64,64,56,0,7);q.fill();q.lineWidth=8;q.strokeStyle='#fff';q.stroke();
-  q.fillStyle='#fff';q.font='800 62px "IBM Plex Mono", monospace';q.textAlign='center';q.textBaseline='middle';q.fillText(txt,64,70);});
+function label(txt,fill){fill=fill||K.ink;const lt=parseInt(fill.slice(1,3),16)>150,fg=lt?'#1a1915':'#fff';const t=canvasTex(q=>{q.fillStyle=fill;q.beginPath();q.arc(64,64,56,0,7);q.fill();q.lineWidth=8;q.strokeStyle=fg;q.stroke();
+  q.fillStyle=fg;q.font='800 62px "IBM Plex Mono", monospace';q.textAlign='center';q.textBaseline='middle';q.fillText(txt,64,70);});
   const s=new THREE.Sprite(new THREE.SpriteMaterial({map:t,depthTest:false,transparent:true}));s.renderOrder=10;s.scale.set(20,20,1);return s;}
 const holeGrp=new THREE.Group(),numGrp=new THREE.Group();scene.add(holeGrp,numGrp);
 const lineMat=new THREE.LineDashedMaterial({color:'#ffffff',dashSize:5,gapSize:4,transparent:true,opacity:0.95,depthTest:false});
@@ -1007,7 +1062,7 @@ function pinTex(){if(pinT&&pinK===K.ink)return pinT;pinK=K.ink;pinT=canvasTex(q=
 let pinTG=null;function pinTexG(){if(pinTG)return pinTG;pinTG=canvasTex(q=>{q.strokeStyle='#8f897b';q.lineWidth=3;q.lineCap='round';q.beginPath();q.moveTo(12,124);q.lineTo(12,10);q.stroke();q.fillStyle='#8f897b';q.beginPath();q.moveTo(13.5,10);q.lineTo(56,26);q.lineTo(13.5,42);q.closePath();q.fill();},64,128);return pinTG;}
 const H18=D.holes.map(h=>{
   const flagT=canvasTex(q=>{q.fillStyle=h.n%2?'#ff4d3d':'#ffc93c';q.fillRect(0,0,160,104);q.fillStyle=h.n%2?'#fff':K.ink;q.font='800 76px "IBM Plex Mono", monospace';q.textAlign='center';q.textBaseline='middle';q.fillText(h.n,80,58);},160,104);
-  const o={h,line:null,flag:new THREE.Group(),lab:label(String(h.n))};
+  const o={h,line:null,flag:new THREE.Group(),lab:label(String(h.n))};o.texN=o.lab.material.map;o.texA=label(String(h.n),K.acc).material.map;
   const fl=new THREE.Mesh(flagG,new THREE.MeshLambertMaterial({map:flagT,side:THREE.DoubleSide}));
   o.flag.add(new THREE.Mesh(poleG,poleM),fl,new THREE.Mesh(cupG,cupM));o.flag.children.forEach(m=>m.castShadow=true);o.flagMesh=fl;
   o.pin=new THREE.Sprite(new THREE.SpriteMaterial({map:pinTex(),depthTest:false,transparent:true,sizeAttenuation:false}));o.pin.center.set(12/64,4/128);o.pin.scale.set(.036,.072,1);o.pin.renderOrder=12;o.pin.visible=false;o.flag.add(o.pin);
@@ -1041,6 +1096,9 @@ function setHoles(){
     o.lab.visible=show;
     if(nb){o.lab.visible=true;o.lab.position.set(px,H(px,pz)+16,pz);o.lab.material.opacity=.5;o.lab.scale.set(13,13,1);}else{o.lab.material.opacity=1;o.lab.scale.set(20,20,1);}
   }
+  {const bc=document.body.classList,mn=bc.contains('menu'),ex=bc.contains('explore');
+   for(const o of H18){const m=o.lab.material,fix=(mn||ex)&&!focusOn;if(m.sizeAttenuation===fix){m.sizeAttenuation=!fix;m.needsUpdate=true;}
+    if(fix){o.lab.scale.set(.032,.032,1);m.map=ex&&o.h.n===sel?o.texA:o.texN;m.opacity=ex&&sel&&o.h.n!==sel?.6:1;if(mn)o.lab.visible=o.h.n===sel;}else m.map=o.texN;}}
   if(focusOn&&document.body.classList.contains('game')){numGrp.visible=true;for(const o of H18)if(o.h.n===sel)o.lab.visible=false;}
   for(const m of teeMs){const [x,z]=m.userData.p;m.position.set(x,H(x,z)+0.7,z);m.visible=!focusOn||(m.userData.hole===sel&&m.userData.c===teeC);}
   if(!focusOn){const L=H18.map(o=>o.lab.position),MIN=28;for(let it=0;it<6;it++)for(let i=0;i<L.length;i++)for(let j=i+1;j<L.length;j++){const a=L[i],b=L[j];let dx=b.x-a.x,dz=b.z-a.z,d=Math.hypot(dx,dz);if(d<MIN){if(d<0.01){dx=1;dz=0;d=1;}const k=(MIN-d)/2/d;a.x-=dx*k;a.z-=dz*k;b.x+=dx*k;b.z+=dz*k;}}}
@@ -1239,6 +1297,8 @@ function drawStrip(){if(mode!=='game'||!G)return;const dpr=Math.min(devicePixelR
   if(live){const [x,y]=G0([P.x,P.z],1);q.fillStyle=G.col||'#3ba7ff';q.strokeStyle=K.paper;q.lineWidth=2*dpr;q.beginPath();q.arc(x,y,5.5*dpr,0,7);q.fill();q.stroke();}
 }
 function holeView(n){if(mode==='game')return topView(n);const h=holeBy(n);
+  if(mode==='explore'){const [tx,tz]=h.p[0],[px,pz]=pinOf(h),dx=px-tx,dz=pz-tz,L=Math.hypot(dx,dz)||1,ux=dx/L,uz=dz/L,d=Math.max(L,170)*(innerWidth<innerHeight?2.3:1.5),el=THREE.MathUtils.degToRad(55);
+    const c=new THREE.Vector3((tx+px)/2,0,(tz+pz)/2);c.y=H(c.x,c.z);fly(new THREE.Vector3(c.x-ux*d*Math.cos(el),c.y+d*Math.sin(el),c.z-uz*d*Math.cos(el)),c);return;}
   const [tx,tz]=mode==='game'?teeOf(h):h.p[0],[px,pz]=pinOf(h);const dx=px-tx,dz=pz-tz,L=Math.hypot(dx,dz);
   const ux=dx/L,uz=dz/L,back=Math.max(70,L*0.45);
   const tgt=new THREE.Vector3(tx+dx*0.55,0,tz+dz*0.55);tgt.y=H(tgt.x,tgt.z);
@@ -1281,7 +1341,7 @@ function cloudPrep(){ // returns [partie, coups] to send, or null
 /* connexion ou déconnexion : on ne garde que les parties du compte connecté (ou celle de l'invité, 30 min) */
 const purgeInvites=()=>Object.values(COURSES).forEach(c=>lirePartie(c.key+'.partie.v1'));
 function majReprendre(){if(REV)return;if(mode==='game'&&G){if(partieVisible(G))save();else{G=null;showMenu();}return;}
-  if(mode==='menu'){G=load();resumeB.hidden=!G;if(G)resumeB.textContent=`Reprendre · trou ${curHole()}`;resumeB.className=G?'big':'big alt';startB.className=G?'big alt':'big';}}
+  if(mode==='menu'){G=load();menuUI();sel=G?curHole():startHole;setHoles();}}
 addEventListener('tee:compte',()=>{purgeInvites();majReprendre();});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&mode==='menu')majReprendre();});
 // message quand une partie en cours va être remplacée
@@ -1292,14 +1352,31 @@ const curHole=()=>order().at(G.i);
 // menu
 let startHole=1;
 const startGrid=document.getElementById('startGrid');
-startGrid.innerHTML=D.holes.map(h=>`<button id="s${h.n}" aria-label="Trou ${h.n}, par ${h.par}">${h.n}</button>`).join('');
-const markStart=()=>D.holes.forEach(h=>document.getElementById('s'+h.n).classList.toggle('on',h.n===startHole));
-D.holes.forEach(h=>document.getElementById('s'+h.n).onclick=()=>{startHole=h.n;markStart();});markStart();
+startGrid.innerHTML=D.holes.map(h=>`<button id="s${h.n}" role="option" aria-label="Trou ${h.n}, par ${h.par}">${h.n}</button>`).join('');
+/* molette des départs : le chiffre au centre est le trou choisi, tracé sur le parcours qui tourne */
+const menuEl=document.getElementById('menu'),mPick=document.getElementById('mPick'),mChg=document.getElementById('mChg');
+function markStart(scroll){D.holes.forEach(h=>{const b=document.getElementById('s'+h.n),d=Math.abs(h.n-startHole);b.classList.toggle('on',!d);b.classList.toggle('n1',d===1);b.setAttribute('aria-selected',!d);});
+  if(scroll){const b=document.getElementById('s'+startHole);startGrid.scrollTo({left:b.offsetLeft-(startGrid.clientWidth-b.offsetWidth)/2,behavior:scroll==='smooth'?'smooth':'instant'});}
+  menuUI();if(mode==='menu'&&!G){sel=startHole;setHoles();}}
+D.holes.forEach(h=>document.getElementById('s'+h.n).onclick=()=>{startHole=h.n;markStart('smooth');});
+{let raf=0;startGrid.addEventListener('scroll',()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;const c=startGrid.scrollLeft+startGrid.clientWidth/2;let best=startHole,bd=1e9;
+  for(const b of startGrid.children){const d=Math.abs(b.offsetLeft+b.offsetWidth/2-c);if(d<bd){bd=d;best=+b.id.slice(1);}}if(best!==startHole){startHole=best;markStart();}});},{passive:true});}
+function pickOpen(on){mPick.hidden=!on;menuEl.classList.toggle('open',on);mChg.querySelector('span').textContent=on?'OK':'Changer';mChg.querySelector('svg').style.display=on?'none':'';
+  if(on)requestAnimationFrame(()=>markStart('instant'));fitView();}
+mChg.onclick=()=>pickOpen(mPick.hidden);
+/* ligne du haut : le départ choisi, ou la partie en cours */
+function menuUI(){const g=mode==='menu'?G:null;document.getElementById('mSum').hidden=!!g;document.getElementById('mRun').hidden=!g;resumeB.hidden=!g;
+  if(g){pickOpen&&!mPick.hidden&&(mPick.hidden=true,menuEl.classList.remove('open'));const [h,n]=gameInfo(g);document.getElementById('mRunH').textContent=`Trou ${h}`;document.getElementById('mRunN').textContent=`· ${n} coup${n>1?'s':''}`;}
+  document.getElementById('mHole').textContent=`Trou ${startHole}`;document.getElementById('mDot').style.setProperty('--c',TEEC[teeC]);document.getElementById('mTee').textContent=TEEN[teeC];}
+document.getElementById('mNew').onclick=()=>{const old=load(),go=()=>{G=null;save();showMenu();};
+  if(old&&Object.keys(old.strokes||{}).length){const [h,n]=gameInfo(old);confirmBox('Nouvelle partie',`Abandonner la partie en cours (trou ${h}, ${n} coup${n>1?'s':''}) ? ${lostTxt(old)}`,'Oui, abandonner',go);}else go();};
+/* parcours en grand derrière l'écran de départ, qui continue de tourner */
+function camMenu(){const ex=mode==='explore',R=ex?Math.max(WM,HM)*(innerWidth<innerHeight?2.3:1.3):Math.max(WM,HM)*(innerWidth<innerHeight?1.4:1.05),el=THREE.MathUtils.degToRad(ex?58:42);let th=Math.atan2(camera.position.x-XC,camera.position.z-ZC);if(!isFinite(th))th=2.44;
+  fly(new THREE.Vector3(XC+R*Math.cos(el)*Math.sin(th),R*Math.sin(el),ZC+R*Math.cos(el)*Math.cos(th)),new THREE.Vector3(XC,0,ZC));}
 const resumeB=document.getElementById('resume');
 const startB=document.getElementById('start');
-function showMenu(){if(REV){revBack();return;}MJ.cacher();closeClub();setMode('menu');shotGrp.clear();selShot=-1;shotBar.hidden=true;provBar.hidden=true;focusT=0;focusOn=false;sel=0;FU.uXo.value=0;setHoles();G=load();resumeB.hidden=!G;
-  if(G)resumeB.textContent=`Reprendre · trou ${curHole()}`;
-  resumeB.className=G?'big':'big alt';startB.className=G?'big alt':'big';camOverview();}
+function showMenu(){if(REV){revBack();return;}MJ.cacher();closeClub();setMode('menu');shotGrp.clear();selShot=-1;shotBar.hidden=true;provBar.hidden=true;focusT=0;focusOn=false;FU.uXo.value=0;G=load();sel=G?curHole():startHole;setHoles();
+  menuUI();fitView();camMenu();}
 /* confirmation built into the page */
 const cfm=document.getElementById('cfm');
 function confirmBox(title,text,ok,fn){document.getElementById('cfmH').textContent=title;document.getElementById('cfmT').textContent=text;document.getElementById('cfmOk').textContent=ok;
@@ -1311,7 +1388,7 @@ function newGame(){G={start:startHole,i:0,strokes:{},shots:{},tee:teeC,id:uuid()
 startB.onclick=()=>{const old=load();if(old&&Object.keys(old.strokes||{}).length){const [h,n]=gameInfo(old);
   confirmBox('Nouvelle partie',`Une partie est en cours (trou ${h}, ${n} coup${n>1?'s':''}). La remplacer par une nouvelle partie ? ${lostTxt(old)}`,old.owner?'Oui, recommencer':'Oui, effacer et recommencer',newGame);}else newGame();};
 resumeB.onclick=()=>{G=load();if(G)enterGame();else majReprendre();};
-document.getElementById('explore').onclick=()=>{setMode('explore');sel=0;focusOn=false;focusT=0;setHoles();renderCard();updateDist();camOverview();};
+document.getElementById('explore').onclick=()=>{if(mode==='explore'){showMenu();return;}setMode('explore');sel=0;focusOn=false;focusT=0;setHoles();renderCard();updateDist();camMenu();};
 document.querySelectorAll('.toMenu').forEach(b=>b.onclick=showMenu);
 
 // game
@@ -1514,6 +1591,9 @@ function pickShot(){if(!tapXY)return -1;const t=ray.intersectObjects(shotHits.ma
   for(const s of shotHits){V2.set(s.x,s.y,s.z).project(camera);const x=r.left+(V2.x+1)/2*r.width,y=r.top+(1-V2.y)/2*hh,d=Math.hypot(x-tapXY[0],y-tapXY[1]);if(d<=bd){bd=d;best=s.i;}}
   return best;}
 function onMapTap(){ // returns true when the tap was used by the shot tools
+  if(mode==='explore'){const r=renderer.domElement.getBoundingClientRect(),v=new THREE.Vector3();let best=0,bd=30;
+    for(const o of H18){if(!o.lab.visible)continue;v.copy(o.lab.position).project(camera);if(v.z>1)continue;const d=Math.hypot((v.x+1)/2*r.width-tapXY[0]+r.left,(1-v.y)/2*r.height-tapXY[1]+r.top);if(d<bd){bd=d;best=o.h.n;}}
+    if(best){repGo(best);return true;}return false;}
   if(mode!=='game')return false;
   if(moving&&selShot>=0){const hit=ray.intersectObject(terrain)[0];if(hit)moveSel(hit.point.x,hit.point.z);return true;}
   const i=pickShot();if(i>=0){selectShot(i);return true;}
@@ -1527,11 +1607,12 @@ window.TEE_BACK=()=>{
   const vf=document.getElementById('vipFab');if(vf&&vf.classList.contains('open')){document.getElementById('vipVeil').click();return true;}
   if(mode==='game'&&!shotBar.hidden){if(moving)document.getElementById('shotMove').click();else selectShot(-1);return true;}
   if(mode==='game'||mode==='explore'){showMenu();return true;}
+  if(mode==='menu'&&!mPick.hidden){pickOpen(false);return true;}
   if(mode==='menu'){document.getElementById('chg').click();return true;}
   return false;};
 /* tee colour: chosen once, on the start screen */
-function renderTees(){const el=document.getElementById('teeMenu');el.innerHTML=TEES.map(c=>`<button data-c="${c}" class="${c===teeC?'on':''}"><i style="--c:${TEEC[c]}"></i>${TEEN[c]}</button>`).join('');
-  el.querySelectorAll('button').forEach(b=>b.onclick=()=>{teeC=b.dataset.c;try{localStorage.setItem(CO.key+'.tee',teeC);}catch(e){}renderTees();});}
+function renderTees(){const el=document.getElementById('teeMenu');el.innerHTML=TEES.map(c=>`<button data-c="${c}" role="option" aria-label="${TEEN[c]}" aria-selected="${c===teeC}" class="${c===teeC?'on':''}"><i style="--c:${TEEC[c]}"></i><small>${TEEN[c]}</small></button>`).join('');
+  el.querySelectorAll('button').forEach(b=>b.onclick=()=>{teeC=b.dataset.c;try{localStorage.setItem(CO.key+'.tee',teeC);}catch(e){}renderTees();menuUI();});}
 document.getElementById('prevH').onclick=()=>{if(G.i>0){G.i--;save();showHole();}};
 document.getElementById('nextH').onclick=()=>{if(G.i<NH-1){G.i++;save();showHole();}else if(!REV)openSheet();};
 nextTee.onclick=()=>{if(G.i<NH-1){G.i++;save();showHole();}else if(REV)revBack();else openSheet();};
@@ -1562,7 +1643,14 @@ function checkZone(){} // the player moves to the next hole himself; the banner 
 const grid=document.getElementById('grid'),card=document.getElementById('card');
 grid.innerHTML=D.holes.map(h=>`<button id="h${h.n}" aria-label="Trou ${h.n}">${h.n}<small>par ${h.par}</small></button>`).join('');
 D.holes.forEach(h=>document.getElementById('h'+h.n).onclick=()=>{sel=h.n;setHoles();renderCard();updateDist();holeView(h.n);});
-function renderCard(){
+/* Repérage : la fiche du trou survolé, avec le trou d'avant et d'après */
+const repCard=document.getElementById('repCard');
+function repGo(n){sel=n;setHoles();renderCard();updateDist();holeView(n);}
+document.getElementById('repPrev').onclick=()=>repGo((sel+NH-2)%NH+1);
+document.getElementById('repNext').onclick=()=>repGo(sel%NH+1);
+function repUI(){repCard.hidden=!sel;if(!sel){fitView();return;}const h=holeBy(sel);document.getElementById('repT').textContent=`Trou ${h.n}`;document.getElementById('repP').textContent=`Par ${h.par}`;
+  document.getElementById('repD').innerHTML=TEES.filter(c=>h.dist[c]).map(c=>`<span><i style="--c:${TEEC[c]}"></i>${h.dist[c]} m</span>`).join('');fitView();}
+function renderCard(){repUI();
   D.holes.forEach(h=>document.getElementById('h'+h.n).classList.toggle('on',h.n===sel));
   if(!sel){const tot=D.holes.reduce((s,h)=>s+(h.dist[CO.main]||0),0),par=D.holes.reduce((s,h)=>s+h.par,0);
     card.innerHTML=`<h2>Le parcours</h2><div>${D.holes.length} trous, par ${par}, ${tot.toLocaleString('fr-FR')} m des départs ${TEEN[CO.main].toLowerCase()}s. Choisissez un trou pour le survoler.</div>`;return;}
@@ -1577,11 +1665,11 @@ tog.onclick=()=>{panel.classList.toggle('min');tog.textContent=panel.classList.c
 function fitView(){camera.aspect=innerWidth/innerHeight;renderer.setSize(innerWidth,innerHeight);
   const vis=mode==='explore';
   if(mode==='game'){const [t,bt]=freeH(),Hc=Math.max(200,Math.round(bt-8));MAINH=Hc;camera.aspect=innerWidth/Hc;camera.setViewOffset(innerWidth,Hc,0,-t/2,innerWidth,Hc);setStripCam();camera.updateProjectionMatrix();gameCam(true);drawStrip();}
-  else if(vis&&innerWidth<=700){camera.setViewOffset(innerWidth,innerHeight,0,panel.offsetHeight*0.5,innerWidth,innerHeight);}
-  else if(vis){camera.setViewOffset(innerWidth,innerHeight,-(panel.offsetWidth+12)*0.5,0,innerWidth,innerHeight);}
+  else if(vis){camera.setViewOffset(innerWidth,innerHeight,0,repCard.hidden?0:repCard.offsetHeight*0.5,innerWidth,innerHeight);}
+  else if(mode==='menu'){const mc=document.querySelector('#menu .mc');camera.setViewOffset(innerWidth,innerHeight,0,mc?mc.offsetHeight*0.4-innerHeight*0.1:0,innerWidth,innerHeight);}
   else camera.clearViewOffset();
   camera.updateProjectionMatrix();}
-addEventListener('resize',fitView);new ResizeObserver(fitView).observe(panel);
+addEventListener('resize',fitView);{const ro=new ResizeObserver(()=>fitView());ro.observe(panel);ro.observe(document.querySelector('#menu .mc'));ro.observe(repCard);}
 addEventListener('keydown',e=>{if(e.target.tagName==='BUTTON'&&(e.key==='Enter'||e.key===' '))return;if(e.key==='Escape')showMenu();});
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const ease=t=>t<.5?2*t*t:1-(-2*t+2)**2/2;
@@ -1618,7 +1706,7 @@ function enterReview(r){const shots={},done={},strokes={};
 document.getElementById('revBack').onclick=()=>revBack();
 const RV=revoirData();
 if(!RV)startGps();
-renderTees();
+renderTees();markStart();
 /* VIP contributeur : rond orange en partie, surcharges lues pour tous (mise à jour en direct) */
 function majSurcharges(){for(const t of D.tees)if(TEEC[t.c]&&!teeMs.some(m=>m.userData===t)){const m=new THREE.Mesh(teeGeo,new THREE.MeshLambertMaterial({color:TEEC[t.c]}));m.castShadow=true;m.userData=t;holeGrp.add(m);teeMs.push(m);}
   for(const m of teeMs)if(m.userData.h)m.userData.hole=m.userData.h;
