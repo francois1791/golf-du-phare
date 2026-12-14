@@ -74,7 +74,7 @@ const I={
   list:'<path d="M8 6h13M8 12h13M8 18h13M3 6h1M3 12h1M3 18h1"/>',chart:'<path d="M4 20V4M4 20h16M8 16v-4M12 16V8M16 16v-6"/>',phone:'<rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/>',
   mail:'<rect x="3" y="5" width="18" height="14" rx="1"/><path d="m3 7 9 6 9-6"/>',lock:'<rect x="4" y="11" width="16" height="10" rx="1"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>'};
 const ic=(n,s=20,w=2)=>`<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[n]}</svg>`;
-const steps=n=>`<div class="accSteps">${['Email','Code','Face ID'].map((l,i)=>`<div class="${i<=n?'on':''}${i===n?' cur':''}"><i></i><span>${i+1} · ${l}</span></div>`).join('')}</div>`;
+const steps=()=>'';
 let sentAt=0,tick=0;
 const depuis=()=>{const d=user?.created_at?new Date(user.created_at):null;return d?d.toLocaleDateString('fr-FR',{month:'short',year:'numeric'}):'';};
 // invité : on ajoute l'email à son compte provisoire (même identifiant, ses parties restent) ; sinon connexion classique
@@ -87,22 +87,21 @@ function draw(){
   if(!ON){
     h=`<h2 class="accH">Votre compte<br>Tee Line</h2><p>Les comptes arrivent bientôt. L'app reste entièrement utilisable sans compte : vos parties restent dans ce téléphone.</p>`;
   }else if((!user||anon())&&view==='code'){
-    h=`<h2 class="accH">Le code<br>est parti</h2>${steps(1)}
-    <p class="accTxt">Vérifiez <b>${esc(mail)}</b> (et les indésirables). Vous pouvez aussi toucher le lien de l'email.</p>
+    h=`<h2 class="accH">Code envoyé</h2>
+    <p class="accTxt">à <b>${esc(mail)}</b></p>
     <label class="accBoxes"><input id="accCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" aria-label="Code à 6 chiffres reçu par email">${'<span></span>'.repeat(6)}</label>
-    ${note}<button id="accOk" class="big">Valider</button>
+    ${note}<button id="accOk" class="big" hidden>Valider</button>
     <div class="accLinks"><button id="accBack" class="accLink">Changer d'adresse</button><button id="accRe" class="accLink"></button></div>`;
   }else if(!user||anon()){
-    h=`<h2 class="accH">Votre<br>compte Tee Line</h2>${steps(0)}
-    <p class="accTxt">${anon()?'Vous jouez comme invité. Entrez votre adresse pour garder vos parties : nous vous envoyons un code à 6 chiffres.':'Entrez votre adresse : nous vous envoyons un code à 6 chiffres. Pas de mot de passe à retenir.'}</p>
-    <p class="lab">Adresse email</p>
+    h=`<h2 class="accH">Espace membre</h2>
+    <p class="accTxt">${anon()?'Gardez vos parties : un code à 6 chiffres arrive par email.':'Un code à 6 chiffres arrive par email. Pas de mot de passe.'}</p>
     <input id="accMail" type="email" inputmode="email" autocomplete="email" placeholder="vous@exemple.fr" value="${esc(mail)}" aria-label="Adresse email">
     ${note}<button id="accSend" class="big">Recevoir le code ›</button>
     ${APPLE?`<button id="accApple" class="big alt">Se connecter avec Apple</button>`:''}
-    ${PASSKEY?`<div class="accFid">${ic('face',28,1.6)}<span><b>Déjà un compte sur ce téléphone ?</b><small>Entrez directement avec Face ID</small></span><button id="accPk">Face ID</button></div>`:''}
-    <p class="accSmall accFoot">Facultatif : sans compte, tout reste dans ce téléphone. <a href="confidentialite.html" target="_blank">Confidentialité et données</a></p>`;
+    ${PASSKEY?`<div class="accFid">${ic('face',28,1.6)}<span><b>Déjà membre sur ce téléphone ?</b></span><button id="accPk">Face ID</button></div>`:''}
+    <p class="accSmall accFoot">Sans compte, tout reste dans ce téléphone. <a href="confidentialite.html" target="_blank">Vos données</a></p>`;
   }else if(view==='face'){
-    h=`<h2 class="accH">Bienvenue,<br>vous êtes connecté</h2>${steps(2)}
+    h=`<h2 class="accH">Bienvenue</h2>
     <div class="accFace">${ic('face',84,1.1)}<b>Activer Face ID</b><p>La prochaine fois, entrez d'un regard, sans email ni code.</p></div>
     ${note}<button id="accAddPk" class="big">${ic('face',20)} Activer Face ID</button>
     <button id="accLater" class="ghost">Plus tard</button>
@@ -135,21 +134,19 @@ function draw(){
     const vd=prof?.vip_depuis?new Date(prof.vip_depuis).toLocaleDateString('fr-FR',{month:'short',year:'numeric'}):'';
     h=`<div class="accCard${vip?' vip':''}"><svg class="accTopo" viewBox="0 0 260 260" aria-hidden="true">${[...Array(9)].map((_,i)=>`<ellipse cx="150" cy="120" rx="${20+i*16}" ry="${12+i*11}" transform="rotate(-25 150 120)"/>`).join('')}</svg>
       <div class="accCardT"><b>TEE LINE</b>${vip&&!mst?`<span class="accType accVip">${GEO(13,'#fff')} VIP contributeur</span>`:`<span class="accType t-${ty}">${TYPES[ty]}</span>`}</div>
-      <small>${vip?'Joueur · Releveur':'Joueur'}</small><strong>${esc(prof?.pseudo||'Sans pseudo')}</strong>${vip?`<span class="accGeo">${GEO(70,'#e4572e')}</span>`:''}
-      <div class="accCardB"><span>${esc(user.email||'')}</span><span${vip?' class="accVd"':''}>${vip&&vd?'Contributeur depuis '+esc(vd):depuis()?'Membre depuis '+esc(depuis()):''}</span></div></div>
+      <strong>${esc(prof?.pseudo||'Sans pseudo')}</strong>${vip?`<span class="accGeo">${GEO(70,'#e4572e')}</span>`:''}
+      <div class="accCardB"><span></span><span${vip?' class="accVd"':''}>${vip&&vd?'Contributeur depuis '+esc(vd):depuis()?'Membre depuis '+esc(depuis()):''}</span></div></div>
     ${vip&&!mst?`<div class="accVst"><span><b>${nv}</b><small>relevés validés</small></span><span><b>${na}</b><small>en attente</small></span><span><b>${pm!=null?'±'+pm.toFixed(1).replace('.',',')+' m':'–'}</b><small>précision moy.</small></span></div>`:''}
     <div class="accTiles">
-      <button id="accMP" class="accTile">${ic('list',20)}<span><b>Mes parties</b><small>${g?`Dernière : ${esc(GOLFS[g.parcours]||g.parcours)}, ${fmt(g.debut)}`:wait?'En attente d\'envoi':'Aucune pour l\'instant'}</small></span></button>
-      <button id="accST" class="accTile">${ic('chart',20)}<span><b>Statistiques</b><small>Scores, clubs, distances</small></span></button>
-      ${mst?`<button id="accVM" class="accTile accTV">${GEO(24,'#e4572e')}<span><b>Espace master</b><small>${na?`${na} relevé${na>1?'s':''} à valider`:'Relevés, contributeurs, comptes'}</small></span>${na?`<i class="accBdg">${na}</i>`:''}</button>`:''}
-      ${vip&&!mst?`<button id="accVR" class="accTile accTV">${GEO(24,'#e4572e')}<span><b>Mes relevés</b><small>Proposer un départ ou un drapeau sur le parcours</small></span>${nn?`<i class="accBdg">${nn}</i>`:''}</button>`:''}</div>
+      <button id="accMP" class="accTile">${ic('list',20)}<span><b>Mes parties</b>${wait?'<small>En attente d\'envoi</small>':''}</span></button>
+      <button id="accST" class="accTile">${ic('chart',20)}<span><b>Statistiques</b></span></button>
+      ${mst?`<button id="accVM" class="accTile accTV">${GEO(24,'#e4572e')}<span><b>Espace master</b>${na?`<small>${na} relevé${na>1?'s':''} à valider</small>`:''}</span>${na?`<i class="accBdg">${na}</i>`:''}</button>`:''}
+      ${vip&&!mst?`<button id="accVR" class="accTile accTV">${GEO(24,'#e4572e')}<span><b>Mes relevés</b></span>${nn?`<i class="accBdg">${nn}</i>`:''}</button>`:''}</div>
     ${wait?`<p class="accSmall accWait">${wait} partie${wait>1?'s':''} en attente d'envoi : elle${wait>1?'s':''} partir${wait>1?'ont':'a'} dès que le réseau revient.</p>`:''}
-    <p class="lab">Profil et sécurité</p>
     <div class="accLines">${row('accPs','edit','Pseudo',esc(prof?.pseudo||'À choisir'))}
     ${PASSKEY?(keys.length?row('','face','Face ID',`✓ Activé${keys.length>1?' ('+keys.length+')':''}`,false):row('accAddPk','face','Face ID','Activer')):''}
-    ${inv?row('accInv','users','Invités',esc(guests.map(g=>g.pseudo).join(', ')||'Aucun')):''}</div>
-    <p class="lab">Données</p>
-    <div class="accLines"><a class="accLine" href="confidentialite.html" target="_blank">${ic('shield',19)}<span>Confidentialité et données</span><em></em>${ic('chev',17)}</a>
+    ${inv?row('accInv','users','Invités',esc(guests.map(g=>g.pseudo).join(', ')||'')):''}
+    <a class="accLine" href="confidentialite.html" target="_blank">${ic('shield',19)}<span>Vos données</span><em></em>${ic('chev',17)}</a>
     ${row('accOut','out','Se déconnecter','',false)}</div>
     ${note}<button id="accDel" class="accDelBtn">${ic('trash',16)} Supprimer mon compte</button>`;
   }

@@ -41,7 +41,7 @@ function barres(g){const f=finis(g);if(!f.length)return '';
   return `<div class="mpBars" aria-hidden="true">${f.map(([,s,p])=>{const x=s-p;return `<i class="${x<0?'u':x===0?'p':''}" style="height:${x<0?7:x===0?11:Math.min(30,11+x*7)}px"></i>`;}).join('')}</div>`;}
 function carte(g){const b=bilan(g),n=g.trous??b.n;
   return `<button class="mpCard" data-id="${esc(g.id)}"><span class="mpL1"><b>${esc(nomParcours(g.parcours))}</b><small>${quand(g.debut)}</small></span>
-  <span class="mpL2"><em>${b.n?b.coups:(g.total??0)}</em>${b.n?`<span class="mpDv${b.coups<b.par?' u':''}">${ecart(b.coups-b.par)}</span>`:''}<small>${n} trou${n>1?'s':''}${g.fin?'':' · en cours'}${g.attente?' · en attente d\'envoi':''}</small></span>
+  <span class="mpL2"><em>${b.n?b.coups:(g.total??0)}</em>${b.n?`<span class="mpDv${b.coups<b.par?' u':''}">${ecart(b.coups-b.par)}</span>`:''}${(()=>{const t=[n!==(PARCOURS[g.parcours]?.par?.length||n)?`${n} trou${n>1?'s':''}`:'',g.fin?'':'en cours',g.attente?'en attente d\'envoi':''].filter(Boolean).join(' · ');return t?`<small>${t}</small>`:'';})()}</span>
   ${barres(g)}</button>`;}
 
 // symbole du score : rond birdie, double rond eagle, carré bogey, double carré au-delà
@@ -59,21 +59,18 @@ function detail(g){
   if(!cs)rows='<p class="mpVide">Chargement des coups…</p>';
   else{const parTrou={};for(const c of cs)(parTrou[c.trou]=parTrou[c.trou]||[]).push(c);
     rows=ordre(g).filter(n=>parTrou[n]).map(n=>{const l=parTrou[n].sort((a,b)=>a.numero-b.numero),fini=l.some(c=>c.genre==='trou'),s=l.filter(c=>c.genre!=='drop').length;
-      return `<button class="mpRow" data-trou="${n}" aria-label="Revoir le trou ${n} sur la carte"><b class="mpN">${n}</b>${symb(s,par[n-1],fini)}<span class="mpChain">${l.map(pastille).join('<span class="mpAr">›</span>')}</span><span class="mpGo">›</span></button>`;}).join('')
+      return `<button class="mpRow" data-trou="${n}" aria-label="Revoir le trou ${n} sur la carte"><b class="mpN">${n}</b>${symb(s,par[n-1],fini)}<span class="mpChain">${l.map(pastille).join('')}</span></button>`;}).join('')
       ||'<p class="mpVide">Aucun coup enregistré dans cette partie.</p>';}
-  return `<div class="mpSum"><em>${b.n?b.coups:(g.total??0)}</em>${b.n?`<span class="mpDv${b.coups<b.par?' u':''}">${ecart(b.coups-b.par)}</span>`:''}<small>${b.n} trou${b.n>1?'s':''} fini${b.n>1?'s':''}${g.depart&&TEEN[g.depart]?` · départs ${TEEN[g.depart]}`:''}${g.fin?'':' · en cours'}</small></div>
-  <p class="mpHint">Touchez un trou pour le revoir sur la carte, coup par coup.</p>
-  <div class="mpRows">${rows}</div>
-  <p class="mpLeg"><span class="mpS b">3</span> birdie <span class="mpS e">2</span> eagle <span class="mpS o">5</span> bogey <span class="mpS d">6</span> double et +</p>`;}
+  return `<div class="mpSum"><em>${b.n?b.coups:(g.total??0)}</em>${b.n?`<span class="mpDv${b.coups<b.par?' u':''}">${ecart(b.coups-b.par)}</span>`:''}${g.fin?'':`<small>${b.n} trou${b.n>1?'s':''} · en cours</small>`}</div>
+  <div class="mpRows">${rows}</div>`;}
 
 function dessiner(){
   const el=$('mpBody'),t=$('mpT'),st=$('mpSub'),bk=$('mpBack');if(!el)return;
-  if(vue==='partie'&&cur){t.textContent=nomParcours(cur.parcours);st.textContent=quand(cur.debut);bk.hidden=false;el.innerHTML=detail(cur);
+  if(vue==='partie'&&cur){t.textContent=nomParcours(cur.parcours);st.textContent=quand(cur.debut);bk.hidden=false;$('mpX').hidden=true;el.innerHTML=detail(cur);
     el.querySelectorAll('.mpRow').forEach(r=>r.onclick=()=>revoir(cur,+r.dataset.trou));return;}
-  t.textContent='Mes parties';st.textContent=games.length?`${games.length} partie${games.length>1?'s':''}`:'';bk.hidden=true;
+  t.textContent='Mes parties';st.textContent='';bk.hidden=true;$('mpX').hidden=false;
   el.innerHTML=(erreur?`<p class="mpErr">${esc(erreur)}</p>`:'')
-    +(games.length?'<button id="mpStats" class="mpCard mpStats"><span class="mpL1"><b>Statistiques</b><small>›</small></span><small style="display:block;color:var(--mu);font-size:12.5px;margin-top:3px">Fairways, greens, putts, distances par club, évolution</small></button>':'')
-    +(games.map(carte).join('')||(charge?'<p class="mpVide">Chargement…</p>':'<p class="mpVide">Aucune partie pour l\'instant. Jouez connecté : chaque coup est gardé, même sans réseau, et la partie apparaît ici.</p>'));
+    +(games.map(carte).join('')||(charge?'<p class="mpVide">Chargement…</p>':'<p class="mpVide">Aucune partie pour l\'instant.</p>'));
   el.querySelectorAll('.mpCard[data-id]').forEach(c=>c.onclick=()=>ouvrirPartie(c.dataset.id));
   const sb=$('mpStats');if(sb)sb.onclick=()=>import('./statistiques.js').then(m=>m.ouvrir());
 }

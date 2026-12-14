@@ -177,15 +177,13 @@ export async function creer(o){ // o = {parcours, nom, trou, depart} → résout
         <p class="mjNote" style="text-align:center;margin:16px 10px 0">L’autre joueur ouvre l’appareil photo de son iPhone et vise le code. Pas besoin de compte.</p>
         <div style="display:flex;justify-content:center;gap:8px;margin-top:18px">${js.map(j=>dot(j,34)).join('')}</div></div>
         <div class="mjBas"><button class="mjBtn" data-v="salon">Salle d’attente <span class="k">${n}</span></button></div></div>`;}
-      else{root.innerHTML=`<div class="mjPg">${top('Partie à plusieurs',`${n}/4`,'×','En grand')}
+      else{root.innerHTML=`<div class="mjPg">${top('Partie à plusieurs',`${n}/4`,'×')}
         <div class="mjPad" style="display:flex;gap:14px;align-items:center;border-bottom:1.5px solid var(--ik);padding:16px">
-          <div class="mjQr" style="width:150px">${qr}</div>
-          <div style="flex:1;min-width:0"><div class="mjLab">Code de la partie</div><b class="mjMono" style="font-size:40px;letter-spacing:.1em;line-height:1.1">${esc(r.code)}</b>
-          <div style="font-size:13.5px;line-height:1.4;margin-top:6px"><b>${esc(o.nom)}</b><br>départ au trou ${o.trou} · chacun son départ</div>
-          <p class="mjNote" style="margin-top:6px">Scanner avec l’appareil photo, ou taper le code dans Tee Line.</p></div></div>
+          <div class="mjQr" data-t style="width:150px;cursor:zoom-in">${qr}</div>
+          <div style="flex:1;min-width:0"><b class="mjMono" style="font-size:40px;letter-spacing:.1em;line-height:1.1">${esc(r.code)}</b>
+          <div style="font-size:13.5px;line-height:1.4;margin-top:6px"><b>${esc(o.nom)}</b><br>trou ${o.trou}</div></div></div>
         <div class="mjPad" style="padding-top:4px">${js.map(j=>ligne(j)).join('')}
-          ${Array.from({length:Math.max(0,4-n)},()=>`<div class="mjRow"><span class="mjDot vide" style="width:30px;height:30px">+</span><div style="flex:1"><div class="mjNm" style="color:var(--mu)">Place libre</div><div class="mjSub">en attente d’un scan</div></div></div>`).join('')}
-          <p class="mjNote" style="margin-top:12px">Chacun note ses propres coups sur son téléphone. Tout le monde voit les scores en direct.</p></div>
+</div>
         <div class="mjBas"><button class="mjBtn" data-go ${n<2?'disabled':''}>${n<2?'En attente d’un joueur':`Lancer la partie <span class="k">${n} joueurs</span>`}</button></div></div>`;}
       root.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{vue=b.dataset.v;draw();});
       const t=root.querySelector('[data-t]');if(t)t.onclick=()=>{vue='grand';draw();};
@@ -199,7 +197,7 @@ export async function creer(o){ // o = {parcours, nom, trou, depart} → résout
     draw();ecouter(r.id,draw);});
 }
 function ligne(j){const role=j.joueur===S?.salon?.hote?'Hôte':j.invite?'Invité·e · sans compte':'Compte Tee Line';
-  return `<div class="mjRow">${dot(j,30)}<div style="flex:1;min-width:0"><div class="mjNm">${esc(j.prenom)}${j.joueur===moi?' <span style="color:var(--mu);font-size:13px;font-weight:500">(vous)</span>':''}</div><div class="mjSub">${role} · ${sq(j.depart)}${esc((TEEN[j.depart]||'').toLowerCase())}</div></div><span class="mjTag">Prêt</span></div>`;}
+  return `<div class="mjRow">${dot(j,30)}<div style="flex:1;min-width:0"><div class="mjNm">${esc(j.prenom)}${j.joueur===moi?' <span style="color:var(--mu);font-size:13px;font-weight:500">(vous)</span>':''}</div>${j.joueur===S?.salon?.hote?'<div class="mjSub">hôte</div>':''}</div></div>`;}
 function top(t,sub,x='×',btn){return `<div class="mjTop"><button data-x aria-label="${x==='‹'?'Retour':'Fermer'}">${x}</button><b>${esc(t)}</b>${btn?`<button class="t" data-t>${esc(btn)}</button>`:`<small>${esc(sub||'')}</small>`}</div>`;}
 function ouvrir(h,cls=''){root.className=cls;root.innerHTML=h;root.hidden=false;root.scrollTop=0;}
 function fermer(){root.hidden=true;root.className='';root.innerHTML='';document.documentElement.classList.remove('mjWait');stopCam();}
@@ -267,21 +265,18 @@ async function invitation(code,courses,fin,retour){
     root.querySelector('[data-x]').onclick=()=>fin(null);$('mjAutre').onclick=()=>saisirCode(courses,fin);return;}
   if(info.nb>=4){const u=await moiId().catch(()=>null);/* déjà dedans : on laisse passer */ if(!u){err='La partie est complète (4 joueurs).';}}
   const co=courses[info.parcours],tees=co.tees||['white','yellow','blue','red'];
-  let prenom=(profilLocal()?.pseudo||'').slice(0,20),depart=tees.includes(co.main)?co.main:tees[0],couleur=COULEURS[1];
+  let prenom=(profilLocal()?.pseudo||'').slice(0,20),depart=tees.includes(co.main)?co.main:tees[0],couleur=COULEURS[Math.floor(Math.random()*6)];
   try{const m=JSON.parse(localStorage.getItem('tee.mj.moi')||'{}');if(m.prenom&&!prenom)prenom=m.prenom;if(m.depart&&tees.includes(m.depart))depart=m.depart;if(m.couleur)couleur=m.couleur;}catch(e){}
   const hote={prenom:info.hote_prenom||'Votre hôte',couleur:'#2b2a26'};
   const draw=async(msg='')=>{const u=await moiId().catch(()=>null);const anon=!u||u.is_anonymous;
-    root.innerHTML=`<div class="mjPg"><div class="mjTop" style="justify-content:center"><button data-x aria-label="Fermer" style="position:absolute;left:6px">×</button><b style="flex:none;letter-spacing:.06em">TEE LINE</b></div>
+    root.innerHTML=`<div class="mjPg"><div class="mjTop"><button data-x aria-label="Fermer">×</button><b></b></div>
     <div class="mjPad" style="padding-top:20px">
-      <div style="display:flex;align-items:center;gap:12px">${dot(hote,46)}<div><div class="mjLab">Invitation · code ${esc(code)}</div><b style="font:600 24px/1.15 'IBM Plex Mono',monospace">${esc(hote.prenom)} vous invite</b></div></div>
-      <div class="mjBox" style="margin-top:18px"><div><div class="mjLab">Parcours</div><b>${esc(co.name)}</b></div><div><div class="mjLab">Premier trou</div><b>Trou ${info.trou_debut}</b></div></div>
+      <div style="display:flex;align-items:center;gap:12px">${dot(hote,46)}<div><b style="font:600 24px/1.15 'IBM Plex Mono',monospace">${esc(hote.prenom)} vous invite</b><div class="mjSub" style="margin-top:4px;font-size:14px">${esc(co.name)} · trou ${info.trou_debut}</div></div></div>
       <label class="mjLab" style="display:block;margin-top:18px" for="mjP">Votre prénom</label>
       <input id="mjP" class="mjIn" maxlength="20" autocomplete="given-name" value="${esc(prenom)}" placeholder="Prénom">
       <div class="mjLab" style="margin-top:18px">Votre départ</div>
-      <div class="mjTees">${tees.map(t=>`<button data-tee="${t}" class="${t===depart?'sel':''}" aria-pressed="${t===depart}">${sq(t,16)}<span>${TEEN[t]}</span>${co.lens?.[t]?`<small>${co.lens[t]} m</small>`:''}</button>`).join('')}</div>
-      <div class="mjLab" style="margin-top:18px">Votre rond sur la carte</div>
-      <div class="mjCols">${COULEURS.slice(0,6).map(c=>`<button data-col="${c}" class="${c===couleur?'sel':''}" style="background:${c}" aria-label="Couleur ${c}"></button>`).join('')}</div>
-      <p class="mjNote" style="margin-top:16px">${anon?'Rien à créer pour jouer : pas d’email, pas de mot de passe. <b style="color:var(--ik)">À la fin, vous pourrez garder votre partie et vos stats</b> avec un compte gratuit.':'Vous jouez avec votre compte Tee Line : la partie ira dans « Mes parties ».'}</p>
+      <div class="mjTees">${tees.map(t=>`<button data-tee="${t}" class="${t===depart?'sel':''}" aria-pressed="${t===depart}">${sq(t,16)}<span>${TEEN[t]}</span></button>`).join('')}</div>
+      ${anon?'<p class="mjNote" style="margin-top:16px">Sans compte. Vous pourrez garder la partie à la fin.</p>':''}
       ${msg||err?`<p class="mjMsg">${esc(msg||err)}</p>`:''}</div>
     <div class="mjBas"><button class="mjBtn" id="mjJoin" ${err?'disabled':''}>Rejoindre la partie</button>${anon&&ON?'<button class="mjLien" id="mjCompte">J’ai déjà un compte Tee Line</button>':''}</div></div>`;
     const p=$('mjP');p.oninput=()=>{prenom=p.value;};
@@ -315,8 +310,7 @@ export function attendre(j){return new Promise(res=>{
         client().then(c=>c.rpc('rejoindre_salon',{p_code:j.code,p_prenom:j.prenom||mj.prenom,p_couleur:libre,p_depart:j.depart||mj.depart})).catch(()=>{});}}
     if(S?.salon?.etat==='jeu'||S?.salon?.etat==='fini'){arreter();fermer();res(j);return;}
     root.innerHTML=`<div class="mjBan"><i></i><span style="flex:1">En attente de ${esc(hote?.prenom||'l’hôte')}</span><span class="mjMono" style="color:var(--ac)">${esc(j.code)}</span></div>
-    <div class="mjSheet"><div class="mjGrid4" style="margin-top:6px">${[0,1,2,3].map(i=>{const p=js[i];return p?`<div>${dot(p,46)}<div class="mjNm">${esc(p.prenom)}</div><div class="mjSub">${sq(p.depart,9)}${p.joueur===S.salon.hote?'hôte':p.joueur===moi?'vous':'prêt'}</div></div>`:`<div style="opacity:.5"><span class="mjDot vide" style="width:46px;height:46px">+</span><div class="mjNm">&nbsp;</div><div class="mjSub">place libre</div></div>`;}).join('')}</div>
-      <p class="mjNote" style="margin-top:14px">${esc(hote?.prenom||'L’hôte')} lance la partie quand tout le monde est là. Vous commencez au trou ${j.trou_debut}.</p>
+    <div class="mjSheet"><div class="mjGrid4" style="margin-top:6px">${[0,1,2,3].map(i=>{const p=js[i];return p?`<div>${dot(p,46)}<div class="mjNm">${esc(p.prenom)}</div><div class="mjSub">${p.joueur===S.salon.hote?'hôte':p.joueur===moi?'vous':''}&nbsp;</div></div>`:'';}).join('')}</div>
       <button class="mjLien" id="mjQuit" style="margin-top:4px">Quitter la partie</button></div>`;
     $('mjQuit').onclick=()=>{arreter();client().then(c=>c.rpc('quitter_salon',{p_salon:j.id})).catch(()=>{});fermer();res(null);};};
   ouvrir('','att');S={salon:{id:j.id,etat:j.etat,code:j.code},joueurs:[]};moiId().then(u=>{moi=u?.id;});draw();ecouter(j.id,draw);});}
@@ -342,8 +336,8 @@ function vivant(){if(!MJ||!S)return;
   // mon propre résumé, même hors ligne
   const js=classement().map(j=>j.joueur===moi?{...j,r:{...j.r,off:false}}:j);
   band.innerHTML=js.map(j=>{const r=j.r,me=j.joueur===moi,off=me?navigator.onLine===false||!!(PUB?.att&&Date.now()-PUB.t>8000):r.off;
-    const sub=off?(me?'● hors ligne':'● hors ligne'):r.fin?'fini':r.t?`trou ${r.t}${r.k?' · '+r.k+' c.':''}`:'prêt';
-    return `<div class="${me?'moi':''}">${dot(j,26)}<div style="min-width:0"><b>${vs(r.vsPar)}</b><small class="${off?'off':''}">${esc(sub)}</small></div></div>`;}).join('');
+    const mt=js.find(x=>x.joueur===moi)?.r?.t,sub=off?'● hors ligne':r.fin?'fini':r.t&&r.t!==mt?`trou ${r.t}`:'';
+    return `<div class="${me?'moi':''}">${dot(j,26)}<div style="min-width:0"><b>${r.n?vs(r.vsPar):''}</b><small class="${off?'off':''}">${esc(sub)}</small></div></div>`;}).join('');
   band.hidden=!document.body.classList.contains('game');
   band.onclick=()=>ouvrirClassement('lb');
   // ronds des autres sur la carte : position de leur dernier coup
@@ -366,21 +360,21 @@ export function ouvrirClassement(v='lb',maj){
   const js=classement(),nh=ctx.nh||18,ordre=ordreTrous(S?.salon?.trou_debut,nh),P=pars();
   const cls=(s,p)=>s==null?'':s<p?'b':s===p?'p':s===p+1?'o':'d';
   let h='';
-  if(v==='lb'){h=`<div class="mjPg" style="padding-bottom:80px">${top('Classement','en direct','‹')}
+  if(v==='lb'){h=`<div class="mjPg" style="padding-bottom:80px">${top('Classement','','‹')}
     <div class="mjHead"><span style="width:44px">POS</span><span style="flex:1">JOUEUR</span><span style="width:58px;text-align:right">TOTAL</span><span style="width:54px;text-align:right">TROU</span></div>
     ${js.map(j=>{const r=j.r,me=j.joueur===moi,s=j.etat?.s||{};return `<div class="mjLb ${me?'moi':''}"><b class="mjMono" style="width:44px;font-size:19px">${r.n?esc(j.posTxt):'–'}</b>${dot(j,32)}
-      <div style="flex:1;margin-left:10px;min-width:0"><div style="font:600 18px 'IBM Plex Sans Condensed'">${esc(j.prenom)}${me?' <span style="color:var(--mu);font-size:13px">(vous)</span>':''} <span style="font-size:12px;color:var(--mu)">${sq(j.depart,9)}</span></div>
+      <div style="flex:1;margin-left:10px;min-width:0"><div style="font:600 18px 'IBM Plex Sans Condensed'">${esc(j.prenom)}${me?' <span style="color:var(--mu);font-size:13px">(vous)</span>':''}</div>
       <div class="mjPast">${ordre.filter(t=>s[t]!=null).map(t=>`<span class="${cls(s[t],P[t-1])}">${s[t]}</span>`).join('')}</div></div>
       <b class="mjMono" style="width:58px;text-align:right;font-size:25px;${r.pos===1&&r.n?'color:var(--ac)':''}">${vs(r.vsPar)}</b>
       <span class="mjMono" style="width:54px;text-align:right;color:${r.off?'#c2410c':'var(--mu)'};font-size:15px">${r.fin?'F':r.t||'–'}${r.off?' ●':''}</span></div>`;}).join('')}
-    <div class="mjPad"><div style="display:flex;gap:12px;font-size:12px;color:var(--mu);flex-wrap:wrap" class="mjPast"><span class="b" style="width:12px;height:12px"></span>birdie ou mieux <span class="p" style="width:12px;height:12px"></span>par <span class="o" style="width:12px;height:12px"></span>bogey <span class="d" style="width:12px;height:12px"></span>double et +</div>
+    <div class="mjPad">
     ${js.some(j=>j.r.off)?'<p class="mjNote" style="margin-top:10px">● hors ligne : ses coups arriveront dès qu’il retrouve du réseau.</p>':''}
     ${dernier(js)}</div></div>`;}
   else{const tr=t=>`<tr class="${js.some(j=>j.joueur===moi&&j.r.t===t&&!j.r.fin)?'cur':''}"><td>${t}</td><td style="color:var(--mu)">${P[t-1]}</td>${js.map(j=>{const s=j.etat?.s?.[t];return `<td>${s==null?(j.r.t===t&&!j.r.fin&&j.r.k?`<span style="color:var(--mu);font-size:11px">${j.r.k} c.</span>`:''):`<span class="${cls(s,P[t-1])}">${s}</span>`}</td>`;}).join('')}</tr>`;
     const somme=(ts,j)=>{let a=0,n=0;for(const t of ts){const s=j.etat?.s?.[t];if(s!=null){a+=s;n++;}}return n?a:'';};
     const bloc=(ts,lab)=>`<tr class="tot"><td style="font:600 10.5px 'IBM Plex Sans Condensed';letter-spacing:.08em">${lab}</td><td style="color:var(--mu)">${ts.reduce((a,t)=>a+P[t-1],0)}</td>${js.map(j=>`<td>${somme(ts,j)}</td>`).join('')}</tr>`;
     const aller=ordre.filter(t=>t<=9),retour=ordre.filter(t=>t>9);
-    h=`<div class="mjPg" style="padding-bottom:80px">${top('Carte de score',S?.salon?.code?'partie '+S.salon.code:'','‹')}<div class="mjPad" style="padding-top:6px"><table class="mjSc"><thead><tr><th>Trou</th><th>Par</th>${js.map(j=>`<th>${dot(j,26)}<div style="margin-top:3px;color:var(--ik)">${esc(j.prenom.slice(0,8))}</div><div>${sq(j.depart,9)}</div></th>`).join('')}</tr></thead><tbody>
+    h=`<div class="mjPg" style="padding-bottom:80px">${top('Carte de score','','‹')}<div class="mjPad" style="padding-top:6px"><table class="mjSc"><thead><tr><th>Trou</th><th>Par</th>${js.map(j=>`<th>${dot(j,26)}<div style="margin-top:3px;color:var(--ik)">${esc(j.prenom.slice(0,8))}</div></th>`).join('')}</tr></thead><tbody>
       ${[...aller].sort((a,b)=>a-b).map(tr).join('')}${retour.length?bloc(aller,'ALLER'):''}${[...retour].sort((a,b)=>a-b).map(tr).join('')}${retour.length?bloc(retour,'RETOUR'):''}${bloc(ordre,'TOTAL')}
       <tr class="tot"><td colspan="2" style="font:600 10.5px 'IBM Plex Sans Condensed';letter-spacing:.08em">/ PAR</td>${js.map(j=>`<td style="${j.r.pos===1&&j.r.n?'color:var(--ac)':''}">${vs(j.r.vsPar)}</td>`).join('')}</tr></tbody></table></div></div>`;}
   h+=`<div class="mjTabs"><button data-tab="lb" class="${v==='lb'?'sel':''}">Classement</button><button data-tab="sc" class="${v==='sc'?'sel':''}">Carte de score</button></div>`;
@@ -417,7 +411,7 @@ export async function ouvrirFin(){if(!S)return;
   const w=js[0],fini=js.every(j=>j.r.fin);
   const courbe=()=>{const ordre=ordreTrous(S.salon.trou_debut,ctx.nh||18),W=340,H=70;let mx=1,mn=-1;
     const lignes=js.map(j=>{let a=0;const pts=[[0,0]];ordre.forEach((t,i)=>{const s=j.etat?.s?.[t];if(s==null)return;a+=s-P[t-1];pts.push([i+1,a]);mx=Math.max(mx,a);mn=Math.min(mn,a);});return [j,pts];});
-    return `<svg viewBox="0 0 ${W} ${H}" width="100%" height="${H}" role="img" aria-label="Écart au par trou par trou">${lignes.map(([j,pts])=>`<polyline fill="none" stroke="${esc(j.couleur)}" stroke-width="${j.joueur===moi?3:2}" stroke-linejoin="round" points="${pts.map(([x,y])=>`${(x/ordre.length*(W-6)+3).toFixed(1)},${(4+(y-mn)/(mx-mn)*(H-8)).toFixed(1)}`).join(' ')}"/>`).join('')}</svg>`;};
+    return `<svg viewBox="0 0 ${W} ${H}" width="100%" height="${H}" role="img" aria-label="Écart au par trou par trou">${(()=>{const y0=(4+(0-mn)/(mx-mn)*(H-8)).toFixed(1);return `<line x1="3" x2="${W-3}" y1="${y0}" y2="${y0}" stroke="currentColor" stroke-opacity=".35" stroke-dasharray="3 3"/><text x="3" y="${+y0-3}" font-size="9" fill="currentColor" fill-opacity=".6" font-family="IBM Plex Sans Condensed">par</text>`;})()}${lignes.map(([j,pts])=>`<polyline fill="none" stroke="${esc(j.couleur)}" stroke-width="${j.joueur===moi?3:2}" stroke-linejoin="round" points="${pts.map(([x,y])=>`${(x/ordre.length*(W-6)+3).toFixed(1)},${(4+(y-mn)/(mx-mn)*(H-8)).toFixed(1)}`).join(' ')}"/>${(()=>{const [x,y]=pts.at(-1);return `<text x="${Math.min(W-12,x/ordre.length*(W-6)+6).toFixed(1)}" y="${(4+(y-mn)/(mx-mn)*(H-8)+3).toFixed(1)}" font-size="10" font-weight="600" fill="${esc(j.couleur)}" font-family="IBM Plex Mono">${esc((j.prenom||'?')[0].toUpperCase())}</text>`;})()}`).join('')}</svg>`;};
   ouvrir(`<div class="mjPg">${top('Partie terminée',ctx.nom||'')}<div class="mjPad" style="padding-top:16px">
     <div class="mjWin">${dot(w,60)}<div style="flex:1;min-width:0"><div class="mjLab" style="color:var(--ac)">${fini?'Vainqueur':'En tête'}</div><b style="font:600 28px/1.1 'IBM Plex Mono',monospace">${esc(w.prenom)}</b><div class="mjNote">${w.r.n} trous joués</div></div>
       <div style="text-align:right"><b class="mjMono" style="font-size:38px;line-height:1">${w.r.tot}</b><div class="mjMono" style="color:var(--ac);font-size:16px">${vs(w.r.vsPar)}</div></div></div>

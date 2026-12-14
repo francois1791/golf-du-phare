@@ -163,14 +163,13 @@ function vueResume(){
     aut:[['Scrambling',s.scr!=null?s.scr+' %':'–'],['Sorties de bunker avec 2 coups pour finir',`${s.sable.filter(t=>t.sable).length} / ${s.sable.length}`]],
     put:[['Putts par trou',nf(s.putts)],['Trois putts par partie',nf(s.trois)],['Putts de moins de 2 m rentrés',s.court.length?`${pct(s.court.filter(x=>x.fini).length,s.court.length)} %`:'–']]};
   const pars=[3,4,5].map(p=>{const l=T.filter(t=>t.h.par===p);return [p,l.length?moy(l.map(t=>t.score-p)):null,l.length?moy(l.map(t=>t.score)):null];}).filter(x=>x[1]!=null);
-  return `<div class="stHero"><div><span class="stLab">Score moyen</span><div class="stBig"><b>${sg(s.ecart)}</b>${av?fleche(av[0].ecart-av[1].ecart,-1).replace('</span>',' sur 5 parties</span>'):''}</div><small class="stNote">par rapport au par, ramené à 18 trous</small></div>${spark(evo)}</div>
+  return `<div class="stHero"><div><span class="stLab">Score moyen</span><div class="stBig"><b>${sg(s.ecart)}</b>${av?fleche(av[0].ecart-av[1].ecart,-1):''}</div></div>${spark(evo)}</div>
   <p class="stH">Où perdez-vous vos coups ?</p>
   <div class="stBox"><div class="stLab stLR"><span>coups perdus</span><span>gagnés</span></div>
   ${SECT.map(([k,l,c])=>`<button class="stSec${k===sel[0]?' on':''}" data-sec="${k}">${pastille(c)}<span class="stSecL">${l}</span>${bar(k)}<b>${sg(s.S[k])}</b></button>`).join('')}</div>
-  <p class="stNote">Comparé à un joueur de référence index 18 (estimation), sur une partie de 18 trous. Touchez un secteur pour voir ses chiffres.</p>
   <p class="stLab stMt">${esc(sel[1])}${sel===worst?' · le secteur à travailler':''}</p>
   ${det[sel[0]].map(r=>`<div class="stRow"><span>${r[0]}</span><b>${r[1]}</b></div>`).join('')}
-  <div class="stKp">${K.map(k=>`<div><span class="stLab">${k[0]}</span><b>${k[1]}</b>${k[2]}<em>${k[3]}</em></div>`).join('')}</div>
+  <div class="stKp">${K.map(k=>`<div><span class="stLab">${k[0]}</span><b>${k[1]}</b>${k[2]}</div>`).join('')}</div>
   <p class="stLab stMt">Score moyen par type de trou</p>
   <div class="stPars">${pars.map(([p,e,m])=>`<div><span class="stLab">Par ${p}</span><b>${sg(e)}</b><small>${nf(m)} coups</small></div>`).join('')}</div>`;
 }
@@ -184,10 +183,10 @@ function vueClubs(){
   const par={};for(const s of avec)(par[s.club]=par[s.club]||[]).push(s.m);
   const rows=CLUBS.map(c=>c[0]).filter(c=>par[c]).map(c=>{const l=par[c];return [c,moy(l),Math.min(...l),Math.max(...l),l.length];});
   const top=Math.max(150,Math.ceil(Math.max(...rows.map(r=>r[3]))/50)*50+20),W=186,X=v=>6+v/top*(W-12),ticks=[0,100,200,300].filter(t=>t<top);
-  return tete+`<div class="stLR"><span class="stLab">Distance par club</span><span class="stNote">● moyenne · trait = du plus court au plus long</span></div>
-  ${rows.map(([c,m,a,b,n])=>`<div class="stRow stClub" title="${esc(CLUB[c]?.nom||c)} : ${Math.round(m)} m en moyenne, de ${Math.round(a)} à ${Math.round(b)} m, ${n} coup${n>1?'s':''}">${pastille(c,30)}<svg width="${W}" height="24" aria-hidden="true">${ticks.map(t=>`<line x1="${X(t)}" x2="${X(t)}" y1="0" y2="24" class="tk"/>`).join('')}<line x1="${X(a)}" x2="${X(b)}" y1="12" y2="12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="${X(m)}" cy="12" r="5" fill="#e4572e" stroke="var(--pp)" stroke-width="2"/></svg><b>${Math.round(m)}<small> m</small></b><span class="stNote">${n}×</span></div>`).join('')}
+  return tete+`<div class="stLR"><span class="stLab">Distance par club</span></div>
+  ${rows.map(([c,m,a,b,n])=>`<div class="stRow stClub" title="${esc(CLUB[c]?.nom||c)} : ${Math.round(m)} m en moyenne, de ${Math.round(a)} à ${Math.round(b)} m, ${n} coup${n>1?'s':''}">${pastille(c,30)}<svg width="${W}" height="24" aria-hidden="true">${ticks.map(t=>`<line x1="${X(t)}" x2="${X(t)}" y1="0" y2="24" class="tk"/>`).join('')}<line x1="${X(a)}" x2="${X(b)}" y1="12" y2="12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="${X(m)}" cy="12" r="5" fill="#e4572e" stroke="var(--pp)" stroke-width="2"/></svg><b>${Math.round(m)}<small> m</small></b></div>`).join('')}
   <div class="stAxe" style="width:${W}px">${ticks.map(t=>`<span style="left:${X(t)}px">${t}${t===ticks.at(-1)?' m':''}</span>`).join('')}</div>
-  <p class="stNote stMt">Coups joués à plus de 40 m du drapeau et où un club a été choisi : ${avec.length} sur ${st.filter(s=>s.ds>40).length}. Petites approches et putts non comptés.</p>`;
+`;
 }
 
 function golfTrou(){const golfs=[...new Set(TROUS.map(t=>t.cid))];if(golfTrous&&golfs.includes(golfTrous))return golfTrous;
@@ -251,8 +250,7 @@ function vueEvolution(){
     ${V.map((x,i)=>`<circle cx="${X(x.p.date).toFixed(1)}" cy="${Y(x.v).toFixed(1)}" r="3.5" class="pt"/><circle data-pt="${i}" cx="${X(x.p.date).toFixed(1)}" cy="${Y(x.v).toFixed(1)}" r="14" fill="transparent"/>`).join('')}
     <circle cx="${lx}" cy="${ly}" r="5" fill="#e4572e" stroke="var(--pp)" stroke-width="2" pointer-events="none"/>
     <text x="${Math.min(Math.max(lx,90),W)}" y="${ly>30?ly-10:ly+20}" text-anchor="${lx>W-80?'end':'middle'}" class="lb">${lab}</text>
-    <text x="30" y="${H+14}">${jour(V[0].p.date)}</text><text x="${W}" y="${H+14}" text-anchor="end">${jour(last.p.date)}</text></svg>
-    <p class="stNote">○ chaque partie (touchez-la) · trait = moyenne des 5 dernières</p>`;}
+    <text x="30" y="${H+14}">${jour(V[0].p.date)}</text><text x="${W}" y="${H+14}" text-anchor="end">${jour(last.p.date)}</text></svg>`;}
   // records (toutes les parties du filtre)
   const T=filtres(),R=[];
   for(const n of [18,9]){const compl=partiesF().filter(p=>p.complete&&p.n===n);if(!compl.length)continue;
@@ -269,7 +267,7 @@ function vueEvolution(){
 
 function dessiner(){
   const el=$('stBody');if(!el)return;
-  $('stSub').textContent=etat==='pret'?`${PARTIES.length} partie${PARTIES.length>1?'s':''}`:'';
+  $('stSub').textContent='';
   document.querySelectorAll('#st .stTab').forEach(b=>b.classList.toggle('on',b.dataset.t===onglet));
   if(etat!=='pret'){el.innerHTML='<p class="stVide">Calcul de vos statistiques…</p>';return;}
   if(!TROUS.length){el.innerHTML=(erreur?`<p class="stErr">${esc(erreur)}</p>`:'')+'<p class="stVide">Aucun trou terminé pour l’instant. Jouez connecté : chaque coup est gardé, et vos statistiques se remplissent toutes seules.</p>';return;}
@@ -312,7 +310,7 @@ const CSS=`
 .stSec.on .stSecL{color:var(--ac)}
 .stSecL{width:84px;font-weight:600;font-size:14.5px;line-height:1.1}
 .stSec svg{flex:none;color:var(--ik)}.stSec rect{fill:var(--ik)}.stSec rect.acc{fill:var(--ac)}
-.stSec>b{margin-left:auto;font:600 16px "IBM Plex Mono",monospace}.stSec.on>b{color:var(--ac)}
+.stSec>b{margin-left:auto;flex:none;padding-right:8px;font:600 16px "IBM Plex Mono",monospace}.stSec>svg{flex:0 1 150px!important;min-width:56px}.stSec.on>b{color:var(--ac)}
 .stBox+.stNote{margin-top:6px}
 .stRow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--ln);font-size:14.5px}
 .stRow>b{font:600 15px "IBM Plex Mono",monospace;text-align:right}
