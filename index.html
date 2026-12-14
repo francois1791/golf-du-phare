@@ -548,16 +548,76 @@ html.stripOff #strip{height:22px!important}html.stripOff #strip canvas{display:n
 html.stripOff #strip::before{top:9px;opacity:.45}
 html.stripOff #shotBar,html.stripOff #provBar{bottom:calc(114px + env(safe-area-inset-bottom))!important}
 html.stripOff #credit{bottom:calc(134px + env(safe-area-inset-bottom))}
+/* ===== Charte « Trait fin » (2026-12-14) : filets fins, ronds, pas de cadre ; la couleur ne sert qu'à dire quelque chose ===== */
+:root{--vip:#e8742c;--hl:rgba(43,42,38,.55)}body.dark{--vip:#f08a3e;--hl:rgba(236,228,210,.5)}
+/* chargement neutre */
+#load{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:26px;background:var(--pp)!important;color:var(--ik)!important;transition:opacity .4s}
+#load.out{opacity:0;pointer-events:none}
+#load .lMark svg{display:block}
+#load .lRing{opacity:.28;stroke-dasharray:327;stroke-dashoffset:327;animation:lDraw 1.6s cubic-bezier(.6,0,.2,1) forwards}
+#load .lPole{stroke-dasharray:54;stroke-dashoffset:54;animation:lDraw .7s .35s ease-out forwards}
+#load .lFlag{transform-origin:61px 38px;transform:scaleX(0);animation:lFlag .6s 1s cubic-bezier(.3,1.5,.5,1) forwards,lWave 2.4s 1.7s ease-in-out infinite}
+#load .lBar{width:120px;height:1px;background:var(--ln);overflow:hidden}
+#load .lBar i{display:block;height:100%;background:var(--ik);transform-origin:0 50%;transform:scaleX(.04);transition:transform .35s ease-out}
+#load .lTxt{font:500 11px "IBM Plex Mono",monospace;letter-spacing:.42em;text-indent:.42em;text-transform:uppercase;color:var(--mu)}
+@keyframes lDraw{to{stroke-dashoffset:0}}@keyframes lFlag{to{transform:scaleX(1)}}@keyframes lWave{50%{transform:scaleX(.86)}}
+/* barre du bas */
+#gBot{align-items:center!important}
+#gBot .cnt{border-right:0!important}
+#ball{height:50px!important;min-height:50px!important;padding:0 28px!important;border-radius:25px!important;border:0!important;gap:8px}
+#ball svg.bi{display:none!important}
+#ball span{font:600 13px "IBM Plex Mono",monospace!important;letter-spacing:.32em!important;margin-right:-.32em!important}
+#ball em{background:none!important;color:var(--ac)!important;padding:0!important;font:600 13px "IBM Plex Mono",monospace!important}
+#ball.club span{margin-right:0!important}
+#ball.drop{background:var(--ac)!important}#ball.drop .dr{font:600 13px "IBM Plex Mono",monospace!important;letter-spacing:.2em!important}
+#ball.prov{border:1px dashed var(--ik)!important}
+#holed,#pen{width:46px!important;height:46px!important;min-height:46px!important;border-radius:50%!important;border:1px solid var(--hl)!important;background:transparent!important;color:var(--ik)!important;padding:0!important;display:grid!important;place-items:center}
+#holed svg,#pen svg{width:22px;height:22px}
+#pen svg path{fill:none!important;stroke:currentColor!important}
+#holed.on{background:var(--ik)!important;border-color:var(--ik)!important;color:var(--pp)!important}
+#pen.on{background:var(--ac)!important;border-color:var(--ac)!important;color:#fff!important}
+/* barre du haut */
+#gTop .nav svg,#bOpt svg{stroke-width:1.6}
+#gTop .nav svg path{stroke-width:1.8}
+/* ronds sur la carte : club, VIP */
+#clubFab,#vipFab{border:1px solid var(--hl)!important;background:color-mix(in srgb,var(--pp) 90%,transparent)!important;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:none!important;color:var(--ik)!important;font:600 13px "IBM Plex Mono",monospace!important}
+#clubFab svg{width:24px;height:24px}
+#clubFab.armed{background:var(--pp)!important;border-color:var(--ik)!important;color:var(--ik)!important}
+#clubFab.open,#vipFab.open{background:var(--ik)!important;border-color:var(--ik)!important;color:var(--pp)!important;transform:none!important}
+#vipFab{border-color:var(--vip)!important;color:var(--vip)!important}
+#vipFab svg path{stroke:currentColor!important;stroke-width:1.5!important}#vipFab svg circle{fill:currentColor!important}
+#vipFab.open span{color:var(--pp);font-weight:400!important;font-size:24px!important}
+#clubVeil,#vipVeil{background:color-mix(in srgb,var(--pp) 45%,transparent)!important}
+/* cascade des clubs : le code, et la matière en un trait */
+#clubMenu .c{border:1px solid var(--hl)!important;box-shadow:none!important;font:600 13px/1 "IBM Plex Mono",monospace!important;gap:4px;color:var(--ik)!important;background:var(--pp)!important}
+#clubMenu .c b{font:600 13px/1 "IBM Plex Mono",monospace!important;margin:0!important}
+#clubMenu .c u{display:block;width:12px;height:2px;border-radius:1px;text-decoration:none}
+#clubMenu .c.sel{outline:0!important;background:var(--ik)!important;color:var(--pp)!important;border-color:var(--ik)!important}
+/* relevé VIP */
+#vipCasc .c{background:none!important;border:0!important;box-shadow:none!important}
+#vipCasc .c span{border:1px solid var(--hl)!important;box-shadow:none!important}
+#vipCasc .c em{background:var(--pp)!important;color:var(--ik)!important;border:1px solid var(--hl);font-weight:500!important}
+/* coup choisi */
+#shotBar{border-top:1px solid var(--ln)!important;gap:2px!important;padding:0 6px 0 16px!important;min-height:56px}
+#shotBar b{font:600 14px "IBM Plex Mono",monospace!important;letter-spacing:.06em;text-transform:uppercase}
+#shotS{font:500 12px "IBM Plex Mono",monospace!important;margin-left:6px}
+#shotBar button{background:transparent!important;border:0!important;color:var(--ik)!important;min-height:44px!important;padding:0 10px!important;border-radius:22px!important;display:inline-flex!important;align-items:center;gap:6px;font:600 13px "IBM Plex Sans Condensed",sans-serif!important;letter-spacing:.02em!important;text-transform:none!important}
+#shotBar button[hidden]{display:none!important}
+#shotDel,#shotX{width:44px!important;padding:0!important;justify-content:center}
+#shotBar.moving #shotMove{background:var(--ik)!important;color:var(--pp)!important}
+#shotHint span{border:1px solid var(--hl)!important;font-weight:500!important;border-radius:14px;padding:5px 12px!important}
+#provBar{border-top:1px solid var(--ln)!important}
 </style>
 </head>
 <body class="menu">
+<script>try{if(JSON.parse(localStorage.getItem('golf-theme')||'{}').dark)document.body.classList.add('dark');}catch(e){}</script>
 <div id="pick" hidden><div class="pc">
  <div class="pTop"><b class="pWm">TEE LINE</b><button class="acctBtn memB"><span>Espace membre</span><i><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></i></button></div>
  <div id="pickVip"></div>
  <div id="pickList"></div>
  <button id="pickJoin" class="joinB"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg>Rejoindre une partie</button>
 </div></div>
-<div id="load"><div><b id="loadT">Tee Line</b><span id="prog">Chargement du terrain…</span></div></div>
+<div id="load" role="status" aria-label="Chargement"><div class="lMark"><svg viewBox="0 0 120 120" width="120" height="120" fill="none" stroke-linecap="round" aria-hidden="true"><circle class="lRing" cx="60" cy="60" r="52" stroke="currentColor" stroke-width="1"/><path class="lPole" d="M60 84V30" stroke="currentColor" stroke-width="1.5"/><path class="lFlag" d="M60.8 31l20 7.4-20 7.4z" fill="var(--ac)"/><ellipse cx="60" cy="85" rx="6" ry="1.8" fill="currentColor" opacity=".35"/></svg></div><div class="lBar"><i id="loadP"></i></div><span id="prog" class="lTxt">Tee Line</span></div>
 <div id="view"></div>
 <div id="menu">
  <div class="mc">
@@ -594,7 +654,7 @@ html.stripOff #credit{bottom:calc(134px + env(safe-area-inset-bottom))}
  <div class="ttl"><b id="gT">Trou 1</b><span id="gSub"></span></div>
  <button id="nextH" class="nav" aria-label="Trou suivant"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
  <button id="revBack" class="opt" aria-label="Retour à la partie"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
- <button id="bOpt" class="opt" aria-label="Réglages"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M19.4 13a7.5 7.5 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.3 7.3 0 0 0-1.7-1l-.4-2.6h-4l-.4 2.6a7.3 7.3 0 0 0-1.7 1l-2.5-1-2 3.5L4.6 11a7.5 7.5 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1c.5.4 1.1.7 1.7 1l.4 2.6h4l.4-2.6c.6-.3 1.2-.6 1.7-1l2.5 1 2-3.5L19.4 13zM12 15.5A3.5 3.5 0 1 1 12 8.5a3.5 3.5 0 0 1 0 7z"/></svg></button>
+ <button id="bOpt" class="opt" aria-label="Réglages"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.1"/><circle cx="12" cy="12" r="6.4"/><path d="M12 2.8v2.6M12 18.6v2.6M2.8 12h2.6M18.6 12h2.6M5.5 5.5l1.9 1.9M16.6 16.6l1.9 1.9M5.5 18.5l1.9-1.9M16.6 7.4l1.9-1.9"/></svg></button>
 </div>
 <button id="nextTee" class="pill" hidden></button>
 <div id="gpsPill" hidden></div>
@@ -604,9 +664,9 @@ html.stripOff #credit{bottom:calc(134px + env(safe-area-inset-bottom))}
  <b id="shotT">Coup 1</b><span id="shotS"></span>
  <p id="shotHint"><span>Touchez le nouvel endroit</span></p>
  <button id="shotClub" hidden>Club</button>
- <button id="shotMove">Déplacer</button>
- <button id="shotDel" aria-label="Supprimer ce coup"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M9 3h6l1 2h4v2H4V5h4l1-2zm-3 6h12l-1 12H7L6 9zm4 2v8h2v-8h-2zm4 0v8h2v-8h-2z"/></svg></button>
- <button id="shotX" aria-label="Fermer">✕</button>
+ <button id="shotMove"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M3 12h18"/><path d="M9.2 5.8L12 3l2.8 2.8M9.2 18.2L12 21l2.8-2.8M5.8 9.2L3 12l2.8 2.8M18.2 9.2L21 12l-2.8 2.8"/></svg>Déplacer</button>
+ <button id="shotDel" aria-label="Supprimer ce coup"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 6.8h15M9.6 6.8V4.4h4.8v2.4M6.6 6.8l.9 13.2h9l.9-13.2M10.2 10.4v6M13.8 10.4v6"/></svg></button>
+ <button id="shotX" aria-label="Fermer"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button>
 </div>
 <button id="clubFab" aria-label="Club du prochain coup (facultatif)"></button>
 <div id="clubVeil"></div><div id="clubMenu" role="menu" aria-label="Choix du club"></div>
@@ -614,8 +674,8 @@ html.stripOff #credit{bottom:calc(134px + env(safe-area-inset-bottom))}
 <div id="gBot" class="bar">
  <div class="sv cnt"><b id="sVal">0</b><small id="sLab">coup</small></div>
  <button id="ball" aria-label="Enregistrer le coup"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M12 1.5v4M12 18.5v4M1.5 12h4M18.5 12h4"/></svg><b class="dr">Drop ici</b><span>Coup</span><em id="ballClub"></em></button>
- <button id="holed" aria-label="Balle dans le trou"><svg class="fl" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><rect x="9" y="4" width="2.6" height="24" rx="1" fill="currentColor"/><path d="M11.6 4.5 L25 9.5 L11.6 14.5z" fill="#e4572e"/></svg><svg class="ck" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
- <button id="pen" aria-label="Pénalité"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 3L2 20.5h20z" fill="#ffc83d" stroke="#ffc83d" stroke-width="1.5" stroke-linejoin="round"/><rect x="11" y="9" width="2.2" height="6.5" rx="1" fill="#1a1033"/><circle cx="12.1" cy="17.8" r="1.25" fill="#1a1033"/></svg></button>
+ <button id="holed" aria-label="Balle dans le trou"><svg class="fl" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21.5V2.8"/><path d="M8 3.4l10.5 3.9L8 11.2z" fill="var(--ac)" stroke="var(--ac)"/></svg><svg class="ck" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.6l4.6 4.6L19.6 6.6"/></svg></button>
+ <button id="pen" aria-label="Pénalité"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2l9.6 16.8H2.4z"/><path d="M12 9.4v5.2"/><path d="M12 17.3v.1" stroke-width="2"/></svg></button>
  <div class="rem"><b id="remV">— m</b><small id="remS">au drapeau</small></div>
 </div>
 <div id="sheet" hidden><div class="sh">
@@ -646,16 +706,17 @@ html.stripOff #credit{bottom:calc(134px + env(safe-area-inset-bottom))}
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
-import {CLUB,court,profilLocal,peutChoisirClub,dessinClub} from './clubs.js';
+import {CLUB,court,profilLocal,peutChoisirClub,matiere} from './clubs.js';
 import {ranger,joueurConnecte} from './parties.js';
 import * as MJ from './multi.js';
 import * as VIP from './vip.js';
 {
-const prog=document.getElementById('prog');
+const prog=document.getElementById('prog'),loadP=document.getElementById('loadP');
+const setLoad=f=>{if(loadP)loadP.style.transform=`scaleX(${Math.max(.04,Math.min(1,f))})`;};
 try{if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});}catch(e){}
-async function getJSON(url){
+async function getJSON(url,total){
   const r=await fetch(url);const rd=r.body.getReader();const parts=[];let n=0;
-  for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);n+=value.length;prog.textContent=`Chargement du terrain… ${(n/1048576).toFixed(1)} Mo`;}
+  for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);n+=value.length;setLoad(.9*n/(total||1.5e6));}
   return JSON.parse(await new Blob(parts).text());
 }
 /* ---------- parcours disponibles : un fichier de données par golf ---------- */
@@ -695,14 +756,14 @@ if(!CID)CID=await pickCourse();
 try{localStorage.setItem('golf.parcours',CID);}catch(e){}
 const CO=COURSES[CID];
 document.title=`${CO.name} · Tee Line`;
-for(const id of ['loadT','mT','eT'])document.getElementById(id).textContent=CO.name;
+for(const id of ['mT','eT'])document.getElementById(id).textContent=CO.name;
 document.getElementById('mS').textContent=CO.sub;
 document.getElementById('notes').innerHTML=CO.notes.map(t=>`<li>${t}</li>`).join('');
-const D=await getJSON(CO.file);
+const D=await getJSON(CO.file,{'data.json':927526,'data-ilbarritz.json':591044,'data-chiberta.json':1474776,'data-imperatrice.json':544074}[CO.file]);
 VIP.surcharger(D,CID); // départs et drapeaux validés par le master (VIP contributeur), par-dessus le fichier
 const NH=D.holes.length;
 MJ.regler({nh:NH,nom:CO.name,pars:Array.from({length:NH},(_,i)=>(D.holes.find(h=>h.n===i+1)||{}).par||4),autres:l=>{OTH=l||[];drawOthers();}});
-prog.textContent='Construction du plateau…';
+setLoad(.96);
 await new Promise(r=>setTimeout(r,30));
 
 const [x0,z0,x1,z1]=D.ext, WM=x1-x0, HM=z1-z0, XC=(x0+x1)/2, ZC=(z0+z1)/2;
@@ -930,11 +991,17 @@ const flagG=new THREE.PlaneGeometry(7,4.6);flagG.translate(3.5,10.6,0);
 const poleM=new THREE.MeshLambertMaterial({color:'#ffffff'});
 const cupG=new THREE.CircleGeometry(1.4,20);cupG.rotateX(-Math.PI/2);
 const cupM=new THREE.MeshBasicMaterial({color:'#1d3b2c'});
+/* charte Trait fin : drapeau debout (mât fin à l'encre, fanion vermillon) */
+let pinT=null,pinK='';
+function pinTex(){if(pinT&&pinK===K.ink)return pinT;pinK=K.ink;pinT=canvasTex(q=>{q.strokeStyle=K.ink;q.lineWidth=3.2;q.lineCap='round';q.beginPath();q.moveTo(12,124);q.lineTo(12,10);q.stroke();
+  q.fillStyle=K.acc;q.beginPath();q.moveTo(13.5,10);q.lineTo(56,26);q.lineTo(13.5,42);q.closePath();q.fill();
+  q.fillStyle=K.ink;q.globalAlpha=.45;q.beginPath();q.ellipse(12,124,9,3,0,0,7);q.fill();},64,128);return pinT;}
 const H18=D.holes.map(h=>{
   const flagT=canvasTex(q=>{q.fillStyle=h.n%2?'#ff4d3d':'#ffc93c';q.fillRect(0,0,160,104);q.fillStyle=h.n%2?'#fff':K.ink;q.font='800 76px "IBM Plex Mono", monospace';q.textAlign='center';q.textBaseline='middle';q.fillText(h.n,80,58);},160,104);
   const o={h,line:null,flag:new THREE.Group(),lab:label(String(h.n))};
   const fl=new THREE.Mesh(flagG,new THREE.MeshLambertMaterial({map:flagT,side:THREE.DoubleSide}));
   o.flag.add(new THREE.Mesh(poleG,poleM),fl,new THREE.Mesh(cupG,cupM));o.flag.children.forEach(m=>m.castShadow=true);o.flagMesh=fl;
+  o.pin=new THREE.Sprite(new THREE.SpriteMaterial({map:pinTex(),depthTest:false,transparent:true,sizeAttenuation:false}));o.pin.center.set(12/64,4/128);o.pin.scale.set(.036,.072,1);o.pin.renderOrder=12;o.pin.visible=false;o.flag.add(o.pin);
   holeGrp.add(o.flag);numGrp.add(o.lab);return o;});
 const teeGeo=new THREE.BoxGeometry(1.6,1.6,1.6);
 const teeMs=D.tees.filter(t=>TEEC[t.c]).map(t=>{const m=new THREE.Mesh(teeGeo,new THREE.MeshLambertMaterial({color:TEEC[t.c]}));m.castShadow=true;m.userData=t;holeGrp.add(m);return m;});
@@ -957,6 +1024,7 @@ function setHoles(){
     const pts=densify(o.h.n===sel?playLine(o.h):o.h.p).map(([x,z])=>new THREE.Vector3(x,H(x,z)+1.2,z));
     o.line=new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),o.h.n===sel?lineSel:lineMat);o.line.computeLineDistances();o.line.renderOrder=5;holeGrp.add(o.line);
     o.line.visible=o.flag.visible=show;
+    {const g=focusOn&&document.body.classList.contains('game');o.pin.visible=g;o.flag.children[0].visible=o.flag.children[1].visible=!g;}
     const [px,pz]=pinOf(o.h);o.flag.position.set(px,H(px,pz)+0.05,pz);
     const [tx,tz]=o.h.p[0];
     if(focusOn&&o.h.n===sel)o.lab.position.set(px,H(px,pz)+24,pz);else o.lab.position.set(tx,H(tx,tz)+20,tz);
@@ -978,12 +1046,12 @@ const ring=new THREE.Mesh(new THREE.RingGeometry(3.2,4.4,32).rotateX(-Math.PI/2)
 const acc=new THREE.Mesh(new THREE.CircleGeometry(1,40).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:'#3ba7ff',transparent:true,opacity:0.18,depthWrite:false}));
 const discM=new THREE.MeshLambertMaterial({color:'#ffffff'});
 const disc=new THREE.Mesh(new THREE.CylinderGeometry(3.6,3.6,1.2,32).translate(0,0.8,0),discM);disc.castShadow=true;
-const discEdge=new THREE.Mesh(new THREE.TorusGeometry(3.6,0.45,8,40).rotateX(Math.PI/2).translate(0,1.4,0),new THREE.MeshLambertMaterial({color:K.ink}));
+const discEdge=new THREE.Mesh(new THREE.TorusGeometry(3.6,0.32,8,40).rotateX(Math.PI/2).translate(0,1.4,0),new THREE.MeshLambertMaterial({color:K.ink}));
 const hitDisc=new THREE.Mesh(new THREE.CylinderGeometry(9,9,6,16),new THREE.MeshBasicMaterial({visible:false}));
 const avatar=new THREE.Group();avatar.add(disc,discEdge);avatar.scale.setScalar(2.2);
 function remLabel(){const c=document.createElement('canvas');c.width=256;c.height=96;const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;
   const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:t,depthTest:false,transparent:true}));sp.renderOrder=11;sp.material.sizeAttenuation=false;sp.scale.set(0.1,0.0375,1);sp.center.set(0.5,-0.5);sp.position.y=4;
-  sp.userData.draw=txt=>{const q=c.getContext('2d');q.clearRect(0,0,256,96);q.fillStyle=K.ink;q.beginPath();q.roundRect(8,8,240,80,40);q.fill();q.fillStyle=K.acc;q.font='800 54px "IBM Plex Mono", monospace';q.textAlign='center';q.textBaseline='middle';q.fillText(txt,128,52);t.needsUpdate=true;};return sp;}
+  sp.userData.draw=txt=>{const q=c.getContext('2d');q.clearRect(0,0,256,96);q.font='600 50px "IBM Plex Mono", monospace';q.textAlign='center';q.textBaseline='middle';q.lineJoin='round';q.strokeStyle=K.paper;q.lineWidth=12;q.strokeText(txt,128,52);q.fillStyle=K.acc;q.fillText(txt,128,52);t.needsUpdate=true;};return sp;}
 const remSp=remLabel();
 player.add(acc,ring,avatar,hitDisc,remSp);
 const P={x:0,z:0,acc:0};
@@ -1138,12 +1206,12 @@ function drawStrip(){if(mode!=='game'||!G)return;const dpr=Math.min(devicePixelR
   const PJ=(x,y,z)=>{V.set(x,y,z).project(stripCam);return [(V.x+1)/2*W,(1-V.y)/2*Hs];};
   const G0=([x,z],up=0)=>PJ(x,H(x,z)+up,z);
   {const [x,y]=G0(T);q.fillStyle=TEEC[teeC]||'#fff';q.strokeStyle=K.ink;q.lineWidth=1.5*dpr;q.beginPath();q.rect(x-4*dpr,y-4*dpr,8*dpr,8*dpr);q.fill();q.stroke();}
-  {const [x,y]=G0(Pn);q.fillStyle=K.ink;q.beginPath();q.ellipse(x,y,3.5*dpr,1.6*dpr,0,0,7);q.fill();q.fillStyle='#fff';q.fillRect(x-1*dpr,y-22*dpr,2*dpr,22*dpr);q.fillStyle='#e63946';q.beginPath();q.moveTo(x+1*dpr,y-22*dpr);q.lineTo(x+13*dpr,y-17.5*dpr);q.lineTo(x+1*dpr,y-13*dpr);q.fill();}
+  {const [x,y]=G0(Pn);q.fillStyle=K.ink;q.globalAlpha=.45;q.beginPath();q.ellipse(x,y,3.5*dpr,1.2*dpr,0,0,7);q.fill();q.globalAlpha=1;q.strokeStyle=K.ink;q.lineWidth=1.4*dpr;q.beginPath();q.moveTo(x,y);q.lineTo(x,y-22*dpr);q.stroke();q.fillStyle=K.acc;q.beginPath();q.moveTo(x+.7*dpr,y-22*dpr);q.lineTo(x+11*dpr,y-18*dpr);q.lineTo(x+.7*dpr,y-14*dpr);q.fill();}
   const sh=G.shots[n]||[],done=G.done&&G.done[n],pts=[T,...sh];const live=player.visible&&onHole()&&!done;
   const font=w=>`800 ${w*dpr}px "IBM Plex Mono", monospace`;
   function arc2(a,b,dash){const cv3=arc(a[0],a[1],b[0],b[1]);const P2=cv3.getPoints(30).map(p=>PJ(p.x,p.y,p.z));
     q.lineCap=q.lineJoin='round';q.beginPath();P2.forEach(([x,y],i)=>i?q.lineTo(x,y):q.moveTo(x,y));
-    if(dash){q.setLineDash([4*dpr,4*dpr]);q.strokeStyle='#fff';q.lineWidth=2*dpr;q.stroke();q.setLineDash([]);}else{q.strokeStyle=K.ink;q.lineWidth=5*dpr;q.stroke();q.strokeStyle=K.acc;q.lineWidth=2.6*dpr;q.stroke();}
+    if(dash){q.setLineDash([3*dpr,4*dpr]);q.strokeStyle=K.ink;q.lineWidth=1.1*dpr;q.stroke();q.setLineDash([]);}else{q.strokeStyle=K.paper;q.lineWidth=3.6*dpr;q.stroke();q.strokeStyle=K.ink;q.lineWidth=1.5*dpr;q.stroke();}
     const m=cv3.getPoint(0.5);const [lx,ly]=PJ(m.x,m.y,m.z);return [lx,ly,Math.hypot(P2.at(-1)[0]-P2[0][0],P2.at(-1)[1]-P2[0][1])];}
   const labs=[];
   for(let i=1;i<pts.length;i++){if(Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1])<3)continue;const dr=KIND(pts[i])==='d';const [mx,my,dd]=arc2(pts[i-1],pts[i],dr);const m=Math.round(Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]));if(!dr&&dd>34*dpr)labs.push([mx,my-9*dpr,`${pts[i][3]&&dd>60*dpr?court(pts[i][3])+' ':''}${m} m`]);}
@@ -1152,10 +1220,10 @@ function drawStrip(){if(mode!=='game'||!G)return;const dpr=Math.min(devicePixelR
   labs.length=0; // épure : plus de distances sur la bande (doublon)
   for(const [x,y,t] of labs){const w=q.measureText(t).width+10*dpr;q.fillStyle=K.paper;q.beginPath();q.roundRect(x-w/2,y-8*dpr,w,16*dpr,3*dpr);q.fill();q.fillStyle=K.ink;q.fillText(t,x,y+1*dpr);}
   const EL=entryLabels(sh,done),pris=[];
-  sh.forEach((p,i)=>{const L=EL[i];if(!L)return;const [x,y]=G0(p,1.5);if(L.ball){q.fillStyle='#fff';q.strokeStyle=K.ink;q.lineWidth=1.5*dpr;q.beginPath();q.arc(x,y,3.6*dpr,0,7);q.fill();q.stroke();}
+  sh.forEach((p,i)=>{const L=EL[i];if(!L)return;const [x,y]=G0(p,1.5);if(L.ball){const on=i===selShot;q.fillStyle=K.paper;q.strokeStyle=on?K.acc:K.ink;q.lineWidth=1.4*dpr;q.beginPath();q.arc(x,y,(on?5:3.8)*dpr,0,7);q.fill();q.stroke();if(on){q.fillStyle=K.acc;q.beginPath();q.arc(x,y,2*dpr,0,7);q.fill();}}
     q.font=font(11);const w=Math.max(14*dpr,q.measureText(L.t).width+8*dpr),cx2=x+(L.side>0?w/2+3*dpr:0);let cy=y-11*dpr;for(let k=0;k<4&&pris.some(r=>Math.abs(r[0]-cx2)<(r[2]+w)/2+2*dpr&&Math.abs(r[1]-cy)<15*dpr);k++)cy-=15*dpr;pris.push([cx2,cy,w]);
-    q.fillStyle=i===selShot?K.acc:L.bg;q.beginPath();q.roundRect(cx2-w/2,cy-7*dpr,w,14*dpr,7*dpr);q.fill();q.fillStyle=i===selShot?K.ink:L.fg;q.fillText(L.t,cx2,cy+1*dpr);});
-  if(live){const [x,y]=G0([P.x,P.z],1);q.fillStyle=G.col||'#3ba7ff';q.strokeStyle='#fff';q.lineWidth=2.5*dpr;q.beginPath();q.arc(x,y,6*dpr,0,7);q.fill();q.stroke();}
+    q.font=`600 ${10*dpr}px "IBM Plex Mono", monospace`;q.lineJoin='round';q.strokeStyle=K.paper;q.lineWidth=3*dpr;q.strokeText(L.t,cx2,cy+1*dpr);q.fillStyle=i===selShot||!L.ball?K.acc:K.ink;q.fillText(L.t,cx2,cy+1*dpr);});
+  if(live){const [x,y]=G0([P.x,P.z],1);q.fillStyle=G.col||'#3ba7ff';q.strokeStyle=K.paper;q.lineWidth=2*dpr;q.beginPath();q.arc(x,y,5.5*dpr,0,7);q.fill();q.stroke();}
 }
 function holeView(n){if(mode==='game')return topView(n);const h=holeBy(n);
   const [tx,tz]=mode==='game'?teeOf(h):h.p[0],[px,pz]=pinOf(h);const dx=px-tx,dz=pz-tz,L=Math.hypot(dx,dz);
@@ -1319,7 +1387,7 @@ const ballG=new THREE.SphereGeometry(1.5,20,14),ballM=new THREE.MeshLambertMater
 const hitG=new THREE.SphereGeometry(10,8,6),hitM=new THREE.MeshBasicMaterial({visible:false});
 const selG=new THREE.TorusGeometry(5,0.9,8,32).rotateX(Math.PI/2),selM=new THREE.MeshBasicMaterial({color:'#ffd43b',depthTest:false});
 const arcOut=new THREE.MeshBasicMaterial({color:K.paper,depthTest:false}),arcIn=new THREE.MeshBasicMaterial({color:K.ink,depthTest:false});
-function applyThemeMats(){arcOut.color.set(K.paper);arcIn.color.set(K.ink);discEdge.material.color.set(K.ink);if(mode==='game'&&G){renderShots();drawStrip();}}
+function applyThemeMats(){arcOut.color.set(K.paper);arcIn.color.set(K.ink);discEdge.material.color.set(K.paper);{const t=pinTex();for(const o of H18)o.pin.material.map=t;}if(mode==='game'&&G){renderShots();drawStrip();}}
 function tag(txt,w,bg=K.paper,fg=K.ink){const c=document.createElement('canvas');c.width=w*2;c.height=72;const q=c.getContext('2d');q.fillStyle=bg;q.beginPath();q.roundRect(4,4,w*2-8,64,32);q.fill();
   q.fillStyle=fg;q.font='800 42px "IBM Plex Mono", monospace';q.textAlign='center';q.textBaseline='middle';q.fillText(txt,w,40);
   const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:t,depthTest:false,transparent:true}));sp.renderOrder=9;sp.material.sizeAttenuation=false;sp.scale.set(0.035*w*2/72,0.035,1);return sp;}
@@ -1338,6 +1406,17 @@ function entryLabels(sh,done){let k=0;return sh.map((e,i)=>{const t=KIND(e);if(t
   if(t==='v')return {t:`${k} P`,bg:K.acc,fg:K.ink,side:-1,ball:1};
   return {t:String(k),bg:K.ink,fg:'#fff',side:-1,ball:1};});}
 const arcProv=new THREE.MeshBasicMaterial({color:'#ffffff',depthTest:false});
+/* charte Trait fin : marque d'un coup (rond creux à filet + numéro à droite, sans pastille) */
+function shotMark(L,on){const c=document.createElement('canvas');c.width=200;c.height=72;const q=c.getContext('2d');const ink=on?K.acc:L.ball?K.ink:K.acc;
+  if(L.ball){if(on){q.strokeStyle=K.acc;q.lineWidth=3.5;q.fillStyle=K.paper;q.beginPath();q.arc(36,36,24,0,7);q.fill();q.stroke();q.fillStyle=K.acc;q.beginPath();q.arc(36,36,9,0,7);q.fill();}
+    else{q.strokeStyle=K.ink;q.lineWidth=3.5;q.fillStyle=K.paper;q.beginPath();q.arc(36,36,12,0,7);q.fill();q.stroke();}}
+  q.font=`600 ${on?32:28}px "IBM Plex Mono", monospace`;q.textBaseline='middle';q.textAlign='left';q.lineJoin='round';const x=L.ball?(on?66:54):8,y=L.ball&&!on?20:36;
+  q.strokeStyle=K.paper;q.lineWidth=9;q.strokeText(L.t,x,y);q.fillStyle=ink;q.fillText(L.t,x,y);
+  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:t,depthTest:false,transparent:true}));
+  sp.renderOrder=on?10:9;sp.material.sizeAttenuation=false;sp.scale.set(.052*200/72,.052,1);sp.center.set(L.ball?36/200:.5,.5);return sp;}
+function distTag(txt,col){const c=document.createElement('canvas');c.width=240;c.height=64;const q=c.getContext('2d');q.font='500 30px "IBM Plex Mono", monospace';q.textAlign='center';q.textBaseline='middle';q.lineJoin='round';
+  q.strokeStyle=K.paper;q.lineWidth=10;q.strokeText(txt,120,34);q.fillStyle=col;q.fillText(txt,120,34);
+  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:t,depthTest:false,transparent:true}));sp.renderOrder=9;sp.material.sizeAttenuation=false;sp.scale.set(.03*240/64,.03,1);return sp;}
 function renderShots(){
   for(const c of [...shotGrp.children]){shotGrp.remove(c);if(c.geometry&&c.geometry!==ballG&&c.geometry!==hitG&&c.geometry!==selG)c.geometry.dispose();c.material?.map?.dispose();}
   shotHits.length=0;
@@ -1346,18 +1425,16 @@ function renderShots(){
   const pts=[teeOf(holeBy(n)),...sh];const live=player.visible&&onHole()&&sh.length&&!done;if(live)pts.push([P.x,P.z]);
   for(let i=1;i<pts.length;i++){const [ax,az]=pts[i-1],[bx,bz]=pts[i];const d=Math.hypot(bx-ax,bz-az);if(d<3)continue;
     const cv=arc(ax,az,bx,bz);const isLive=live&&i===pts.length-1,k=isLive?'':KIND(pts[i]),thin=isLive||k==='d';
-    {const o=new THREE.Mesh(new THREE.TubeGeometry(cv,40,(thin?0.45:1.0)*z,8),arcOut);o.renderOrder=5;shotGrp.add(o);}
-    if(!thin){const w=new THREE.Mesh(new THREE.TubeGeometry(cv,40,0.55*z,8),k==='v'?arcProv:arcIn);w.renderOrder=6;shotGrp.add(w);}
+    {const o=new THREE.Mesh(new THREE.TubeGeometry(cv,40,(thin?0.3:0.62)*z,8),arcOut);o.renderOrder=5;shotGrp.add(o);}
+    if(!thin){const w=new THREE.Mesh(new THREE.TubeGeometry(cv,40,0.3*z,8),k==='v'?arcProv:arcIn);w.renderOrder=6;shotGrp.add(w);}
     if(k==='d')continue;
     const cl=!isLive&&pts[i][3]?court(pts[i][3])+' · ':'',tt=`${cl}${Math.round(d)} m`;
-    const m=cv.getPoint(0.5);const tg=tag(tt,Math.max(70,tt.length*13+14),isLive?K.ink:K.paper,isLive?K.acc:K.ink);tg.position.copy(m);tg.position.y+=3;shotGrp.add(tg);}
+    const m=cv.getPoint(0.5);const tg=distTag(tt,isLive?K.acc:K.ink);tg.position.copy(m);tg.position.y+=3;shotGrp.add(tg);}
   const labs=entryLabels(sh,done);
   sh.forEach(([x,zz],i)=>{const L=labs[i];if(!L)return;const y=H(x,zz)+2.6;
-    if(L.ball){const b=new THREE.Mesh(ballG,ballM);b.scale.setScalar(z);b.position.set(x,y,zz);shotGrp.add(b);}
-    const on=i===selShot,w=Math.max(36,L.t.length*14+16);const num=tag(L.t,w,on?'#ffd43b':L.bg,on?K.ink:L.fg);num.scale.multiplyScalar(0.9);
-    num.center.set(L.side<0?1.25:L.side>0?-0.25:0.5,L.side?0.5:-0.35);num.position.set(x,y,zz);shotGrp.add(num);
+    const on=i===selShot;const num=shotMark(L,on);num.position.set(x,y,zz);shotGrp.add(num);
     num.userData.i=i;shotHits.push({i,x,y,z:zz,sp:num});
-    if(on){const r=new THREE.Mesh(selG,selM);r.scale.setScalar(z);r.renderOrder=8;r.position.set(x,y,zz);shotGrp.add(r);}});
+});
   drawStrip();
 }
 function selectShot(i){if(!G)return;if(i>=0)closeClub();const was=selShot;selShot=i;moving=false;shotBar.classList.remove('moving');const sh=shotsOf(curHole());
@@ -1374,19 +1451,21 @@ document.getElementById('shotClub').onclick=()=>{const i=selShot;selectShot(-1);
    petit rond sous le bouton nuit -> les clubs tombent en cascade ; le prochain « Coup » prend ce club */
 const clubFab=document.getElementById('clubFab'),clubVeil=document.getElementById('clubVeil'),clubMenu=document.getElementById('clubMenu');
 const CASC=[['DR','B3','B5','B7','H3','H4','H5'],['F4','F5','F6','F7','F8','F9'],['PW','GW','SW','LW','PT']];
-const CLUBSVG='<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 2.5 10 17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M10.4 16.2 4.2 16.8c-.9.1-1.5 1-1.2 1.9l.3.9c.2.6.8 1 1.4.9l6.6-.9z" fill="currentColor"/><circle cx="18" cy="20" r="1.7" fill="currentColor"/></svg>';
+const CLUBSVG='<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.2 3.6L14 13.2" stroke-width="1.4"/><path d="M5 17.6l1.4-3.6 7.6-.9c1.1-.1 1.5.6 1.4 1.5l-.4 2.4c-.1.8-.6 1.1-1.4 1.1H5.6c-.5 0-.7-.2-.6-.5z" stroke-width="1.3"/></svg>';
+const XSVG='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>';
 let clubOpen=false,clubFor=-1; // -1 = next shot, otherwise index of a recorded shot being edited
 const canClub=()=>peutChoisirClub(profilLocal());
 function useClub(){const c=G.nextClub||null;if(c){G.nextClub=null;clubUI();}return c;}
 function clubUI(){document.body.classList.toggle('clubs',canClub()&&!REV);const c=G&&G.nextClub;
-  clubFab.className=(c?'armed':'')+(clubOpen?' open':'');clubFab.innerHTML=clubOpen?'<span style="font-size:22px;line-height:1">×</span>':c?court(c):CLUBSVG;
+  clubFab.className=(c?'armed':'')+(clubOpen?' open':'');clubFab.innerHTML=clubOpen?XSVG:c?court(c):CLUBSVG;
   clubFab.setAttribute('aria-label',c?`Prochain coup : ${CLUB[c].nom}. Toucher pour changer`:'Club du prochain coup (facultatif)');
   const em=document.getElementById('ballClub');em.textContent=c?court(c):'';ballB.classList.toggle('club',!!c);}
 function openClub(i=-1){if(!G||!canClub())return;toastEl.hidden=true;clubFor=i;clubOpen=true;clubVeil.classList.add('on');clubUI();
   const r=clubFab.getBoundingClientRect(),cx=r.left+r.width/2-23,cy=r.top+r.height/2-23;
   const cur=i>=0?(shotsOf(curHole())[i]||[])[3]:G.nextClub;let h='';
-  CASC.forEach((col,ci)=>col.forEach((k,j)=>{const x=-ci*54,y=56+j*52,d=(j*.035+ci*.05).toFixed(3);
-    h+=`<button class="c${k===cur?' sel':''}" data-k="${k}" role="menuitem" aria-label="${CLUB[k].nom}" style="left:${cx}px;top:${cy}px;--x:${x}px;--y:${y}px;transition-delay:${d}s">${dessinClub(k)}<b>${court(k)}</b></button>`;}));
+  const vf=document.getElementById('vipFab'),y0=vf&&vf.getBoundingClientRect().height?Math.round(vf.getBoundingClientRect().bottom-r.top-r.height/2+31):56; // sous le rond VIP s'il est là
+  CASC.forEach((col,ci)=>col.forEach((k,j)=>{const x=-ci*54,y=y0+j*52,d=(j*.035+ci*.05).toFixed(3);
+    h+=`<button class="c${k===cur?' sel':''}" data-k="${k}" role="menuitem" aria-label="${CLUB[k].nom}" style="left:${cx}px;top:${cy}px;--x:${x}px;--y:${y}px;transition-delay:${d}s"><b>${court(k)}</b><u style="background:${matiere(k)}"></u></button>`;}));
   clubMenu.innerHTML=h;
   requestAnimationFrame(()=>requestAnimationFrame(()=>clubMenu.querySelectorAll('.c').forEach(b=>{b.style.transform=`translate(${b.style.getPropertyValue('--x')},${b.style.getPropertyValue('--y')}) scale(1)`;b.style.opacity=1;})));
   clubMenu.querySelectorAll('.c').forEach(b=>b.onclick=()=>pickClub(b.dataset.k===cur?null:b.dataset.k));} // retoucher le club choisi l'enlève ; fermer = sans club
@@ -1504,7 +1583,7 @@ renderer.setAnimationLoop(()=>{
       shotGrp.visible=sv;player.visible=pv;}
     renderer.setScissorTest(false);renderer.setViewport(0,0,innerWidth,innerHeight);}
 });
-document.getElementById('load').remove();
+{const l=document.getElementById('load');setLoad(1);l.classList.add('out');setTimeout(()=>l.remove(),420);}
 /* ---------- revoir une partie de « Mes parties » sur la carte, trou par trou (lecture seule) ---------- */
 function revoirData(){const q=new URLSearchParams(location.search);const id=q.get('revoir');if(!id)return null;
   try{const r=JSON.parse(localStorage.getItem('tee.revoir'));return r&&r.id===id&&r.parcours===CID?{...r,trou:+q.get('trou')||0}:null;}catch(e){return null;}}
