@@ -744,9 +744,31 @@ html.shOpen.stripOff #strip canvas{display:block}
 body:has(#sheet:not([hidden])) #explore,body:has(#sheet:not([hidden])) #gpsPill{visibility:hidden!important}
 @media (max-height:740px){#shChr b{font-size:48px}#shChr b.acc{font-size:32px}.shSt b{font-size:17px}#sheet .sc9>*{padding:5px 0}#sheet .shf button{min-height:48px!important}}
 </style>
+<style>
+/* Fondu papier entre deux écrans principaux (retour à l'accueil, au départ du parcours…) */
+#veil{position:fixed;inset:0;z-index:9999;background:var(--pp);opacity:0;pointer-events:none;transition:opacity .28s ease}
+#veil.on{opacity:1;pointer-events:auto}#veil.now{transition:none}#veil.out{transition:opacity .45s ease .04s}
+html.rise #pick>.pc,html.rise #menu{animation:teeRise .6s cubic-bezier(.2,.7,.2,1) both}
+@keyframes teeRise{from{transform:translateY(10px)}to{transform:none}}
+@media (prefers-reduced-motion:reduce){html.rise #pick>.pc,html.rise #menu{animation:none}#veil,#veil.out{transition-duration:.15s}}
+</style>
 </head>
 <body class="menu">
 <script>try{if(JSON.parse(localStorage.getItem('golf-theme')||'{}').dark)document.body.classList.add('dark');}catch(e){}</script>
+<div id="veil" aria-hidden="true"></div>
+<script>
+/* fondu papier : teeVeil(fn) avant de quitter la page (le voile reste posé pendant le rechargement),
+   teeSoft(fn) pour un changement d'écran dans la page (le papier couvre, l'écran change, le papier se lève) */
+{const v=document.getElementById('veil'),H=document.documentElement;let t=0;
+ const up=()=>{clearTimeout(t);v.classList.remove('out');v.classList.add('on');};
+ const down=()=>{if(!v.classList.contains('on'))return;v.classList.add('out');v.classList.remove('on','now');H.classList.add('rise');clearTimeout(t);t=setTimeout(()=>H.classList.remove('rise'),700);};
+ window.teeVeil=fn=>{try{sessionStorage.setItem('tee.veil','1');}catch(e){}clearTimeout(window.teeVeilT);window.teeVeilT=setTimeout(()=>{try{sessionStorage.removeItem('tee.veil');}catch(e){}down();},3500); // la page n'a pas changé : on lève le voile
+ if(v.classList.contains('on'))return fn();up();setTimeout(fn,280);};
+ window.teeSoft=fn=>{if(v.classList.contains('on')){fn();return;}up();setTimeout(()=>{try{fn();}finally{requestAnimationFrame(()=>requestAnimationFrame(down));}},260);};
+ let came=null;try{came=sessionStorage.getItem('tee.veil');sessionStorage.removeItem('tee.veil');}catch(e){}
+ if(came){v.classList.add('on','now');addEventListener('DOMContentLoaded',()=>requestAnimationFrame(()=>requestAnimationFrame(down)));}
+ addEventListener('pageshow',e=>{if(e.persisted)down();});} // page reprise du cache : on lève le voile
+</script>
 <div id="pick" hidden><div class="pc">
  <div class="pTop"><b class="pWm">TEE LINE</b><button class="acctBtn memB"><span>Espace membre</span><i><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></i></button></div>
  <div id="pickVip"></div>
@@ -1475,7 +1497,7 @@ function menuUI(){const g=mode==='menu'?G:null;document.getElementById('mSum').h
   const wasP=mPick.hidden;mPick.hidden=!!g;menuEl.classList.toggle('open',!g);if(!g&&wasP)requestAnimationFrame(()=>markStart('instant'));
   if(g){const [h,n]=gameInfo(g);document.getElementById('mRunH').textContent=`Trou ${h}`;document.getElementById('mRunN').textContent=`· ${n} coup${n>1?'s':''}`;}
   document.getElementById('mHole').textContent=`Trou ${startHole}`;document.getElementById('mDot').style.setProperty('--c',TEEC[teeC]);document.getElementById('mTee').textContent=TEEN[teeC];}
-document.getElementById('mNew').onclick=()=>{const old=load(),go=()=>{G=null;save();showMenu();};
+document.getElementById('mNew').onclick=()=>{const old=load(),go=()=>{G=null;save();softMenu();};
   if(old&&Object.keys(old.strokes||{}).length){const [h,n]=gameInfo(old);confirmBox('Nouvelle partie',`Abandonner la partie en cours (trou ${h}, ${n} coup${n>1?'s':''}) ? ${lostTxt(old)}`,'Oui, abandonner',go);}else go();};
 /* parcours en grand derrière l'écran de départ, qui continue de tourner */
 function camMenu(){const ex=mode==='explore',R=ex?Math.max(WM,HM)*(innerWidth<innerHeight?2.3:1.3):Math.max(WM,HM)*(innerWidth<innerHeight?1.4:1.05),el=THREE.MathUtils.degToRad(ex?58:42);let th=Math.atan2(camera.position.x-XC,camera.position.z-ZC);if(!isFinite(th))th=2.44;
@@ -1495,8 +1517,8 @@ function newGame(){G={start:startHole,i:0,strokes:{},shots:{},tee:teeC,id:uuid()
 startB.onclick=()=>{const old=load();if(old&&Object.keys(old.strokes||{}).length){const [h,n]=gameInfo(old);
   confirmBox('Nouvelle partie',`Une partie est en cours (trou ${h}, ${n} coup${n>1?'s':''}). La remplacer par une nouvelle partie ? ${lostTxt(old)}`,old.owner?'Oui, recommencer':'Oui, effacer et recommencer',newGame);}else newGame();};
 resumeB.onclick=()=>{G=load();if(G)enterGame();else majReprendre();};
-document.getElementById('explore').onclick=()=>{if(mode==='explore'){showMenu();return;}setMode('explore');sel=0;focusOn=false;focusT=0;setHoles();renderCard();updateDist();camMenu();};
-document.querySelectorAll('.toMenu').forEach(b=>b.onclick=showMenu);
+document.getElementById('explore').onclick=()=>{if(mode==='explore'){softMenu();return;}setMode('explore');sel=0;focusOn=false;focusT=0;setHoles();renderCard();updateDist();camMenu();};
+document.querySelectorAll('.toMenu').forEach(b=>b.onclick=()=>softMenu());
 /* Repérage pendant une partie : vue d'ensemble sans quitter la partie (GPS, coups et jeu à plusieurs continuent) */
 const repBack=document.getElementById('repBack');
 function repEnter(){if(!G||REV)return;save();closeClub();MJ.cacher();REP=curHole();shotGrp.clear();selShot=-1;shotBar.hidden=true;provBar.hidden=true;sheet.hidden=true;toastEl.hidden=true;
@@ -1722,11 +1744,12 @@ function onMapTap(){ // returns true when the tap was used by the shot tools
   if(selShot>=0){selectShot(-1);return true;}
   return false;}
 /* back to the start screen to pick another course (reload: each course has its own data file) */
-const toPick=()=>{if(!teeBack(d=>d.s==='pick')){document.body.style.opacity=.6;teeGo(location.pathname);}};
+const toPick=()=>teeVeil(()=>{if(!teeBack(d=>d.s==='pick'))teeGo(location.pathname);});
+const softMenu=()=>teeSoft(showMenu); // retour à l'écran de départ, en fondu papier
 /* partie en cours : la flèche ramène dans la partie (plus de bouton Reprendre) */
 /* Repérage (hors partie) : la flèche ramène à l'écran de départ du parcours, à travers les trous survolés */
 document.getElementById('chg').onclick=()=>{if(mode==='menu'&&G){if(!teeBack(d=>d.s==='game'))enterGame();return;}
-  if(mode==='explore'){if(!teeBack(d=>d.s==='menu',d=>d.s==='explore'))showMenu();return;}toPick();};
+  if(mode==='explore'){if(!teeBack(d=>d.s==='menu',d=>d.s==='explore'))softMenu();return;}toPick();};
 /* tee colour: chosen once, on the start screen */
 function renderTees(){const el=document.getElementById('teeMenu');el.innerHTML=TEES.map(c=>`<button data-c="${c}" role="option" aria-label="${TEEN[c]}" aria-selected="${c===teeC}" class="${c===teeC?'on':''}"><i style="--c:${TEEC[c]}"></i><small>${TEEN[c]}</small></button>`).join('');
   el.querySelectorAll('button').forEach(b=>b.onclick=()=>{teeC=b.dataset.c;try{localStorage.setItem(CO.key+'.tee',teeC);}catch(e){}renderTees();menuUI();});}
@@ -1738,7 +1761,7 @@ function openSheet(){selectShot(-1);sheet.hidden=false;renderStrokes();renderSco
 document.getElementById('bOpt').onclick=openSheet;
 document.getElementById('closeSheet').onclick=()=>{sheet.hidden=true;};
 sheet.onclick=e=>{if(e.target===sheet)sheet.hidden=true;};
-document.getElementById('bNew').onclick=()=>{const go=()=>{sheet.hidden=true;G=null;save();showMenu();};
+document.getElementById('bNew').onclick=()=>{const go=()=>{sheet.hidden=true;G=null;save();softMenu();};
   if(G&&Object.keys(G.strokes).length&&!allDone()){const [h,n]=gameInfo(G);confirmBox('Nouvelle partie',`Abandonner la partie en cours (trou ${h}, ${n} coup${n>1?'s':''}) ? ${lostTxt(G)}`,'Oui, abandonner',go);}else go();};
 document.getElementById('bQuit').onclick=()=>{sheet.hidden=true;toPick();};
 function renderScore(){const o=order(),cur=curHole(),end=allDone();let tp=0,ts=0;
@@ -1846,7 +1869,7 @@ function fitView(){camera.aspect=innerWidth/innerHeight;renderer.setSize(innerWi
   else camera.clearViewOffset();
   camera.updateProjectionMatrix();}
 addEventListener('resize',fitView);{const ro=new ResizeObserver(()=>fitView());ro.observe(panel);ro.observe(document.querySelector('#menu .mc'));ro.observe(repCard);}
-addEventListener('keydown',e=>{if(e.target.tagName==='BUTTON'&&(e.key==='Enter'||e.key===' '))return;if(e.key==='Escape'){if(REP)repLeave();else showMenu();}});
+addEventListener('keydown',e=>{if(e.target.tagName==='BUTTON'&&(e.key==='Enter'||e.key===' '))return;if(e.key==='Escape'){if(REP)repLeave();else softMenu();}});
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const ease=t=>t<.5?2*t*t:1-(-2*t+2)**2/2;
 let lastF=performance.now();
@@ -1869,7 +1892,7 @@ renderer.setAnimationLoop(()=>{
 /* ---------- revoir une partie de « Mes parties » sur la carte, trou par trou (lecture seule) ---------- */
 function revoirData(){const q=new URLSearchParams(location.search);const id=q.get('revoir');if(!id)return null;
   try{const r=JSON.parse(localStorage.getItem('tee.revoir'));return r&&r.id===id&&r.parcours===CID?{...r,trou:+q.get('trou')||0}:null;}catch(e){return null;}}
-function revBack(){document.body.style.opacity=.6;if(!teeBack(d=>d.L==='mp'&&d.m===REV.id))teeGo(location.pathname+'?mp='+encodeURIComponent(REV.id));}
+function revBack(){teeVeil(()=>{if(!teeBack(d=>d.L==='mp'&&d.m===REV.id))teeGo(location.pathname+'?mp='+encodeURIComponent(REV.id));});}
 const KINDOF={coup:'',trou:'',penalite:'p',perdu:'x',drop:'d',originale:'q',provisoire:'v'};
 function enterReview(r){const shots={},done={},strokes={};
   for(const c of [...r.coups].sort((a,b)=>a.trou-b.trou||a.numero-b.numero)){

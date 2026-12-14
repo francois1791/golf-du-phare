@@ -34,6 +34,7 @@ function urlFor(d){
   return d.g&&q.get('golf')!==d.g?location.pathname+'?golf='+encodeURIComponent(d.g):here;}
 const replace=d=>{stack[idx]=d;history.replaceState({tee:2,i:idx,d},'',urlFor(d));store();};
 const push=d=>{idx++;stack.length=idx;stack[idx]=d;history.pushState({tee:2,i:idx,d},'',urlFor(d));store();};
+const reload=()=>window.teeVeil?teeVeil(()=>location.reload()):location.reload(); // en fondu papier
 const hold=ms=>{busy=1;clearTimeout(busyT);busyT=setTimeout(()=>{busy=0;quiet=0;},ms);};
 
 /* l'écran affiché, décrit en quelques champs */
@@ -73,12 +74,12 @@ function layers(d){
 function apply(d,dir){
   if(!d)return;hold(1500);
   const N=window.TEE_NAV;
-  if(d.s==='pick'){if(!vis('pick')){location.reload();return;}layers(d);settle(d,dir);return;}
-  if(vis('pick')){const b=document.querySelector(`#pick [data-g="${d.g}"]`);want=d;if(b)b.click();else location.reload();return;}
+  if(d.s==='pick'){if(!vis('pick')){reload();return;}layers(d);settle(d,dir);return;}
+  if(vis('pick')){const b=document.querySelector(`#pick [data-g="${d.g}"]`);want=d;if(b)b.click();else reload();return;}
   if(!N){want=d;return;} // l'app se charge : on finira quand elle sera prête
-  if(N.cid!==d.g||N.rev()!==(d.r||'')){location.reload();return;} // autre parcours : il faut ses données
-  try{N.go(d);}catch(e){}
-  layers(d);settle(d,dir);}
+  if(N.cid!==d.g||N.rev()!==(d.r||'')){reload();return;} // autre parcours : il faut ses données
+  const run=()=>{try{N.go(d);}catch(e){}layers(d);settle(d,dir);};
+  const a=snap();if(dir&&d.s==='menu'&&a&&a.s!=='menu'&&window.teeSoft){hold(1800);teeSoft(run);}else run();} // retour au départ : fondu papier
 function settle(d,dir){
   setTimeout(()=>{busy=0;quiet=0;const a=snap();if(!a)return;
     if(main(a)!==main(d)){const j=idx+dir;if(dir&&j>=0&&j<stack.length&&stack[j]){hold(800);history.go(dir);return;}} // impossible à rouvrir : on passe
@@ -103,7 +104,7 @@ addEventListener('tee:pret',()=>{const d=want;want=null;busy=0;if(d)apply(d,0);e
  store();}
 
 /* changer de document (autre parcours, revoir une partie) : une entrée de plus, puis rechargement */
-window.teeGo=url=>{hold(5000);idx++;stack.length=idx;stack[idx]=null;store();history.pushState({tee:2,i:idx,d:null},'',url);location.reload();};
+window.teeGo=url=>{hold(5000);idx++;stack.length=idx;stack[idx]=null;store();history.pushState({tee:2,i:idx,d:null},'',url);reload();};
 // revenir à l'entrée d'avant si c'est bien celle qu'on cherche (ex. retour de « revoir » vers la partie)
 // through : les entrées qu'on peut traverser pour y arriver (ex. les trous survolés en Repérage)
 window.teeBack=(ok,through)=>{for(let j=idx-1;j>=0;j--){const p=stack[j];if(!p)break;
