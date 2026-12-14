@@ -488,6 +488,8 @@ body.game.clubs #toast{left:12px!important;transform:none!important;width:calc(1
 @keyframes cPop{from{transform:scale(0)}}
 @media (prefers-reduced-motion:reduce){#clubMenu .c,#clubFab,#clubVeil,#ball em{transition:none!important;animation:none!important}}
 #shotClub{font-family:"IBM Plex Mono",monospace!important}
+/* corrections campagne de tests (2026-12-14) */
+.rem b#remV.small{font-size:15px!important;padding-top:7px}
 </style>
 </head>
 <body class="menu">
@@ -704,7 +706,7 @@ view.appendChild(renderer.domElement);
 const scene=new THREE.Scene();
 const camera=new THREE.PerspectiveCamera(40,innerWidth/innerHeight,2,8000);
 const controls=new OrbitControls(camera,renderer.domElement);
-controls.enableDamping=true;controls.maxPolarAngle=Math.PI*0.46;controls.minDistance=30;controls.maxDistance=2400;
+controls.enableDamping=true;controls.maxPolarAngle=Math.PI*0.46;controls.minDistance=30;controls.maxDistance=5200;
 scene.add(new THREE.HemisphereLight('#ffffff','#d8d2c0',2.35));
 const sun=new THREE.DirectionalLight('#fffaf0',2.0);
 sun.position.set(XC-500,700,ZC+350);sun.target.position.set(XC,0,ZC);sun.castShadow=true;
@@ -905,7 +907,7 @@ function setHoles(){
 /* focus: fade the board away from the hole being played */
 function setFocus(on){focusOn=on;const h=holeBy(sel);
   if(h){const L=[teeOf(h),...h.p.slice(1)];FU.uP.value.forEach((v,i)=>{const q=L[Math.min(i,L.length-1)];v.set(q[0],q[1]);});FU.uR.value=h.par===3?24:28;}
-  focusT=on?1:0;controls.maxDistance=on?1600:2400;setHoles();}
+  focusT=on?1:0;controls.maxDistance=on?1600:5200;setHoles();}
 let focusT=0;
 focusPatch(terrain.material,true);focusPatch(leafM);focusPatch(trunkM);focusPatch(bMat,true);
 
@@ -947,7 +949,7 @@ function updatePlayer(){if(!player.visible)return;player.position.set(P.x,H(P.x,
 function updateDist(){
   const h=holeBy(sel);distEl.textContent='';remSp.visible=false;
   const remV=document.getElementById('remV'),remS=document.getElementById('remS');remV.textContent='— m';remS.textContent=REV?'trou pas fini':demoOn?'touchez la carte':'attente du GPS';
-  if(mode==='game'&&G&&G.done&&G.done[curHole()]){remV.textContent='Dans le trou';remS.textContent=`${G.strokes[curHole()]} coup${G.strokes[curHole()]>1?'s':''}`;updatePlayer();gameCam();drawStrip();return;}
+  if(mode==='game'&&G&&G.done&&G.done[curHole()]){remV.textContent='Trou fini';remS.textContent=`${G.strokes[curHole()]} coup${G.strokes[curHole()]>1?'s':''}`;updatePlayer();gameCam();drawStrip();return;}
   if(!player.visible||!h)return;
   {const [px,pz]=pinOf(h);const d=Math.round(Math.hypot(px-P.x,pz-P.z));remV.textContent=`${d} m`;remSp.userData.draw(`${d} m`);remSp.visible=onHole();
    remS.textContent=onHole()?'au drapeau':'hors du golf';}
@@ -993,7 +995,11 @@ setAll();
 const anim={t:1};
 function fly(pos,tgt){anim.p0=camera.position.clone();anim.t0=controls.target.clone();anim.p1=pos;anim.t1=tgt;anim.t=0;anim.s=performance.now();}
 const OVS=Math.max(WM,HM)/1211,OVK=OVS<0.9?Math.min(1,OVS*1.45):OVS; // 1 for the Phare, smaller courses get a closer overview
-const camOverview=()=>fly(new THREE.Vector3(XC-150*OVK,640*OVK,ZC+900*OVK),new THREE.Vector3(XC,10,ZC+30*OVK));
+/* vue d'ensemble : sur un téléphone en vertical, on recule pour que tout le parcours tienne au-dessus du panneau */
+function ovFit(){const pn=document.getElementById('panel'),narrow=innerWidth<=700&&mode==='explore'&&pn&&pn.offsetHeight;
+  const f=Math.max(.3,(innerHeight-(narrow?pn.offsetHeight:0))/innerHeight),t=Math.tan(THREE.MathUtils.degToRad(20));
+  const dw=WM*1.12/2/(t*innerWidth/innerHeight),dh=HM*0.58*1.15/2/(t*f),d0=1094*OVK;return Math.max(1,Math.min(4.2,Math.max(dw,dh)/d0));}
+const camOverview=()=>{const m=ovFit();fly(new THREE.Vector3(XC-150*OVK*m,640*OVK*m,ZC+900*OVK*m),new THREE.Vector3(XC,10,ZC+30*OVK));};
 function topView(n){const h=holeBy(n);const [tx,tz]=teeOf(h),[px,pz]=pinOf(h);const dx=px-tx,dz=pz-tz,L=Math.hypot(dx,dz),ux=dx/L,uz=dz/L;
   const avail=Math.max(200,innerHeight-(document.getElementById('gTop').offsetHeight+document.getElementById('gBot').offsetHeight+60));
   const wfit=(L+40)/2/Math.tan(THREE.MathUtils.degToRad(camera.fov/2))*innerHeight/avail;
@@ -1068,7 +1074,7 @@ function holeView(n){if(mode==='game')return topView(n);const h=holeBy(n);
 
 /* ---------- modes: menu, explore, game ---------- */
 let mode='menu';
-function setMode(m){const was=mode;mode=m;document.body.className=m;dispatchEvent(new CustomEvent('tee:mode',{detail:m}));if(bldMesh)bldMesh.visible=m!=='game';toastEl.hidden=true;controls.enabled=m!=='game';numGrp.visible=m!=='game';if(was==='game'&&m!=='game'){terrain.material.map=tex;camera.up.set(0,1,0);avatar.scale.setScalar(2.2);RB=1;controls.target.copy(GC.tgt);}fitView();}
+function setMode(m){const was=mode;mode=m;document.body.className=m;document.body.classList.toggle('dark',THM.dark);dispatchEvent(new CustomEvent('tee:mode',{detail:m}));if(bldMesh)bldMesh.visible=m!=='game';toastEl.hidden=true;controls.enabled=m!=='game';numGrp.visible=m!=='game';if(was==='game'&&m!=='game'){terrain.material.map=tex;camera.up.set(0,1,0);avatar.scale.setScalar(2.2);RB=1;controls.target.copy(GC.tgt);}fitView();}
 const KEY=CO.key+'.partie.v1';
 let G=null; // {start, i, strokes:{n:count}}
 let REV=null; // partie revue depuis « Mes parties » : lecture seule, rien n'est enregistré
@@ -1285,7 +1291,7 @@ function clubUI(){document.body.classList.toggle('clubs',canClub()&&!REV);const 
   clubFab.className=(c?'armed':'')+(clubOpen?' open':'');clubFab.innerHTML=clubOpen?'<span style="font-size:22px;line-height:1">×</span>':c?court(c):CLUBSVG;
   clubFab.setAttribute('aria-label',c?`Prochain coup : ${CLUB[c].nom}. Toucher pour changer`:'Club du prochain coup (facultatif)');
   const em=document.getElementById('ballClub');em.textContent=c?court(c):'';ballB.classList.toggle('club',!!c);}
-function openClub(i=-1){if(!G||!canClub())return;clubFor=i;clubOpen=true;clubVeil.classList.add('on');clubUI();
+function openClub(i=-1){if(!G||!canClub())return;toastEl.hidden=true;clubFor=i;clubOpen=true;clubVeil.classList.add('on');clubUI();
   const r=clubFab.getBoundingClientRect(),cx=r.left+r.width/2-23,cy=r.top+r.height/2-23;
   const cur=i>=0?(shotsOf(curHole())[i]||[])[3]:G.nextClub;let h='';
   CASC.forEach((col,ci)=>col.forEach((k,j)=>{const x=-ci*54,y=56+j*52,d=(j*.035+ci*.05).toFixed(3);
@@ -1367,7 +1373,7 @@ function renderCard(){
 renderCard();
 document.getElementById('all').onclick=()=>{sel=0;setHoles();renderCard();updateDist();camOverview();};
 const panel=document.getElementById('panel'),tog=document.getElementById('tog');
-tog.onclick=()=>{panel.classList.toggle('min');tog.textContent=panel.classList.contains('min')?'Ouvrir':'Réduire';};
+tog.onclick=()=>{panel.classList.toggle('min');tog.textContent=panel.classList.contains('min')?'Ouvrir':'Réduire';fitView();if(!sel)camOverview();};
 function fitView(){camera.aspect=innerWidth/innerHeight;renderer.setSize(innerWidth,innerHeight);
   const vis=mode==='explore';
   if(mode==='game'){const [t,bt]=freeH(),Hc=Math.max(200,Math.round(bt-8));MAINH=Hc;camera.aspect=innerWidth/Hc;camera.setViewOffset(innerWidth,Hc,0,-t/2,innerWidth,Hc);setStripCam();camera.updateProjectionMatrix();gameCam(true);drawStrip();}
