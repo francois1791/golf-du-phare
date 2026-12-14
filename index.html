@@ -868,6 +868,7 @@ html.rise #pick>.pc,html.rise #menu{animation:teeRise .6s cubic-bezier(.2,.7,.2,
 </div></div>
 
 <script src="nav.js"></script>
+<script src="tuto.js" defer></script>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/controls/OrbitControls.js":"./vendor/OrbitControls.js","three/addons/utils/BufferGeometryUtils.js":"./vendor/BufferGeometryUtils.js"}}</script>
 <script type="module">
 import * as THREE from 'three';
@@ -1554,8 +1555,7 @@ const provBar=document.getElementById('provBar'),penDlg=document.getElementById(
 function enterGame(){G.shots=G.shots||{};if(G.tee)teeC=G.tee;if(!G.col){G.col=PCOL.at(Math.floor(Math.random()*PCOL.length));save();}
   discM.color.set(G.col);ring.material.color.set(G.col);setMode('game');showHole();clubUI();
   if(G.mj&&!REV)MJ.suivre(G.mj);else MJ.cacher();
-  let seen=false;try{seen=!!localStorage.getItem('golfPhare.aide');}catch(e){}
-  if(!seen&&!REV&&!Object.keys(G.strokes).length)toast("Jouez, marchez jusqu'à votre balle, puis touchez Coup là où elle s'est arrêtée.",'Compris',()=>{try{localStorage.setItem('golfPhare.aide','1');}catch(e){}});}
+  }
 function showHole(){closeClub();camReset();const n=curHole(),h=holeBy(n);sel=n;selShot=-1;moving=false;shotBar.hidden=true;toastEl.hidden=true;penDlg.hidden=true;document.getElementById('nextH').classList.remove('go');document.getElementById('gBot').classList.remove('done');
   if(demoOn&&!REV){const [tx,tz]=shotsOf(n).length&&!(G.done&&G.done[n])?lastPos(n):teeOf(h);P.x=tx;P.z=tz;P.acc=0;player.visible=true;}
   gT.textContent=`Trou ${n}`;gSub.textContent=REV?`par ${h.par} · ${REV.quand}`:`par ${h.par} · ${h.dist[teeC]||h.dist[CO.main]||'?'} m`;
@@ -1730,6 +1730,7 @@ function moveSel(x,z){if(!inCourse(x,z)){toast('Hors du golf : touchez un endroi
   if(KIND(e)==='p'&&KIND(G.shots[n][selShot-1]||[])==='x')G.shots[n][selShot-1]=[rnd1(x),rnd1(z),'x'];
   save();const k=selShot;selShot=-1;selectShot(k);updateDist();}
 const V2=new THREE.Vector3();
+window.teeShotXY=()=>{const s=shotHits[shotHits.length-1];if(!s)return null;const r=renderer.domElement.getBoundingClientRect(),hh=MAINH||r.height;V2.set(s.x,s.y,s.z).project(camera);if(V2.z>1)return null;return[r.left+(V2.x+1)/2*r.width,r.top+(1-V2.y)/2*hh];}; // ancre de la bulle « Déplacer » (tuto.js)
 function pickShot(){if(!tapXY)return -1;const t=ray.intersectObjects(shotHits.map(s=>s.sp))[0];if(t)return t.object.userData.i; // a label was touched
   const r=renderer.domElement.getBoundingClientRect(),hh=MAINH||r.height;let best=-1,bd=26;
   for(const s of shotHits){V2.set(s.x,s.y,s.z).project(camera);const x=r.left+(V2.x+1)/2*r.width,y=r.top+(1-V2.y)/2*hh,d=Math.hypot(x-tapXY[0],y-tapXY[1]);if(d<=bd){bd=d;best=s.i;}}
