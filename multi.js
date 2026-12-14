@@ -301,7 +301,13 @@ async function invitation(code,courses,fin,retour){
 // S2 : en attente du départ, côté invité ; résout quand l'hôte lance
 export function attendre(j){return new Promise(res=>{
   document.documentElement.classList.add('mjWait');
+  let recolore=false;
   const draw=()=>{const js=S?.joueurs||[],hote=js.find(x=>x.joueur===S?.salon?.hote);
+    // même couleur qu'un joueur arrivé avant : on prend la première couleur libre (sinon tous les ronds se ressemblent)
+    const mj=js.find(x=>x.joueur===moi);
+    if(mj&&!recolore&&js.some(x=>x.joueur!==moi&&x.ordre<mj.ordre&&x.couleur===mj.couleur)){const libre=COULEURS.find(c=>!js.some(x=>x.couleur===c));
+      if(libre){recolore=true;j.couleur=libre;mj.couleur=libre;try{const m=JSON.parse(localStorage.getItem('tee.mj.moi')||'{}');m.couleur=libre;localStorage.setItem('tee.mj.moi',JSON.stringify(m));}catch(e){}
+        client().then(c=>c.rpc('rejoindre_salon',{p_code:j.code,p_prenom:j.prenom||mj.prenom,p_couleur:libre,p_depart:j.depart||mj.depart})).catch(()=>{});}}
     if(S?.salon?.etat==='jeu'||S?.salon?.etat==='fini'){arreter();fermer();res(j);return;}
     root.innerHTML=`<div class="mjBan"><i></i><span style="flex:1">En attente de ${esc(hote?.prenom||'l’hôte')}</span><span class="mjMono" style="color:var(--ac)">${esc(j.code)}</span></div>
     <div class="mjSheet"><div class="mjGrid4" style="margin-top:6px">${[0,1,2,3].map(i=>{const p=js[i];return p?`<div>${dot(p,46)}<div class="mjNm">${esc(p.prenom)}</div><div class="mjSub">${p.joueur===S.salon.hote?'hôte':p.joueur===moi?'vous':''}&nbsp;</div></div>`:'';}).join('')}</div>
