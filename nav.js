@@ -105,5 +105,7 @@ addEventListener('tee:pret',()=>{const d=want;want=null;busy=0;if(d)apply(d,0);e
 /* changer de document (autre parcours, revoir une partie) : une entrée de plus, puis rechargement */
 window.teeGo=url=>{hold(5000);idx++;stack.length=idx;stack[idx]=null;store();history.pushState({tee:2,i:idx,d:null},'',url);location.reload();};
 // revenir à l'entrée d'avant si c'est bien celle qu'on cherche (ex. retour de « revoir » vers la partie)
-window.teeBack=ok=>{const p=stack[idx-1];if(idx>0&&p&&ok(p)){history.back();return true;}return false;};
+// through : les entrées qu'on peut traverser pour y arriver (ex. les trous survolés en Repérage)
+window.teeBack=(ok,through)=>{for(let j=idx-1;j>=0;j--){const p=stack[j];if(!p)break;
+  if(ok(p)){history.go(j-idx);return true;}if(!through||!through(p))break;}return false;};
 })();
