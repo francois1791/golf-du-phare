@@ -2,7 +2,7 @@
 // Tout se calcule à partir des parties enregistrées : position GPS de chaque coup, club s'il a été choisi,
 // et carte des fairways, bunkers et greens du parcours (fichiers data*.json). Rien de plus à saisir en jouant.
 import {ON,client} from './compte.js';
-import {profilLocal,dessinClub,court,CLUBS,CLUB,peutChoisirClub} from './clubs.js';
+import {profilLocal,dessinClub,court,CLUBS,CLUB,peutChoisirClub,estAbonne} from './clubs.js';
 import {PARCOURS,nomParcours} from './parcours.js';
 
 const FICHIER={phare:'data.json',ilbarritz:'data-ilbarritz.json',chiberta:'data-chiberta.json',imperatrice:'data-imperatrice.json'};
@@ -271,6 +271,15 @@ function dessiner(){
   document.querySelectorAll('#st .stTab').forEach(b=>b.classList.toggle('on',b.dataset.t===onglet));
   if(etat!=='pret'){el.innerHTML='<p class="stVide">Calcul de vos statistiques…</p>';return;}
   if(!TROUS.length){el.innerHTML=(erreur?`<p class="stErr">${esc(erreur)}</p>`:'')+'<p class="stVide">Aucun trou terminé pour l’instant. Jouez connecté : chaque coup est gardé, et vos statistiques se remplissent toutes seules.</p>';return;}
+  const abo=estAbonne(profilLocal());$('st').classList.toggle('stApercu',!abo);el.classList.remove('stVoileOn');
+  if(!abo){ // membre non abonné : le score moyen, le reste voilé
+    onglet='res';el.innerHTML=chips()+vueResume();el.scrollTop=0;let apres=false;
+    for(const c of [...el.children]){if(apres){c.classList.add('stVoile');c.setAttribute('aria-hidden','true');}if(c.classList.contains('stHero'))apres=true;}
+    el.classList.add('stVoileOn');
+    el.insertAdjacentHTML('beforeend',`<div class="stAbo"><b>Abonnez-vous pour voir plus</b><p>Où vous perdez vos coups, vos clubs, chaque trou.</p><button id="stAboB" class="stAboB">Devenir abonné</button><p class="stAboM" id="stAboM" hidden>L’abonnement arrive bientôt.</p></div>`);
+    $('stAboB').onclick=()=>{$('stAboM').hidden=false;};
+    el.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{filtre=b.dataset.f;dessiner();});
+    return;}
   el.innerHTML=(erreur?`<p class="stErr">${esc(erreur)}</p>`:'')+(onglet==='tro'?'':chips())+
     (onglet==='res'?vueResume():onglet==='clu'?vueClubs():onglet==='tro'?vueTrous():vueEvolution());
   el.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{if(onglet==='tro')golfTrous=b.dataset.f;else filtre=b.dataset.f;ptSel=null;dessiner();});
@@ -341,6 +350,13 @@ body.dark .stLeg i:not(.u){background:#ece4d2}
 .stSeg{display:flex;border:1.5px solid var(--ik);margin:12px 0 4px}#st .stSeg button{flex:1;text-align:center;min-height:36px;font:600 12.5px "IBM Plex Sans Condensed"}
 .stEvo{display:block;margin-top:6px;color:var(--ik);overflow:visible}.stEvo text{font:500 10px "IBM Plex Mono",monospace;fill:var(--mu)}.stEvo text.lb{font-weight:600;font-size:11px;fill:var(--ik);paint-order:stroke;stroke:var(--pp);stroke-width:4px;stroke-linejoin:round}
 .stEvo .pa{stroke:var(--mu);opacity:.5}.stEvo .pt{fill:var(--pp);stroke:var(--mu);stroke-width:1.5}
+.stVoileOn{position:relative;overflow:hidden!important}
+.stVoile{filter:blur(5px);pointer-events:none;user-select:none}
+.stAbo{position:absolute;left:0;right:0;bottom:0;top:150px;display:flex;flex-direction:column;justify-content:flex-end;padding:0 14px 26px;background:linear-gradient(to bottom,transparent,var(--pp) 38%)}
+.stAbo b{font:600 22px/1.15 "IBM Plex Mono",monospace}.stAbo p{color:var(--mu);font-size:16px;margin:8px 0 18px}
+#st .stAboB{display:block;width:100%;text-align:center;padding:17px;background:var(--ik);color:var(--pp);font:600 15px "IBM Plex Mono",monospace;letter-spacing:.14em;text-transform:uppercase}
+#st .stAbo .stAboM{margin:12px 0 0;text-align:center}
+#st.stApercu .stTab{pointer-events:none;opacity:.45}
 .stRt{display:block;font-size:15px}.stRv{font:600 20px "IBM Plex Mono",monospace!important}
 `;
 function monter(){

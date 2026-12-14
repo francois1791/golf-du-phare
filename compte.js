@@ -1,7 +1,7 @@
 // Tee Line : compte joueur (facultatif). Connexion par code reçu par email,
 // puis Face ID / Touch ID (clé d'accès). Aucune donnée GPS envoyée ici.
 import {SUPABASE_URL,SUPABASE_KEY,APPLE} from './config.js';
-import {profilLocal,setProfilLocal} from './clubs.js';
+import {profilLocal,setProfilLocal,estAbonne} from './clubs.js';
 import {PARCOURS} from './parcours.js';
 
 const $=id=>document.getElementById(id);
@@ -10,7 +10,8 @@ const TYPES={gratuit:'Gratuit',abonne:'Abonné',pro:'Pro',master:'Master'};
 addEventListener('tee:vip',()=>{if(user&&!$('acc').hidden)refresh().then(draw,()=>{});});
 export const ON=!!(SUPABASE_URL&&SUPABASE_KEY)||!!window.__teeMock;
 const PASSKEY=!!window.PublicKeyCredential;
-let sb=null,user=null,prof=null,keys=[],guests=[],games=[],rel=null,view='',mail='',busy=false,msg='',good=false;
+let sb=null,user=null,prof=null,keys=[],guests=[],games=[],rel=null,nRet=0,view='',mail='',busy=false,msg='',good=false;
+let garde=null; // fin de partie sans compte : « Devenez membre » garde la partie jouée ({coups, ecart, golf})
 const GOLFS=Object.fromEntries(Object.entries(PARCOURS).map(([k,v])=>[k,v.nom]));
 
 // la bibliothèque Supabase n'est téléchargée que si on s'en sert
@@ -35,13 +36,15 @@ async function refresh(){
     const old=profilLocal();
     if(r.data)prof=r.data;else if(old&&old.id===user.id)prof={pseudo:old.pseudo,type_compte:old.type,contributeur:!!old.vip}; // hors ligne : on garde ce qu'on savait
     else prof={pseudo:null,type_compte:'gratuit'};
-    setProfilLocal({id:user.id,type:prof.type_compte,pseudo:prof.pseudo,vip:!!prof.contributeur});
+    setProfilLocal({id:user.id,type:prof.type_compte,pseudo:prof.pseudo,vip:!!prof.contributeur,anon:!!user.is_anonymous});
     rel=null; // VIP contributeur : ses relevés ; master : les demandes en attente
     if(prof.contributeur||prof.type_compte==='master'){try{const q=prof.type_compte==='master'?c.from('releves').select('id,statut,precision_m,vu_le,auteur').eq('statut','attente'):c.from('releves').select('id,statut,precision_m,vu_le,auteur').eq('auteur',user.id);
       const x=await q.limit(300);if(x.data)rel=x.data;}catch(e){}}
+    nRet=0; // master : retours « Signaler un problème » pas encore lus
+    if(prof.type_compte==='master'){try{const x=await c.from('retours').select('id,lu_le').order('cree_le',{ascending:false}).limit(300);if(x.data)nRet=x.data.filter(r=>!r.lu_le).length;}catch(e){}}
     const gr=await c.from('parties').select('id,parcours,debut,fin,total,trous').order('debut',{ascending:false}).limit(10);games=gr.data||[];
     if(PASSKEY&&c.auth.passkey){try{const k=await c.auth.passkey.list();keys=k.data||[];}catch(e){}}
-    if(['abonne','master'].includes(prof.type_compte)){const g=await c.from('invites').select('id,pseudo').order('cree_le');guests=g.data||[];}
+    if(estAbonne(profilLocal())){const g=await c.from('invites').select('id,pseudo').order('cree_le');guests=g.data||[];}
   }else{setProfilLocal(null);rel=null;}
   labels();
   dispatchEvent(new CustomEvent('tee:compte'));
@@ -75,7 +78,7 @@ const I={
   mail:'<rect x="3" y="5" width="18" height="14" rx="1"/><path d="m3 7 9 6 9-6"/>',lock:'<rect x="4" y="11" width="16" height="10" rx="1"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>'};
 const ic=(n,s=20,w=2)=>`<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[n]}</svg>`;
 const steps=()=>'';
-let sentAt=0,tick=0;
+let sentAt=0,tick=0,bugTxt='';
 const depuis=()=>{const d=user?.created_at?new Date(user.created_at):null;return d?d.toLocaleDateString('fr-FR',{month:'short',year:'numeric'}):'';};
 // invité : on ajoute l'email à son compte provisoire (même identifiant, ses parties restent) ; sinon connexion classique
 const envoiCode=c=>anon()?c.auth.updateUser({email:mail},{emailRedirectTo:location.origin+location.pathname}):c.auth.signInWithOtp({email:mail,options:{shouldCreateUser:true,emailRedirectTo:location.origin+location.pathname}});
@@ -92,6 +95,13 @@ function draw(){
     <label class="accBoxes"><input id="accCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" aria-label="Code à 6 chiffres reçu par email">${'<span></span>'.repeat(6)}</label>
     ${note}<button id="accOk" class="big" hidden>Valider</button>
     <div class="accLinks"><button id="accBack" class="accLink">Changer d'adresse</button><button id="accRe" class="accLink"></button></div>`;
+  }else if((!user||anon())&&garde){
+    h=`<h2 class="accH">Devenez membre<br>Tee Line</h2>
+    <div class="accGarde"><b>${esc(garde.coups)}</b>${garde.ecart?`<em>${esc(garde.ecart)}</em>`:''}<span>${esc(garde.golf||'')}</span></div>
+    <p class="accTxt">Gratuitement, en un clic : votre partie est gardée.</p>
+    <input id="accMail" type="email" inputmode="email" autocomplete="email" placeholder="vous@exemple.fr" value="${esc(mail)}" aria-label="Adresse email">
+    ${note}<button id="accSend" class="big">Recevoir le code ›</button>
+    <p class="accSmall accFoot">Un code à 6 chiffres arrive par email. Jamais de mot de passe.</p>`;
   }else if(!user||anon()){
     h=`<h2 class="accH">Espace membre</h2>
     <p class="accTxt">${anon()?'Gardez vos parties : un code à 6 chiffres arrive par email.':'Un code à 6 chiffres arrive par email. Pas de mot de passe.'}</p>
@@ -101,7 +111,7 @@ function draw(){
     ${PASSKEY?`<div class="accFid">${ic('face',28,1.6)}<span><b>Déjà membre sur ce téléphone ?</b></span><button id="accPk">Face ID</button></div>`:''}
     <p class="accSmall accFoot">Sans compte, tout reste dans ce téléphone. <a href="confidentialite.html" target="_blank">Vos données</a></p>`;
   }else if(view==='face'){
-    h=`<h2 class="accH">Bienvenue</h2>
+    h=`<h2 class="accH">Bienvenue${prof?.pseudo?', '+esc(prof.pseudo):''}</h2>
     <div class="accFace">${ic('face',84,1.1)}<b>Activer Face ID</b><p>La prochaine fois, entrez d'un regard, sans email ni code.</p></div>
     ${note}<button id="accAddPk" class="big">${ic('face',20)} Activer Face ID</button>
     <button id="accLater" class="ghost">Plus tard</button>
@@ -114,6 +124,10 @@ function draw(){
     <input id="accDelTx" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Tapez SUPPRIMER pour confirmer">
     ${note}<button id="accDelOk" class="big danger" disabled>${ic('trash',18)} Supprimer définitivement</button>
     <button id="accDelNo" class="ghost">Annuler</button></div>`;
+  }else if(view==='bug'){
+    h=`<h2 class="accH">Signaler un problème</h2>
+    <textarea id="accBugT" class="accBugT" maxlength="2000" rows="6" placeholder="Ce qui ne va pas, ou une idée">${esc(bugTxt)}</textarea>
+    ${note}<button id="accBugOk" class="big">Envoyer</button><button id="accHome" class="ghost">Annuler</button>`;
   }else if(view==='ps'){
     h=`<h2 class="accH">Pseudo</h2><p class="accTxt">Le nom affiché aux autres joueurs. Votre email n'est jamais montré.</p>
     <input id="accPseudo" maxlength="30" autocomplete="nickname" placeholder="Votre nom de joueur" value="${esc(prof?.pseudo||'')}">
@@ -124,7 +138,7 @@ function draw(){
     <div class="accRow"><input id="accGuest" maxlength="30" placeholder="Nom de l'invité"><button id="accGAdd">Ajouter</button></div>
     ${note}<button id="accHome" class="ghost">‹ Retour au compte</button>`;
   }else{
-    const ty=prof?.type_compte||'gratuit',inv=['abonne','master'].includes(ty);
+    const ty=prof?.type_compte||'gratuit',inv=estAbonne(profilLocal());
     const row=(id,icn,l,v='',chev=true)=>`<button ${id?`id="${id}"`:''} class="accLine">${ic(icn,19)}<span>${l}</span><em>${v}</em>${chev?ic('chev',17):''}</button>`;
     const wait=Object.values(enAttenteMoi()).length,g=games[0];
     const fmt=d=>new Date(d).toLocaleDateString('fr-FR',{day:'numeric',month:'short'});
@@ -140,12 +154,13 @@ function draw(){
     <div class="accTiles">
       <button id="accMP" class="accTile">${ic('list',20)}<span><b>Mes parties</b>${wait?'<small>En attente d\'envoi</small>':''}</span></button>
       <button id="accST" class="accTile">${ic('chart',20)}<span><b>Statistiques</b></span></button>
-      ${mst?`<button id="accVM" class="accTile accTV">${GEO(24,'#e4572e')}<span><b>Espace master</b>${na?`<small>${na} relevé${na>1?'s':''} à valider</small>`:''}</span>${na?`<i class="accBdg">${na}</i>`:''}</button>`:''}
+      ${mst?`<button id="accVM" class="accTile accTV">${GEO(24,'#e4572e')}<span><b>Espace master</b>${na||nRet?`<small>${[na?`${na} relevé${na>1?'s':''} à valider`:'',nRet?`${nRet} retour${nRet>1?'s':''}`:''].filter(Boolean).join(' · ')}</small>`:''}</span>${na+nRet?`<i class="accBdg">${na+nRet}</i>`:''}</button>`:''}
       ${vip&&!mst?`<button id="accVR" class="accTile accTV">${GEO(24,'#e4572e')}<span><b>Mes relevés</b></span>${nn?`<i class="accBdg">${nn}</i>`:''}</button>`:''}</div>
     ${wait?`<p class="accSmall accWait">${wait} partie${wait>1?'s':''} en attente d'envoi : elle${wait>1?'s':''} partir${wait>1?'ont':'a'} dès que le réseau revient.</p>`:''}
     <div class="accLines">${row('accPs','edit','Pseudo',esc(prof?.pseudo||'À choisir'))}
     ${PASSKEY?(keys.length?row('','face','Face ID',`✓ Activé${keys.length>1?' ('+keys.length+')':''}`,false):row('accAddPk','face','Face ID','Activer')):''}
     ${inv?row('accInv','users','Invités',esc(guests.map(g=>g.pseudo).join(', ')||'')):''}
+    ${row('accBug','mail','Signaler un problème')}
     <a class="accLine" href="confidentialite.html" target="_blank">${ic('shield',19)}<span>Vos données</span><em></em>${ic('chev',17)}</a>
     ${row('accOut','out','Se déconnecter','',false)}</div>
     ${note}<button id="accDel" class="accDelBtn">${ic('trash',16)} Supprimer mon compte</button>`;
@@ -169,7 +184,12 @@ function draw(){
     const code=($('accCode').value||'').replace(/\D/g,'');
     if(code.length<6){msg="Entrez le code à 6 chiffres reçu par email.";return;}
     const c=await client();const {error}=await c.auth.verifyOtp({email:mail,token:code,type:anon()?'email_change':'email'});
-    if(error)throw error;await refresh();view=PASSKEY&&c.auth.passkey&&!keys.length?'face':'';}));
+    if(error)throw error;await refresh();
+    if(user&&!anon()&&!prof?.pseudo){ // nouveau membre : pseudo tiré de l'email, modifiable ensuite
+      const p=(mail.split('@')[0].split(/[._+\-]/)[0]||'Joueur').slice(0,20),ps=p[0].toUpperCase()+p.slice(1);
+      try{const r=await c.from('profils').update({pseudo:ps}).eq('id',user.id);if(!r.error)await refresh();}catch(e){}}
+    if(garde){garde=null;msg='Votre partie est rangée dans « Mes parties ».';good=true;}
+    view=PASSKEY&&c.auth.passkey&&!keys.length?'face':'';}));
   on('accPk',()=>act(async()=>{const c=await client();const {error}=await c.auth.signInWithPasskey();if(error)throw error;view='';await refresh();}));
   on('accApple',()=>act(async()=>{const c=await client();const {error}=await c.auth.signInWithOAuth({provider:'apple',options:{redirectTo:location.href.split('#')[0]}});if(error)throw error;}));
   on('accAddPk',()=>act(async()=>{const c=await client();const {error}=await c.auth.registerPasskey();if(error)throw error;view='';await refresh();msg='Face ID est activé sur ce téléphone.';good=true;}));
@@ -177,6 +197,12 @@ function draw(){
   on('accHome',()=>{view='';msg='';draw();});
   on('accPs',()=>{view='ps';msg='';draw();});
   on('accInv',()=>{view='inv';msg='';draw();});
+  on('accBug',()=>{view='bug';msg='';draw();});
+  const bt=$('accBugT');if(bt){bt.oninput=()=>{bugTxt=bt.value;};setTimeout(()=>bt.focus(),60);}
+  on('accBugOk',()=>act(async()=>{const t=($('accBugT').value||'').trim();if(!t){msg='Écrivez quelques mots.';return;}
+    const ctx=[window.TEE_CID||'',(navigator.userAgent.match(/iPhone OS [\d_]+|Android [\d.]+/)||[''])[0].replace(/_/g,'.'),(document.querySelector('script[data-v]')?.dataset.v)||''].filter(Boolean).join(' · ');
+    const c=await client();const {error}=await c.from('retours').insert({auteur:user.id,texte:t.slice(0,2000),contexte:ctx||null});if(error)throw error;
+    bugTxt='';view='';msg='Merci, c’est envoyé.';good=true;}));
   on('accPsOk',()=>act(async()=>{const p=$('accPseudo').value.trim();if(!p){msg="Choisissez un pseudo.";return;}
     const c=await client();const {error}=await c.from('profils').update({pseudo:p}).eq('id',user.id);if(error)throw error;await refresh();view='';}));
   on('accGAdd',()=>act(async()=>{const p=$('accGuest').value.trim();if(!p)return;const c=await client();
@@ -189,7 +215,7 @@ function draw(){
   const puis=p=>p.then(()=>{$('acc').hidden=true;});
   on('accMP',()=>puis(import('./mesparties.js').then(m=>{m.ouvrir();})));
   on('accST',()=>puis(import('./statistiques.js').then(m=>{m.ouvrir();})).catch(()=>{msg='Les statistiques arrivent bientôt.';good=true;draw();}));
-  on('accVM',()=>puis(import('./vip.js').then(m=>{m.ouvrirMaster();})));
+  on('accVM',()=>puis(import('./vip.js').then(m=>{m.ouvrirMaster({retours:!(rel||[]).some(x=>x.statut==='attente')&&nRet>0,nbRet:nRet});})));
   on('accVR',()=>puis(import('./vip.js').then(m=>{m.ouvrirMesReleves();})));
   on('accDelNo',()=>{view='';msg='';draw();});
   const dt=$('accDelTx');if(dt)dt.oninput=()=>{$('accDelOk').disabled=dt.value.trim().toUpperCase()!=='SUPPRIMER';};
@@ -198,12 +224,14 @@ function draw(){
 }
 function enAttenteMoi(){try{const o=JSON.parse(localStorage.getItem('tee.envoi.v1'))||{};return Object.fromEntries(Object.entries(o).filter(([,e])=>e.owner===user?.id));}catch(e){return {};}}
 addEventListener('tee:envoi',async()=>{if($('acc').hidden||!user||busy)return;try{const c=await client();const gr=await c.from('parties').select('id,parcours,debut,fin,total,trous').order('debut',{ascending:false}).limit(10);if(gr.data)games=gr.data;}catch(e){}draw();});
+// fin de partie sans compte : ouvre directement « Devenez membre » (la partie est rangée dans le compte à la connexion)
+export function devenirMembre(info){garde=info||{};view='';open();}
 async function open(){
   $('acc').hidden=false;msg='';
   if(ON&&(!sb||user)){busy=true;draw();try{await refresh();}catch(e){msg=errFr(e);}busy=false;} // relit « Mes parties » à chaque ouverture
   draw();
 }
-$('accX').onclick=()=>{if(user&&view&&view!=='face'){view='';msg='';draw();}else{$('acc').hidden=true;view=view==='code'?'code':'';}};
+$('accX').onclick=()=>{garde=null;if(user&&view&&view!=='face'){view='';msg='';draw();}else{$('acc').hidden=true;view=view==='code'?'code':'';}};
 document.querySelectorAll('.acctBtn').forEach(b=>b.onclick=open);
 labels();
 // retour depuis le lien de l'email : la session arrive dans l'adresse de la page

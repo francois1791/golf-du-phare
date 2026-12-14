@@ -1,5 +1,5 @@
 // Tee Line : jouer à plusieurs (chantier 5).
-// L'hôte (abonné ou master) crée la partie et montre un QR code / un code à 4 chiffres.
+// L'hôte (tout membre, pas un invité sans compte) crée la partie et montre un QR code / un code à 4 chiffres.
 // Les autres rejoignent avec leur compte, ou comme invité (connexion anonyme, aucun email).
 // Chacun note ses coups sur son téléphone ; un résumé (scores, trou, dernier coup) est partagé en direct.
 // Hors ligne : le dernier résumé est gardé et repart dès que le réseau revient.
@@ -25,7 +25,7 @@ function errFr(e){const m=((e&&(e.code||e.error_code||''))+' '+(e&&e.message||''
   if(/anonymous_provider_disabled|anonymous sign-ins are disabled/.test(m))return "Les invités ne sont pas encore activés sur le serveur Tee Line.";
   if(/code inconnu|p0002/.test(m))return "Ce code ne correspond à aucune partie en cours.";
   if(/complète|53400/.test(m))return "La partie est complète (4 joueurs).";
-  if(/réservé|42501/.test(m))return "Créer une partie à plusieurs est réservé aux abonnés.";
+  if(/réservé|42501/.test(m))return "Créer une partie à plusieurs est réservé aux membres Tee Line.";
   if(/email_exists|already been registered|already registered/.test(m))return "Cette adresse a déjà un compte Tee Line. Votre partie d'invité reste dans ce téléphone.";
   if(/rate|429|too_many|over_email/.test(m))return "Trop de demandes. Attendez une minute puis réessayez.";
   if(/not.?authorized|not allowed/.test(m))return "Cette adresse ne peut pas encore recevoir d'email (phase de test).";

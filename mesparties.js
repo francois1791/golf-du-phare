@@ -8,7 +8,7 @@ import {PARCOURS,nomParcours} from './parcours.js';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const TEEN={white:'blancs',yellow:'jaunes',blue:'bleus',red:'rouges',orange:'orange'};
-let games=[],coupsDe={},vue='liste',cur=null,charge=false,erreur='';
+let games=[],coupsDe={},vue='liste',cur=null,charge=false,erreur='',supp=0;
 
 const moi=()=>profilLocal()?.id||null;
 function enAttente(){try{const o=JSON.parse(localStorage.getItem('tee.envoi.v1'))||{};return Object.values(o).filter(e=>e.owner===moi());}catch(e){return [];}}
@@ -62,20 +62,32 @@ function detail(g){
       return `<button class="mpRow" data-trou="${n}" aria-label="Revoir le trou ${n} sur la carte"><b class="mpN">${n}</b>${symb(s,par[n-1],fini)}<span class="mpChain">${l.map(pastille).join('')}</span></button>`;}).join('')
       ||'<p class="mpVide">Aucun coup enregistré dans cette partie.</p>';}
   return `<div class="mpSum"><em>${b.n?b.coups:(g.total??0)}</em>${b.n?`<span class="mpDv${b.coups<b.par?' u':''}">${ecart(b.coups-b.par)}</span>`:''}${g.fin?'':`<small>${b.n} trou${b.n>1?'s':''} · en cours</small>`}</div>
-  <div class="mpRows">${rows}</div>`;}
+  <div class="mpRows">${rows}</div>
+  <div class="mpDel">${supp===1?`<p>La partie, ses coups et ses statistiques seront effacés.</p><div><button id="mpDelNo" class="mpDelB">Annuler</button><button id="mpDelOk" class="mpDelB d">Supprimer</button></div>`
+    :supp===2?'<p>Suppression…</p>':`<button id="mpDelA" class="mpDelA">Supprimer cette partie</button>`}</div>`;}
 
 function dessiner(){
   const el=$('mpBody'),t=$('mpT'),st=$('mpSub'),bk=$('mpBack');if(!el)return;
   if(vue==='partie'&&cur){t.textContent=nomParcours(cur.parcours);st.textContent=quand(cur.debut);bk.hidden=false;$('mpX').hidden=true;el.innerHTML=detail(cur);
-    el.querySelectorAll('.mpRow').forEach(r=>r.onclick=()=>revoir(cur,+r.dataset.trou));return;}
+    el.querySelectorAll('.mpRow').forEach(r=>r.onclick=()=>revoir(cur,+r.dataset.trou));
+    const on=(id,f)=>{const e=$(id);if(e)e.onclick=f;};
+    on('mpDelA',()=>{supp=1;dessiner();el.scrollTop=el.scrollHeight;});on('mpDelNo',()=>{supp=0;dessiner();});on('mpDelOk',()=>supprimer(cur));return;}
   t.textContent='Mes parties';st.textContent='';bk.hidden=true;$('mpX').hidden=false;
   el.innerHTML=(erreur?`<p class="mpErr">${esc(erreur)}</p>`:'')
     +(games.map(carte).join('')||(charge?'<p class="mpVide">Chargement…</p>':'<p class="mpVide">Aucune partie pour l\'instant.</p>'));
   el.querySelectorAll('.mpCard[data-id]').forEach(c=>c.onclick=()=>ouvrirPartie(c.dataset.id));
   const sb=$('mpStats');if(sb)sb.onclick=()=>import('./statistiques.js').then(m=>m.ouvrir());
 }
+// supprimer une partie : ses coups partent avec (et donc ses statistiques)
+async function supprimer(g){
+  supp=2;dessiner();
+  try{const o=JSON.parse(localStorage.getItem('tee.envoi.v1'))||{};if(o[g.id]){delete o[g.id];localStorage.setItem('tee.envoi.v1',JSON.stringify(o));}}catch(e){}
+  {try{const c=await client();const {error}=await c.from('parties').delete().eq('id',g.id);if(error)throw error;}
+    catch(e){if(!g.attente){supp=0;erreur='Suppression impossible (pas de réseau ?). Réessayez.';vue='liste';cur=null;dessiner();return;}}}
+  supp=0;delete coupsDe[g.id];games=games.filter(x=>x.id!==g.id);vue='liste';cur=null;dessiner();
+}
 async function ouvrirPartie(id){
-  cur=games.find(g=>g.id===id);if(!cur)return;vue='partie';dessiner();$('mpBody').scrollTop=0;
+  cur=games.find(g=>g.id===id);if(!cur)return;supp=0;vue='partie';dessiner();$('mpBody').scrollTop=0;
   try{await coups(id);}catch(e){erreur='';$('mpBody').innerHTML='<p class="mpErr">Impossible de lire les coups (pas de réseau ?).</p>';return;}
   if(vue==='partie'&&cur?.id===id)dessiner();
 }

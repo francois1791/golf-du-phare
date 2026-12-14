@@ -12,12 +12,33 @@ export const joueurConnecte=()=>ON?profilLocal()?.id||null:null;
 // Partie gardée dans le téléphone : elle appartient au compte qui l'a lancée (g.owner).
 // Sans compte (invité), elle ne vit que 30 min après le dernier geste, et disparaît
 // dès qu'on se connecte. Une partie de compte reste cachée quand on est déconnecté.
-export const INVITE_MS=30*60e3;
+export const INVITE_MS=30*60e3,INVITE_FIN_MS=24*3600e3;
 export function partieVisible(g){
   if(!g)return false;const me=joueurConnecte();
   if(g.owner)return g.owner===me;
   if(g.mj)return true; // partie à plusieurs : le compte (même anonyme) est rattaché au premier envoi
-  return !me&&Date.now()-(g.vu||g.t0||0)<INVITE_MS;
+  return !me&&Date.now()-(g.fin||g.vu||g.t0||0)<(g.fin?INVITE_FIN_MS:INVITE_MS);
+}
+
+// Partie finie sans compte : gardée 24 h. Si un compte est créé (ou ouvert) dans ce délai,
+// elle part dans « Mes parties » de ce compte au moment de la connexion.
+const FINIES='tee.invite.finies';
+const lireFinies=()=>{try{return JSON.parse(localStorage.getItem(FINIES))||{};}catch(e){return {};}};
+export function garderInvite(partie,coups){
+  const o=lireFinies();o[partie.id]={p:partie,c:coups,t:Date.parse(partie.fin)||Date.now()};
+  try{localStorage.setItem(FINIES,JSON.stringify(o));}catch(e){}
+}
+export function adopter(){
+  const o=lireFinies(),ids=Object.keys(o);if(!ids.length)return 0;
+  const me=profilLocal()?.anon?null:joueurConnecte();let n=0;
+  const att=enAttente();
+  for(const id of ids){const e=o[id];
+    if(Date.now()-e.t>INVITE_FIN_MS){delete o[id];continue;}
+    if(!me)continue;
+    att[id]={owner:me,p:e.p,c:e.c};delete o[id];n++;}
+  if(n)setEnAttente(att);
+  try{Object.keys(o).length?localStorage.setItem(FINIES,JSON.stringify(o)):localStorage.removeItem(FINIES);}catch(e){}
+  return n;
 }
 export function lirePartie(key){
   let g=null;try{g=JSON.parse(localStorage.getItem(key));}catch(e){}
@@ -55,6 +76,6 @@ export async function envoyer(){
 
 // relances : retour du réseau, retour dans l'app, connexion au compte
 addEventListener('online',()=>envoyer());
-addEventListener('tee:compte',()=>envoyer());
+addEventListener('tee:compte',()=>{adopter();envoyer();});
 document.addEventListener('visibilitychange',()=>{envoyer();});
-setTimeout(envoyer,4000);
+setTimeout(()=>{adopter();envoyer();},4000);

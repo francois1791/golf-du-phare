@@ -16,8 +16,11 @@ export const court=c=>c==='DR'?'Dr':c==='PT'?'Pt':c;
 const PK='tee.profil';
 export function profilLocal(){try{return JSON.parse(localStorage.getItem(PK))||null;}catch(e){return null;}}
 export function setProfilLocal(p){try{p?localStorage.setItem(PK,JSON.stringify(p)):localStorage.removeItem(PK);}catch(e){}}
-// choix du club : abonnés (et master)
-export const peutChoisirClub=p=>!!p&&['abonne','master'].includes(p.type);
+// niveaux : invité (pas de compte) < membre (gratuit) < abonné ; master et VIP contributeur ont tout ce qu'a l'abonné
+export const estAbonne=p=>!!p&&(['abonne','master'].includes(p.type)||!!p.vip);
+export const estMembre=p=>!!p&&!p.anon; // compte avec email (pas l'invité anonyme d'une partie à plusieurs)
+// choix du club : abonnés (master et VIP compris)
+export const peutChoisirClub=estAbonne;
 
 // parties en attente d'envoi (hors ligne) : { id: {owner, p, c} }
 export const ENVOI='tee.envoi.v1';
