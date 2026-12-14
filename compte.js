@@ -185,10 +185,12 @@ function draw(){
     const {error}=await c.from('invites').delete().eq('id',x.dataset.gdel);if(error)throw error;await refresh();}));
   on('accOut',()=>act(async()=>{const c=await client();await c.auth.signOut();view='';await refresh();}));
   on('accDel',()=>{view='del';msg='';draw();});
-  on('accMP',()=>{$('acc').hidden=true;import('./mesparties.js').then(m=>m.ouvrir());});
-  on('accST',()=>{$('acc').hidden=true;import('./statistiques.js').then(m=>m.ouvrir()).catch(()=>{$('acc').hidden=false;msg='Les statistiques arrivent bientôt.';good=true;draw();});});
-  on('accVM',()=>{$('acc').hidden=true;import('./vip.js').then(m=>m.ouvrirMaster());});
-  on('accVR',()=>{$('acc').hidden=true;import('./vip.js').then(m=>m.ouvrirMesReleves());});
+  // la fenêtre suivante s'ouvre avant que le compte se ferme : Précédent y ramène (nav.js)
+  const puis=p=>p.then(()=>{$('acc').hidden=true;});
+  on('accMP',()=>puis(import('./mesparties.js').then(m=>{m.ouvrir();})));
+  on('accST',()=>puis(import('./statistiques.js').then(m=>{m.ouvrir();})).catch(()=>{msg='Les statistiques arrivent bientôt.';good=true;draw();}));
+  on('accVM',()=>puis(import('./vip.js').then(m=>{m.ouvrirMaster();})));
+  on('accVR',()=>puis(import('./vip.js').then(m=>{m.ouvrirMesReleves();})));
   on('accDelNo',()=>{view='';msg='';draw();});
   const dt=$('accDelTx');if(dt)dt.oninput=()=>{$('accDelOk').disabled=dt.value.trim().toUpperCase()!=='SUPPRIMER';};
   on('accDelOk',()=>act(async()=>{if(($('accDelTx')?.value||'').trim().toUpperCase()!=='SUPPRIMER')return;const c=await client();const {error}=await c.rpc('supprimer_mon_compte');if(error)throw error;
