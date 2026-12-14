@@ -310,7 +310,7 @@ const CSS=`
 .stSec.on .stSecL{color:var(--ac)}
 .stSecL{width:84px;font-weight:600;font-size:14.5px;line-height:1.1}
 .stSec svg{flex:none;color:var(--ik)}.stSec rect{fill:var(--ik)}.stSec rect.acc{fill:var(--ac)}
-.stSec>b{margin-left:auto;font:600 16px "IBM Plex Mono",monospace}.stSec.on>b{color:var(--ac)}
+.stSec>b{margin-left:auto;flex:none;padding-right:8px;font:600 16px "IBM Plex Mono",monospace}.stSec>svg{flex:0 1 150px!important;min-width:56px}.stSec.on>b{color:var(--ac)}
 .stBox+.stNote{margin-top:6px}
 .stRow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--ln);font-size:14.5px}
 .stRow>b{font:600 15px "IBM Plex Mono",monospace;text-align:right}
