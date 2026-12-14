@@ -387,6 +387,15 @@ body:not(.game) #credit{display:none}
 .accFid span{flex:1;display:grid}.accFid b{font-size:15px}.accFid small{font-size:13px;color:var(--mu)}
 .accFid button{min-height:40px;padding:0 12px;font:600 12px "IBM Plex Sans Condensed",sans-serif;letter-spacing:.07em;text-transform:uppercase}
 .accFoot{margin-top:18px!important;color:var(--mu)}
+.accGarde{display:flex;align-items:baseline;gap:10px;padding:12px 0;margin:4px 0 6px;border-top:1px solid var(--ln);border-bottom:1px solid var(--ln)}
+.accGarde b{font:600 24px 'IBM Plex Mono',monospace}.accGarde em{font:600 17px 'IBM Plex Mono',monospace;color:var(--ac);font-style:normal}.accGarde span{margin-left:auto;color:var(--mu);font-size:15px}
+.accBugT{width:100%;font:16px/1.45 'IBM Plex Sans Condensed',sans-serif;color:var(--ik);background:transparent;border:1.5px solid var(--ik);border-radius:0;padding:12px;margin:10px 0 14px;resize:vertical}
+/* fin de partie sans compte : « Devenez membre Tee Line » (la partie est gardée) */
+#sheet.invite.end .shf{display:none!important}
+.shMem{display:none;padding:6px 0 4px}#sheet.invite.end .shMem{display:block}
+.shMem .big{width:100%}.shMem .shMemS{text-align:center;color:var(--mu);font-size:14.5px;margin:8px 0 0}
+.shMemL{display:flex;justify-content:center;gap:30px;margin-top:16px}
+.shMemL button{background:none;border:0;border-bottom:1px solid var(--ln);border-radius:0;padding:4px 0;color:var(--mu);font:500 14px 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;min-height:40px}
 .accFace{display:flex;flex-direction:column;align-items:center;text-align:center;border:1.5px solid var(--ik);background:var(--soft);padding:22px 18px;margin-top:4px}
 .accFace b{font:600 20px "IBM Plex Mono",monospace;margin-top:10px}.accFace p{font-size:14.5px;color:var(--mu);margin-top:6px!important;line-height:1.4}
 .accCard{position:relative;overflow:hidden;background:#2b2a26;color:#ece4d2;padding:16px 18px;min-height:190px;display:flex;flex-direction:column;margin-top:8px}
@@ -450,6 +459,10 @@ body.game.clubs #clubFab{display:grid}
 .mpBars{display:flex;gap:2px;align-items:flex-end;height:30px;margin-top:8px}.mpBars i{flex:1;max-width:16px;background:var(--ik)}.mpBars i.u{background:var(--ac)}.mpBars i.p{background:var(--mu);opacity:.55}
 .mpHint{color:var(--mu);font-size:12.5px;margin:8px 0 4px}
 .mpRows{border-top:1px solid var(--ln)}
+.mpDel{padding:26px 0 10px;text-align:center}.mpDel p{color:var(--mu);font-size:15px;margin:0 0 12px}.mpDel div{display:flex;gap:10px}
+#mp .mpDelA{background:none;border:0;border-bottom:1px solid var(--ln);border-radius:0;color:var(--mu);font:500 14px 'IBM Plex Mono',monospace;letter-spacing:.06em;text-transform:uppercase;padding:6px 0;min-height:40px}
+#mp .mpDelB{flex:1;min-height:48px;text-align:center;background:none;border:1px solid var(--ik);border-radius:0;color:var(--ik);font:600 14px 'IBM Plex Mono',monospace;letter-spacing:.1em;text-transform:uppercase}
+#mp .mpDelB.d{background:var(--ac);border-color:var(--ac);color:#fff}
 #mp .mpRow{display:flex;align-items:center;gap:10px;width:100%;padding:9px 0;border-bottom:1px solid var(--ln)}
 .mpN{font:600 15px "IBM Plex Mono",monospace;width:22px;flex:none}
 .mpS{display:inline-grid;place-items:center;width:26px;height:26px;flex:none;font:600 14px "IBM Plex Mono",monospace;margin-right:4px}
@@ -851,6 +864,8 @@ html.rise #pick>.pc,html.rise #menu{animation:teeRise .6s cubic-bezier(.2,.7,.2,
  <div id="sTot"></div>
  <div id="score"></div>
  <button class="shRow" id="shDark">Mode sombre<i></i></button>
+ <div class="shMem"><button id="bMem" class="big">Devenez membre Tee Line</button><p class="shMemS">Gratuitement, en un clic. Votre partie est gardée.</p>
+  <div class="shMemL"><button id="bMemNew">Nouvelle partie</button><button id="bMemQuit">Accueil</button></div></div>
  <div class="shf"><button id="bNew" class="big">Abandonner</button>
  <button id="bQuit" class="ghost"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11.2L12 4l8.5 7.2"/><path d="M6 9.6V20h12V9.6"/><path d="M10 20v-5.5h4V20"/></svg>Accueil</button></div>
 </div></div>
@@ -874,8 +889,9 @@ html.rise #pick>.pc,html.rise #menu{animation:teeRise .6s cubic-bezier(.2,.7,.2,
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
-import {CLUB,court,profilLocal,peutChoisirClub,matiere} from './clubs.js';
-import {ranger,joueurConnecte,lirePartie,partieVisible} from './parties.js';
+import {CLUB,court,profilLocal,peutChoisirClub,matiere,estMembre} from './clubs.js';
+import {ranger,joueurConnecte,lirePartie,partieVisible,garderInvite} from './parties.js';
+import {ON as COMPTES} from './compte.js';
 import * as MJ from './multi.js';
 import * as VIP from './vip.js';
 {
@@ -921,7 +937,7 @@ function pickCourse(){return new Promise(res=>{
   const saved=id=>lirePartie(COURSES[id].key+'.partie.v1');
   const zones=[...new Set(Object.values(COURSES).map(c=>c.zone))];
   const pk=document.getElementById('pick'),el=document.getElementById('pickList');
-  const draw=()=>{const lives=Object.keys(COURSES).filter(id=>saved(id));
+  const draw=()=>{const lives=Object.keys(COURSES).filter(id=>{const g=saved(id);return g&&!g.fin;}); // partie finie : plus « En cours »
   /* accueil épuré : le dessin du parcours et son nom ; une fiche « En cours » reprend la partie */
   el.innerHTML=zones.map(z=>`<p class="pZone">${z}</p><div class="pGrid">`+Object.entries(COURSES).filter(([,c])=>c.zone===z).map(([id,c])=>
     `<button class="pTile${id===last?' sel':''}" data-g="${id}"${lives.includes(id)?' data-r="1"':''} aria-label="${c.short}${lives.includes(id)?', partie en cours : reprendre':''}"><span class="pImg"><img src="traces/${id}.svg" alt="" loading="lazy">${lives.includes(id)?'<em>En cours</em>':''}</span><b>${c.short}</b></button>`).join('')+'</div>').join('');
@@ -1435,7 +1451,9 @@ const KEY=CO.key+'.partie.v1';
 let G=null; // {start, i, strokes:{n:count}}
 let REV=null; // partie revue depuis « Mes parties » : lecture seule, rien n'est enregistré
 const load=()=>lirePartie(KEY);
-const save=()=>{if(REV)return;if(G)G.vu=Date.now();const c=G?cloudPrep():null;try{G?localStorage.setItem(KEY,JSON.stringify(G)):localStorage.removeItem(KEY);}catch(e){}if(c)ranger(...c);if(G&&G.mj&&!REV)MJ.publier(G.mj,etatMJ());};
+const save=()=>{if(REV)return;if(G){G.vu=Date.now();G.fin=allDone()?(G.fin||Date.now()):null;
+  if(G.fin&&!G.owner&&!G.mj){const b=build();if(b)garderInvite(b[0],b[1]);}} // partie finie sans compte : gardée 24 h, rangée dans le compte créé ensuite
+  const c=G?cloudPrep():null;try{G?localStorage.setItem(KEY,JSON.stringify(G)):localStorage.removeItem(KEY);}catch(e){}if(c)ranger(...c);if(G&&G.mj&&!REV)MJ.publier(G.mj,etatMJ());};
 /* partie à plusieurs : résumé partagé avec les autres joueurs (scores des trous finis, trou en cours, dernier coup) */
 function etatMJ(){const s={};let f=true;for(const h of D.holes){if(G.done&&G.done[h.n])s[h.n]=strokeCount(h.n);else f=false;}
   const n=curHole(),all=shotsOf(n);let d=null;
@@ -1450,8 +1468,10 @@ const GENRE={'':'coup',p:'penalite',x:'perdu',d:'drop',q:'originale',v:'provisoi
 const toLL=(x,z)=>[+(proj.lon0+x/proj.mx).toFixed(7),+(proj.lat0-z/proj.my).toFixed(7)];
 const iso=t=>t?new Date(t).toISOString():null;
 function cloudPrep(){ // returns [partie, coups] to send, or null
+  const me=joueurConnecte();if(!me||(G.owner?G.owner!==me:!G.mj))return null; // une partie lancée en invité n'est versée que finie, si un compte est créé (garderInvite)
+  const b=build();if(b)G.owner=me;return b;}
+function build(){ // [partie, coups] de la partie G, ou null s'il n'y a aucun coup
   if(!G.id)G.id=uuid();if(!G.t0)G.t0=Date.now();
-  const me=joueurConnecte();if(!me||(G.owner?G.owner!==me:!G.mj))return null; // une partie lancée en invité n'est jamais versée dans un compte
   const coups=[];let total=0,trous=0;
   const scores=D.holes.map(()=>null);
   for(const n of order()){const sh=G.shots[n]||[],done=!!(G.done&&G.done[n]);if(done){trous++;scores[n-1]=strokeCount(n);}
@@ -1460,12 +1480,11 @@ function cloudPrep(){ // returns [partie, coups] to send, or null
       const metres=k==='p'||k==='d'||k==='x'?null:Math.round(Math.hypot(e[0]-pv[0],e[1]-pv[1]));pv=e;
       coups.push({trou:n,numero:i+1,genre:done&&i===sh.length-1?'trou':GENRE[k]||'coup',lat,lon,club:e[3]||null,metres,joue_le:iso(e[4])});});}
   if(!coups.length)return null;
-  G.owner=me;const end=D.holes.every(h=>G.done&&G.done[h.n]);G.fin=end?(G.fin||Date.now()):null;
   return [{id:G.id,parcours:CID,depart:G.tee||teeC,trou_debut:G.start,debut:iso(G.t0),fin:iso(G.fin),total,trous,scores},coups];}
 /* connexion ou déconnexion : on ne garde que les parties du compte connecté (ou celle de l'invité, 30 min) */
 const purgeInvites=()=>Object.values(COURSES).forEach(c=>lirePartie(c.key+'.partie.v1'));
 function majReprendre(){if(REV)return;if(mode==='game'&&G){if(partieVisible(G))save();else{G=null;showMenu();}return;}
-  if(mode==='menu'){G=load();menuUI();sel=G?curHole():startHole;setHoles();}}
+  if(mode==='menu'){G=load();menuUI();sel=G&&!G.fin?curHole():startHole;setHoles();}}
 addEventListener('tee:compte',()=>{purgeInvites();majReprendre();});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&mode==='menu')majReprendre();});
 // message quand une partie en cours va être remplacée
@@ -1487,25 +1506,26 @@ function markNb(){mNb.querySelectorAll('button').forEach(b=>{const on=+b.dataset
 mNb.querySelectorAll('button').forEach(b=>b.onclick=()=>{nbT=+b.dataset.n;try{localStorage.setItem(CO.key+'.nb',nbT);}catch(e){}markNb();});markNb();
 function markStart(scroll){D.holes.forEach(h=>{const b=document.getElementById('s'+h.n),d=Math.abs(h.n-startHole);b.classList.toggle('on',!d);b.classList.toggle('n1',d===1);b.setAttribute('aria-selected',!d);});
   if(scroll){const b=document.getElementById('s'+startHole);startGrid.scrollTo({left:b.offsetLeft-(startGrid.clientWidth-b.offsetWidth)/2,behavior:scroll==='smooth'?'smooth':'instant'});}
-  menuUI();if(mode==='menu'&&!G){sel=startHole;setHoles();}}
+  menuUI();if(mode==='menu'&&(!G||G.fin)){sel=startHole;setHoles();}}
 D.holes.forEach(h=>document.getElementById('s'+h.n).onclick=()=>{startHole=h.n;markStart('smooth');});
 {let raf=0;startGrid.addEventListener('scroll',()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;const c=startGrid.scrollLeft+startGrid.clientWidth/2;let best=startHole,bd=1e9;
   for(const b of startGrid.children){const d=Math.abs(b.offsetLeft+b.offsetWidth/2-c);if(d<bd){bd=d;best=+b.id.slice(1);}}if(best!==startHole){startHole=best;markStart();}});},{passive:true});}
 /* molette et repères toujours visibles quand aucune partie n'est en cours */
 /* ligne du haut : le départ choisi, ou la partie en cours */
-function menuUI(){const g=mode==='menu'?G:null;document.getElementById('mSum').hidden=!!g;document.getElementById('mRun').hidden=!g;resumeB.hidden=true;document.getElementById('start').hidden=!!g;
+/* partie finie : gardée, l'écran de départ est libre */
+function menuUI(){const g=mode==='menu'&&G&&!G.fin?G:null;document.getElementById('mSum').hidden=!!g;document.getElementById('mRun').hidden=!g;resumeB.hidden=true;document.getElementById('start').hidden=!!g;
   {const c=document.getElementById('chg');c.setAttribute('aria-label',g?'Reprendre la partie':'Retour');}
   const wasP=mPick.hidden;mPick.hidden=!!g;menuEl.classList.toggle('open',!g);if(!g&&wasP)requestAnimationFrame(()=>markStart('instant'));
   if(g){const [h,n]=gameInfo(g);document.getElementById('mRunH').textContent=`Trou ${h}`;document.getElementById('mRunN').textContent=`· ${n} coup${n>1?'s':''}`;}
   document.getElementById('mHole').textContent=`Trou ${startHole}`;document.getElementById('mDot').style.setProperty('--c',TEEC[teeC]);document.getElementById('mTee').textContent=TEEN[teeC];}
 document.getElementById('mNew').onclick=()=>{const old=load(),go=()=>{G=null;save();softMenu();};
-  if(old&&Object.keys(old.strokes||{}).length){const [h,n]=gameInfo(old);confirmBox('Nouvelle partie',`Abandonner la partie en cours (trou ${h}, ${n} coup${n>1?'s':''}) ? ${lostTxt(old)}`,'Oui, abandonner',go);}else go();};
+  if(old&&!old.fin&&Object.keys(old.strokes||{}).length){const [h,n]=gameInfo(old);confirmBox('Nouvelle partie',`Abandonner la partie en cours (trou ${h}, ${n} coup${n>1?'s':''}) ? ${lostTxt(old)}`,'Oui, abandonner',go);}else go();};
 /* parcours en grand derrière l'écran de départ, qui continue de tourner */
 function camMenu(){const ex=mode==='explore',R=ex?Math.max(WM,HM)*(innerWidth<innerHeight?2.3:1.3):Math.max(WM,HM)*(innerWidth<innerHeight?1.4:1.05),el=THREE.MathUtils.degToRad(ex?58:42);let th=Math.atan2(camera.position.x-XC,camera.position.z-ZC);if(!isFinite(th))th=2.44;
   fly(new THREE.Vector3(XC+R*Math.cos(el)*Math.sin(th),R*Math.sin(el),ZC+R*Math.cos(el)*Math.cos(th)),new THREE.Vector3(XC,0,ZC));}
 const resumeB=document.getElementById('resume');
 const startB=document.getElementById('start');
-function showMenu(){if(REV){revBack();return;}MJ.cacher();closeClub();setMode('menu');shotGrp.clear();selShot=-1;shotBar.hidden=true;provBar.hidden=true;focusT=0;focusOn=false;FU.uXo.value=0;G=load();sel=G?curHole():startHole;setHoles();
+function showMenu(){if(REV){revBack();return;}MJ.cacher();closeClub();setMode('menu');shotGrp.clear();selShot=-1;shotBar.hidden=true;provBar.hidden=true;focusT=0;focusOn=false;FU.uXo.value=0;G=load();if(G&&!G.fin&&allDone())G.fin=G.vu||Date.now();sel=G&&!G.fin?curHole():startHole;setHoles();
   menuUI();fitView();camMenu();}
 /* confirmation built into the page */
 const cfm=document.getElementById('cfm');
@@ -1515,7 +1535,7 @@ document.getElementById('cfmNo').onclick=()=>{cfm.hidden=true;};
 cfm.onclick=e=>{if(e.target===cfm)cfm.hidden=true;};
 function gameInfo(g){const n=Object.values(g.strokes||{}).reduce((a,b)=>a+b,0);const o=Array.from({length:g.nb||NH},(_,i)=>(g.start-1+i)%NH+1);return [o[g.i||0],n];}
 function newGame(){G={start:startHole,i:0,strokes:{},shots:{},tee:teeC,id:uuid(),t0:Date.now(),owner:joueurConnecte()};if(NH>9&&nbT===9)G.nb=9;save();enterGame();}
-startB.onclick=()=>{const old=load();if(old&&Object.keys(old.strokes||{}).length){const [h,n]=gameInfo(old);
+startB.onclick=()=>{const old=load();if(old&&!old.fin&&Object.keys(old.strokes||{}).length){const [h,n]=gameInfo(old);
   confirmBox('Nouvelle partie',`Une partie est en cours (trou ${h}, ${n} coup${n>1?'s':''}). La remplacer par une nouvelle partie ? ${lostTxt(old)}`,old.owner?'Oui, recommencer':'Oui, effacer et recommencer',newGame);}else newGame();};
 resumeB.onclick=()=>{G=load();if(G)enterGame();else majReprendre();};
 document.getElementById('explore').onclick=()=>{if(mode==='explore'){softMenu();return;}setMode('explore');sel=0;focusOn=false;focusT=0;setHoles();renderCard();updateDist();camMenu();};
@@ -1749,7 +1769,7 @@ const toPick=()=>teeVeil(()=>{if(!teeBack(d=>d.s==='pick'))teeGo(location.pathna
 const softMenu=()=>teeSoft(showMenu); // retour à l'écran de départ, en fondu papier
 /* partie en cours : la flèche ramène dans la partie (plus de bouton Reprendre) */
 /* Repérage (hors partie) : la flèche ramène à l'écran de départ du parcours, à travers les trous survolés */
-document.getElementById('chg').onclick=()=>{if(mode==='menu'&&G){if(!teeBack(d=>d.s==='game'))enterGame();return;}
+document.getElementById('chg').onclick=()=>{if(mode==='menu'&&G&&!G.fin){if(!teeBack(d=>d.s==='game'))enterGame();return;}
   if(mode==='explore'){if(!teeBack(d=>d.s==='menu',d=>d.s==='explore'))softMenu();return;}toPick();};
 /* tee colour: chosen once, on the start screen */
 function renderTees(){const el=document.getElementById('teeMenu');el.innerHTML=TEES.map(c=>`<button data-c="${c}" role="option" aria-label="${TEEN[c]}" aria-selected="${c===teeC}" class="${c===teeC?'on':''}"><i style="--c:${TEEC[c]}"></i><small>${TEEN[c]}</small></button>`).join('');
@@ -1765,8 +1785,12 @@ sheet.onclick=e=>{if(e.target===sheet)sheet.hidden=true;};
 document.getElementById('bNew').onclick=()=>{const go=()=>{sheet.hidden=true;G=null;save();softMenu();};
   if(G&&Object.keys(G.strokes).length&&!allDone()){const [h,n]=gameInfo(G);confirmBox('Nouvelle partie',`Abandonner la partie en cours (trou ${h}, ${n} coup${n>1?'s':''}) ? ${lostTxt(G)}`,'Oui, abandonner',go);}else go();};
 document.getElementById('bQuit').onclick=()=>{sheet.hidden=true;toPick();};
+document.getElementById('bMemNew').onclick=()=>document.getElementById('bNew').click();
+document.getElementById('bMemQuit').onclick=()=>document.getElementById('bQuit').click();
+document.getElementById('bMem').onclick=()=>{const o=order(),ts=o.reduce((a,n)=>a+(G.strokes[n]||0),0),tp=o.reduce((a,n)=>a+holeBy(n).par,0),d=ts-tp;
+  sheet.hidden=true;import('./compte.js').then(m=>m.devenirMembre({coups:ts,ecart:d===0?'Par':(d>0?'+':'−')+Math.abs(d),golf:CO.short||CO.name||''}));};
 function renderScore(){const o=order(),cur=curHole(),end=allDone();let tp=0,ts=0;
-  sheet.classList.toggle('end',end);
+  sheet.classList.toggle('end',end);sheet.classList.toggle('invite',end&&COMPTES&&!REV&&!G.owner&&!G.mj&&!joueurConnecte());
   const cell=n=>{const h=holeBy(n),s=G.strokes[n];if(s){tp+=h.par;ts+=s;}const c=s?(s<h.par?'u':''):'e';return `<b class="s ${c}${n===cur&&!end?' cur':''}">${s||'·'}</b>`;};
   const nums=o.slice().sort((a,b)=>a-b),rowsOf=l=>{let p=0,t=0;for(const n of l){p+=holeBy(n).par;t+=G.strokes[n]||0;}
     return `<span class="l">Trou</span>${l.map(n=>`<span class="h">${n}</span>`).join('')}<span class="h"></span><span class="l">Par</span>${l.map(n=>`<span>${holeBy(n).par}</span>`).join('')}<span class="t">${p}</span><span class="l">Coups</span>${l.map(cell).join('')}<span class="t">${t||'·'}</span>`;};
@@ -1915,7 +1939,7 @@ VIP.brancher({golf:CID,D,tees:TEES,curHole:()=>G&&mode==='game'?curHole():sel||1
 VIP.rafraichirSurcharges(D,CID,majSurcharges);
 /* jouer à plusieurs : l'hôte crée la partie depuis le menu (abonnés et master) */
 const mjNew=document.getElementById('mjNew');
-const mjDroit=()=>{mjNew.hidden=!['abonne','master'].includes(profilLocal()?.type);};addEventListener('tee:compte',mjDroit);mjDroit();
+const mjDroit=()=>{mjNew.hidden=!estMembre(profilLocal());};addEventListener('tee:compte',mjDroit);mjDroit(); // tout membre (pas l'invité sans compte)
 mjNew.onclick=()=>{const go=async()=>{const r=await MJ.creer({parcours:CID,nom:CO.name,trou:startHole,depart:teeC});if(r)startMJ(r);};
   const old=load();if(old&&Object.keys(old.strokes||{}).length){const [h,n]=gameInfo(old);confirmBox('Partie à plusieurs',`Une partie est en cours (trou ${h}, ${n} coup${n>1?'s':''}). La remplacer ? ${lostTxt(old)}`,'Oui, jouer à plusieurs',go);}else go();};
 if(RV)enterReview(RV);else{showMenu();if(JOIN){const j=JOIN;JOIN=null;MJ.attendre(j).then(r=>{if(r)startMJ(r);});}else if(AUTO_RESUME&&G)enterGame();}
