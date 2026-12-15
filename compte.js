@@ -10,7 +10,7 @@ const TYPES={gratuit:'Gratuit',abonne:'Abonné',pro:'Pro',master:'Master'};
 addEventListener('tee:vip',()=>{if(user&&!$('acc').hidden)refresh().then(draw,()=>{});});
 export const ON=!!(SUPABASE_URL&&SUPABASE_KEY)||!!window.__teeMock;
 const PASSKEY=!!window.PublicKeyCredential;
-let sb=null,user=null,prof=null,keys=[],guests=[],games=[],rel=null,nRet=0,view='',mail='',busy=false,msg='',good=false;
+let sb=null,user=null,prof=null,keys=[],guests=[],games=[],rel=null,nRet=0,nCand=0,cand=null,view='',mail='',busy=false,msg='',good=false;
 let garde=null; // fin de partie sans compte : « Devenez membre » garde la partie jouée ({coups, ecart, golf})
 const GOLFS=Object.fromEntries(Object.entries(PARCOURS).map(([k,v])=>[k,v.nom]));
 
@@ -42,6 +42,9 @@ async function refresh(){
       const x=await q.limit(300);if(x.data)rel=x.data;}catch(e){}}
     nRet=0; // master : retours « Signaler un problème » pas encore lus
     if(prof.type_compte==='master'){try{const x=await c.from('retours').select('id',{count:'exact',head:true}).is('lu_le',null);if(!x.error)nRet=x.count||0;}catch(e){}}
+    nCand=0;cand=null; // devenir contributeur : candidatures en attente (master) ou la mienne (membre)
+    if(prof.type_compte==='master'){try{const x=await c.from('candidatures').select('auteur',{count:'exact',head:true}).eq('statut','attente');if(!x.error)nCand=x.count||0;}catch(e){}}
+    else if(!prof.contributeur&&!user.is_anonymous){try{const x=await c.from('candidatures').select('statut,cree_le').eq('auteur',user.id).maybeSingle();if(!x.error)cand=x.data;}catch(e){}}
     const gr=await c.from('parties').select('id,parcours,debut,fin,total,trous').order('debut',{ascending:false}).limit(10);games=gr.data||[];
     if(PASSKEY&&c.auth.passkey){try{const k=await c.auth.passkey.list();keys=k.data||[];}catch(e){}}
     if(estAbonne(profilLocal())){const g=await c.from('invites').select('id,pseudo').order('cree_le');guests=g.data||[];}
@@ -78,6 +81,9 @@ const I={
   mail:'<rect x="3" y="5" width="18" height="14" rx="1"/><path d="m3 7 9 6 9-6"/>',lock:'<rect x="4" y="11" width="16" height="10" rx="1"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>'};
 const ic=(n,s=20,w=2)=>`<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[n]}</svg>`;
 const steps=()=>'';
+const GEO=(sz,c)=>`<svg viewBox="0 0 24 24" width="${sz}" height="${sz}" aria-hidden="true"><path d="M12 2.5 22 20.5H2z" fill="none" stroke="${c}" stroke-width="${sz>40?1.3:2}" stroke-linejoin="round"/><circle cx="12" cy="14.2" r="2.5" fill="${c}"/></svg>`;
+// rubrique « Devenir contributeur » : membre connecté, ni VIP ni master
+const peutContribuer=()=>ON&&!!user&&!anon()&&!!prof&&!prof.contributeur&&prof.type_compte!=='master';
 let sentAt=0,tick=0,bugTxt='';
 const depuis=()=>{const d=user?.created_at?new Date(user.created_at):null;return d?d.toLocaleDateString('fr-FR',{month:'short',year:'numeric'}):'';};
 // invité : on ajoute l'email à son compte provisoire (même identifiant, ses parties restent) ; sinon connexion classique
@@ -127,7 +133,15 @@ function draw(){
   }else if(view==='bug'){
     h=`<h2 class="accH">Signaler un problème</h2>
     <textarea id="accBugT" class="accBugT" maxlength="2000" rows="6" placeholder="Ce qui ne va pas, ou une idée">${esc(bugTxt)}</textarea>
-    ${note}<button id="accBugOk" class="big">Envoyer</button><button id="accHome" class="ghost">Annuler</button>`;
+    ${note}<button id="accBugOk" class="big">Envoyer</button><button id="accHome" class="ghost">Annuler</button>
+    ${peutContribuer()?`<button id="accCtb" class="accLine accCtbL">${GEO(20,'#e4572e')}<span>Devenir contributeur</span><em></em>${ic('chev',17)}</button>`:''}`;
+  }else if(view==='ctb'){
+    const st=cand?.statut;
+    h=`<h2 class="accH">Devenir<br>contributeur</h2>
+    <div class="accCtbS">${[['Au départ ou au drapeau','Touchez le rond orange pendant la partie.'],['Le téléphone relève sa place','Vingt secondes sans bouger, à quelques mètres près.'],['François valide','Le parcours se met à jour pour tous les joueurs.']].map(([t,d],i)=>`<div><i>0${i+1}</i><span><b>${t}</b><small>${d}</small></span></div>`).join('')}</div>
+    ${st==='attente'?`<div class="accCtbW"><i></i><span><b>Demande envoyée</b><small>Réponse de François ici.</small></span></div>${note}<button id="accHome" class="ghost">Retour</button>`
+     :`${st==='refusee'?`<div class="accCtbW non"><span><b>Demande non retenue</b><small>Vous pouvez redemander plus tard.</small></span></div>`:`<p class="accSmall accCtbN">Les fonctions abonné vous sont offertes.</p>`}
+    ${note}<button id="accCtbOk" class="big">${st==='refusee'?'Redemander':'Demander'}</button><button id="accHome" class="ghost">Plus tard</button>`}`;
   }else if(view==='ps'){
     h=`<h2 class="accH">Pseudo</h2><p class="accTxt">Le nom affiché aux autres joueurs. Votre email n'est jamais montré.</p>
     <input id="accPseudo" maxlength="30" autocomplete="nickname" placeholder="Votre nom de joueur" value="${esc(prof?.pseudo||'')}">
@@ -142,7 +156,7 @@ function draw(){
     const row=(id,icn,l,v='',chev=true)=>`<button ${id?`id="${id}"`:''} class="accLine">${ic(icn,19)}<span>${l}</span><em>${v}</em>${chev?ic('chev',17):''}</button>`;
     const wait=Object.values(enAttenteMoi()).length,g=games[0];
     const fmt=d=>new Date(d).toLocaleDateString('fr-FR',{day:'numeric',month:'short'});
-    const vip=!!prof?.contributeur,mst=ty==='master',GEO=(sz,c)=>`<svg viewBox="0 0 24 24" width="${sz}" height="${sz}" aria-hidden="true"><path d="M12 2.5 22 20.5H2z" fill="none" stroke="${c}" stroke-width="${sz>40?1.3:2}" stroke-linejoin="round"/><circle cx="12" cy="14.2" r="2.5" fill="${c}"/></svg>`;
+    const vip=!!prof?.contributeur,mst=ty==='master';
     const rv=rel||[],nv=rv.filter(x=>x.statut==='valide').length,na=rv.filter(x=>x.statut==='attente').length,nn=rv.filter(x=>x.statut!=='attente'&&!x.vu_le).length;
     const pm=rv.length?rv.reduce((a,x)=>a+(+x.precision_m||0),0)/rv.length:null;
     const vd=prof?.vip_depuis?new Date(prof.vip_depuis).toLocaleDateString('fr-FR',{month:'short',year:'numeric'}):'';
@@ -154,7 +168,7 @@ function draw(){
     <div class="accTiles">
       <button id="accMP" class="accTile">${ic('list',20)}<span><b>Mes parties</b>${wait?'<small>En attente d\'envoi</small>':''}</span></button>
       <button id="accST" class="accTile">${ic('chart',20)}<span><b>Statistiques</b></span></button>
-      ${mst?`<button id="accVM" class="accTile accTV">${GEO(24,'#e4572e')}<span><b>Espace master</b>${na||nRet?`<small>${[na?`${na} relevé${na>1?'s':''} à valider`:'',nRet?`${nRet} retour${nRet>1?'s':''}`:''].filter(Boolean).join(' · ')}</small>`:''}</span>${na+nRet?`<i class="accBdg">${na+nRet}</i>`:''}</button>`:''}
+      ${mst?`<button id="accVM" class="accTile accTV">${GEO(24,'#e4572e')}<span><b>Espace master</b>${na||nRet||nCand?`<small>${[na?`${na} relevé${na>1?'s':''} à valider`:'',nCand?`${nCand} candidature${nCand>1?'s':''}`:'',nRet?`${nRet} retour${nRet>1?'s':''}`:''].filter(Boolean).join(' · ')}</small>`:''}</span>${na+nRet+nCand?`<i class="accBdg">${na+nRet+nCand}</i>`:''}</button>`:''}
       ${vip&&!mst?`<button id="accVR" class="accTile accTV">${GEO(24,'#e4572e')}<span><b>Mes relevés</b></span>${nn?`<i class="accBdg">${nn}</i>`:''}</button>`:''}</div>
     ${wait?`<p class="accSmall accWait">${wait} partie${wait>1?'s':''} en attente d'envoi : elle${wait>1?'s':''} partir${wait>1?'ont':'a'} dès que le réseau revient.</p>`:''}
     <div class="accLines">${row('accPs','edit','Pseudo',esc(prof?.pseudo||'À choisir'))}
@@ -198,6 +212,9 @@ function draw(){
   on('accPs',()=>{view='ps';msg='';draw();});
   on('accInv',()=>{view='inv';msg='';draw();});
   on('accBug',()=>{view='bug';msg='';draw();});
+  on('accCtb',()=>{view='ctb';msg='';draw();});
+  on('accCtbOk',()=>act(async()=>{const c=await client();const {data,error}=await c.rpc('demander_contributeur');if(error)throw error;
+    if(data==='acceptee'){await refresh();view='';return;}cand={statut:'attente',cree_le:new Date().toISOString()};}));
   const bt=$('accBugT');if(bt){bt.oninput=()=>{bugTxt=bt.value;};setTimeout(()=>bt.focus(),60);}
   on('accBugOk',()=>act(async()=>{const t=($('accBugT').value||'').trim();if(!t){msg='Écrivez quelques mots.';return;}
     const ctx=[window.TEE_CID||'',(navigator.userAgent.match(/iPhone OS [\d_]+|Android [\d.]+/)||[''])[0].replace(/_/g,'.'),(document.querySelector('script[data-v]')?.dataset.v)||''].filter(Boolean).join(' · ');
@@ -215,7 +232,7 @@ function draw(){
   const puis=p=>p.then(()=>{$('acc').hidden=true;});
   on('accMP',()=>puis(import('./mesparties.js').then(m=>{m.ouvrir();})));
   on('accST',()=>puis(import('./statistiques.js').then(m=>{m.ouvrir();})).catch(()=>{msg='Les statistiques arrivent bientôt.';good=true;draw();}));
-  on('accVM',()=>puis(import('./vip.js').then(m=>{m.ouvrirMaster({retours:!(rel||[]).some(x=>x.statut==='attente')&&nRet>0,nbRet:nRet});})));
+  on('accVM',()=>puis(import('./vip.js').then(m=>{const dem=(rel||[]).some(x=>x.statut==='attente');m.ouvrirMaster({joueurs:!dem&&nCand>0,retours:!dem&&!nCand&&nRet>0,nbRet:nRet,nbCand:nCand});})));
   on('accVR',()=>puis(import('./vip.js').then(m=>{m.ouvrirMesReleves();})));
   on('accDelNo',()=>{view='';msg='';draw();});
   const dt=$('accDelTx');if(dt)dt.oninput=()=>{$('accDelOk').disabled=dt.value.trim().toUpperCase()!=='SUPPRIMER';};
@@ -231,7 +248,7 @@ async function open(){
   if(ON&&(!sb||user)){busy=true;draw();try{await refresh();}catch(e){msg=errFr(e);}busy=false;} // relit « Mes parties » à chaque ouverture
   draw();
 }
-$('accX').onclick=()=>{garde=null;if(user&&view&&view!=='face'){view='';msg='';draw();}else{$('acc').hidden=true;view=view==='code'?'code':'';}};
+$('accX').onclick=()=>{garde=null;if(user&&view==='ctb'){view='bug';msg='';draw();}else if(user&&view&&view!=='face'){view='';msg='';draw();}else{$('acc').hidden=true;view=view==='code'?'code':'';}};
 document.querySelectorAll('.acctBtn').forEach(b=>b.onclick=open);
 labels();
 // retour depuis le lien de l'email : la session arrive dans l'adresse de la page

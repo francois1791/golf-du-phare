@@ -149,6 +149,7 @@ textarea.vIn{min-height:84px;resize:vertical}
 .vCard{border:1.5px solid var(--ik);padding:12px;margin-bottom:10px}.vStats{display:flex;gap:16px;margin-top:10px;align-items:flex-end}.vStats b{font:600 20px "IBM Plex Mono",monospace;display:block}
 .vChips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.vChips button{border:1.5px solid var(--ik);background:none;color:var(--ik);min-height:38px;padding:0 10px;font:600 14px "IBM Plex Sans Condensed",sans-serif}.vChips button.on{background:var(--ik);color:var(--pp)}
 .vDet{position:relative}.vDet canvas{display:block;width:100%;height:min(46vh,380px);border-bottom:1.5px solid var(--ik)}
+.vCdB{display:flex;gap:6px;flex:none}.vCdB .vB{min-height:40px;padding:0 10px;font-size:11.5px;letter-spacing:.08em;flex:none}
 .vEmpty{padding:30px 10px;text-align:center;color:var(--mu)}
 .vBand{display:flex;gap:12px;align-items:center;border:2px solid var(--ac);background:rgba(228,87,46,.07);padding:12px 14px;margin:0 0 12px;width:100%;color:var(--ik);text-align:left;font:inherit}
 .vBand b{font:600 16px "IBM Plex Sans Condensed",sans-serif;display:block}.vBand small{font-size:13px;color:var(--mu)}.vBand em{font:600 12px "IBM Plex Mono",monospace;font-style:normal;letter-spacing:.1em;background:var(--ac);color:#fff;padding:9px 12px;margin-left:auto}
@@ -297,20 +298,21 @@ for(const ev of ['tee:compte','tee:vip'])addEventListener(ev,()=>{const b=$('pic
 addEventListener('tee:mode',e=>{if(e.detail!=='game')setTimeout(annonce,300);});
 
 /* ---------- espace master : demandes, contributeurs, comptes ---------- */
-let MS={tab:'dem',vue:'att',list:[],det:null,ref:null,comptes:[],retours:[],nbRet:0,q:'',msg:'',busy:false,conf:null};
+let MS={tab:'dem',vue:'att',list:[],det:null,ref:null,comptes:[],retours:[],nbRet:0,cand:[],nbCand:0,q:'',msg:'',busy:false,conf:null};
 const AVC=['#3d7fc4','#8a5cc2','#d9a521','#2f8f6b','#e0456b','#c96b2b','#5b6b7a'];
 const av=(nom,s=36,seed='')=>{const k=[...(seed||nom||'?')].reduce((a,c)=>a+c.charCodeAt(0),0);return `<span class="vAv" style="width:${s}px;height:${s}px;font-size:${Math.round(s*.42)}px;background:${AVC[k%AVC.length]}">${esc((nom||'?')[0].toUpperCase())}</span>`;};
-export async function ouvrirMaster(o={}){style();const m=el('vipM');m.hidden=false;if(o.retours)MS.tab='ret';if(o.nbRet!=null)MS.nbRet=o.nbRet;MS.det=null;MS.ref=null;MS.msg='';MS.conf=null;await charger();}
+export async function ouvrirMaster(o={}){style();const m=el('vipM');m.hidden=false;if(o.retours)MS.tab='ret';if(o.joueurs){MS.tab='cpt';MS.q='';}if(o.nbRet!=null)MS.nbRet=o.nbRet;if(o.nbCand!=null)MS.nbCand=o.nbCand;MS.det=null;MS.ref=null;MS.msg='';MS.conf=null;await charger();}
 async function charger(){MS.busy=true;dm();const c=await client();
   try{if(MS.tab==='dem'){const {data,error}=await c.from('releves').select('*,profils(pseudo)').order('cree_le',{ascending:false}).limit(200);if(error)throw error;MS.list=data||[];nbAtt=MS.list.filter(r=>r.statut==='attente').length;badge();}
     else if(MS.tab==='ret'){const {data,error}=await c.from('retours').select('id,texte,contexte,cree_le,lu_le,profils(pseudo)').order('cree_le',{ascending:false}).limit(200);if(error)throw error;MS.retours=data||[];
       const nl=MS.retours.filter(r=>!r.lu_le);MS.nbRet=0;if(nl.length){await c.from('retours').update({lu_le:new Date().toISOString()}).in('id',nl.map(r=>r.id));nl.forEach(r=>r.neuf=true);}}
-    else{const {data,error}=await c.rpc('comptes_master',{p_q:MS.tab==='cpt'?MS.q:''});if(error)throw error;MS.comptes=data||[];}}
+    else{const {data,error}=await c.rpc('comptes_master',{p_q:MS.tab==='cpt'?MS.q:''});if(error)throw error;MS.comptes=data||[];
+      try{const r=await c.from('candidatures').select('auteur,cree_le,profils(pseudo,cree_le)').eq('statut','attente').order('cree_le',{ascending:false}).limit(50);if(!r.error){MS.cand=r.data||[];MS.nbCand=MS.cand.length;}}catch(e){}}}
   catch(e){MS.msg=errFr(e);}MS.busy=false;dm();}
 function dm(){const m=$('vipM');if(!m||m.hidden)return;const att=MS.list.filter(r=>r.statut==='attente');
   if(MS.det){return detail();}
   let h=`<div class="vTop"><button id="vMX" aria-label="Fermer">${ic('back',22)}</button><b>Espace master</b></div>
-  <div class="vTabs">${[['dem','Demandes',att.length],['ret','Retours',MS.nbRet],['cpt','Joueurs',0]].map(([k,l,n])=>`<button data-t="${k}" class="${MS.tab===k?'on':''}">${l}${n?`<em>${n}</em>`:''}</button>`).join('')}</div><div class="vPad">`;
+  <div class="vTabs">${[['dem','Demandes',att.length],['ret','Retours',MS.nbRet],['cpt','Joueurs',MS.nbCand]].map(([k,l,n])=>`<button data-t="${k}" class="${MS.tab===k?'on':''}">${l}${n?`<em>${n}</em>`:''}</button>`).join('')}</div><div class="vPad">`;
   if(MS.msg)h+=`<p class="vMsg">${esc(MS.msg)}</p>`;
   if(MS.tab==='dem'){const tr=MS.list.filter(r=>r.statut!=='attente');
     const rowR=r=>    `<button class="vRow${r.statut!=='attente'?' vDone':''}" data-r="${r.id}"><canvas data-c="${r.id}"></canvas><span style="flex:1;min-width:0"><b>${r.genre==='depart'?`<i class="vSq" style="background:${TEEC[r.couleur]}"></i>`:''}${esc(quoi(r))} · Trou ${r.trou}</b>
@@ -321,7 +323,12 @@ function dm(){const m=$('vipM');if(!m||m.hidden)return;const att=MS.list.filter(
 }
   else if(MS.tab==='ret'){h+=MS.retours.map(r=>`<div class="vRow vRet"><span style="flex:1;min-width:0"><b>${esc(r.profils?.pseudo||'Un joueur')}${r.neuf?' <i class="vNew"></i>':''}</b><small>${quand(r.cree_le)}${r.contexte?' · '+esc(r.contexte):''}</small><p>${esc(r.texte)}</p></span></div>`).join('')||`<p class="vEmpty">${MS.busy?'Chargement…':'Aucun retour pour l’instant.'}</p>`;}
   else{h+=`<label style="display:flex;align-items:center;gap:10px;border:1.5px solid var(--ik);padding:0 12px;min-height:46px">${ic('search',18,2.2)}<input id="vQ" type="search" placeholder="Rechercher un pseudo" value="${esc(MS.q)}" style="flex:1;border:0;background:none;color:var(--ik);font:16px 'IBM Plex Sans Condensed';min-height:44px;outline:none"></label>`;
-    const vip=MS.comptes.filter(x=>x.contributeur),aut=MS.comptes.filter(x=>!x.contributeur);
+    // candidatures « Devenir contributeur » : en tête (et pas répétées plus bas), accepter = statut VIP
+    const cd=MS.q?[]:MS.cand,enC=new Set(cd.map(x=>x.auteur));
+    const vip=MS.comptes.filter(x=>x.contributeur),aut=MS.comptes.filter(x=>!x.contributeur&&!enC.has(x.id));
+    if(cd.length)h+=`<p class="vLab" style="margin-top:14px">Candidatures</p>`+cd.map(x=>{const k=MS.comptes.find(y=>y.id===x.auteur),dp=x.profils?.cree_le?new Date(x.profils.cree_le).toLocaleDateString('fr-FR',{month:'short',year:'numeric'}):'';
+      return `<div class="vRow vCand">${av(x.profils?.pseudo,36,x.auteur)}<span style="flex:1;min-width:0"><b>${esc(x.profils?.pseudo||'Sans pseudo')}</b><small>${[dp?'Membre depuis '+esc(dp):'',k?k.parties+' partie'+(k.parties>1?'s':''):'',quand(x.cree_le)].filter(Boolean).join(' · ')}</small></span>
+      <span class="vCdB"><button class="vB o" data-cno="${esc(x.auteur)}">Refuser</button><button class="vB" data-cok="${esc(x.auteur)}">Accepter</button></span></div>`;}).join('');
     const row=x=>`<div class="vRow">${av(x.pseudo,36,x.id)}<span style="flex:1;min-width:0"><b>${esc(x.pseudo||'Sans pseudo')}</b><small>${x.contributeur?'VIP · '+x.valides+' validé'+(x.valides>1?'s':'')+(x.refuses?' · '+x.refuses+' refusé'+(x.refuses>1?'s':''):'')+(x.prec_moy!=null?' · ±'+fr(x.prec_moy)+' m':''):(({gratuit:'Gratuit',abonne:'Abonné',pro:'Pro',master:'Master'})[x.type_compte]||x.type_compte)+' · '+x.parties+' partie'+(x.parties>1?'s':'')}</small></span>
       ${x.type_compte==='master'?'':`<button class="vSw${x.contributeur?' on':''}" data-sw="${x.id}" role="switch" aria-checked="${x.contributeur}" aria-label="VIP contributeur : ${esc(x.pseudo||'')}"></button>`}</div>`;
     h+=(vip.length?`<p class="vLab" style="margin-top:14px">VIP contributeurs</p>`+vip.map(row).join(''):'')+`<p class="vLab" style="margin-top:14px">${MS.q?'Résultats':'Tous les comptes'}</p>`+(aut.map(row).join('')||`<p class="vEmpty">${MS.busy?'Chargement…':'Aucun compte trouvé.'}</p>`);}
@@ -339,6 +346,9 @@ function dm(){const m=$('vipM');if(!m||m.hidden)return;const att=MS.list.filter(
   m.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{MS.det=MS.list.find(r=>String(r.id)===b.dataset.r);MS.msg='';MS.keep=0;detail();});
   m.querySelectorAll('[data-off]').forEach(b=>b.onclick=()=>{MS.conf={id:b.dataset.off,on:false};dm();});
   m.querySelectorAll('[data-sw]').forEach(b=>b.onclick=()=>{MS.conf={id:b.dataset.sw,on:!b.classList.contains('on')};MS.keep=m.scrollTop;dm();});
+  m.querySelectorAll('[data-cok],[data-cno]').forEach(b=>b.onclick=async()=>{const ok=!!b.dataset.cok,id=b.dataset.cok||b.dataset.cno;
+    b.parentElement.querySelectorAll('button').forEach(x=>x.disabled=true);MS.keep=m.scrollTop;
+    try{const c=await client();const {error}=await c.rpc('decider_candidature',{p_joueur:id,p_ok:ok});if(error)throw error;await charger();}catch(e){MS.msg=errFr(e);dm();}});
   on('vToCpt',()=>{MS.tab='cpt';charger();});on('vCfV',()=>{MS.conf=null;dm();});on('vCfNo',()=>{MS.conf=null;dm();});
   on('vCfOk',async()=>{const {id,on:v}=MS.conf;$('vCfOk').disabled=true;try{const c=await client();const {error}=await c.rpc('donner_statut',{p_joueur:id,p_vip:v});if(error)throw error;MS.conf=null;await charger();}catch(e){MS.conf=null;MS.msg=errFr(e);dm();}});
   const q=$('vQ');if(q){let t;q.oninput=()=>{clearTimeout(t);t=setTimeout(()=>{MS.q=q.value.trim();charger().then(()=>{const n=$('vQ');if(n){n.focus();n.setSelectionRange(n.value.length,n.value.length);}});},350);};}
