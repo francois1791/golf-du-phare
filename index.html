@@ -708,6 +708,38 @@ body.inGame #explore.mRep,body.inGame #chg.mBack{display:none!important}
 #repBack{position:fixed;z-index:4;left:22px;right:22px;bottom:calc(18px + env(safe-area-inset-bottom));max-width:516px;margin:0 auto;height:54px;display:flex;align-items:center;justify-content:center;gap:12px;background:var(--ik)!important;color:var(--pp)!important;border:0!important;border-radius:0!important;font:600 14px "IBM Plex Mono",monospace!important;letter-spacing:.22em;text-transform:uppercase}
 #repBack small{font:inherit;letter-spacing:.02em;text-transform:none;opacity:.6}
 #repBack[hidden],body:not(.inGame) #repBack{display:none!important}
+/* Mesure dans Repérage (2026-12-15, piste 1 Règle + arcs en appui long) */
+#gMes{position:fixed;z-index:4;right:10px;top:calc(64px + env(safe-area-inset-top));width:44px;height:44px;min-height:44px!important;padding:0!important;display:none;place-items:center;border-radius:50%!important;background:var(--pp)!important;color:var(--ik)!important;border:0!important;box-shadow:inset 0 0 0 1px var(--ln)!important}
+body.explore #gMes{display:grid}
+body.explore:not(.inGame) #gMes{right:24px;top:calc(72px + env(safe-area-inset-top))}
+body.mesOn #gMes{background:var(--ik)!important;color:var(--pp)!important;box-shadow:none!important}
+body.mesOn #repCard{display:none!important}
+#mesCard{position:fixed;left:0;right:0;bottom:0;z-index:3;max-width:560px;margin:0 auto;background:var(--pp);color:var(--ik);padding:12px 22px calc(20px + env(safe-area-inset-bottom))}
+#mesCard::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:48px;background:linear-gradient(color-mix(in srgb,var(--pp) 0%,transparent),var(--pp));pointer-events:none}
+body.inGame #mesCard{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+body:not(.mesOn) #mesCard,body:not(.explore) #mesCard{display:none}
+#mesSeg{display:flex;gap:22px;align-items:center}
+#mesSeg button{background:none!important;border:0!important;border-bottom:1px solid transparent!important;color:var(--mu)!important;padding:12px 0 8px!important;min-height:0!important;width:auto!important;margin:0!important;font:600 12px/1 "IBM Plex Mono",monospace!important;letter-spacing:.14em!important;text-transform:uppercase!important;box-shadow:none!important}
+#mesSeg button.sel{color:var(--ik)!important;border-bottom-color:var(--ik)!important}
+#mesSeg button:disabled{opacity:.35}
+#mesDots{display:flex;gap:6px;align-items:center;margin:6px 0 0 -9px}
+#mesDots[hidden]{display:none}
+#mesDots button{width:32px;height:32px;min-height:0!important;padding:0!important;margin:0!important;display:grid;place-items:center;background:none!important;border:0!important;box-shadow:none!important}
+#mesDots i{width:14px;height:14px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px var(--ik)}
+#mesDots button.sel i{box-shadow:inset 0 0 0 1px var(--ik),0 0 0 2px var(--pp),0 0 0 3px var(--ik)}
+#mesRow{display:flex;justify-content:space-between;align-items:flex-end;margin-top:14px}
+#mesBig{font:500 44px/1 "IBM Plex Mono",monospace;letter-spacing:-.02em}
+#mesBig small{font-size:20px;margin-left:4px}
+#mesPin{font:600 12px/1.45 "IBM Plex Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--mu);text-align:right}
+#mesPin b{font:500 14px "IBM Plex Mono",monospace;letter-spacing:.04em;color:var(--ik)}
+#mesOv{position:fixed;inset:0;z-index:2;pointer-events:none;display:none}
+body.mesOn.explore #mesOv{display:block}
+#mesOv svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#mesOv .mT{position:absolute;transform:translate(-50%,-50%);background:var(--pp);color:var(--ik);font:600 13px/1 "IBM Plex Mono",monospace;padding:4px 6px;white-space:nowrap}
+#mesOv .mT.a{background:var(--ik);color:var(--pp)}
+#mesOv .mT.o{background:none;padding:0;font-size:12px;color:var(--mu);text-shadow:0 0 3px var(--pp),0 0 3px var(--pp)}
+#mesOv .mT[hidden]{display:none}
+#mesPt{position:fixed;width:28px;height:28px;margin:-14px 0 0 -14px;pointer-events:none}
 body.inGame #repCard{padding-bottom:calc(86px + env(safe-area-inset-bottom))}
 /* Réglages en partie : Feuille douce (déc. 2026) */
 #sheet{display:flex!important;flex-direction:column;align-items:stretch!important;background:transparent!important}
@@ -863,6 +895,9 @@ html.rise #pick>.pc,html.rise #menu{animation:teeRise .6s cubic-bezier(.2,.7,.2,
 </div>
 <button id="gRep" aria-label="Repérage du parcours"><svg viewBox="0 0 40 40" width="30" height="30" fill="none" stroke="currentColor" aria-hidden="true"><g stroke-width="1.5" stroke-linejoin="round"><rect x="11" y="18.4" width="7.4" height="10.8" rx="3.1"/><rect x="21.6" y="18.4" width="7.4" height="10.8" rx="3.1"/><rect x="12.7" y="13" width="4.1" height="5.4" rx="1"/><rect x="23.2" y="13" width="4.1" height="5.4" rx="1"/><path d="M18.4 21.4h3.2M18.4 24.4h3.2"/></g></svg></button>
 <button id="repBack" hidden><span>Reprendre</span><small id="repBackT"></small></button>
+<button id="gMes" aria-label="Mesurer une distance" aria-pressed="false"><svg viewBox="0 0 40 40" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9.5 26.5l17-17 4 4-17 17z"/><path d="M14 22l2.4 2.4M17.4 18.6l1.6 1.6M20.8 15.2l2.4 2.4M24.2 11.8l1.6 1.6"/></svg></button>
+<div id="mesOv" aria-hidden="true"><svg></svg><div id="mesLb"></div><i id="mesPt"></i></div>
+<div id="mesCard" role="region" aria-label="Mesure"><div id="mesSeg" role="group" aria-label="Mesurer depuis"><button data-o="me">Moi</button><button data-o="tee">Départ</button><button data-o="free">Libre</button></div><div id="mesDots" hidden></div><div id="mesRow"><div id="mesBig" aria-live="polite">—</div><div id="mesPin"></div></div></div>
 <div id="gpsPill" hidden></div>
 <div id="toast" hidden><span id="toastT"></span><button id="toastB" hidden></button></div>
 <div id="provBar" class="bar" hidden><p id="provT">Balle provisoire en jeu. Une fois sur place, la balle d'origine est-elle trouvée ?</p><button id="provFound">Trouvée</button><button id="provLost">Perdue</button></div>
@@ -1594,6 +1629,76 @@ function camRep(){const P=D.holes.flatMap(h=>h.p);let mx=0,mz=0;for(const q of P
   fly(new THREE.Vector3(mx+R*Math.cos(el)*Math.sin(th),R*Math.sin(el),mz+R*Math.cos(el)*Math.cos(th)),new THREE.Vector3(mx,0,mz));}
 document.getElementById('gRep').onclick=repEnter;
 repBack.onclick=()=>{if(!teeBack(d=>d.s==='game',d=>d.s==='rep'))repLeave();}; // Précédent jusqu'à la partie, sinon on y revient
+/* Mesure dans Repérage : depuis moi (GPS), un départ ou entre deux points ; appui long sur le point = arcs tous les 50 m */
+const MES={on:false,o:'me',tc:null,n:0,A:null,B:null,T:null,arcs:0,arcT:0,raf:0};
+const mesEl={btn:document.getElementById('gMes'),card:document.getElementById('mesCard'),ov:document.getElementById('mesOv'),svg:document.querySelector('#mesOv svg'),lb:document.getElementById('mesLb'),pt:document.getElementById('mesPt'),big:document.getElementById('mesBig'),pin:document.getElementById('mesPin'),dots:document.getElementById('mesDots')};
+const mesD=(a,b)=>Math.round(Math.hypot(a[0]-b[0],a[1]-b[1]));
+const mesMe=()=>player.visible&&inCourse(P.x,P.z);
+function mesTees(n){return TEES.map(c=>teeMs.find(m=>m.userData.hole===n&&m.userData.c===c)).filter(Boolean);}
+function mesTee(){const t=mesTees(MES.n);const m=t.find(m=>m.userData.c===MES.tc)||t[0];return m?m.userData.p:holeBy(MES.n).p[0];}
+function mesOrg(){return MES.o==='me'?[P.x,P.z]:MES.o==='tee'?mesTee():MES.A;}
+function mesTgt(){return MES.o==='free'?MES.B:MES.T;}
+const mesLerp=(a,b,k)=>[a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k];
+function mesCam(){const h=holeBy(MES.n),pin=pinOf(h);let far=h.p[0],fd=0;for(const m of mesTees(MES.n)){const d=mesD(m.userData.p,pin);if(d>fd){fd=d;far=m.userData.p;}}
+  const L=Math.max(mesD(far,pin),80),ux=(pin[0]-far[0])/L,uz=(pin[1]-far[1])/L,cx=(far[0]+pin[0])/2,cz=(far[1]+pin[1])/2;
+  const ph=(mesEl.card.offsetHeight||260)+24,top=120,f=Math.max(.35,(innerHeight-ph-top)/innerHeight),tf=Math.tan(THREE.MathUtils.degToRad(camera.fov/2));
+  const R=(L*1.12+40)/(f*2*tf),wH=2*R*tf,off=(ph-top)/2/innerHeight*wH,el=THREE.MathUtils.degToRad(80);
+  const t=new THREE.Vector3(cx-ux*off,0,cz-uz*off);t.y=H(t.x,t.z);
+  fly(new THREE.Vector3(t.x-ux*R*Math.cos(el),t.y+R*Math.sin(el),t.z-uz*R*Math.cos(el)),t);}
+function mesInit(){const h=holeBy(MES.n),pin=pinOf(h),tee=mesTee();
+  MES.T=mesLerp(MES.o==='me'?[P.x,P.z]:tee,pin,.5);MES.A=mesLerp(tee,pin,.3);MES.B=mesLerp(tee,pin,.65);MES.arcs=0;}
+function mesUI(){if(!mesMe()&&MES.o==='me')MES.o='tee';
+  document.querySelectorAll('#mesSeg button').forEach(b=>{b.classList.toggle('sel',b.dataset.o===MES.o);b.setAttribute('aria-pressed',b.dataset.o===MES.o);if(b.dataset.o==='me')b.disabled=!mesMe();});
+  const t=mesTees(MES.n);mesEl.dots.hidden=MES.o!=='tee'||t.length<2;
+  mesEl.dots.innerHTML=t.map(m=>`<button data-c="${m.userData.c}" class="${m.userData.c===MES.tc?'sel':''}" aria-label="Départ ${({white:'blanc',yellow:'jaune',blue:'bleu',red:'rouge',orange:'orange'})[m.userData.c]||''}"><i style="--c:${TEEC[m.userData.c]}"></i></button>`).join('');
+  mesDraw();}
+function mesOpen(){if(mode!=='explore'||MES.on)return;let n=sel||REP;if(!n&&player.visible){const [h,d]=nearestHole(P.x,P.z);if(h&&d<60)n=h.n;}n=n||D.holes[0].n;
+  if(n!==sel)repGo(n);MES.on=true;MES.n=n;MES.tc=G&&G.tee||teeC;if(!mesTees(n).some(m=>m.userData.c===MES.tc))MES.tc=(mesTees(n)[0]||{userData:{}}).userData.c;
+  MES.o=mesMe()?'me':'tee';mesInit();document.body.classList.add('mesOn');mesEl.btn.setAttribute('aria-pressed','true');controls.enabled=false;mesUI();requestAnimationFrame(()=>{mesCam();mesLoop();});}
+function mesClose(){if(!MES.on)return;MES.on=false;cancelAnimationFrame(MES.raf);document.body.classList.remove('mesOn');mesEl.btn.setAttribute('aria-pressed','false');mesEl.svg.innerHTML='';mesEl.lb.innerHTML='';controls.enabled=mode!=='game';setHoles();}
+mesEl.btn.onclick=()=>MES.on?mesClose():mesOpen();
+document.getElementById('mesSeg').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const o=b.dataset.o;if(o===MES.o)return;
+  if(o!=='free'&&MES.o==='free')MES.T=MES.B;else if(o==='free'){MES.B=MES.T;MES.A=mesOrg();if(mesD(MES.A,MES.B)<15)MES.A=mesLerp(mesTee(),pinOf(holeBy(MES.n)),.3);}
+  MES.o=o;MES.arcs=0;mesUI();};
+mesEl.dots.onclick=e=>{const b=e.target.closest('button');if(!b)return;MES.tc=b.dataset.c;mesUI();};
+/* dessin : repères projetés à l'écran à chaque image (la caméra peut encore voler) */
+const mV=new THREE.Vector3();
+function mesP(q){const r=renderer.domElement.getBoundingClientRect();mV.set(q[0],H(q[0],q[1]),q[1]).project(camera);return [r.left+(mV.x+1)/2*r.width,r.top+(1-mV.y)/2*r.height];}
+function mesLine(a,b,dash){const d=dash?` stroke-dasharray="${dash}"`:'';return `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="var(--pp)" stroke-width="5" stroke-linecap="round" opacity=".9"${d}/><line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="var(--ik)" stroke-width="2" stroke-linecap="round"${d}/>`;}
+const mesTag=(a,b,txt,cls,dx)=>`<div class="mT ${cls}" style="left:${(a[0]+b[0])/2+(dx||0)}px;top:${(a[1]+b[1])/2}px">${txt}</div>`;
+function mesDraw(){if(!MES.on)return;for(const o of H18)if(o.h.n===MES.n)o.lab.visible=false; // le numéro du trou cacherait les départs
+  const o=mesOrg(),t=mesTgt(),pin=pinOf(holeBy(MES.n)),free=MES.o==='free';
+  const O=mesP(o),T=mesP(t),Pn=mesP(pin),d=mesD(o,t);let s='',l='';
+  // arcs : ils sortent un par un depuis l'origine (0,13 s d'écart), vers le point visé
+  if(MES.arcs){const k=reduce?99:(performance.now()-MES.arcT)/130,dir=Math.atan2(t[1]-o[1],t[0]-o[0]),max=Math.max(d,free?d:mesD(o,pin))+30;
+    for(let R=50,i=0;R<=max&&i<12;R+=50,i++){const a=Math.min(1,Math.max(0,k-i));if(!a)break;const sp=.45*a,pts=[];for(let j=0;j<=18;j++){const an=dir-sp+2*sp*j/18;pts.push(mesP([o[0]+R*Math.cos(an),o[1]+R*Math.sin(an)]).map(v=>v.toFixed(1)).join(','));}
+      const pl=pts.join(' ');s+=`<polyline points="${pl}" fill="none" stroke="var(--pp)" stroke-width="3" opacity="${.8*a}"/><polyline points="${pl}" fill="none" stroke="var(--ik)" stroke-width="1" opacity="${a}"${R%100?' stroke-dasharray="2 4"':''}/>`;
+      if(a>.6){const e=pts[pts.length-1].split(',').map(Number);l+=`<div class="mT o" style="left:${e[0]+14}px;top:${e[1]}px">${R}</div>`;}}}
+  s+=mesLine(O,T);if(!free)s+=mesLine(T,Pn,'1 6');
+  if(free)s+=`<circle cx="${O[0]}" cy="${O[1]}" r="5" fill="var(--ik)" stroke="var(--pp)" stroke-width="2"/>`;
+  else if(MES.o==='tee')s+=`<circle cx="${O[0]}" cy="${O[1]}" r="6" fill="${TEEC[MES.tc]||'var(--pp)'}" stroke="var(--ik)" stroke-width="1.5"/>`;
+  s+=`<circle cx="${T[0]}" cy="${T[1]}" r="15" fill="none" stroke="var(--pp)" stroke-width="3"/><circle cx="${T[0]}" cy="${T[1]}" r="13" fill="none" stroke="var(--ac)" stroke-width="1.5"/><circle cx="${T[0]}" cy="${T[1]}" r="3" fill="var(--ac)"/>`;
+  l+=mesTag(O,T,d+' m','a');if(!free)l+=mesTag(T,Pn,mesD(t,pin)+' m','o',18);
+  mesEl.svg.innerHTML=s;mesEl.lb.innerHTML=l;mesEl.pt.style.left=T[0]+'px';mesEl.pt.style.top=T[1]+'px';
+  mesEl.big.innerHTML=`${d}<small>m</small>`;mesEl.pin.innerHTML=free?'':`<b>${mesD(t,pin)} m</b><br>au drapeau`;}
+// appui long : temps mesuré à chaque image (et au lâcher), pas par minuterie
+function mesHold(g){if(g&&g.near&&!g.moved&&!g.held&&performance.now()-g.t0>=450){g.held=true;MES.arcs=MES.arcs?0:1;MES.arcT=performance.now();if(navigator.vibrate)navigator.vibrate(8);}}
+function mesLoop(){if(!MES.on)return;mesHold(MES.drag);mesDraw();MES.raf=requestAnimationFrame(mesLoop);}
+/* gestes : toucher = poser le point, glisser = l'ajuster (en Libre, le plus proche des deux), doigt appuyé sur le point = arcs */
+{const cv=renderer.domElement;let drag=null,d0=null;
+ const ground=(x,y)=>{const r=cv.getBoundingClientRect();ndc.set((x-r.left)/r.width*2-1,-(y-r.top)/r.height*2+1);ray.setFromCamera(ndc,camera);const h=ray.intersectObject(terrain)[0];return h?[h.point.x,h.point.z]:null;};
+ const setPt=(w,which)=>{if(!w||!inCourse(w[0],w[1]))return;if(which==='A')MES.A=w;else if(MES.o==='free')MES.B=w;else MES.T=w;};
+ cv.addEventListener('pointerdown',e=>{if(!MES.on||mode!=='explore')return;e.stopImmediatePropagation();e.preventDefault();try{cv.setPointerCapture(e.pointerId);}catch(_){}
+   d0=[e.clientX,e.clientY];const T=mesP(mesTgt()),near=Math.hypot(T[0]-e.clientX,T[1]-e.clientY)<34;
+   let which='T';if(MES.o==='free'){const A=mesP(MES.A);if(Math.hypot(A[0]-e.clientX,A[1]-e.clientY)<Math.hypot(T[0]-e.clientX,T[1]-e.clientY))which='A';}
+   drag={id:e.pointerId,which,near:near&&which==='T',moved:false,t0:performance.now()};MES.drag=drag;},{capture:true});
+ cv.addEventListener('pointermove',e=>{if(!MES.on||!drag||e.pointerId!==drag.id)return;e.stopImmediatePropagation();
+   if(!drag.moved&&Math.hypot(e.clientX-d0[0],e.clientY-d0[1])<7)return;if(drag.held)return;drag.moved=true;setPt(ground(e.clientX,e.clientY),drag.which);},{capture:true});
+ const up=e=>{if(!MES.on||!drag||e.pointerId!==drag.id)return;e.stopImmediatePropagation();if(e.type==='pointerup')mesHold(drag);
+   if(!drag.moved&&!drag.held&&!drag.near&&e.type==='pointerup')setPt(ground(e.clientX,e.clientY),drag.which);drag=null;MES.drag=null;};
+ cv.addEventListener('pointerup',up,{capture:true});cv.addEventListener('pointercancel',up,{capture:true});
+ cv.addEventListener('wheel',e=>{if(MES.on)e.stopImmediatePropagation();},{capture:true});}
+addEventListener('tee:mode',e=>{if(e.detail!=='explore')mesClose();});
 
 // game
 const gT=document.getElementById('gT'),gSub=document.getElementById('gSub'),sVal=document.getElementById('sVal'),sTot=document.getElementById('sTot'),nextTee=document.getElementById('nextTee'),scoreEl=document.getElementById('score'),sheet=document.getElementById('sheet');
@@ -1945,7 +2050,7 @@ function fitView(){camera.aspect=innerWidth/innerHeight;renderer.setSize(innerWi
   else camera.clearViewOffset();
   camera.updateProjectionMatrix();}
 addEventListener('resize',fitView);{const ro=new ResizeObserver(()=>fitView());ro.observe(panel);ro.observe(document.querySelector('#menu .mc'));ro.observe(repCard);}
-addEventListener('keydown',e=>{if(e.target.tagName==='BUTTON'&&(e.key==='Enter'||e.key===' '))return;if(e.key==='Escape'){if(REP)repLeave();else softMenu();}});
+addEventListener('keydown',e=>{if(e.target.tagName==='BUTTON'&&(e.key==='Enter'||e.key===' '))return;if(e.key==='Escape'){if(MES.on)mesClose();else if(REP)repLeave();else softMenu();}});
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const ease=t=>t<.5?2*t*t:1-(-2*t+2)**2/2;
 let lastF=performance.now();

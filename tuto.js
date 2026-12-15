@@ -2,7 +2,7 @@
 // Désactivables dans la roue dentée (ligne « Bulles d'aide ») et dans l'Espace membre. Les rallumer fait tout revoir.
 (function(){
 const KEY='tee.tuto';
-let S={off:false,seen:{}};try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o)S={off:!!o.off,seen:o.seen||{}};}catch(e){}
+let S={off:false,seen:{}};try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o)S={off:!!o.off,seen:o.seen||{},hole1:o.hole1};}catch(e){}
 const css=`#tuto{position:fixed;inset:0;z-index:60;pointer-events:none;color:var(--ik);font-family:"IBM Plex Sans Condensed",system-ui,sans-serif}
 #tuto .tL{position:absolute;inset:0;width:100%;height:100%;overflow:visible}#tuto .tL line{stroke:var(--ik);stroke-width:1}
 #tuto .tR{position:absolute;border:1px solid var(--ac);box-sizing:border-box}
@@ -50,7 +50,13 @@ const G=[
   {id:'coup2',sel:'#tutoShot',pad:6,t:'Touchez un coup pour le déplacer.',s:'Ou pour changer de club.',ready:placeShot}]},
  {id:'trou2',when:()=>B.classList.contains('game')&&S.hole1&&holeTxt()&&holeTxt()!==S.hole1,steps:[
   {id:'trou1',sel:'#pen',pad:5,t:'Pénalité : hors limites, eau, balle perdue.'},
-  {id:'trou2',sel:'#bOpt',pad:4,t:'Carte de score et réglages.'}]},
+  {id:'trou2',sel:'#bOpt',pad:4,t:'Carte de score et réglages.'},
+  {id:'rep0',sel:'#gRep',pad:5,t:'Repérage : regardez le parcours.',s:'Et mesurez une distance.'}]},
+ {id:'mes',when:()=>B.classList.contains('explore')&&!B.classList.contains('mesOn'),steps:[
+  {id:'mes1',sel:'#gMes',pad:5,t:'Mesurer une distance.'}]},
+ {id:'mes2',when:()=>B.classList.contains('explore')&&B.classList.contains('mesOn'),steps:[
+  {id:'mes2',sel:'#mesSeg',rect:1,pad:6,t:'Mesurer depuis vous, un départ, ou entre deux points.'},
+  {id:'mes3',sel:'#mesPt',pad:6,t:'Faites glisser le point sur la carte.',s:'Doigt appuyé dessus : arcs tous les 50\u00a0m.'}]},
 ];
 // jamais par-dessus : chargement, feuilles, fenêtres, Déplacer un coup, cascade des clubs, revue de partie
 const busy=()=>(open('#load')&&!$('#load').classList.contains('out')&&!open('#pick'))||open('#sheet')||open('#penDlg')||open('#cfm')||open('#acc')||open('#mp')||open('#shotBar')||open('#clubMenu.open')||!!$('#clubFab.open')||B.classList.contains('review')||open('#toast')||document.documentElement.classList.contains('shOpen')||!!document.querySelector('dialog[open]');
