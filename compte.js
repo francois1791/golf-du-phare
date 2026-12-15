@@ -81,6 +81,23 @@ const I={
   mail:'<rect x="3" y="5" width="18" height="14" rx="1"/><path d="m3 7 9 6 9-6"/>',lock:'<rect x="4" y="11" width="16" height="10" rx="1"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>'};
 const ic=(n,s=20,w=2)=>`<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[n]}</svg>`;
 const steps=()=>'';
+// démonstration « Devenir contributeur » : trois temps qui défilent (toucher la scène ou les points pour avancer)
+const DEMO=['Au drapeau, touchez le rond orange.','Le téléphone relève sa place en vingt secondes.','Nous validons : le drapeau bouge pour tout le monde.'];
+let demoI=0,demoT=0;
+const demo=()=>`<div class="accDemo s${demoI+1}" id="accDemo" role="img" aria-label="Démonstration du relevé d'un drapeau"><svg viewBox="0 0 393 280" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  ${[40,80,125,175,230].map(r=>`<ellipse cx="200" cy="130" rx="${r*1.3}" ry="${r*.8}" transform="rotate(-18 200 130)" fill="none" stroke="rgba(236,228,210,.10)"/>`).join('')}
+  <path d="M60 300 C 120 220, 170 190, 200 140 S 300 50, 330 20" stroke="#3b5a32" stroke-width="70" fill="none" stroke-linecap="round"/>
+  <ellipse cx="225" cy="110" rx="70" ry="48" fill="#4f7a40" transform="rotate(-20 225 110)"/>
+  <g class="dOld"><line x1="190" y1="125" x2="190" y2="85" stroke="#ece4d2" stroke-width="2"/><path d="M190 85 l16 6 -16 6z" fill="#ece4d2"/><circle cx="190" cy="125" r="3" fill="#ece4d2"/></g>
+  <path class="dArr" d="M196 120 Q 225 102 248 102" stroke="#e4572e" stroke-width="1.6" stroke-dasharray="4 4" fill="none"/>
+  <circle class="dRing" cx="254" cy="104" r="26" fill="rgba(228,87,46,.15)" stroke="#e4572e" stroke-width="1.5"/>
+  <g class="dNew"><line x1="254" y1="104" x2="254" y2="64" stroke="#ece4d2" stroke-width="2.4"/><path d="M254 64 l18 7 -18 7z" fill="#e4572e"/></g>
+  <circle cx="254" cy="104" r="5" fill="#ece4d2" stroke="#e4572e" stroke-width="2"/>
+  <text class="dTx" x="276" y="142" fill="#ece4d2" font-family="IBM Plex Mono,monospace" font-size="12">relevé · 20 s</text>
+  </svg><p><i>${demoI+1}/3</i><span>${DEMO[demoI]}</span></p></div>
+  <div class="accDots">${DEMO.map((_,k)=>`<button data-dm="${k}" class="${k===demoI?'on':''}" aria-label="Étape ${k+1}"></button>`).join('')}</div>`;
+function demoGo(k){demoI=(k+DEMO.length)%DEMO.length;const d=$('accDemo');if(!d)return;d.className='accDemo s'+(demoI+1);
+  d.querySelector('p').innerHTML=`<i>${demoI+1}/3</i><span>${DEMO[demoI]}</span>`;document.querySelectorAll('.accDots button').forEach((b,i)=>b.classList.toggle('on',i===demoI));}
 const GEO=(sz,c)=>`<svg viewBox="0 0 24 24" width="${sz}" height="${sz}" aria-hidden="true"><path d="M12 2.5 22 20.5H2z" fill="none" stroke="${c}" stroke-width="${sz>40?1.3:2}" stroke-linejoin="round"/><circle cx="12" cy="14.2" r="2.5" fill="${c}"/></svg>`;
 // rubrique « Devenir contributeur » : membre connecté, ni VIP ni master
 const peutContribuer=()=>ON&&!!user&&!anon()&&!!prof&&!prof.contributeur&&prof.type_compte!=='master';
@@ -91,7 +108,7 @@ const envoiCode=c=>anon()?c.auth.updateUser({email:mail},{emailRedirectTo:locati
 function draw(){
   const b=$('accBody');let h='';
   const note=msg?`<p class="accMsg${good?' ok':''}">${esc(msg)}</p>`:'';
-  clearInterval(tick);
+  clearInterval(tick);clearInterval(demoT);
   $('accTl').textContent=user&&!anon()?'Mon compte':'Connexion';
   if(!ON){
     h=`<h2 class="accH">Votre compte<br>Tee Line</h2><p>Les comptes arrivent bientôt. L'app reste entièrement utilisable sans compte : vos parties restent dans ce téléphone.</p>`;
@@ -137,10 +154,10 @@ function draw(){
     ${peutContribuer()?`<button id="accCtb" class="accLine accCtbL">${GEO(20,'#e4572e')}<span>Devenir contributeur</span><em></em>${ic('chev',17)}</button>`:''}`;
   }else if(view==='ctb'){
     const st=cand?.statut;
-    h=`<h2 class="accH">Devenir<br>contributeur</h2>
-    <div class="accCtbS">${[['Au départ ou au drapeau','Touchez le rond orange pendant la partie.'],['Le téléphone relève sa place','Vingt secondes sans bouger, à quelques mètres près.'],['François valide','Le parcours se met à jour pour tous les joueurs.']].map(([t,d],i)=>`<div><i>0${i+1}</i><span><b>${t}</b><small>${d}</small></span></div>`).join('')}</div>
-    ${st==='attente'?`<div class="accCtbW"><i></i><span><b>Demande envoyée</b><small>Réponse de François ici.</small></span></div>${note}<button id="accHome" class="ghost">Retour</button>`
-     :`${st==='refusee'?`<div class="accCtbW non"><span><b>Demande non retenue</b><small>Vous pouvez redemander plus tard.</small></span></div>`:`<p class="accSmall accCtbN">Les fonctions abonné vous sont offertes.</p>`}
+    h=`<h2 class="accH">Devenir<br>contributeur</h2>${demo()}
+    <p class="accTxt accCtbT">Vous placez les départs et les drapeaux du jour. Les fonctions abonné vous sont offertes.</p>
+    ${st==='attente'?`<div class="accCtbW"><i></i><span><b>Demande envoyée</b><small>Notre réponse arrivera ici.</small></span></div>${note}<button id="accHome" class="ghost">Retour</button>`
+     :`${st==='refusee'?`<div class="accCtbW non"><span><b>Demande non retenue</b><small>Vous pouvez redemander plus tard.</small></span></div>`:''}
     ${note}<button id="accCtbOk" class="big">${st==='refusee'?'Redemander':'Demander'}</button><button id="accHome" class="ghost">Plus tard</button>`}`;
   }else if(view==='ps'){
     h=`<h2 class="accH">Pseudo</h2><p class="accTxt">Le nom affiché aux autres joueurs. Votre email n'est jamais montré.</p>
@@ -212,7 +229,9 @@ function draw(){
   on('accPs',()=>{view='ps';msg='';draw();});
   on('accInv',()=>{view='inv';msg='';draw();});
   on('accBug',()=>{view='bug';msg='';draw();});
-  on('accCtb',()=>{view='ctb';msg='';draw();});
+  on('accCtb',()=>{view='ctb';msg='';demoI=0;draw();});
+  if($('accDemo')){$('accDemo').onclick=()=>{clearInterval(demoT);demoGo(demoI+1);};b.querySelectorAll('[data-dm]').forEach(x=>x.onclick=()=>{clearInterval(demoT);demoGo(+x.dataset.dm);});
+    if(!matchMedia('(prefers-reduced-motion: reduce)').matches)demoT=setInterval(()=>{if($('acc').hidden)return clearInterval(demoT);demoGo(demoI+1);},3200);}
   on('accCtbOk',()=>act(async()=>{const c=await client();const {data,error}=await c.rpc('demander_contributeur');if(error)throw error;
     if(data==='acceptee'){await refresh();view='';return;}cand={statut:'attente',cree_le:new Date().toISOString()};}));
   const bt=$('accBugT');if(bt){bt.oninput=()=>{bugTxt=bt.value;};setTimeout(()=>bt.focus(),60);}
