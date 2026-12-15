@@ -1703,20 +1703,41 @@ function mesDraw(){if(!MES.on)return;for(const o of H18)if(o.h.n===MES.n)o.lab.v
 // appui long : temps mesuré à chaque image (et au lâcher), pas par minuterie
 function mesHold(g){if(g&&g.near&&!g.moved&&!g.held&&performance.now()-g.t0>=450){g.held=true;MES.arcs=MES.arcs?0:1;MES.arcT=performance.now();if(navigator.vibrate)navigator.vibrate(8);}}
 function mesLoop(){if(!MES.on)return;mesHold(MES.drag);mesDraw();MES.raf=requestAnimationFrame(mesLoop);}
-/* gestes : toucher = poser le point, glisser = l'ajuster (en Libre, le plus proche des deux), doigt appuyé sur le point = arcs */
-{const cv=renderer.domElement;let drag=null,d0=null;
- const ground=(x,y)=>{const r=cv.getBoundingClientRect();ndc.set((x-r.left)/r.width*2-1,-(y-r.top)/r.height*2+1);ray.setFromCamera(ndc,camera);const h=ray.intersectObject(terrain)[0];return h?[h.point.x,h.point.z]:null;};
+/* gestes : toucher = poser le point ; glisser le point = l'ajuster (en Libre, le plus proche des deux) ; doigt appuyé sur le point = arcs ;
+   glisser ailleurs = déplacer la carte ; deux doigts = déplacer et zoomer (le point ne bouge plus) */
+{const cv=renderer.domElement,PT=new Map(),pl=new THREE.Plane(new THREE.Vector3(0,1,0),0);let drag=null,pan=null;
+ const ndcAt=(x,y)=>{const r=cv.getBoundingClientRect();ndc.set((x-r.left)/r.width*2-1,-(y-r.top)/r.height*2+1);ray.setFromCamera(ndc,camera);};
+ const ground=(x,y)=>{ndcAt(x,y);const h=ray.intersectObject(terrain)[0];return h?[h.point.x,h.point.z]:null;};
+ const onPl=(x,y)=>{ndcAt(x,y);return ray.ray.intersectPlane(pl,new THREE.Vector3());};
  const setPt=(w,which)=>{if(!w||!inCourse(w[0],w[1]))return;if(which==='A')MES.A=w;else if(MES.o==='free')MES.B=w;else MES.T=w;};
+ const fingers=()=>{const p=[...PT.values()];return p.length>1?{x:(p[0][0]+p[1][0])/2,y:(p[0][1]+p[1][1])/2,d:Math.hypot(p[0][0]-p[1][0],p[0][1]-p[1][1])}:{x:p[0][0],y:p[0][1],d:0};};
+ // la carte suit les doigts : le point du sol pris au début du geste reste sous les doigts ; l'écart entre deux doigts règle le zoom
+ function panStart(x,y){const g=fingers();anim.t=1;camera.updateMatrixWorld();pl.constant=-controls.target.y;
+   pan={a:onPl(x??g.x,y??g.y),d:g.d,t:controls.target.clone(),off:camera.position.clone().sub(controls.target)};}
+ function camAt(t,off,k,a,x,y){const r0=off.length();k=Math.min(Math.max(k,45/r0),3000/r0);
+   controls.target.copy(t);camera.position.copy(t).addScaledVector(off,k);camera.lookAt(t);camera.updateMatrixWorld();
+   const w=a&&onPl(x,y);if(w){controls.target.x+=a.x-w.x;controls.target.z+=a.z-w.z;}
+   controls.target.x=Math.min(Math.max(controls.target.x,x0),x1);controls.target.z=Math.min(Math.max(controls.target.z,z0),z1);
+   camera.position.copy(controls.target).addScaledVector(off,k);camera.lookAt(controls.target);camera.updateMatrixWorld();}
+ function panMove(){if(!pan||!pan.a)return;const g=fingers();camAt(pan.t,pan.off,pan.d>10&&g.d>10?pan.d/g.d:1,pan.a,g.x,g.y);}
  cv.addEventListener('pointerdown',e=>{if(!MES.on||mode!=='explore')return;e.stopImmediatePropagation();e.preventDefault();try{cv.setPointerCapture(e.pointerId);}catch(_){}
-   d0=[e.clientX,e.clientY];const T=mesP(mesTgt()),near=Math.hypot(T[0]-e.clientX,T[1]-e.clientY)<34;
-   let which='T';if(MES.o==='free'){const A=mesP(MES.A);if(Math.hypot(A[0]-e.clientX,A[1]-e.clientY)<Math.hypot(T[0]-e.clientX,T[1]-e.clientY))which='A';}
-   drag={id:e.pointerId,which,near:near&&which==='T',moved:false,t0:performance.now()};MES.drag=drag;},{capture:true});
- cv.addEventListener('pointermove',e=>{if(!MES.on||!drag||e.pointerId!==drag.id)return;e.stopImmediatePropagation();
-   if(!drag.moved&&Math.hypot(e.clientX-d0[0],e.clientY-d0[1])<7)return;if(drag.held)return;drag.moved=true;setPt(ground(e.clientX,e.clientY),drag.which);},{capture:true});
- const up=e=>{if(!MES.on||!drag||e.pointerId!==drag.id)return;e.stopImmediatePropagation();if(e.type==='pointerup')mesHold(drag);
-   if(!drag.moved&&!drag.held&&!drag.near&&e.type==='pointerup')setPt(ground(e.clientX,e.clientY),drag.which);drag=null;MES.drag=null;};
+   if(e.isPrimary){PT.clear();drag=null;pan=null;}PT.set(e.pointerId,[e.clientX,e.clientY]);
+   if(PT.size>1){drag={multi:true};MES.drag=null;panStart();return;} // deuxième doigt : on tient la carte, plus le point
+   const T=mesP(mesTgt()),dT=Math.hypot(T[0]-e.clientX,T[1]-e.clientY);let which='T',dn=dT;
+   if(MES.o==='free'){const A=mesP(MES.A),dA=Math.hypot(A[0]-e.clientX,A[1]-e.clientY);if(dA<dT){which='A';dn=dA;}}
+   drag={x:e.clientX,y:e.clientY,which,grab:dn<40,near:dn<40&&which==='T',moved:false,t0:performance.now()};MES.drag=drag;pan=null;},{capture:true});
+ cv.addEventListener('pointermove',e=>{if(!MES.on||!PT.has(e.pointerId))return;e.stopImmediatePropagation();PT.set(e.pointerId,[e.clientX,e.clientY]);
+   if(!drag)return;if(drag.multi){panMove();return;}
+   if(!drag.moved&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<7)return; // après l'appui long, le point se glisse encore (le long des arcs)
+   if(!drag.moved){drag.moved=true;if(!drag.grab)panStart(drag.x,drag.y);}
+   if(drag.grab)setPt(ground(e.clientX,e.clientY),drag.which);else panMove();},{capture:true});
+ const up=e=>{if(!MES.on||!PT.has(e.pointerId))return;e.stopImmediatePropagation();PT.delete(e.pointerId);if(!drag)return;
+   if(drag.multi){if(PT.size)panStart();else{drag=null;pan=null;}return;} // un doigt reste : il continue de déplacer la carte
+   if(e.type==='pointerup'){mesHold(drag);if(!drag.moved&&!drag.held&&!drag.near)setPt(ground(e.clientX,e.clientY),drag.which);}
+   drag=null;MES.drag=null;pan=null;};
  cv.addEventListener('pointerup',up,{capture:true});cv.addEventListener('pointercancel',up,{capture:true});
- cv.addEventListener('wheel',e=>{if(MES.on)e.stopImmediatePropagation();},{capture:true});}
+ cv.addEventListener('wheel',e=>{if(!MES.on||mode!=='explore')return;e.stopImmediatePropagation();e.preventDefault();anim.t=1;camera.updateMatrixWorld();pl.constant=-controls.target.y;
+   camAt(controls.target.clone(),camera.position.clone().sub(controls.target),Math.exp(e.deltaY*0.0015),onPl(e.clientX,e.clientY),e.clientX,e.clientY);},{capture:true,passive:false});}
 addEventListener('tee:mode',e=>{if(e.detail!=='explore')mesClose();});
 
 // game
