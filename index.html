@@ -390,6 +390,25 @@ body:not(.game) #credit{display:none}
 .accGarde{display:flex;align-items:baseline;gap:10px;padding:12px 0;margin:4px 0 6px;border-top:1px solid var(--ln);border-bottom:1px solid var(--ln)}
 .accGarde b{font:600 24px 'IBM Plex Mono',monospace}.accGarde em{font:600 17px 'IBM Plex Mono',monospace;color:var(--ac);font-style:normal}.accGarde span{margin-left:auto;color:var(--mu);font-size:15px}
 .accBugT{width:100%;font:16px/1.45 'IBM Plex Sans Condensed',sans-serif;color:var(--ik);background:transparent;border:1.5px solid var(--ik);border-radius:0;padding:12px;margin:10px 0 14px;resize:vertical}
+.accCtbL{margin-top:22px;border-top:1px solid var(--ln)!important}
+.accDemo{position:relative;height:280px;margin:20px -20px 0;overflow:hidden;background:#24371f;cursor:pointer}
+.accDemo svg{position:absolute;inset:0;width:100%;height:100%}
+.accDemo p{position:absolute;left:20px;right:20px;bottom:12px;margin:0;display:flex;gap:8px;align-items:baseline;font:500 14.5px "IBM Plex Sans Condensed",sans-serif;color:#ece4d2}
+.accDemo p i{font:600 12px "IBM Plex Mono",monospace;font-style:normal;color:#e4572e}
+.accDemo .dOld,.accDemo .dArr,.accDemo .dRing,.accDemo .dNew,.accDemo .dTx{transition:opacity .5s,transform .6s;transform-box:fill-box;transform-origin:center}
+.accDemo .dArr,.accDemo .dNew,.accDemo .dTx{opacity:0}.accDemo .dOld{opacity:.8}
+.accDemo.s1 .dRing{animation:accPulse 1.4s ease-in-out infinite}
+.accDemo.s2 .dTx{opacity:1}.accDemo.s2 .dRing{transform:scale(.55)}
+.accDemo.s3 .dOld{opacity:.35}.accDemo.s3 .dArr,.accDemo.s3 .dNew{opacity:1}.accDemo.s3 .dRing{transform:scale(.55);opacity:.6}
+@keyframes accPulse{50%{transform:scale(1.15)}}
+@media (prefers-reduced-motion:reduce){.accDemo *{transition:none!important;animation:none!important}}
+.accDots{display:flex;gap:4px;justify-content:center;margin-top:4px}
+.accDots button{width:28px;height:28px;padding:0!important;border:0!important;background:none!important;display:grid;place-items:center;min-height:0!important}
+.accDots button::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--ln)}.accDots button.on::after{background:var(--ik)}
+.accCtbT{margin:12px 0 18px}
+.accCtbW{display:flex;align-items:center;gap:12px;border:1px solid var(--ln);padding:16px;margin:22px 0 10px}
+.accCtbW>i{width:10px;height:10px;border-radius:50%;background:var(--ac);box-shadow:0 0 0 6px rgba(228,87,46,.18);flex:none}
+.accCtbW b{display:block;font:600 15px "IBM Plex Mono",monospace}.accCtbW small{display:block;color:var(--mu);font-size:13.5px}
 /* fin de partie sans compte : « Devenez membre Tee Line » (la partie est gardée) */
 #sheet.invite.end .shf{display:none!important}
 .shMem{display:none;padding:6px 0 4px}#sheet.invite.end .shMem{display:block}
