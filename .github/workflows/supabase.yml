@@ -21,6 +21,6 @@ jobs:
       - uses: actions/checkout@v4
       - uses: supabase/setup-cli@v1
         with:
-          version: latest
+          version: 3.6.0 # fixée : « latest » interroge l’API GitHub et tombe en limite de requêtes
       - run: supabase link --project-ref pprrexxjizskuwvkaoar
       - run: supabase db push --remote --yes
