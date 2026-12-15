@@ -984,11 +984,12 @@ import * as MJ from './multi.js';
 import * as VIP from './vip.js';
 {
 const prog=document.getElementById('prog'),loadP=document.getElementById('loadP');
-/* chargement : les lignes de jeu du parcours se tracent une à une, au rythme des données reçues */
-let LL=[],llOn=0,llT=0;
+/* chargement : les lignes de jeu du parcours se tracent une à une, au rythme des données reçues ;
+   écran de transition : il joue toujours en entier (tous les trous tracés) avant de s'effacer, même si les données arrivent avant */
+let LL=[],llOn=0,llT=0;const LL_DUREE=1500,LL_CALME=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const setLoad=f=>{const k=Math.round(Math.max(0,Math.min(1,f))*LL.length);const now=performance.now();llT=Math.max(llT,now);
-  for(;llOn<k;llOn++){const p=LL[llOn];p.style.transitionDelay=`${Math.round(llT-now)}ms`;p.classList.add("on");llT+=1000/LL.length;}};
-const loadEnd=()=>Math.max(0,llT+450-performance.now());
+  for(;llOn<k;llOn++){const p=LL[llOn];p.style.transitionDelay=`${Math.round(llT-now)}ms`;p.classList.add("on");llT+=LL_DUREE/LL.length;}};
+const loadEnd=()=>LL_CALME?300:Math.max(0,llT+800-performance.now()); // dernière ligne + son point + un temps d'arrêt
 async function drawLines(id){try{const t=await (await fetch(`traces/${id}.svg`)).text();const doc=new DOMParser().parseFromString(t,'image/svg+xml'),sv=document.getElementById('lLines');
   sv.setAttribute('viewBox',doc.documentElement.getAttribute('viewBox'));
   sv.innerHTML=[...doc.querySelectorAll('polyline')].map(p=>`<polyline points="${p.getAttribute('points')}" pathLength="1"/>`).join('')+[...doc.querySelectorAll('polyline')].map(p=>{const q=p.getAttribute('points').trim().split(/\s+/).at(-1).split(',');return `<circle cx="${+q[0]}" cy="${+q[1]}" r="1.6"/>`;}).join('');
@@ -1038,7 +1039,8 @@ function pickCourse(){return new Promise(res=>{
 if(!CID)CID=await pickCourse();
 try{localStorage.setItem('golf.parcours',CID);}catch(e){}
 const CO=COURSES[CID];
-await Promise.race([drawLines(CID),new Promise(r=>setTimeout(r,400))]);
+const LL_P=drawLines(CID);
+await Promise.race([LL_P,new Promise(r=>setTimeout(r,400))]);
 document.title=`${CO.name} · Tee Line`;
 for(const id of ['mT','eT'])document.getElementById(id).textContent=CO.name;
 document.getElementById('mS').textContent=CO.sub;
@@ -2115,7 +2117,7 @@ renderer.setAnimationLoop(()=>{
       shotGrp.visible=sv;player.visible=pv;}
     renderer.setScissorTest(false);renderer.setViewport(0,0,innerWidth,innerHeight);}
 });
-{const l=document.getElementById('load');setLoad(1);setTimeout(()=>{l.classList.add('out');setTimeout(()=>l.remove(),520);},Math.min(1100,loadEnd()));}
+{const l=document.getElementById('load');await Promise.race([LL_P,new Promise(r=>setTimeout(r,2500))]);setLoad(1);setTimeout(()=>{l.classList.add('out');setTimeout(()=>l.remove(),520);},loadEnd());}
 /* ---------- revoir une partie de « Mes parties » sur la carte, trou par trou (lecture seule) ---------- */
 function revoirData(){const q=new URLSearchParams(location.search);const id=q.get('revoir');if(!id)return null;
   try{const r=JSON.parse(localStorage.getItem('tee.revoir'));return r&&r.id===id&&r.parcours===CID?{...r,trou:+q.get('trou')||0}:null;}catch(e){return null;}}
