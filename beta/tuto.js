@@ -112,7 +112,7 @@ function setOff(off){S.off=off;if(!off){S.seen={};delete S.hole1;}save();sync();
 function sync(){const a=$('#shAide');if(a){a.classList.toggle('aOn',!S.off);a.setAttribute('aria-pressed',String(!S.off));}
  const m=$('#accTuto em');if(m)m.textContent=S.off?'Désactivées':'Activées';}
 function addRows(){
- const d=$('#score');if(d&&d.closest('#sheet')&&!$('#shAide')){const a=document.createElement('button');a.className='shRow';a.id='shAide';a.type='button';a.innerHTML="Bulles d'aide<i></i>";a.onclick=()=>setOff(!S.off);d.after(a);sync();}
+ const d=$('#shAct')||$('#score');if(d&&d.closest('#sheet')&&!$('#shAide')){const a=document.createElement('button');a.className='shRow';a.id='shAide';a.type='button';a.innerHTML="Bulles d'aide<i></i>";a.onclick=()=>setOff(!S.off);d.after(a);sync();}
  const v=document.querySelector('#acc .accLines');if(v&&!$('#accTuto')){const a=document.createElement('button');a.className='accLine';a.id='accTuto';a.type='button';
   a.innerHTML='<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-4 3.5V16H4z"/><path d="M12 8.2v.1M12 10.6v3"/></svg><span>Bulles d\'aide</span><em></em>';
   a.onclick=()=>setOff(!S.off);const ref=v.querySelector('a.accLine');v.insertBefore(a,ref||null);sync();}}
