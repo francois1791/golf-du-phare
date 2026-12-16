@@ -24,5 +24,6 @@ Ce dossier contient la nouvelle version de Tee Line, construite lot par lot à p
   - 2A · Gris : la ligne touchée se grise sous le doigt.
   - 3D · La table s'ouvre : le haut monte, le bas descend, et le parcours se trace derrière. Au retour, la table se referme sur la même ligne. Les trois morceaux sont des copies de l'accueil (`.hCut`), d'où des styles en classes.
   - L'accueil n'affiche plus les vignettes de tracé ni les coordonnées.
+  - 4A · La table attend (choisi après essai) : il n'y a plus d'écran de chargement. La ligne touchée reste grise et un filet vermillon s'y remplit pendant que le parcours se charge derrière l'accueil (`window.teeAttente`, nourri par `setLoad`). Quand la carte est prête, la table s'ouvre dessus. Sans réseau, l'accueil s'efface pour montrer « Pas de réseau ». Le dessin de chargement ne sert plus que si l'on arrive directement sur un parcours (par exemple en rechargeant la page).
 
 À la bascule : copier ces fichiers à la racine, remettre `RACINE` à `''` (ou retirer la constante), reprendre le manifeste et le service worker de la racine, puis supprimer ce dossier.
