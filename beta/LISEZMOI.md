@@ -18,5 +18,11 @@ Ce dossier contient la nouvelle version de Tee Line, construite lot par lot à p
   - Le bouton du compte est carré.
   - Les icônes de l'app sont refaites à partir du symbole.
   - La beta ne réécrit pas le réglage `golf-theme` de l'app actuelle.
+- **Lot 2 · L'accueil** (16 décembre 2026)
+  - 3A · Section d'or : la table PARCOURS | VILLE commence à 38,2 % de la hauteur de l'écran, sans jamais toucher le bouton « Rejoindre une partie ». La partie en cours est marquée « — TROU 7 ».
+  - 1A · Cascade : les lignes arrivent l'une après l'autre à l'ouverture.
+  - 2A · Gris : la ligne touchée se grise sous le doigt.
+  - 3D · La table s'ouvre : le haut monte, le bas descend, et le parcours se trace derrière. Au retour, la table se referme sur la même ligne. Les trois morceaux sont des copies de l'accueil (`.hCut`), d'où des styles en classes.
+  - L'accueil n'affiche plus les vignettes de tracé ni les coordonnées.
 
 À la bascule : copier ces fichiers à la racine, remettre `RACINE` à `''` (ou retirer la constante), reprendre le manifeste et le service worker de la racine, puis supprimer ce dossier.

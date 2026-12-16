@@ -35,7 +35,7 @@ const placeShot=()=>{const p=window.teeShotXY&&window.teeShotXY();if(!p){shotA.s
 // Groupes : chaque groupe s'affiche sur un écran, une bulle après l'autre, avec un compteur.
 const G=[
  {id:'pick',when:()=>open('#pick'),steps:[
-  {id:'pick1',sel:'#pickList .pTile',rect:1,pad:4,t:'Choisissez votre parcours.'},
+  {id:'pick1',sel:'#pickList .hRows',rect:1,pad:4,t:'Choisissez votre parcours.'},
   {id:'pick2',sel:'#pick .memB i, #pick .memB',pad:6,t:'Votre espace membre.',s:'Facultatif pour jouer seul.'}]},
  {id:'menu',when:()=>B.classList.contains('menu')&&!open('#pick')&&open('#startGrid'),steps:[
   {id:'menu1',sel:'#startGrid',rect:1,t:'Trou de départ : faites glisser.'},

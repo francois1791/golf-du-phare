@@ -307,34 +307,54 @@ body:not(.game) #credit{display:none}
 .endH b{color:var(--ac)!important;font-weight:600!important}
 .stats div{background:var(--soft)!important;border:1px solid var(--ln)}
 @media(orientation:landscape) and (max-height:500px){body.game::after{background:var(--pp)!important;color:var(--ik)!important;font-family:"IBM Plex Mono",monospace!important;font-style:normal!important}}
-/* accueil : choix du parcours, rangé par zone */
-#pick{position:fixed;inset:0;z-index:6;background:var(--pp);color:var(--ik);overflow-y:auto;-webkit-overflow-scrolling:touch;display:flex;padding:calc(20px + env(safe-area-inset-top)) 18px calc(20px + env(safe-area-inset-bottom))}
-#pick[hidden]{display:none}
-#pick .pc{width:min(440px,100%);margin:auto;display:grid;gap:8px}
-#pick h1{font-size:34px;margin:0}
-#pick .sub{margin:0 0 10px}
-#pick .zone{margin:14px 0 2px;padding-bottom:4px;border-bottom:1px solid var(--ik)}
+/* ===== Accueil (lot 2) : 3A Section d'or, entrée 1A Cascade, toucher 2A Gris, 3D La table s'ouvre =====
+   Tout est en classes (pas d'#id) : les trois morceaux de la table qui s'ouvre sont des copies de l'accueil. */
+.home{position:fixed;inset:0;z-index:6;background:var(--pp);color:var(--mu);overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;font-family:"IBM Plex Mono",monospace;font-weight:500}
+.home[hidden]{display:none}
+.home.hCut{z-index:7;pointer-events:none;overflow:hidden}
+.hIn{position:relative;width:min(100%,440px);height:max(100%,600px);margin:0 auto}
+.hHd{position:absolute;left:24px;right:24px;top:max(16px,env(safe-area-inset-top));height:44px;display:flex;align-items:center;justify-content:space-between}
+.hVip{position:absolute;left:24px;right:24px;top:calc(max(16px,env(safe-area-inset-top)) + 68px)}
+.hVip:empty{display:none}
+/* la table commence à la section d'or de l'écran (38,2 % de la hauteur), sans jamais toucher le bouton du bas */
+.hTab{position:absolute;left:24px;right:24px;top:max(calc(max(16px,env(safe-area-inset-top)) + 68px),min(38.2%,calc(100% - 392px - max(24px,env(safe-area-inset-bottom) + 8px))))}
+.hTop{height:3px;border-top:1px solid var(--ik)}
+.hBot{height:3px;border-bottom:1px solid var(--ik)}
+.hHead,.home .hRow{display:grid;grid-template-columns:minmax(0,1fr) 84px 32px;align-items:stretch}
+.hHead{height:28px;box-sizing:border-box;border-top:1px solid var(--ik);border-bottom:1px solid var(--ik);font-size:11px;letter-spacing:.16em;color:var(--mu)}
+.hHead>span,.home .hRow>span:not(.ov){display:flex;align-items:center;min-width:0}
+.hHead>span+span,.home .hRow>.hC,.home .hRow>.hV{border-left:1px solid var(--ln);padding-left:10px}
+.home .hRow{position:relative;isolation:isolate;width:100%;height:64px;min-height:0;box-sizing:border-box;margin:0;padding:0;border:0!important;border-bottom:1px solid rgba(43,42,38,.3)!important;
+  border-radius:0;background:none!important;color:var(--mu)!important;font:500 14px/1.2 "IBM Plex Mono",monospace;text-align:left;-webkit-tap-highlight-color:transparent}
+.home .hRow.der{border-bottom-color:var(--ik)!important}
+.home .hRow:focus-visible{outline:2px solid var(--ac);outline-offset:-2px}
+.hN{flex-direction:column;justify-content:center;align-items:flex-start!important;gap:4px;padding-right:10px}
+.hN>b{font-weight:500;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hCur{display:flex;align-items:center;gap:8px;font-size:11px;line-height:14px;letter-spacing:.14em}
+.hCur i{width:14px;height:2px;background:var(--ac);flex:none}
+.home .hRow>.hV{justify-content:center;padding-left:0}
+/* 2A Gris : sous le doigt, la ligne se grise tout de suite ; au lâcher, le gris s'efface */
+.hRow .ov{position:absolute;left:-10px;right:-10px;top:0;bottom:0;z-index:-1;background:rgba(43,42,38,.08);opacity:0;transition:opacity .18s ease-out;pointer-events:none}
+.hRow:active .ov,.hRow.on .ov{opacity:1;transition:none}
+.hFoot{margin-top:8px;display:flex;justify-content:space-between;font-size:11px;letter-spacing:.16em;color:var(--mu)}
+.home .hJoin{position:absolute;left:24px;right:24px;bottom:max(24px,calc(env(safe-area-inset-bottom) + 8px));height:56px;min-height:0;box-sizing:border-box;margin:0;padding:0;
+  border:1px solid var(--ik)!important;border-radius:0;background:none!important;color:var(--mu)!important;display:flex;align-items:center;justify-content:center;gap:10px;
+  font:500 12px "IBM Plex Mono",monospace;letter-spacing:.18em;text-transform:uppercase}
+.home .hJoin:active{background:rgba(43,42,38,.08)!important}
+/* 1A Cascade : le haut de la table, puis chaque ligne, puis le bas, à 60 ms d'écart */
+@keyframes hCasc{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.home.casc .hG{animation:hCasc .28s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--d,0ms)}
+@media (prefers-reduced-motion:reduce){.home.casc .hG{animation:none}}
 /* logo : symbole des courbes de niveau + « tee lıne », le point du i en vermillon (comme le trou au centre du symbole) */
 .tlLogo{display:inline-flex;align-items:center;gap:10px;color:var(--ik);line-height:1}
 .tlLogo svg{width:26px;height:26px;flex:none;display:block}
 .tlNm{font:600 15px/1 "IBM Plex Mono",monospace;letter-spacing:0;white-space:nowrap;text-transform:none}
 .tlI{position:relative}
 .tlI::after{content:"";position:absolute;left:50%;top:.24em;width:.17em;height:.17em;margin-left:-.085em;border-radius:50%;background:var(--ac)}
-#pick .pc{gap:0!important;margin:0 auto!important}
-#pick .pTop{min-height:44px;margin-bottom:6px}
 .memB{border:0!important;background:none!important;padding:0!important;min-height:44px;min-width:44px;justify-content:flex-end}
 .memB span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .memB i{width:44px;height:44px;box-sizing:border-box;border:1px solid var(--ik);border-radius:0!important;display:grid;place-items:center;color:var(--mu);font:500 13px "IBM Plex Mono",monospace;font-style:normal}
 .memB.in i{background:transparent;color:var(--mu);border-color:var(--ik)}
-.pZone{margin:18px 0 10px;font:600 12px "IBM Plex Mono",monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--mu)}
-.pGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.pTile{display:block;text-align:left;padding:0!important;border:0!important;background:none!important;color:var(--ik)!important;min-width:0}
-.pTile .pImg{position:relative;display:block;aspect-ratio:1;padding:14px;background:color-mix(in srgb,var(--ik) 7%,var(--pp));border:1px solid transparent}
-.pTile.sel .pImg{border-color:var(--ln)}
-.pTile img{width:100%;height:100%;object-fit:contain;display:block}
-.pTile em{position:absolute;top:8px;left:8px;font:700 10px "IBM Plex Sans Condensed",sans-serif;font-style:normal;letter-spacing:.1em;text-transform:uppercase;background:var(--ac);color:#fff;padding:3px 6px}
-.pTile b{display:block;font:600 18px/1.15 "IBM Plex Mono",monospace;margin-top:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#pick .joinB{justify-content:center;gap:10px!important;margin:26px 0 0!important;min-height:46px;padding:0 14px!important;border:1px solid var(--ln)!important;font:600 13px "IBM Plex Sans Condensed",sans-serif;letter-spacing:.1em;text-transform:uppercase}
 #chg{justify-self:start;min-height:34px;padding:0 10px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin-top:-6px}
 /* compte joueur (facultatif) */
 .joinB{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 14px!important;margin:0 0 14px;background:transparent!important;color:var(--ik)!important;border:1px solid var(--ik)!important;border-radius:0!important;min-height:58px}
@@ -845,9 +865,9 @@ body.game #gBot #nextTee:active{background:var(--ik)!important;color:var(--pp)!i
 /* Fondu papier entre deux écrans principaux (retour à l'accueil, au départ du parcours…) */
 #veil{position:fixed;inset:0;z-index:9999;background:var(--pp);opacity:0;pointer-events:none;transition:opacity .28s ease}
 #veil.on{opacity:1;pointer-events:auto}#veil.now{transition:none}#veil.out{transition:opacity .45s ease .04s}
-html.rise #pick>.pc,html.rise #menu{animation:teeRise .6s cubic-bezier(.2,.7,.2,1) both}
+html.rise #menu{animation:teeRise .6s cubic-bezier(.2,.7,.2,1) both}
 @keyframes teeRise{from{transform:translateY(10px)}to{transform:none}}
-@media (prefers-reduced-motion:reduce){html.rise #pick>.pc,html.rise #menu{animation:none}#veil,#veil.out{transition-duration:.15s}}
+@media (prefers-reduced-motion:reduce){html.rise #menu{animation:none}#veil,#veil.out{transition-duration:.15s}}
 </style>
 </head>
 <body class="menu">
@@ -867,11 +887,11 @@ html.rise #pick>.pc,html.rise #menu{animation:teeRise .6s cubic-bezier(.2,.7,.2,
  if(came){v.classList.add('on','now');addEventListener('DOMContentLoaded',()=>requestAnimationFrame(()=>requestAnimationFrame(down)));}
  addEventListener('pageshow',e=>{if(e.persisted)down();});} // page reprise du cache : on lève le voile
 </script>
-<div id="pick" hidden><div class="pc">
- <div class="pTop"><span class="tlLogo" role="img" aria-label="Tee Line"><svg width="26" height="26" aria-hidden="true"><use href="#tlSym"/></svg><span class="tlNm" aria-hidden="true">tee l<span class="tlI">ı</span>ne</span></span><button class="acctBtn memB"><span>Espace membre</span><i><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></i></button></div>
- <div id="pickVip"></div>
- <div id="pickList"></div>
- <button id="pickJoin" class="joinB"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg>Rejoindre une partie</button>
+<div id="pick" class="home" hidden><div class="hIn">
+ <div class="hHd"><span class="tlLogo" role="img" aria-label="Tee Line"><svg width="26" height="26" aria-hidden="true"><use href="#tlSym"/></svg><span class="tlNm" aria-hidden="true">tee l<span class="tlI">ı</span>ne</span></span><button class="acctBtn memB"><span>Espace membre</span><i><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></i></button></div>
+ <div id="pickVip" class="hVip"></div>
+ <div id="pickList" class="hTab"></div>
+ <button id="pickJoin" class="hJoin"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg>Rejoindre une partie</button>
 </div></div>
 <div id="load" role="status" aria-label="Chargement"><svg id="lLines" aria-hidden="true"></svg><span id="prog" class="lTxt" hidden></span><i id="loadP" hidden></i></div>
 <div id="view"></div>
@@ -1020,18 +1040,58 @@ const ZONES={Biarritz:'43°29′N · 1°33′O',Anglet:'43°31′N · 1°31′O'
 const TEE_FR={white:'blanc',yellow:'jaune',blue:'bleu',red:'rouge',orange:'orange',black:'noir'};
 let AUTO_RESUME=false;
 let JOIN=null; // partie à plusieurs rejointe (QR ou code), en attente du départ
+addEventListener('touchstart',()=>{},{passive:true}); // iPhone : sans écouteur de toucher, le gris sous le doigt (:active) ne s'affiche pas
 function pickCourse(){return new Promise(res=>{
   let last=null;try{last=localStorage.getItem('golf.parcours');}catch(e){}
   const saved=id=>lirePartie(COURSES[id].key+'.partie.v1');
-  const zones=[...new Set(Object.values(COURSES).map(c=>c.zone))];
-  const pk=document.getElementById('pick'),el=document.getElementById('pickList');
-  const draw=()=>{const lives=Object.keys(COURSES).filter(id=>{const g=saved(id);return g&&!g.fin;}); // partie finie : plus « En cours »
-  /* accueil épuré : le dessin du parcours et son nom ; une fiche « En cours » reprend la partie */
-  el.innerHTML=zones.map(z=>`<p class="pZone">${z}</p><div class="pGrid">`+Object.entries(COURSES).filter(([,c])=>c.zone===z).map(([id,c])=>
-    `<button class="pTile${id===last?' sel':''}" data-g="${id}"${lives.includes(id)?' data-r="1"':''} aria-label="${c.short}${lives.includes(id)?', partie en cours : reprendre':''}"><span class="pImg"><img src="${RACINE}traces/${id}.svg" alt="" loading="lazy">${lives.includes(id)?'<em>En cours</em>':''}</span><b>${c.short}</b></button>`).join('')+'</div>').join('');
-  pk.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{AUTO_RESUME=!!b.dataset.r&&!!saved(b.dataset.g);window.TEE_CID=b.dataset.g;pk.hidden=true;removeEventListener('tee:compte',draw);res(b.dataset.g);});};
-  draw();addEventListener('tee:compte',draw); // connexion / déconnexion : « En cours » suit le compte
-  pk.hidden=false;VIP.bandeau(document.getElementById('pickVip'));
+  const pk=document.getElementById('pick'),el=document.getElementById('pickList'),ids=Object.keys(COURSES);
+  /* trou où en est la partie gardée sur ce téléphone (une partie finie ne compte plus) */
+  const trouEnCours=id=>{const g=saved(id);if(!g||g.fin)return 0;const nh=COURSES[id].nh;return ((g.start||1)-1+(g.i||0))%nh+1;};
+  const CHEV='<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
+  /* 3A · Section d'or : une table PARCOURS | VILLE, la partie en cours marquée « — TROU 7 » */
+  const draw=()=>{
+    el.innerHTML=`<div class="hG" style="--d:0ms"><div class="hTop"></div><div class="hHead"><span>PARCOURS</span><span>VILLE</span><span></span></div></div>`
+     +'<div class="hRows">'+ids.map((id,i)=>{const c=COURSES[id],t=trouEnCours(id);
+       return `<button class="hRow hG${i===ids.length-1?' der':''}" style="--d:${60*(i+1)}ms" data-g="${id}"${t?' data-r="1"':''} aria-label="${c.short}, ${c.zone}${t?`, partie en cours au trou ${t} : reprendre`:''}">`
+        +`<span class="ov" aria-hidden="true"></span><span class="hN"><b>${c.short}</b>${t?`<span class="hCur"><i></i>TROU ${t}</span>`:''}</span><span class="hC">${c.zone}</span><span class="hV">${CHEV}</span></button>`;}).join('')+'</div>'
+     +`<div class="hG" style="--d:${60*(ids.length+1)}ms"><div class="hBot"></div><div class="hFoot"><span>${ids.length} PARCOURS</span><span>PAYS BASQUE</span></div></div>`;
+    el.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{if(pk.classList.contains('busy'))return;pk.classList.add('busy');const id=b.dataset.g;
+      AUTO_RESUME=!!b.dataset.r&&!!saved(id);window.TEE_CID=id;removeEventListener('tee:compte',draw);tableOuvre(b,()=>res(id));});};
+  /* les trois morceaux de la table (haut, ligne touchée, bas) : des copies de l'accueil, chacune découpée à sa place */
+  const calme=()=>matchMedia('(prefers-reduced-motion: reduce)').matches||!pk.animate;
+  const morceaux=row=>{const r=row.getBoundingClientRect(),H=innerHeight,t=Math.max(0,Math.floor(r.top)),b=Math.min(H,Math.ceil(r.bottom)); // arrondis vers l'extérieur : la ligne touchée reste entière au milieu
+    const copie=clip=>{const c=pk.cloneNode(true);c.removeAttribute('id');c.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));
+      c.classList.remove('casc','busy');c.classList.add('hCut');c.setAttribute('aria-hidden','true');c.style.clipPath=c.style.webkitClipPath=clip;
+      document.body.appendChild(c);c.scrollTop=pk.scrollTop;return c;};
+    return {t,b,H,haut:copie(`inset(0 0 ${H-t}px 0)`),ligne:copie(`inset(${t}px 0 ${H-b}px 0)`),bas:copie(`inset(${b}px 0 0 0)`)};};
+  const enlever=m=>{m.haut.remove();m.ligne.remove();m.bas.remove();};
+  /* 3D · La table s'ouvre : le haut monte, le bas descend, la ligne touchée s'efface ; derrière, le parcours se trace */
+  function tableOuvre(row,suite){
+    if(calme()){pk.hidden=true;suite();return;}
+    row.classList.add('on');const m=morceaux(row);pk.hidden=true;
+    const E={duration:460,easing:'cubic-bezier(.7,0,.2,1)',fill:'forwards'};
+    m.haut.animate([{transform:'none'},{transform:`translateY(${-m.t}px)`}],E);
+    m.bas.animate([{transform:'none'},{transform:`translateY(${m.H-m.b}px)`}],E);
+    m.ligne.animate([{opacity:1},{opacity:0}],{duration:220,easing:'ease-out',fill:'forwards'});
+    const ld=document.getElementById('load');ld.style.transformOrigin=`50% ${Math.round((m.t+m.b)/2)}px`;
+    ld.animate([{transform:'scale(.96)'},{transform:'none'}],{duration:460,easing:'cubic-bezier(.7,0,.2,1)'});
+    setTimeout(()=>enlever(m),560);
+    requestAnimationFrame(()=>requestAnimationFrame(suite));} // le chargement part une fois l'ouverture lancée
+  /* retour d'un parcours : la table se referme sur la ligne qu'on avait ouverte */
+  function tableFerme(row){
+    if(calme())return;
+    const m=morceaux(row);pk.style.visibility='hidden';
+    const E={duration:380,easing:'cubic-bezier(.4,0,.2,1)',fill:'backwards'};
+    m.haut.animate([{transform:`translateY(${-m.t}px)`},{transform:'none'}],E);
+    m.bas.animate([{transform:`translateY(${m.H-m.b}px)`},{transform:'none'}],E);
+    m.ligne.animate([{opacity:0},{opacity:1}],{duration:260,delay:120,easing:'ease-in',fill:'backwards'});
+    setTimeout(()=>{pk.style.visibility='';enlever(m);},420);}
+  draw();addEventListener('tee:compte',draw); // connexion / déconnexion : la partie en cours suit le compte
+  pk.classList.remove('busy');pk.hidden=false;VIP.bandeau(document.getElementById('pickVip'));
+  /* entrée : en revenant d'un parcours (fondu papier), la table se referme sur sa ligne ; sinon, 1A · Cascade */
+  const veil=document.getElementById('veil'),back=veil&&veil.classList.contains('on')&&last&&el.querySelector(`[data-g="${last}"]`);
+  if(back&&!calme()){veil.classList.add('now');veil.classList.remove('on');requestAnimationFrame(()=>veil.classList.remove('now'));tableFerme(back);}
+  else{pk.classList.add('casc');setTimeout(()=>pk.classList.remove('casc'),900);}
   document.getElementById('pickJoin').onclick=async()=>{const r=await MJ.rejoindre({courses:COURSES});if(r){JOIN=r;window.TEE_CID=r.parcours;pk.hidden=true;removeEventListener('tee:compte',draw);res(r.parcours);}};});}
 /* lien du QR code d'une partie à plusieurs : ?j=1234 */
 {const jq=new URLSearchParams(location.search).get('j');if(jq&&/^\d{4}$/.test(jq)){history.replaceState(history.state,'',location.pathname);const r=await MJ.rejoindre({code:jq,courses:COURSES});if(r){JOIN=r;CID=r.parcours;}}}
