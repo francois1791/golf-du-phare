@@ -1063,6 +1063,133 @@ body.game #shotMove,body.game #shotDel,body.game #shotDel::after{text-transform:
 @keyframes g4c{from{opacity:0}to{opacity:1}}
 body.game #gBot.trace.done .cnt,body.game #gBot.trace.done #nextTee{animation:g4c .16s ease-out .42s both}
 @media (prefers-reduced-motion:reduce){#remV .dg i,.gTag .tr i{transition:none}body.game #gBot.trace.done .cnt,body.game #gBot.trace.done #nextTee{animation:none}}
+/* ===== Lot 4 : avant de jouer (1A Parcours), Repérage (1B, 3B, 3C, 2A) et Mesure (1B, 2A, 3A à 3C) ===== */
+:root{--tS:max(16px,env(safe-area-inset-top));--bS:max(20px,calc(env(safe-area-inset-bottom) + 8px))}
+/* en-tête posé sur la carte, comme en partie : cases de 44 px, filet encre */
+.tlTop{position:fixed;z-index:6;left:0;right:0;top:0;box-sizing:border-box;height:calc(var(--tS) + 44px);padding:var(--tS) 24px 0;display:none;align-items:flex-start;gap:8px;pointer-events:none}
+.tlTop>*{pointer-events:auto}
+.tlTop .sp{flex:1 1 auto;pointer-events:none}
+.tlTop .sq,#mTop .mCorner,#mTop #mjNew{position:static!important;flex:none;width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;box-sizing:border-box;border:1px solid var(--ik)!important;background:var(--pp)!important;color:var(--mu)!important;padding:0!important;margin:0!important;display:grid!important;place-items:center;border-radius:0!important;box-shadow:none!important;filter:none!important;transform:none!important;font-size:0!important;gap:0!important;opacity:1}
+.tlTop .sq[hidden],#mTop #mjNew[hidden]{display:none!important}
+.tlTop .sq:active,#mTop .mCorner:active,#mTop #mjNew:active{background:#e2d9c4!important}
+.tlTag{display:flex;flex:none;height:44px;box-sizing:border-box;border:1px solid var(--ik);background:var(--pp);color:var(--mu);font:500 13px/1 "IBM Plex Mono",monospace;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap}
+.tlTag>span{display:flex;align-items:center;padding:0 12px}.tlTag>span+span{border-left:1px solid var(--ik)}.tlTag>span:empty{display:none}
+.tlTag .tr{display:inline-block;height:1em;overflow:hidden;vertical-align:bottom;line-height:1}
+.tlTag .tr i{display:block;font-style:normal;transition:transform .16s cubic-bezier(.2,.7,.2,1)}
+.tlTag .tr b{display:block;height:1em;font-weight:inherit}
+.tlTag .tr i.up.go,.tlTag .tr i.dn{transform:translateY(-50%)}.tlTag .tr i.dn.go{transform:none}
+/* panneau du bas : papier, filet encre en haut */
+.tlPan{position:fixed;z-index:5;left:0;right:0;bottom:0;box-sizing:border-box;background:rgba(236,228,210,.996);border-top:1px solid var(--ik);padding:24px 24px var(--bS);color:var(--mu);font:500 14px "IBM Plex Mono",monospace}
+.tlLab{display:block;font:500 11px "IBM Plex Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--mu)}
+.tlDbl{height:5px;box-sizing:border-box;border-top:1px solid var(--ik);border-bottom:1px solid var(--ik)}
+.tlDbl.b{height:3px;border-top:0}
+
+/* ----- 1A · Parcours : ‹ et le nom, À plusieurs et Repérage ; la carte ; un tableau ; DÉPART ----- */
+body.menu #mTop{display:flex}
+#mTop .tlL{display:flex;align-items:center;gap:14px;min-width:0;flex:0 1 auto}
+#mTop h1{margin:0;font:500 13px/1 "IBM Plex Mono",monospace!important;letter-spacing:.22em!important;text-transform:uppercase!important;color:var(--mu)!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+#mTop .tlR{display:flex;gap:8px;flex:none}
+#mTop #explore span,#mTop #explore .jR{display:none!important}
+#mTop #chg svg{width:16px;height:16px}
+#mTop #explore svg{width:30px;height:30px}
+#mTop #mjNew svg{width:24px;height:24px}
+body.menu #menu .mc{position:fixed!important;left:0!important;right:0!important;bottom:0!important;top:auto!important;max-width:none!important;width:auto!important;margin:0!important;box-sizing:border-box;
+  padding:20px 24px calc(var(--bS) + 80px)!important;min-height:calc(var(--bS) + 200px);background:rgba(236,228,210,.996)!important;border:0!important;border-top:1px solid var(--ik)!important;border-radius:0!important;box-shadow:none!important;display:block!important;gap:0!important;color:var(--mu)}
+body.menu #menu .mc::before{display:none!important}
+#menu .mc>#mSum,#menu .mc>#mRun,#menu .mc>#mPick,#menu .mc>div[hidden]{display:none!important}
+#menu .mAct{position:static!important;display:block!important;margin:0!important;padding:0!important}
+#menu .mAct button.big{position:absolute!important;left:24px!important;right:24px!important;bottom:var(--bS)!important;top:auto!important;width:auto!important;height:56px!important;min-height:56px!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;
+  background:var(--ik)!important;color:var(--pp)!important;box-shadow:none!important;display:flex!important;align-items:center;justify-content:center;font:500 13px "IBM Plex Mono",monospace!important;letter-spacing:.22em!important;text-indent:.22em;text-transform:uppercase!important}
+#menu .mAct button.big[hidden]{display:none!important}
+#menu .mAct button.big::after,#menu .mAct button.big::before{display:none!important;content:none!important}
+#menu .mAct button.big:active{background:#3d3b35!important}
+.mRow{display:grid;grid-template-columns:104px minmax(0,1fr);height:44px;box-sizing:border-box;border-bottom:1px solid rgba(43,42,38,.3)}
+#mTab .mRow:nth-last-child(2){border-bottom-color:var(--ik)}
+.mRow>.l{display:flex;align-items:center;min-width:0;font:500 11px "IBM Plex Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--mu)}
+.mRow>.v{display:flex;min-width:0;border-left:1px solid var(--ln)}
+.mRow .t{display:flex;align-items:center;padding-left:10px;font:500 14px "IBM Plex Mono",monospace;color:var(--ik);white-space:nowrap;overflow:hidden}
+.mRow button.o,.mRow button.one,.mRow button.go{flex:1 1 0;display:flex;align-items:center;justify-content:center;height:43px;min-height:0!important;box-sizing:border-box;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;
+  background:none!important;color:var(--mu)!important;font:500 14px "IBM Plex Mono",monospace!important;letter-spacing:0!important;text-transform:none!important;box-shadow:none;position:relative}
+.mRow button.o+button.o{border-left:1px solid var(--ln)!important}
+.mRow button.o.on{color:var(--ik)!important;box-shadow:inset 0 0 0 2px var(--ik)!important}
+.mRow button.one,.mRow button.go{justify-content:space-between}
+.mRow button.go .t{color:var(--ik)}
+.mRow .chev{flex:0 0 32px;align-self:stretch;display:grid;place-items:center;border-left:1px solid var(--ln);color:var(--mu)}
+.mRow .c{display:flex;align-items:center;padding-left:10px}
+.mRow .sw{display:block;width:16px;height:16px;box-sizing:border-box;border:1px solid var(--ik);background:var(--c);flex:none}
+.mRow button:active{background:rgba(43,42,38,.08)!important}
+
+/* ----- Repérage : en-tête, carte, tableau des trous, fiche du trou ----- */
+#gRep,#gMes,#repBack,#repCard{display:none!important}
+body.explore #panel,body.explore #chg.mBack,body.explore #explore.mRep{display:none!important}
+#rpSvg,#rpNums,#rpTab,#rpHole{display:none}
+body.explore #rpTop{display:flex}
+body.explore #rpSvg{display:block;position:fixed;left:0;top:0;width:100%;height:100%;z-index:2;pointer-events:none;overflow:visible}
+body.explore #rpNums{display:block;position:fixed;left:0;top:0;width:0;height:0;z-index:3}
+body.explore #rpTab,body.explore #rpHole{display:block}
+#rpNums button{position:absolute;left:0;top:0;width:18px;height:18px;min-width:0!important;min-height:0!important;box-sizing:border-box;margin:0!important;padding:0!important;border:1px solid var(--ik)!important;border-radius:0!important;
+  background:var(--pp)!important;color:var(--mu)!important;font:500 11px/1 "IBM Plex Mono",monospace!important;letter-spacing:0!important;display:grid;place-items:center;box-shadow:none!important;will-change:transform}
+#rpNums button::before{content:"";position:absolute;inset:-13px}
+#rpNums button.on{background:var(--ik)!important;color:var(--pp)!important}
+/* 1B : le tableau des trous (TROU, PAR, M), doubles filets, la colonne du trou encadrée */
+#rpTab{min-height:calc(198px + var(--bS))}
+.rpBlk{position:relative}
+.rpBlk+.rpBlk{margin-top:12px}
+.rpGT{display:flex}
+.rpLabs{flex:0 0 56px}
+.rpLabs span,.rpCol span{display:flex;align-items:center;height:32px;box-sizing:border-box;border-bottom:1px solid rgba(43,42,38,.3)}
+.rpLabs span:last-child,.rpCol span:last-child{border-bottom-color:var(--ik)}
+.rpLabs span{font:500 11px "IBM Plex Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--mu)}
+button.rpCol{flex:1 1 0;min-width:0;display:block;height:auto!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;border-left:1px solid var(--ln)!important;border-radius:0!important;background:none!important;box-shadow:none!important;text-transform:none!important;letter-spacing:0!important}
+.rpCol span{justify-content:center;font:500 14px "IBM Plex Mono",monospace;color:var(--mu)}
+.rpCol span:first-child{color:var(--ik)}
+.rpCol span:last-child{font-size:11px}
+button.rpCol:active{background:rgba(43,42,38,.08)!important}
+.rpFr{position:absolute;top:5px;height:96px;left:calc(56px + (100% - 56px) / 9 * var(--i,0));width:calc((100% - 56px) / 9 + 1px);box-shadow:inset 0 0 0 2px var(--ik);pointer-events:none;display:none}
+.rpFr.on{display:block}
+/* 1A : la longueur en grand, LONGUEUR, et les trous comme une ligne de tableur */
+#rpHole{height:calc(238px + var(--bS))}
+#rpBig{display:flex;align-items:baseline;gap:8px;height:85px;font:500 104px/.82 "IBM Plex Mono",monospace;letter-spacing:-.03em;color:var(--ik);white-space:nowrap}
+#rpBig .rl{display:inline-flex}
+#rpBig .u{font-size:32px;letter-spacing:0;color:var(--mu)}
+#rpBig .dg{display:inline-block;height:.82em;overflow:hidden;vertical-align:bottom}
+#rpBig .dg i{display:block;font-style:normal;transition:transform .16s cubic-bezier(.2,.7,.2,1)}
+#rpBig .dg .dv{display:block;height:.82em;line-height:.82}
+#rpHole .tlLab{margin-top:14px}
+.rpStrip{position:absolute;left:24px;right:24px;bottom:var(--bS);display:grid;grid-template-columns:repeat(9,minmax(0,1fr));border:1px solid var(--ik)}
+.rpStrip button{height:42px;min-height:0!important;min-width:0!important;box-sizing:border-box;margin:0!important;padding:0!important;border:0!important;border-left:1px solid var(--ln)!important;border-radius:0!important;background:none!important;box-shadow:none!important;
+  color:var(--mu)!important;font:500 14px "IBM Plex Mono",monospace!important;letter-spacing:0!important;display:grid;place-items:center}
+.rpStrip button:nth-child(9n+1){border-left:0!important}
+.rpStrip.two button{height:38px}
+.rpStrip.two button:nth-child(n+10){border-top:1px solid var(--ln)!important}
+.rpStrip button.on{color:var(--ik)!important}
+.rpStrip button:active{background:rgba(43,42,38,.08)!important}
+.rpStrip .fr{position:absolute;left:0;top:0;width:0;height:0;box-shadow:inset 0 0 0 2px var(--ik);pointer-events:none;transition:transform .16s cubic-bezier(.2,.7,.2,1)}
+
+/* ----- Mesure 1B : les distances écrites sur la carte, MOI · DÉPART · LIBRE en bas ----- */
+body.mesOn #mesOv{display:block!important}
+#mesOv{z-index:3!important}
+#mesOv .mT{transform:translateY(-50%)!important;height:26px;box-sizing:border-box;border:1px solid var(--ik);background:var(--pp)!important;color:var(--ik)!important;padding:0 8px!important;display:flex;align-items:center;
+  font:500 14px/1 "IBM Plex Mono",monospace!important;letter-spacing:0;text-shadow:none!important;white-space:nowrap}
+#mesOv .mT.o{color:var(--mu)!important}
+#mesPt{display:none}
+body.mesOn #mesCard{display:block!important}
+#mesCard{position:fixed!important;z-index:5!important;left:24px!important;right:24px!important;bottom:var(--bS)!important;top:auto!important;max-width:none!important;margin:0!important;padding:0!important;background:var(--pp)!important;box-shadow:none!important;border:0!important}
+body.inGame #mesCard{padding:0!important}
+#mesDots,#mesRow{display:none!important}
+#mesSeg{position:relative;display:flex!important;gap:0!important;height:32px;box-sizing:border-box;border:1px solid var(--ik);background:var(--pp)}
+#mesSeg button{flex:1 1 0;display:grid!important;place-items:center;height:30px!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;border-left:1px solid var(--ln)!important;border-radius:0!important;background:none!important;
+  color:var(--mu)!important;font:500 11px/1 "IBM Plex Mono",monospace!important;letter-spacing:.16em!important;text-indent:.16em;text-transform:uppercase!important;box-shadow:none!important}
+#mesSeg button:first-of-type{border-left:0!important}
+#mesSeg button.sel{color:var(--ik)!important}
+#mesSeg button:disabled{opacity:.4}
+#mesSeg .fr{position:absolute;left:-1px;top:-1px;width:calc((100% + 2px) / 3);height:32px;box-shadow:inset 0 0 0 2px var(--ik);pointer-events:none;transform:translateX(calc(100% * var(--i,0) - var(--i,0) * 1px));transition:transform .26s cubic-bezier(.2,.7,.2,1)}
+/* en partie : « ··· » devient la croix qui ferme la mesure */
+body.game.mesOn #bOpt .dots{display:none}body.game.mesOn #bOpt .cross{display:block}
+body.game.mesOn #gpsPill,body.game.mesOn #toast,body.game.mesOn #shotBar{display:none!important}
+/* panneaux posés sur la carte : un papier à peine translucide (sinon Chrome laisse le haut de la carte vide) */
+body.game #gBot{background:rgba(236,228,210,.996)!important}
+@media (prefers-reduced-motion:reduce){.tlTag .tr i,#rpBig .dg i,.rpStrip .fr,#mesSeg .fr{transition:none}}
 </style>
 <style>
 /* Fondu papier entre deux écrans principaux (retour à l'accueil, au départ du parcours…) */
@@ -1100,6 +1227,7 @@ html.rise #menu{animation:teeRise .6s cubic-bezier(.2,.7,.2,1) both}
 <div id="view"></div>
 <button id="chg" class="mCorner mBack" aria-label="Retour"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button>
 <button id="explore" class="mCorner mRep" aria-label="Repérage"><svg viewBox="0 0 40 40" width="40" height="40" fill="none" stroke="currentColor" aria-hidden="true"><circle class="jR" cx="20" cy="20" r="19.5" stroke-width="1"/><g stroke-width="1.15" stroke-linejoin="round"><rect x="11" y="18.4" width="7.4" height="10.8" rx="3.1"/><rect x="21.6" y="18.4" width="7.4" height="10.8" rx="3.1"/><rect x="12.7" y="13" width="4.1" height="5.4" rx="1"/><rect x="23.2" y="13" width="4.1" height="5.4" rx="1"/><path d="M18.4 21.4h3.2M18.4 24.4h3.2"/></g></svg><span>Repérage</span></button>
+<header id="mTop" class="tlTop"><span class="tlL"><h1 id="mName"></h1></span><span class="sp"></span><span class="tlR"></span></header>
 <div id="menu">
  <div class="mc">
   <div hidden><h1 id="mT"></h1><p id="mS"></p><button class="acctBtn"><span>Compte</span></button></div>
@@ -1109,6 +1237,7 @@ html.rise #menu{animation:teeRise .6s cubic-bezier(.2,.7,.2,1) both}
    <div id="startGrid" class="wheel" role="listbox" aria-label="Trou de départ"></div>
    <div class="teeDots" id="teeMenu" role="listbox" aria-label="Repères"></div>
   </div>
+  <div id="mTab" role="group" aria-label="Réglages de la partie"></div>
   <div class="mAct"><button id="resume" class="big" hidden>Reprendre</button><button id="start" class="big">Départ</button></div>
  </div>
 </div>
@@ -1141,6 +1270,11 @@ html.rise #menu{animation:teeRise .6s cubic-bezier(.2,.7,.2,1) both}
 <button id="gMes" aria-label="Mesurer une distance" aria-pressed="false"><svg viewBox="0 0 40 40" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9.5 26.5l17-17 4 4-17 17z"/><path d="M14 22l2.4 2.4M17.4 18.6l1.6 1.6M20.8 15.2l2.4 2.4M24.2 11.8l1.6 1.6"/></svg></button>
 <div id="mesOv" aria-hidden="true"><svg></svg><div id="mesLb"></div><i id="mesPt"></i></div>
 <div id="mesCard" role="region" aria-label="Mesure"><div id="mesSeg" role="group" aria-label="Mesurer depuis"><button data-o="me">Moi</button><button data-o="tee">Départ</button><button data-o="free">Libre</button></div><div id="mesDots" hidden></div><div id="mesRow"><div id="mesBig" aria-live="polite">—</div><div id="mesPin"></div></div></div>
+<header id="rpTop" class="tlTop"><button id="rpGrid" class="sq" type="button" aria-label="Tout le parcours" hidden><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16"/><path d="M4 9.33h16M4 14.67h16M9.33 4v16M14.67 4v16"/></svg></button><div id="rpTag" class="tlTag" aria-live="polite"><span id="rpTa">Repérage</span><span id="rpTb"></span></div><span class="sp"></span><button id="rpMes" class="sq" type="button" aria-label="Mesurer une distance"><svg viewBox="0 0 40 40" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 26.5l17-17 4 4-17 17z"/><path d="M14 22l2.4 2.4M17.4 18.6l1.6 1.6M20.8 15.2l2.4 2.4M24.2 11.8l1.6 1.6"/></svg></button><button id="rpX" class="sq" type="button" aria-label="Fermer"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button></header>
+<svg id="rpSvg" aria-hidden="true"><g id="rpOv"></g><g id="rpHo"></g><g id="rpMe"></g></svg>
+<div id="rpNums"></div>
+<section id="rpTab" class="tlPan" aria-label="Les trous du parcours"></section>
+<section id="rpHole" class="tlPan" aria-label="Le trou"><div id="rpBig" class="rpBig"></div><span class="tlLab">Longueur</span><div id="rpStrip" class="rpStrip" role="group" aria-label="Trous"></div></section>
 <div id="gpsPill" hidden></div>
 <div id="toast" hidden><span id="toastT"></span><button id="toastB" hidden></button></div>
 <div id="provBar" class="bar" hidden><p id="provT">Balle provisoire en jeu. Une fois sur place, la balle d'origine est-elle trouvée ?</p><button id="provFound">Trouvée</button><button id="provLost">Perdue</button></div>
@@ -1600,7 +1734,7 @@ function setHoles(){
     o.line=new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),o.h.n===sel?lineSel:lineMat);o.line.computeLineDistances();o.line.renderOrder=5;holeGrp.add(o.line);
     const gm=focusOn&&document.body.classList.contains('game'),nb=gm&&o.h.n!==sel; // en partie, les trous voisins gardent un drapeau et un numéro gris
     o.line.visible=show;o.flag.visible=show||nb;
-    o.pin.visible=gm;if(gm)o.pin.material.map=nb?pinTexG():pinTex();o.flag.children[0].visible=o.flag.children[1].visible=!gm;
+    o.pin.visible=gm;o.pin.scale.set(.036,.072,1);if(gm)o.pin.material.map=nb?pinTexG():pinTex();o.flag.children[0].visible=o.flag.children[1].visible=!gm;
     const [px,pz]=pinOf(o.h);o.flag.position.set(px,H(px,pz)+0.05,pz);
     const [tx,tz]=o.h.p[0];
     if(focusOn&&o.h.n===sel)o.lab.position.set(px,H(px,pz)+24,pz);else o.lab.position.set(tx,H(tx,tz)+20,tz);
@@ -1612,6 +1746,7 @@ function setHoles(){
     if(fix){o.lab.scale.set(.032,.032,1);m.map=ex&&(o.h.n===sel||o.h.n===REP)?o.texA:o.texN;m.opacity=ex&&sel&&o.h.n!==sel?.6:1;if(mn)o.lab.visible=o.h.n===sel;}else m.map=o.texN;}}
   if(focusOn&&document.body.classList.contains('game')){numGrp.visible=true;for(const o of H18)if(o.h.n===sel)o.lab.visible=false;}
   for(const m of teeMs){const [x,z]=m.userData.p;m.position.set(x,H(x,z)+0.7,z);m.visible=!focusOn||(m.userData.hole===sel&&m.userData.c===teeC);}
+  {const bc=document.body.classList;if(bc.contains('explore')||bc.contains('menu')){numGrp.visible=false;for(const o of H18){if(o.line)o.line.visible=false;const on=bc.contains('explore')&&!!sel&&o.h.n===sel;o.flag.visible=on;o.flag.children[0].visible=o.flag.children[1].visible=false;o.pin.visible=on;if(on){o.pin.material.map=pinTex();o.pin.scale.set(.0128,.0256,1);}}for(const m of teeMs)m.visible=false;}}
   if(!focusOn){const L=H18.map(o=>o.lab.position),MIN=28;for(let it=0;it<6;it++)for(let i=0;i<L.length;i++)for(let j=i+1;j<L.length;j++){const a=L[i],b=L[j];let dx=b.x-a.x,dz=b.z-a.z,d=Math.hypot(dx,dz);if(d<MIN){if(d<0.01){dx=1;dz=0;d=1;}const k=(MIN-d)/2/d;a.x-=dx*k;a.z-=dz*k;b.x+=dx*k;b.z+=dz*k;}}}
 }
 /* focus: fade the board away from the hole being played */
@@ -1736,7 +1871,7 @@ function setAll(){setTerrain();uE.value=E;setTrees();setHoles();updatePlayer();}
 setAll();
 
 /* ---------- camera moves ---------- */
-const anim={t:1};
+const anim={t:1};const CT={on:false};/* CT : déplacement de caméra des vues de dessus (lot 4) */
 function fly(pos,tgt){anim.p0=camera.position.clone();anim.t0=controls.target.clone();anim.p1=pos;anim.t1=tgt;anim.t=0;anim.s=performance.now();}
 const OVS=Math.max(WM,HM)/1211,OVK=OVS<0.9?Math.min(1,OVS*1.45):OVS; // 1 for the Phare, smaller courses get a closer overview
 /* vue d'ensemble : sur un téléphone en vertical, on recule pour que tout le parcours tienne au-dessus du panneau */
@@ -1751,7 +1886,7 @@ function topView(n){const h=holeBy(n);const [tx,tz]=teeOf(h),[px,pz]=pinOf(h);co
   const c=new THREE.Vector3(tx+dx/2,0,tz+dz/2);c.y=H(c.x,c.z);
   fly(new THREE.Vector3(c.x-ux*d*0.03,c.y+d,c.z-uz*d*0.03),c);}
 /* game camera: fixed top view that follows the player, pin towards the top of the screen */
-let RB=1,MAINH=0,ZF=1,PPM=2,GLIDE=false,TRACE=null;const GC={tgt:new THREE.Vector3(),pos:new THREE.Vector3(),up:new THREE.Vector3(0,0,-1),gt:new THREE.Vector3(),gp:new THREE.Vector3(),gu:new THREE.Vector3(0,0,-1),snap:true,ox:0,oz:0,zm:1.45};
+let RB=1,MAINH=0,ZF=1,PPM=2,GLIDE=false,TRACE=null,FULLH=false;/* FULLH : la carte de partie se dessine sur tout l'écran (mesure, passage en Repérage) */const GC={tgt:new THREE.Vector3(),pos:new THREE.Vector3(),up:new THREE.Vector3(0,0,-1),gt:new THREE.Vector3(),gp:new THREE.Vector3(),gu:new THREE.Vector3(0,0,-1),snap:true,ox:0,oz:0,zm:1.45};
 const ZDEF=1.45; // vue un peu plus large que le trou : on voit où l'on peut rater
 function camReset(){GC.ox=0;GC.oz=0;GC.zm=ZDEF;}
 function freeH(){const t=document.getElementById('gTop').getBoundingClientRect().bottom,st=document.getElementById('strip').getBoundingClientRect(),g=document.getElementById('gBot').getBoundingClientRect();
@@ -1896,16 +2031,15 @@ function menuUI(){const g=mode==='menu'&&G&&!G.fin?G:null;document.getElementByI
   {const c=document.getElementById('chg');c.setAttribute('aria-label',g?'Reprendre la partie':'Retour');}
   const wasP=mPick.hidden;mPick.hidden=!!g;menuEl.classList.toggle('open',!g);if(!g&&wasP)requestAnimationFrame(()=>markStart('instant'));
   if(g){const [h,n]=gameInfo(g);document.getElementById('mRunH').textContent=`Trou ${h}`;document.getElementById('mRunN').textContent=`· ${n} coup${n>1?'s':''}`;}
-  document.getElementById('mHole').textContent=`Trou ${startHole}`;document.getElementById('mDot').style.setProperty('--c',TEEC[teeC]);document.getElementById('mTee').textContent=TEEN[teeC];}
+  document.getElementById('mHole').textContent=`Trou ${startHole}`;document.getElementById('mDot').style.setProperty('--c',TEEC[teeC]);document.getElementById('mTee').textContent=TEEN[teeC];mTabUI();}
 document.getElementById('mNew').onclick=()=>{const old=load(),go=()=>{G=null;save();softMenu();};
   if(old&&!old.fin&&Object.keys(old.strokes||{}).length){const [h,n]=gameInfo(old);confirmBox('Nouvelle partie',`Abandonner la partie en cours (trou ${h}, ${n} coup${n>1?'s':''}) ? ${lostTxt(old)}`,'Oui, abandonner',go);}else go();};
 /* parcours en grand derrière l'écran de départ, qui continue de tourner */
-function camMenu(){const ex=mode==='explore',R=ex?Math.max(WM,HM)*(innerWidth<innerHeight?2.3:1.3):Math.max(WM,HM)*(innerWidth<innerHeight?1.4:1.05),el=THREE.MathUtils.degToRad(ex?58:42);let th=Math.atan2(camera.position.x-XC,camera.position.z-ZC);if(!isFinite(th))th=2.44;
-  fly(new THREE.Vector3(XC+R*Math.cos(el)*Math.sin(th),R*Math.sin(el),ZC+R*Math.cos(el)*Math.cos(th)),new THREE.Vector3(XC,0,ZC));}
+function camMenu(){const v=menuView();if(!camMenu.ok||reduce){camMenu.ok=1;anim.t=1;CT.on=false;camSet(v);return;}camTo(v,420);}
 const resumeB=document.getElementById('resume');
 const startB=document.getElementById('start');
-function showMenu(){if(REV){revBack();return;}MJ.cacher();closeClub();setMode('menu');shotGrp.clear();selShot=-1;shotBar.hidden=true;provBar.hidden=true;focusT=0;focusOn=false;FU.uXo.value=0;G=load();if(G&&!G.fin&&allDone())G.fin=G.vu||Date.now();sel=G&&!G.fin?curHole():startHole;setHoles();
-  menuUI();fitView();camMenu();}
+function showMenu(){if(REV){revBack();return;}if(MES.on)mesCloseNow();MJ.cacher();closeClub();const first=!camMenu.ok;setMode('menu');controls.enabled=false;shotGrp.clear();selShot=-1;shotBar.hidden=true;provBar.hidden=true;focusT=0;focusOn=false;FU.uXo.value=0;G=load();if(G&&!G.fin&&allDone())G.fin=G.vu||Date.now();sel=G&&!G.fin?curHole():startHole;setHoles();
+  menuUI();fitView();camMenu();if(first||reduce){unfade(menuEl);unfade(mTop);}else{fade(menuEl,false,0);fade(mTop,false,0);fade(menuEl,true,160,260);fade(mTop,true,160,260);}}
 /* confirmation built into the page */
 const cfm=document.getElementById('cfm');
 function confirmBox(title,text,ok,fn){document.getElementById('cfmH').textContent=title;document.getElementById('cfmT').textContent=text;document.getElementById('cfmOk').textContent=ok;
@@ -1921,10 +2055,6 @@ document.getElementById('explore').onclick=()=>{if(mode==='explore'){softMenu();
 document.querySelectorAll('.toMenu').forEach(b=>b.onclick=()=>softMenu());
 /* Repérage pendant une partie : vue d'ensemble sans quitter la partie (GPS, coups et jeu à plusieurs continuent) */
 const repBack=document.getElementById('repBack');
-function repEnter(){if(!G||REV)return;save();closeClub();MJ.cacher();REP=curHole();shotGrp.clear();selShot=-1;shotBar.hidden=true;provBar.hidden=true;sheet.hidden=true;toastEl.hidden=true;
-  focusT=0;focusOn=false;FU.uXo.value=0;setMode('explore');document.body.classList.add('inGame');sel=0;setHoles();renderCard();updateDist();
-  const [h,n]=gameInfo(G);document.getElementById('repBackT').textContent=`Trou ${h} · ${n} coup${n>1?'s':''}`;repBack.hidden=false;camRep();}
-function repLeave(){if(!REP)return;REP=0;repBack.hidden=true;document.body.classList.remove('inGame');repCard.hidden=true;enterGame();}
 /* vue d'ensemble : le parcours dans sa longueur, vu presque d'en haut */
 function camRep(){const P=D.holes.flatMap(h=>h.p);let mx=0,mz=0;for(const q of P){mx+=q[0];mz+=q[1];}mx/=P.length;mz/=P.length;
   let a=0,b=0,c=0;for(const q of P){const x=q[0]-mx,z=q[1]-mz;a+=x*x;b+=x*z;c+=z*z;}const an=.5*Math.atan2(2*b,a-c);let ax=Math.cos(an),az=Math.sin(an);
@@ -1932,7 +2062,6 @@ function camRep(){const P=D.holes.flatMap(h=>h.p);let mx=0,mz=0;for(const q of P
   let L=0,W=0;for(const q of P){const x=q[0]-mx,z=q[1]-mz;L=Math.max(L,Math.abs(x*ax+z*az));W=Math.max(W,Math.abs(-x*az+z*ax));}
   const tf=Math.tan(THREE.MathUtils.degToRad(camera.fov/2)),asp=innerWidth/innerHeight,R=Math.max(port?L:W,(port?W:L)/asp)/tf*1.35,th=Math.atan2(ax,az),el=THREE.MathUtils.degToRad(62);
   fly(new THREE.Vector3(mx+R*Math.cos(el)*Math.sin(th),R*Math.sin(el),mz+R*Math.cos(el)*Math.cos(th)),new THREE.Vector3(mx,0,mz));}
-document.getElementById('gRep').onclick=repEnter;
 repBack.onclick=()=>{if(!teeBack(d=>d.s==='game',d=>d.s==='rep'))repLeave();}; // Précédent jusqu'à la partie, sinon on y revient
 /* Mesure dans Repérage : depuis moi (GPS), un départ ou entre deux points ; appui long sur le point = arcs tous les 50 m */
 const MES={on:false,o:'me',tc:null,n:0,A:null,B:null,T:null,arcs:0,arcT:0,raf:0};
@@ -1954,38 +2083,18 @@ function mesInit(){const h=holeBy(MES.n),pin=pinOf(h),tee=mesTee();
   MES.T=mesLerp(MES.o==='me'?[P.x,P.z]:tee,pin,.5);MES.A=mesLerp(tee,pin,.3);MES.B=mesLerp(tee,pin,.65);MES.arcs=0;}
 function mesUI(){if(!mesMe()&&MES.o==='me')MES.o='tee';
   document.querySelectorAll('#mesSeg button').forEach(b=>{b.classList.toggle('sel',b.dataset.o===MES.o);b.setAttribute('aria-pressed',b.dataset.o===MES.o);if(b.dataset.o==='me')b.disabled=!mesMe();});
+  {const fr=document.querySelector('#mesSeg .fr');if(fr)fr.style.setProperty('--i',Math.max(0,['me','tee','free'].indexOf(MES.o)));}
   const t=mesTees(MES.n);mesEl.dots.hidden=MES.o!=='tee'||t.length<2;
   mesEl.dots.innerHTML=t.map(m=>`<button data-c="${m.userData.c}" class="${m.userData.c===MES.tc?'sel':''}" aria-label="Départ ${({white:'blanc',yellow:'jaune',blue:'bleu',red:'rouge',orange:'orange'})[m.userData.c]||''}"><i style="--c:${TEEC[m.userData.c]}"></i></button>`).join('');
   mesDraw();}
-function mesOpen(){if(mode!=='explore'||MES.on)return;let n=sel||REP;if(!n&&player.visible){const [h,d]=nearestHole(P.x,P.z);if(h&&d<60)n=h.n;}n=n||D.holes[0].n;
-  if(n!==sel)repGo(n);MES.on=true;MES.n=n;MES.tc=G&&G.tee||teeC;if(!mesTees(n).some(m=>m.userData.c===MES.tc))MES.tc=(mesTees(n)[0]||{userData:{}}).userData.c;
-  MES.o=mesMe()?'me':'tee';mesInit();document.body.classList.add('mesOn');mesEl.btn.setAttribute('aria-pressed','true');controls.enabled=false;mesUI();requestAnimationFrame(()=>{mesCam();mesLoop();});}
-function mesClose(){if(!MES.on)return;MES.on=false;cancelAnimationFrame(MES.raf);document.body.classList.remove('mesOn');mesEl.btn.setAttribute('aria-pressed','false');mesEl.svg.innerHTML='';mesEl.lb.innerHTML='';controls.enabled=mode!=='game';setHoles();}
-mesEl.btn.onclick=()=>MES.on?mesClose():mesOpen();
 document.getElementById('mesSeg').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const o=b.dataset.o;if(o===MES.o)return;
-  if(o!=='free'&&MES.o==='free')MES.T=MES.B;else if(o==='free'){MES.B=MES.T;MES.A=mesOrg();if(mesD(MES.A,MES.B)<15)MES.A=mesLerp(mesTee(),pinOf(holeBy(MES.n)),.3);}
+  if(o!=='free'&&MES.o==='free')MES.T=MES.B;else if(o==='free'){MES.B=MES.T;MES.A=mesOrg();if(mesD(MES.A,MES.B)<15)MES.A=mesLerp(mesTee(),pinOf(holeBy(MES.n)),.3);else mesFree();}
   MES.o=o;MES.arcs=0;mesUI();};
 mesEl.dots.onclick=e=>{const b=e.target.closest('button');if(!b)return;MES.tc=b.dataset.c;mesUI();};
 /* dessin : repères projetés à l'écran à chaque image (la caméra peut encore voler) */
 const mV=new THREE.Vector3();
 function mesP(q){const r=renderer.domElement.getBoundingClientRect();mV.set(q[0],H(q[0],q[1]),q[1]).project(camera);return [r.left+(mV.x+1)/2*r.width,r.top+(1-mV.y)/2*r.height];}
 function mesLine(a,b,dash){const d=dash?` stroke-dasharray="${dash}"`:'';return `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="var(--pp)" stroke-width="5" stroke-linecap="round" opacity=".9"${d}/><line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="var(--ik)" stroke-width="2" stroke-linecap="round"${d}/>`;}
-const mesTag=(a,b,txt,cls,dx)=>`<div class="mT ${cls}" style="left:${(a[0]+b[0])/2+(dx||0)}px;top:${(a[1]+b[1])/2}px">${txt}</div>`;
-function mesDraw(){if(!MES.on)return;for(const o of H18)if(o.h.n===MES.n)o.lab.visible=false; // le numéro du trou cacherait les départs
-  const o=mesOrg(),t=mesTgt(),pin=pinOf(holeBy(MES.n)),free=MES.o==='free';
-  const O=mesP(o),T=mesP(t),Pn=mesP(pin),d=mesD(o,t);let s='',l='';
-  // arcs : ils sortent un par un depuis l'origine (0,13 s d'écart), vers le point visé
-  if(MES.arcs){const k=reduce?99:(performance.now()-MES.arcT)/130,dir=Math.atan2(t[1]-o[1],t[0]-o[0]),max=Math.max(d,free?d:mesD(o,pin))+30;
-    for(let R=50,i=0;R<=max&&i<12;R+=50,i++){const a=Math.min(1,Math.max(0,k-i));if(!a)break;const sp=.45*a,pts=[];for(let j=0;j<=18;j++){const an=dir-sp+2*sp*j/18;pts.push(mesP([o[0]+R*Math.cos(an),o[1]+R*Math.sin(an)]).map(v=>v.toFixed(1)).join(','));}
-      const pl=pts.join(' ');s+=`<polyline points="${pl}" fill="none" stroke="var(--pp)" stroke-width="3" opacity="${.8*a}"/><polyline points="${pl}" fill="none" stroke="var(--ik)" stroke-width="1" opacity="${a}"${R%100?' stroke-dasharray="2 4"':''}/>`;
-      if(a>.6){const e=pts[pts.length-1].split(',').map(Number);l+=`<div class="mT o" style="left:${e[0]+14}px;top:${e[1]}px">${R}</div>`;}}}
-  s+=mesLine(O,T);if(!free)s+=mesLine(T,Pn,'1 6');
-  if(free)s+=`<circle cx="${O[0]}" cy="${O[1]}" r="5" fill="var(--ik)" stroke="var(--pp)" stroke-width="2"/>`;
-  else if(MES.o==='tee')s+=`<circle cx="${O[0]}" cy="${O[1]}" r="6" fill="${TEEC[MES.tc]||'var(--pp)'}" stroke="var(--ik)" stroke-width="1.5"/>`;
-  s+=`<circle cx="${T[0]}" cy="${T[1]}" r="15" fill="none" stroke="var(--pp)" stroke-width="3"/><circle cx="${T[0]}" cy="${T[1]}" r="13" fill="none" stroke="var(--ac)" stroke-width="1.5"/><circle cx="${T[0]}" cy="${T[1]}" r="3" fill="var(--ac)"/>`;
-  l+=mesTag(O,T,d+' m','a');if(!free)l+=mesTag(T,Pn,mesD(t,pin)+' m','o',18);
-  mesEl.svg.innerHTML=s;mesEl.lb.innerHTML=l;mesEl.pt.style.left=T[0]+'px';mesEl.pt.style.top=T[1]+'px';
-  mesEl.big.innerHTML=`${d}<small>m</small>`;mesEl.pin.innerHTML=free?'':`<b>${mesD(t,pin)} m</b><br>au drapeau`;}
 // appui long : temps mesuré à chaque image (et au lâcher), pas par minuterie
 function mesHold(g){if(g&&g.near&&!g.moved&&!g.held&&performance.now()-g.t0>=450){g.held=true;MES.arcs=MES.arcs?0:1;MES.arcT=performance.now();if(navigator.vibrate)navigator.vibrate(8);}}
 function mesLoop(){if(!MES.on)return;mesHold(MES.drag);mesDraw();MES.raf=requestAnimationFrame(mesLoop);}
@@ -2006,7 +2115,7 @@ function mesLoop(){if(!MES.on)return;mesHold(MES.drag);mesDraw();MES.raf=request
    controls.target.x=Math.min(Math.max(controls.target.x,x0),x1);controls.target.z=Math.min(Math.max(controls.target.z,z0),z1);
    camera.position.copy(controls.target).addScaledVector(off,k);camera.lookAt(controls.target);camera.updateMatrixWorld();}
  function panMove(){if(!pan||!pan.a)return;const g=fingers();camAt(pan.t,pan.off,pan.d>10&&g.d>10?pan.d/g.d:1,pan.a,g.x,g.y);}
- cv.addEventListener('pointerdown',e=>{if(!MES.on||mode!=='explore')return;e.stopImmediatePropagation();e.preventDefault();try{cv.setPointerCapture(e.pointerId);}catch(_){}
+ cv.addEventListener('pointerdown',e=>{if(!MES.on||MES.ph==='out'||(mode!=='explore'&&mode!=='game'))return;e.stopImmediatePropagation();e.preventDefault();try{cv.setPointerCapture(e.pointerId);}catch(_){}
    if(e.isPrimary){PT.clear();drag=null;pan=null;}PT.set(e.pointerId,[e.clientX,e.clientY]);
    if(PT.size>1){drag={multi:true};MES.drag=null;panStart();return;} // deuxième doigt : on tient la carte, plus le point
    const T=mesP(mesTgt()),dT=Math.hypot(T[0]-e.clientX,T[1]-e.clientY);let which='T',dn=dT;
@@ -2022,9 +2131,9 @@ function mesLoop(){if(!MES.on)return;mesHold(MES.drag);mesDraw();MES.raf=request
    if(e.type==='pointerup'){mesHold(drag);if(!drag.moved&&!drag.held&&!drag.near)setPt(ground(e.clientX,e.clientY),drag.which);}
    drag=null;MES.drag=null;pan=null;};
  cv.addEventListener('pointerup',up,{capture:true});cv.addEventListener('pointercancel',up,{capture:true});
- cv.addEventListener('wheel',e=>{if(!MES.on||mode!=='explore')return;e.stopImmediatePropagation();e.preventDefault();anim.t=1;camera.updateMatrixWorld();pl.constant=-controls.target.y;
+ cv.addEventListener('wheel',e=>{if(!MES.on||(mode!=='explore'&&mode!=='game'))return;e.stopImmediatePropagation();e.preventDefault();anim.t=1;camera.updateMatrixWorld();pl.constant=-controls.target.y;
    camAt(controls.target.clone(),camera.position.clone().sub(controls.target),Math.exp(e.deltaY*0.0015),onPl(e.clientX,e.clientY),e.clientX,e.clientY);},{capture:true,passive:false});}
-addEventListener('tee:mode',e=>{if(e.detail!=='explore')mesClose();});
+addEventListener('tee:mode',e=>{if(MES.on&&e.detail!==MES.mode)mesCloseNow();});
 
 // game
 const gT=document.getElementById('gT'),gSub=document.getElementById('gSub'),sVal=document.getElementById('sVal'),sTot=document.getElementById('sTot'),nextTee=document.getElementById('nextTee'),scoreEl=document.getElementById('score'),sheet=document.getElementById('sheet');
@@ -2263,7 +2372,8 @@ function pickShot(){if(!tapXY)return -1;const t=ray.intersectObjects(shotHits.ma
   for(const s of shotHits){V2.set(s.x,s.y,s.z).project(camera);const x=r.left+(V2.x+1)/2*r.width,y=r.top+(1-V2.y)/2*hh,d=Math.hypot(x-tapXY[0],y-tapXY[1]);if(d<=bd){bd=d;best=s.i;}}
   return best;}
 function onMapTap(){ // returns true when the tap was used by the shot tools
-  if(mode==='explore'){const r=renderer.domElement.getBoundingClientRect(),v=new THREE.Vector3();let best=0,bd=30;
+  if(mode==='explore')return false;
+  if(false){const r=renderer.domElement.getBoundingClientRect(),v=new THREE.Vector3();let best=0,bd=30;
     for(const o of H18){if(!o.lab.visible)continue;v.copy(o.lab.position).project(camera);if(v.z>1)continue;const d=Math.hypot((v.x+1)/2*r.width-tapXY[0]+r.left,(1-v.y)/2*r.height-tapXY[1]+r.top);if(d<bd){bd=d;best=o.h.n;}}
     if(best){repGo(best);return true;}return false;}
   if(mode!=='game')return false;
@@ -2292,7 +2402,7 @@ function menuPartie(open){open=open===undefined?gMenu.hidden:open;if(open===!gMe
   bOpt.classList.toggle('open',open);bOpt.setAttribute('aria-expanded',String(open));clearTimeout(gMenu._t);
   if(open){gMenu.hidden=false;gMenu.classList.remove('out','in');void gMenu.offsetWidth;gMenu.classList.add('in');}
   else{gMenu.classList.remove('in');gMenu.classList.add('out');gMenu._t=setTimeout(()=>{gMenu.hidden=true;gMenu.classList.remove('out');},110);}}
-bOpt.onclick=()=>menuPartie();
+bOpt.onclick=()=>{if(MES.on&&MES.mode==='game'){mesClose();return;}menuPartie();};
 gMenu.onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;menuPartie(false);
   ({home:()=>document.getElementById('bQuit').click(),carte:openSheet,mesure:()=>document.getElementById('gMes').click(),rep:()=>document.getElementById('gRep').click()})[b.dataset.m]();};
 // toucher ailleurs (la carte) : le menu se referme, et ce toucher ne fait rien d'autre
@@ -2406,7 +2516,7 @@ grid.innerHTML=D.holes.map(h=>`<button id="h${h.n}" aria-label="Trou ${h.n}">${h
 D.holes.forEach(h=>document.getElementById('h'+h.n).onclick=()=>{sel=h.n;setHoles();renderCard();updateDist();holeView(h.n);});
 /* Repérage : la fiche du trou survolé, avec le trou d'avant et d'après */
 const repCard=document.getElementById('repCard');
-function repGo(n){sel=n;setHoles();renderCard();updateDist();holeView(n);}
+function repGo(n){rpDive(n,sel?'glide':'dive');}
 document.getElementById('repPrev').onclick=()=>repGo((sel+NH-2)%NH+1);
 document.getElementById('repNext').onclick=()=>repGo(sel%NH+1);
 function repUI(){repCard.hidden=!sel;if(!sel){fitView();return;}const h=holeBy(sel);document.getElementById('repT').textContent=`Trou ${h.n}`;document.getElementById('repP').textContent=`Par ${h.par}`;
@@ -2425,14 +2535,258 @@ const panel=document.getElementById('panel'),tog=document.getElementById('tog');
 tog.onclick=()=>{panel.classList.toggle('min');tog.textContent=panel.classList.contains('min')?'Ouvrir':'Réduire';fitView();if(!sel)camOverview();};
 function fitView(){camera.aspect=innerWidth/innerHeight;renderer.setSize(innerWidth,innerHeight);
   const vis=mode==='explore';
-  if(mode==='game'){const [t,bt]=freeH(),Hc=Math.max(200,Math.round(bt-8));MAINH=Hc;camera.aspect=innerWidth/Hc;camera.setViewOffset(innerWidth,Hc,0,-t/2,innerWidth,Hc);setStripCam();camera.updateProjectionMatrix();gameCam(true);drawStrip();}
-  else if(vis){camera.setViewOffset(innerWidth,innerHeight,0,repCard.hidden?0:repCard.offsetHeight*0.5,innerWidth,innerHeight);}
-  else if(mode==='menu'){const mc=document.querySelector('#menu .mc');camera.setViewOffset(innerWidth,innerHeight,0,mc?mc.offsetHeight*0.4-innerHeight*0.1:0,innerWidth,innerHeight);}
+  if(mode==='game'){const [t,bt]=freeH(),Hc=Math.max(200,Math.round(bt-8));MAINH=Hc;camera.aspect=innerWidth/Hc;camera.setViewOffset(innerWidth,Hc,0,-t/2,innerWidth,FULLH?innerHeight:Hc);setStripCam();camera.updateProjectionMatrix();gameCam(true);drawStrip();}
+  else if(vis||mode==='menu'){camera.clearViewOffset();rpRefit();}
   else camera.clearViewOffset();
   camera.updateProjectionMatrix();}
 addEventListener('resize',fitView);{const ro=new ResizeObserver(()=>fitView());ro.observe(panel);ro.observe(document.querySelector('#menu .mc'));ro.observe(repCard);}
 addEventListener('keydown',e=>{if(e.target.tagName==='BUTTON'&&(e.key==='Enter'||e.key===' '))return;if(e.key==='Escape'){if(MES.on)mesClose();else if(REP)repLeave();else softMenu();}});
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* ===== Lot 4 · Repérage (1B, 3B, 3C, 2A), Mesure (1B, 2A, 3A à 3C) et écran du parcours (1A) ===== */
+const $i=id=>document.getElementById(id);
+const rpTop=$i('rpTop'),rpTab=$i('rpTab'),rpHole=$i('rpHole'),rpOvG=$i('rpOv'),rpHoG=$i('rpHo'),rpMeG=$i('rpMe'),rpNums=$i('rpNums'),rpBig=$i('rpBig'),rpStrip=$i('rpStrip'),
+  rpTa=$i('rpTa'),rpTb=$i('rpTb'),rpTagEl=$i('rpTag'),rpGridB=$i('rpGrid'),rpMesB=$i('rpMes'),mTop=$i('mTop'),mTab=$i('mTab'),gBotEl=$i('gBot');
+let rpCur=0,RPQ=null,RPV=null;controls.maxDistance=9000;
+// la carte de partie se dessine aussi sous le panneau (même échelle en haut) ; la vue en cours ne bouge pas
+function setFull(on){if(mode!=='game'){FULLH=on;return;}const p=GC.pos.clone(),t=GC.tgt.clone(),u=GC.up.clone();FULLH=on;fitView();GC.pos.copy(p);GC.tgt.copy(t);GC.up.copy(u);}
+/* fondus : l'opacité change, et rien n'est touchable tant que c'est effacé */
+function fade(el,on,ms=160,dl=0){if(!el)return;if(!ms||reduce){el.style.transition='none';el.style.opacity=on?'1':'0';void el.getBoundingClientRect();}
+  else{el.style.transition=`opacity ${ms}ms ease-out ${dl}ms`;el.style.opacity=on?'1':'0';}
+  el.style.pointerEvents=on?'':'none';if('inert' in el)el.inert=!on;}
+function unfade(el){if(!el)return;el.style.transition='none';el.style.opacity='';el.style.pointerEvents='';if('inert' in el)el.inert=false;}
+/* courbes de Bézier des planches */
+function bez(x1,y1,x2,y2){return t=>{if(t<=0)return 0;if(t>=1)return 1;let a=t;for(let i=0;i<8;i++){const x=3*(1-a)*(1-a)*a*x1+3*(1-a)*a*a*x2+a*a*a-t,dx=3*(1-a)*(1-a)*x1+6*(1-a)*a*(x2-x1)+3*a*a*(1-x2);
+  if(Math.abs(x)<1e-5||!dx)break;a=Math.min(1,Math.max(0,a-x/dx));}return 3*(1-a)*(1-a)*a*y1+3*(1-a)*a*a*y2+a*a*a;};}
+const EZH=bez(.45,0,.25,1),EZG=bez(.2,.8,.2,1),EZP=bez(.2,.7,.2,1);
+
+/* ---------- caméra vue de dessus : on recule, on tourne et on avance comme sur une carte posée ---------- */
+function camGet(){const o=camera.position.clone().sub(controls.target),R=o.length()||1;return {T:controls.target.clone(),R,ph:Math.acos(Math.max(-1,Math.min(1,o.y/R))),th:Math.atan2(-o.x,-o.z)};}
+function camSet(v){controls.maxDistance=9000;const s=Math.sin(v.ph);controls.target.copy(v.T);camera.position.set(v.T.x-Math.sin(v.th)*s*v.R,v.T.y+Math.cos(v.ph)*v.R,v.T.z-Math.cos(v.th)*s*v.R);camera.lookAt(v.T);camera.updateMatrixWorld();}
+function camTo(v,ms=420,ez=EZH,done){anim.t=1;controls.maxDistance=9000;const a=camGet();let d=v.th-a.th;d=Math.atan2(Math.sin(d),Math.cos(d));
+  Object.assign(CT,{on:true,a,b:{...v,th:a.th+d},s:performance.now(),d:reduce?0:ms,ez,done:done||null});controls.enabled=false;controls.enableDamping=false;if(!CT.d)camStep();}
+function camStep(){const k0=CT.d?Math.min(1,(performance.now()-CT.s)/CT.d):1,k=CT.ez(k0),a=CT.a,b=CT.b;
+  camSet({T:a.T.clone().lerp(b.T,k),R:a.R*Math.pow(b.R/a.R,k),ph:a.ph+(b.ph-a.ph)*k,th:a.th+(b.th-a.th)*k});
+  if(k0>=1){CT.on=false;controls.enableDamping=true;rpCtl();const f=CT.done;CT.done=null;if(f)f();}}
+/* le cadre : les points tiennent entre l'en-tête et le panneau, le haut de l'écran suit u */
+function vueDessus(pts,u,band,pad,ppmMax){const r=[-u[1],u[0]];let a0=1e9,a1=-1e9,c0=1e9,c1=-1e9;
+  for(const p of pts){const a=p[0]*u[0]+p[1]*u[1],c=p[0]*r[0]+p[1]*r[1];if(a<a0)a0=a;if(a>a1)a1=a;if(c<c0)c0=c;if(c>c1)c1=c;}
+  const W=innerWidth,Hh=innerHeight,tf=Math.tan(THREE.MathUtils.degToRad(camera.fov/2)),top=band[0]+pad.t,bot=band[1]-pad.b;
+  const hb=Math.max(60,bot-top),wb=Math.max(60,W-2*pad.s);let ppm=Math.min(hb/Math.max(1,a1-a0),wb/Math.max(1,c1-c0));if(ppmMax)ppm=Math.min(ppm,ppmMax);
+  const yc=(top+bot)/2,Ta=(a0+a1)/2-(Hh/2-yc)/ppm,Tc=(c0+c1)/2,tx=u[0]*Ta+r[0]*Tc,tz=u[1]*Ta+r[1]*Tc;
+  return {T:new THREE.Vector3(tx,H(tx,tz),tz),R:Hh/(2*tf*ppm),th:Math.atan2(u[0],u[1]),ph:.004};}
+const hdr=()=>Math.max(rpTop.offsetHeight,mTop.offsetHeight,60);
+// sur un trou, la carte prend la texture fine du trou (celle de la partie), une fois la caméra arrivée ; ailleurs, tout le parcours
+function rpTex(){const want=mode==='explore'&&sel&&!CT.on?holeTexture(holeBy(sel)):tex;if(terrain.material.map!==want){terrain.material.map=want;terrain.material.needsUpdate=true;}}
+const topOf=el=>{const r=el&&el.getBoundingClientRect();return r&&r.height?r.top:innerHeight;};
+// le parcours dans sa longueur, en hauteur sur un téléphone
+function rpAxe(){const P=D.holes.flatMap(h=>h.p);let mx=0,mz=0;for(const q of P){mx+=q[0];mz+=q[1];}mx/=P.length;mz/=P.length;
+  let a=0,b=0,c=0;for(const q of P){const x=q[0]-mx,z=q[1]-mz;a+=x*x;b+=x*z;c+=z*z;}const an=.5*Math.atan2(2*b,a-c);let ax=Math.cos(an),az=Math.sin(an);
+  if(innerWidth>=innerHeight){const t=ax;ax=-az;az=t;}return [[-ax,-az],P];}
+function rpOvView(){const [u,P]=rpAxe();return vueDessus(P,u,[hdr(),topOf(rpTab)],{t:26,b:24,s:34});}
+function menuView(){const [u,P]=rpAxe();return vueDessus(P,u,[hdr(),topOf(menuEl.querySelector('.mc'))],{t:22,b:22,s:24});}
+function rpHoleView(n){const h=holeBy(n),L=[teeOf(h),...h.p.slice(1)],a=L[0],b=L[L.length-1];let ux=b[0]-a[0],uz=b[1]-a[1];const l=Math.hypot(ux,uz)||1;
+  return vueDessus(L,[ux/l,uz/l],[hdr(),topOf(rpHole)],{t:50,b:26,s:44},2.6);}
+// la vue de la partie, refaite pour l'écran entier (la carte ne bouge pas au passage)
+function gameAsEx(v){const tf=Math.tan(THREE.MathUtils.degToRad(camera.fov/2)),ppm=v.Hc/(2*v.dist*tf),yg=v.Hc/2+v.t/2,d=(innerHeight/2-yg)/ppm,l=Math.hypot(v.u[0],v.u[1])||1,ux=v.u[0]/l,uz=v.u[1]/l;
+  return {T:new THREE.Vector3(v.T.x-ux*d,v.T.y,v.T.z-uz*d),R:innerHeight/(2*tf*ppm),th:Math.atan2(ux,uz),ph:.004};}
+// un doigt déplace la vue d'ensemble ; sur un trou, un doigt glisse d'un trou à l'autre et deux doigts zooment
+function rpCtl(){controls.enableRotate=false;controls.screenSpacePanning=true;const ov=mode==='explore'&&!sel;controls.touches.ONE=ov?THREE.TOUCH.PAN:-1;controls.mouseButtons.LEFT=ov?THREE.MOUSE.PAN:-1;
+  controls.enabled=mode==='explore'&&!MES.on&&!CT.on;}
+
+/* ---------- dessin sur la carte : tracés, numéros, joueur ---------- */
+const rpV=new THREE.Vector3();
+function scr(x,z){rpV.set(x,H(x,z),z).project(camera);return [(rpV.x+1)/2*innerWidth,(1-rpV.y)/2*innerHeight];}
+rpNums.innerHTML=D.holes.map(h=>`<button type="button" data-n="${h.n}" aria-label="Trou ${h.n}">${h.n}</button>`).join('');
+const rpNumEl=[...rpNums.querySelectorAll('button')];
+rpNums.onclick=e=>{const b=e.target.closest('button');if(b)rpDive(+b.dataset.n);};
+let rpKey='';
+function rpFrame(){if(mode!=='explore')return;
+  const k=camera.matrixWorld.elements.map(v=>v.toFixed(2)).join()+'|'+sel+'|'+rpCur+'|'+teeC+'|'+innerWidth+'x'+innerHeight+'|'+(player.visible?P.x.toFixed(1)+','+P.z.toFixed(1):'');
+  if(k===rpKey)return;rpKey=k;const f=v=>v.toFixed(1);
+  // 1B : tous les trous en pointillé pâle, le trou encadré à l'encre
+  let s='';for(const h of D.holes){const on=h.n===rpCur;s+=`<polyline points="${h.p.map(q=>scr(q[0],q[1]).map(f).join(',')).join(' ')}" fill="none" stroke="#2b2a26" stroke-opacity="${on?1:.35}" stroke-width="${on?1.3:1.1}" stroke-dasharray="2 4"/>`;}
+  rpOvG.innerHTML=s;
+  // les numéros : 16 px derrière le départ, écartés s'ils se touchent
+  const B=D.holes.map(h=>{const a=scr(h.p[0][0],h.p[0][1]),b=scr(h.p[1][0],h.p[1][1]);const dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1;return [a[0]-dx/l*16,a[1]-dy/l*16];});
+  for(let it=0;it<8;it++)for(let i=0;i<B.length;i++)for(let j=i+1;j<B.length;j++){const a=B[i],b=B[j];let dx=b[0]-a[0],dy=b[1]-a[1],d=Math.hypot(dx,dy);
+    if(d<22){if(d<.01){dx=1;dy=0;d=1;}const m=(22-d)/2/d;a[0]-=dx*m;a[1]-=dy*m;b[0]+=dx*m;b[1]+=dy*m;}}
+  D.holes.forEach((h,i)=>{const e=rpNumEl[i];e.style.transform=`translate(${f(B[i][0]-9)}px,${f(B[i][1]-9)}px)`;e.classList.toggle('on',h.n===rpCur);});
+  // le trou survolé : son tracé, du départ choisi au drapeau
+  let t='';if(sel){const h=holeBy(sel),L=[teeOf(h),...h.p.slice(1)].map(q=>scr(q[0],q[1]));
+    t=`<polyline points="${L.map(p=>p.map(f).join(',')).join(' ')}" fill="none" stroke="#2b2a26" stroke-width="1.1" stroke-dasharray="2 4"/><circle cx="${f(L[0][0])}" cy="${f(L[0][1])}" r="4.5" fill="#2b2a26" stroke="#ece4d2" stroke-width="1.6"/>`;}
+  rpHoG.innerHTML=t;
+  // le joueur, s'il est sur le parcours
+  let m='';if(player.visible&&inCourse(P.x,P.z)){const p=scr(P.x,P.z);m=`<circle cx="${f(p[0])}" cy="${f(p[1])}" r="${sel?7.5:5.5}" fill="#2b2a26" stroke="#ece4d2" stroke-width="${sel?2.8:2.2}"/>`;}
+  rpMeG.innerHTML=m;}
+
+/* ---------- l'en-tête, le tableau des trous et la fiche du trou ---------- */
+const rpLen=h=>h.dist[teeC]||h.dist[CO.main]||Math.round(h.p.slice(1).reduce((s,q,i)=>s+Math.hypot(q[0]-h.p[i][0],q[1]-h.p[i][1]),0));
+function rollTxt(el,w,v){const old=el.dataset.v;el.dataset.v=v;if(old===undefined||old===''||+old===+v||reduce){el.textContent=`${w} ${v}`;return;}
+  const up=+v>+old;el.innerHTML=`${w}&nbsp;<span class="tr"><i class="${up?'up':'dn'}"><b>${up?old:v}</b><b>${up?v:old}</b></i></span>`;
+  const i=el.querySelector('i');requestAnimationFrame(()=>requestAnimationFrame(()=>i.classList.add('go')));setTimeout(()=>{if(el.dataset.v==String(v))el.textContent=`${w} ${v}`;},260);}
+function rpTag(how,n){const h=n?holeBy(n):sel?holeBy(sel):null;
+  if(!h){rpTa.dataset.v='';rpTb.dataset.v='';rpTa.textContent='Repérage';rpTb.textContent='';return;}
+  if(how==='roll'){rollTxt(rpTa,'Trou',h.n);rollTxt(rpTb,'Par',h.par);return;}
+  rpTa.dataset.v=h.n;rpTa.textContent=`Trou ${h.n}`;rpTb.dataset.v=h.par;rpTb.textContent=`Par ${h.par}`;}
+// 3B : l'étiquette passe de REPÉRAGE à TROU | PAR (et retour) dans un court fondu
+function tagSwap(dl){if(reduce){rpTag();return;}fade(rpTagEl,false,80,dl);setTimeout(()=>{rpTag();fade(rpTagEl,true,120);},dl+80);}
+function rpTabBuild(){const bl=[];for(let i=0;i<NH;i+=9)bl.push(D.holes.slice(i,i+9));
+  rpTab.innerHTML=bl.map(hs=>`<div class="rpBlk"><div class="tlDbl"></div><div class="rpGT"><div class="rpLabs"><span>Trou</span><span>Par</span><span>M</span></div>${hs.map(h=>
+    `<button type="button" class="rpCol" data-n="${h.n}" aria-label="Trou ${h.n}, par ${h.par}"><span>${h.n}</span><span>${h.par}</span><span data-m="${h.n}"></span></button>`).join('')}</div><div class="tlDbl b"></div><i class="rpFr" aria-hidden="true"></i></div>`).join('');}
+rpTabBuild();
+rpTab.onclick=e=>{const b=e.target.closest('.rpCol');if(b)rpDive(+b.dataset.n);};
+function rpTabUI(){rpTab.querySelectorAll('[data-m]').forEach(s=>{s.textContent=rpLen(holeBy(+s.dataset.m));});
+  const ci=D.holes.findIndex(h=>h.n===rpCur);rpTab.querySelectorAll('.rpBlk').forEach((blk,k)=>{const fr=blk.querySelector('.rpFr'),i=ci-k*9;fr.classList.toggle('on',!!rpCur&&i>=0&&i<9);fr.style.setProperty('--i',Math.max(0,i));});}
+rpStrip.classList.toggle('two',NH>9);
+rpStrip.innerHTML=D.holes.map(h=>`<button type="button" data-n="${h.n}" aria-label="Trou ${h.n}">${h.n}</button>`).join('')+'<i class="fr" aria-hidden="true"></i>';
+rpStrip.onclick=e=>{const b=e.target.closest('button');if(b&&+b.dataset.n!==sel)rpDive(+b.dataset.n,'glide');};
+function rpStripUI(slide){const i=D.holes.findIndex(h=>h.n===sel),bs=rpStrip.querySelectorAll('button'),fr=rpStrip.querySelector('.fr');
+  bs.forEach((b,k)=>{b.classList.toggle('on',k===i);if(k===i)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current');});
+  const b=bs[i];if(!b||!fr||!b.offsetWidth)return;if(!slide||reduce)fr.style.transition='none';
+  fr.style.width=b.offsetWidth+(b.offsetLeft?0:0)+'px';fr.style.height=b.offsetHeight+'px';fr.style.transform=`translate(${b.offsetLeft}px,${b.offsetTop}px)`;
+  if(!slide||reduce){void fr.offsetWidth;fr.style.transition='';}}
+function rpHoleUI(how){if(!sel)return;if(how!=='roll')rpBig.dataset.v='';rouleau(rpBig,rpLen(holeBy(sel)));rpStripUI(how==='roll');}
+addEventListener('resize',()=>{if(mode==='explore'&&sel)rpStripUI(false);});
+
+/* ---------- 1B · arriver sur tout le parcours ; 3B · plonger sur un trou ; 3C · glisser au suivant ---------- */
+function rpLayers(ov){ // état de départ des couches, sans animation
+  for(const el of [rpTab,rpOvG,rpNums])fade(el,ov,0);for(const el of [rpHole,rpHoG])fade(el,!ov,0);rpGridB.hidden=ov;unfade(rpGridB);unfade(rpMesB);unfade(rpTagEl);}
+function rpOpen(h){if(mode!=='menu')return;fade(menuEl,false,100);fade(mTop,false,100);
+  const go=()=>{sel=0;rpCur=0;setMode('explore');focusOn=false;focusT=0;setHoles();rpTex();rpTag();rpTabUI();
+    for(const el of [rpTab,rpOvG,rpNums,rpHole,rpHoG,rpTop])fade(el,false,0);rpGridB.hidden=true;unfade(rpMesB);unfade(rpTagEl);
+    fade(rpTop,true,160);fade(rpTab,true,160,260);fade(rpOvG,true,160,260);fade(rpNums,true,120,300);rpCtl();camTo(rpOvView(),420,EZH,h?()=>rpDive(h):null);};
+  if(reduce)go();else setTimeout(go,100);}
+function rpToMenu(){if(mode!=='explore'||REP)return;if(MES.on)mesCloseNow();
+  for(const el of [rpTab,rpHole,rpNums,rpOvG,rpHoG,rpTop])fade(el,false,100);
+  const go=()=>{sel=0;rpTex();showMenu();};if(reduce)go();else setTimeout(go,100);}
+function rpDive(n,how,then){if(!n||mode!=='explore')return;const was=sel;
+  if(was&&how==='glide'){if(n===was)return; // 3C : la carte glisse au trou suivant pendant que les chiffres roulent
+    sel=n;rpCur=n;setHoles();rpTag('roll');rpHoleUI('roll');rpTabUI();rpCtl();camTo(rpHoleView(n),420,EZG,()=>{rpTex();if(then)then();});return;}
+  if(was===n){if(then)then();return;}
+  sel=n;rpCur=n;setHoles();rpTabUI();rpCtl();
+  // 3B : le tableau et les numéros s'effacent, la caméra plonge sur le trou, son tracé s'encre, puis sa fiche arrive
+  fade(rpTab,false,100);fade(rpNums,false,100);fade(rpOvG,false,180,60);
+  rpHoleUI();fade(rpHole,true,160,260);fade(rpHoG,true,160,300);rpGridB.hidden=false;fade(rpGridB,false,0);fade(rpGridB,true,160,260);
+  tagSwap(260);camTo(rpHoleView(n),420,EZH,()=>{rpTex();if(then)then();});}
+function rpRise(){if(mode!=='explore'||!sel)return;if(MES.on)mesCloseNow();const was=sel;sel=0;rpCur=was;setHoles();rpTabUI();rpCtl();rpTex();
+  fade(rpHole,false,100);fade(rpHoG,false,100);fade(rpGridB,false,100);tagSwap(0);
+  fade(rpTab,true,160,260);fade(rpOvG,true,160,260);fade(rpNums,true,120,300);camTo(rpOvView(),420,EZH,()=>{if(!sel)rpGridB.hidden=true;});}
+rpGridB.onclick=()=>rpRise();
+rpMesB.onclick=()=>{if(MES.on)return;if(sel){mesOpen();return;}
+  let n=REP||rpCur;if(!n&&player.visible){const [h,d]=nearestHole(P.x,P.z);if(h&&d<80)n=h.n;}rpDive(n||D.holes[0].n,'dive',()=>mesOpen());};
+$i('rpX').onclick=()=>{if(MES.on){mesClose();return;}
+  if(REP){if(!teeBack(d=>d.s==='game',d=>d.s==='rep'))repLeave();return;}
+  if(!teeBack(d=>d.s==='menu',d=>d.s==='explore'))rpToMenu();};
+// 3C : un doigt qui glisse vers la gauche ou la droite passe au trou suivant ou précédent
+{let sw=null;const cv=renderer.domElement;
+ const dn=e=>{if(mode!=='explore'||!sel||MES.on||CT.on)return;if(sw&&e.pointerId!==sw.id){sw.multi=true;return;}if(!e.isPrimary)return;sw={x:e.clientX,y:e.clientY,t:performance.now(),id:e.pointerId};};
+ const up=e=>{if(!sw||e.pointerId!==sw.id)return;const s=sw;sw=null;if(s.multi||mode!=='explore'||!sel||MES.on)return;const dx=e.clientX-s.x,dy=e.clientY-s.y;
+   if(Math.abs(dx)<50||Math.abs(dx)<1.4*Math.abs(dy))return;const i=D.holes.findIndex(h=>h.n===sel);rpDive(D.holes[(i+(dx<0?1:-1)+NH)%NH].n,'glide');};
+ for(const el of [cv,rpHole]){el.addEventListener('pointerdown',dn);el.addEventListener('pointerup',up);el.addEventListener('pointercancel',()=>{sw=null;});}}
+
+/* ---------- 2A · Prendre de la hauteur : depuis la partie, la caméra monte jusqu'au parcours entier ---------- */
+function repEnter(h){if(!G||REV||mode!=='game'||REP)return;if(MES.on)mesCloseNow();save();closeClub();MJ.cacher();menuPartie(false);
+  REP=curHole();shotGrp.clear();selShot=-1;shotBar.hidden=true;provBar.hidden=true;sheet.hidden=true;toastEl.hidden=true;
+  RPV={T:GC.tgt.clone(),dist:GC.pos.distanceTo(GC.tgt),u:[GC.up.x,GC.up.z],Hc:MAINH||innerHeight,t:freeH()[0]};
+  setFull(true);fade(gBotEl,false,100); // la carte se dessine sous le panneau pendant qu'il s'efface
+  const go=()=>{FULLH=false;unfade(gBotEl);focusT=0;focusOn=false;FU.uXo.value=0;sel=0;rpCur=REP;setMode('explore');document.body.classList.add('inGame');setHoles();fitView();
+    camSet(gameAsEx(RPV));controls.update();
+    // même étiquette et même croix qu'en partie ; l'étiquette devient REPÉRAGE, la règle arrive
+    rpTag('',REP);rpTabUI();for(const el of [rpTab,rpOvG,rpNums,rpHole,rpHoG])fade(el,false,0);rpGridB.hidden=true;unfade(rpTop);unfade(rpTagEl);
+    fade(rpMesB,false,0);fade(rpMesB,true,160,60);tagSwap(0);
+    fade(rpTab,true,160,260);fade(rpOvG,true,160,260);fade(rpNums,true,120,300);rpCtl();camTo(rpOvView(),420,EZH,h?()=>rpDive(h):null);};
+  if(reduce)go();else setTimeout(go,100);}
+function repLeave(now){if(!REP)return;if(MES.on)mesCloseNow();
+  const fin=()=>{RPQ=null;REP=0;document.body.classList.remove('inGame');FULLH=true;enterGame();fade(gBotEl,false,0);fade(gBotEl,true,160);
+    setTimeout(()=>{if(mode==='game'&&!MES.on&&!REP)setFull(false);},reduce?0:200);};
+  if(now===true||reduce||!RPV||mode!=='explore'){fin();return;}
+  RPQ={s:'game'};const n=REP;
+  for(const el of [rpTab,rpHole,rpNums,rpOvG,rpHoG])fade(el,false,100);fade(rpMesB,false,100);fade(rpGridB,false,100);
+  fade(rpTagEl,false,80);setTimeout(()=>{rpTag('',n);fade(rpTagEl,true,120);},80);
+  camTo(gameAsEx(RPV),420,EZH,fin);}
+$i('gRep').onclick=()=>repEnter();
+
+/* ---------- l'écran du parcours (1A) : la carte de dessus, un tableau de réglages, DÉPART ---------- */
+{const l=mTop.querySelector('.tlL'),r=mTop.querySelector('.tlR'),c=$i('chg'),x=$i('explore'),mj=$i('mjNew');
+ c.innerHTML='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';c.setAttribute('aria-label','Retour à l’accueil');
+ x.querySelector('svg').innerHTML='<g stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><rect x="11" y="18.4" width="7.4" height="10.8" rx="3.1"/><rect x="21.6" y="18.4" width="7.4" height="10.8" rx="3.1"/><rect x="12.7" y="13" width="4.1" height="5.4" rx="1"/><rect x="23.2" y="13" width="4.1" height="5.4" rx="1"/><path d="M18.4 21.4h3.2M18.4 24.4h3.2"/></g>';
+ mj.querySelector('svg').setAttribute('stroke-width','1.3');
+ l.prepend(c);r.append(mj,x);$i('mName').textContent=CO.short||CO.name;}
+$i('explore').onclick=()=>{if(mode==='menu')rpOpen();};
+$i('chg').onclick=()=>{if(mode==='menu'){toPick();return;}if(mode==='explore'){$i('rpX').click();return;}toPick();};
+let mTeeOpen=false;
+const chev='<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
+function mTabUI(){const g=mode==='menu'&&G&&!G.fin?G:null;let s='<div class="tlDbl"></div>';
+  const opts=(lab,key,list,cur)=>`<div class="mRow" role="radiogroup" aria-label="${lab}"><span class="l">${lab}</span><span class="v">${list.map(v=>`<button type="button" class="o${v===cur?' on':''}" data-${key}="${v}" role="radio" aria-checked="${v===cur}">${v}</button>`).join('')}</span></div>`;
+  if(g){const [h,n]=gameInfo(g);s+=`<div class="mRow"><span class="l">En cours</span><span class="v"><span class="t">Trou ${h} · ${n} coup${n>1?'s':''}</span></span></div>`;
+    s+=`<div class="mRow"><span class="l">Partie</span><span class="v"><button type="button" class="go" id="mNew2"><span class="t">Nouvelle</span><span class="chev">${chev}</span></button></span></div>`;}
+  else{if(NH>9){s+=opts('Trous','nb',[18,9],nbT);s+=opts('1er trou','st',[1,10],startHole===10?10:1);}
+    if(!mTeeOpen)s+=`<div class="mRow"><span class="l">Repères</span><span class="v"><button type="button" class="one" id="mTeeB" aria-expanded="false" aria-label="Repères ${(TEEN[teeC]||'').toLowerCase()}s : changer"><span class="c"><i class="sw" style="--c:${TEEC[teeC]}"></i></span><span class="chev">${chev}</span></button></span></div>`;
+    else s+=`<div class="mRow" role="radiogroup" aria-label="Repères"><span class="l">Repères</span><span class="v">${TEES.map(c=>`<button type="button" class="o${c===teeC?' on':''}" data-tee="${c}" role="radio" aria-checked="${c===teeC}" aria-label="${TEEN[c]}"><i class="sw" style="--c:${TEEC[c]}"></i></button>`).join('')}</span></div>`;}
+  s+='<div class="tlDbl b"></div>';mTab.innerHTML=s;resumeB.hidden=!g;startB.hidden=!!g;}
+mTab.onclick=e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.nb){nbT=+b.dataset.nb;try{localStorage.setItem(CO.key+'.nb',nbT);}catch(_){}markNb();mTabUI();return;}
+  if(b.dataset.st){startHole=+b.dataset.st;markStart();return;}
+  if(b.id==='mTeeB'){mTeeOpen=true;mTabUI();return;}
+  if(b.dataset.tee){teeC=b.dataset.tee;try{localStorage.setItem(CO.key+'.tee',teeC);}catch(_){}mTeeOpen=false;renderTees();menuUI();return;}
+  if(b.id==='mNew2')$i('mNew').click();};
+resumeB.textContent='Reprendre';
+// partie à 9 trous : on part toujours du 1 ; à 18 trous, du 1 ou du 10
+if(NH<=9||(startHole!==1&&startHole!==10))startHole=1;
+
+/* ---------- Mesure : 1B les distances sur la carte, 2A le point part de toi, 3A à 3C sur la page ---------- */
+const mesFr=document.createElement('i');mesFr.className='fr';mesFr.setAttribute('aria-hidden','true');$i('mesSeg').append(mesFr);
+function mesOpen(){if(MES.on)return;const inG=mode==='game';if(!inG&&mode!=='explore')return;if(inG&&(!G||REV))return;
+  const n=inG?curHole():sel;if(!n)return;
+  MES.on=true;MES.mode=mode;MES.n=n;MES.tc=(G&&G.tee)||teeC;if(!mesTees(n).some(m=>m.userData.c===MES.tc))MES.tc=(mesTees(n)[0]||{userData:{}}).userData.c;
+  MES.o=mesMe()?'me':'tee';mesInit();MES.ph='in';MES.t0=performance.now();MES.Aa=null;
+  document.body.classList.add('mesOn');mesEl.btn.setAttribute('aria-pressed','true');controls.enabled=false;
+  if(inG){selectShot(-1);menuPartie(false);const T0=GC.tgt.clone();setFull(true);controls.target.copy(T0);camera.updateMatrixWorld();fade(gBotEl,false,100);}
+  else{fade(rpHole,false,100);fade(rpHoG,false,160,420);fade(rpMesB,false,100);fade(rpGridB,false,100);}
+  mesUI();fade(mesEl.card,false,0);fade(mesEl.card,true,160,260);fade(mesEl.lb,false,0);fade(mesEl.lb,true,160,260);
+  cancelAnimationFrame(MES.raf);mesLoop();}
+function mesClose(){if(!MES.on||MES.ph==='out')return;if(reduce){mesCloseNow();return;}
+  MES.ph='out';MES.t0=performance.now();MES.arcs=0;fade(mesEl.card,false,100);fade(mesEl.lb,false,100);setTimeout(()=>{if(MES.ph==='out')mesCloseNow();},430);}
+function mesCloseNow(){if(!MES.on)return;const inG=MES.mode==='game';MES.on=false;MES.ph='';MES.drag=null;cancelAnimationFrame(MES.raf);document.body.classList.remove('mesOn');
+  mesEl.btn.setAttribute('aria-pressed','false');mesEl.svg.innerHTML='';mesEl.lb.innerHTML='';unfade(mesEl.card);unfade(mesEl.lb);
+  if(inG&&mode==='game'){fitView();GC.pos.copy(camera.position);GC.tgt.copy(controls.target);GC.up.copy(camera.up);fade(gBotEl,false,0);fade(gBotEl,true,160);
+    setTimeout(()=>{if(mode==='game'&&!MES.on&&!REP)setFull(false);},reduce?0:200);}
+  else{FULLH=false;if(mode==='explore'){rpCtl();if(sel){fade(rpHole,true,160);fade(rpHoG,true,160);fade(rpMesB,true,160);fade(rpGridB,true,160);}}}
+  setHoles();}
+mesEl.btn.onclick=()=>MES.on?mesClose():mesOpen();
+// LIBRE : le point A quitte l'origine et se pose à 100 m du point
+function mesFree(){const B=MES.B,O=MES.A,d=mesD(O,B);if(d<140||reduce)return;const to=mesLerp(B,O,100/d);MES.Aa={from:O.slice(),to,t0:performance.now()};MES.A=to;}
+function mesPin(){return pinOf(holeBy(MES.n));}
+const mesTag=(a,b,txt,cls)=>{const dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1;let nx=-dy/l,ny=dx/l;if(nx<0){nx=-nx;ny=-ny;}
+  return `<div class="mT ${cls}" style="left:${((a[0]+b[0])/2+nx*14).toFixed(1)}px;top:${((a[1]+b[1])/2+ny*14).toFixed(1)}px">${txt}</div>`;};
+function mesDraw(){if(!MES.on)return;for(const o of H18)if(o.h.n===MES.n)o.lab.visible=false;
+  const now=performance.now(),f=v=>v.toFixed(1),free=MES.o==='free',t=mesTgt(),pin=mesPin();
+  let o=mesOrg();if(free&&MES.Aa){const k=EZP(Math.min(1,(now-MES.Aa.t0)/420));o=mesLerp(MES.Aa.from,MES.Aa.to,k);if(k>=1)MES.Aa=null;}
+  // 2A : le point part de l'origine en laissant un trait (420 ms) ; puis les pointillés et les chiffres
+  let k=1,tr=0,dots=1;
+  if(MES.ph==='in'&&!reduce){const e=now-MES.t0;k=EZP(Math.min(1,e/420));tr=e<420?1:Math.max(0,1-(e-420)/160);dots=Math.min(1,Math.max(0,(e-420)/160));if(e>620)MES.ph='on';}
+  else if(MES.ph==='out'){const e=now-MES.t0;k=1-EZP(Math.min(1,e/420));tr=k>0?1:0;dots=Math.max(0,1-e/100);}
+  const O=mesP(o),Tw=k<1?mesLerp(o,t,k):t,T=mesP(Tw),Pn=mesP(pin),d=mesD(o,t);let s='',l='';
+  if(MES.mode==='game'){const h=H18.find(x=>x.h.n===MES.n);if(h&&h.line)h.line.visible=dots<.5;}
+  // 3C : les arcs tous les 50 m sortent un à un de l'origine, vers le point
+  if(MES.arcs&&MES.ph!=='out'){const kk=reduce?99:(now-MES.arcT)/130,dir=Math.atan2(t[1]-o[1],t[0]-o[0]),max=Math.max(d,free?d:mesD(o,pin))+30;
+    for(let R=50,i=0;R<=max&&i<12;R+=50,i++){const a=Math.min(1,Math.max(0,(kk-i)*130/160));if(!a)break;const pts=[];for(let j=0;j<=18;j++){const an=dir-.45+.9*j/18;pts.push(mesP([o[0]+R*Math.cos(an),o[1]+R*Math.sin(an)]));}
+      const pl=pts.map(p=>p.map(f).join(',')).join(' '),e=pts[0][0]>pts[18][0]?pts[0]:pts[18];
+      s+=`<g opacity="${a.toFixed(2)}"><polyline points="${pl}" fill="none" stroke="#ece4d2" stroke-width="3" stroke-opacity=".8"/><polyline points="${pl}" fill="none" stroke="#2b2a26" stroke-width="1"${R%100?' stroke-dasharray="2 4"':''}/>`+
+        `<text x="${f(e[0]+7.4)}" y="${f(e[1]-3.3)}" font-family="IBM Plex Mono,monospace" font-weight="500" font-size="11" fill="#6b665a" stroke="#ece4d2" stroke-width="3" paint-order="stroke">${R}</text></g>`;}}
+  if(tr)s+=`<line x1="${f(O[0])}" y1="${f(O[1])}" x2="${f(T[0])}" y2="${f(T[1])}" stroke="#2b2a26" stroke-width="1.4" stroke-linecap="round" opacity="${tr.toFixed(2)}"/>`;
+  if(dots){s+=`<line x1="${f(O[0])}" y1="${f(O[1])}" x2="${f(T[0])}" y2="${f(T[1])}" stroke="#2b2a26" stroke-width="1.1" stroke-dasharray="2 4" opacity="${dots.toFixed(2)}"/>`;
+    s+=`<line x1="${f(T[0])}" y1="${f(T[1])}" x2="${f(Pn[0])}" y2="${f(Pn[1])}" stroke="#2b2a26" stroke-width="1.1" stroke-dasharray="2 4" opacity="${(.45*dots).toFixed(2)}"/>`;}
+  if(MES.o==='tee')s+=`<circle cx="${f(O[0])}" cy="${f(O[1])}" r="4.5" fill="#2b2a26" stroke="#ece4d2" stroke-width="1.6"/>`;
+  if(free)s+=`<circle cx="${f(O[0])}" cy="${f(O[1])}" r="5" fill="#2b2a26" stroke="#ece4d2" stroke-width="2"/>`;
+  s+=`<circle cx="${f(T[0])}" cy="${f(T[1])}" r="10" fill="#ece4d2" fill-opacity=".75" stroke="#2b2a26" stroke-width="1.5"/><circle cx="${f(T[0])}" cy="${f(T[1])}" r="2.4" fill="#2b2a26"/>`;
+  // appui long : un cercle se dessine autour du point avant que les arcs sortent
+  const g=MES.drag;if(g&&g.near&&!g.moved&&!g.held){const p=Math.min(1,(now-g.t0)/450);if(p>.08)s+=`<circle cx="${f(T[0])}" cy="${f(T[1])}" r="15" fill="none" stroke="#2b2a26" stroke-width="1.5" pathLength="1" stroke-dasharray="${p.toFixed(3)} 1" transform="rotate(-90 ${f(T[0])} ${f(T[1])})"/>`;}
+  if(MES.ph!=='in'||now-MES.t0>260){l+=mesTag(O,T,d+' m','a');l+=mesTag(T,Pn,mesD(t,pin)+' m','o');}
+  mesEl.svg.innerHTML=s;mesEl.lb.innerHTML=l;mesEl.pt.style.left=T[0]+'px';mesEl.pt.style.top=T[1]+'px';
+  mesEl.big.innerHTML=`${d}<small>m</small>`;mesEl.pin.innerHTML=`<b>${mesD(t,pin)} m</b><br>au drapeau`;}
+// la vue suit la taille de l'écran (rotation, panneau qui change de hauteur)
+var rpRT=0;function rpRefit(){clearTimeout(rpRT);rpRT=setTimeout(()=>{if(CT.on||MES.on)return;if(mode==='menu'&&camMenu.ok)camSet(menuView());else if(mode==='explore')camSet(sel?rpHoleView(sel):rpOvView());},60);}
 const ease=t=>t<.5?2*t*t:1-(-2*t+2)**2/2;
 let lastF=performance.now();
 /* batterie : en partie, quand rien ne bouge (pas de geste depuis 2 s, caméra arrivée), on ne dessine que 15 images par seconde au lieu de 60 */
@@ -2443,14 +2797,14 @@ renderer.setAnimationLoop(()=>{
   const now=performance.now();
   if(mode==='game'&&now-actif>2000&&now-lastF<62&&!camBouge())return;
   const t=now/1000,dt=Math.min((now-lastF)/1000,0.1);lastF=now;
-  if(mode==='game')stepGameCam(dt);
+  if(mode==='game'){if(!(MES.on&&MES.mode==='game'))stepGameCam(dt);}
+  else if(CT.on)camStep();
   else if(anim.t<1){anim.t=reduce?1:Math.min(1,(performance.now()-anim.s)/1800);const k=ease(anim.t);camera.position.lerpVectors(anim.p0,anim.p1,k);controls.target.lerpVectors(anim.t0,anim.t1,k);}
-  else if(mode==='menu'&&!reduce){const a=0.0008;const dx=camera.position.x-controls.target.x,dz=camera.position.z-controls.target.z;camera.position.x=controls.target.x+dx*Math.cos(a)-dz*Math.sin(a);camera.position.z=controls.target.z+dx*Math.sin(a)+dz*Math.cos(a);}
   {const d=focusT-FU.uFocus.value;FU.uFocus.value=Math.abs(d)<0.02||reduce?focusT:FU.uFocus.value+Math.sign(d)*Math.min(Math.abs(d),dt*2.5);}
   if(!reduce){for(const o of H18)o.flagMesh.rotation.y=Math.sin(t*2+o.h.n)*0.25;const s=1+((t*0.8)%1)*0.6;ring.scale.set(s*RB,1,s*RB);ring.material.opacity=1-((t*0.8)%1);}
-  if(mode!=='game'){controls.update();renderer.render(scene,camera);}
+  if(mode!=='game'){controls.update();renderer.render(scene,camera);rpFrame();}
   else{renderer.setScissorTest(false);renderer.clear();renderer.setScissorTest(true);
-    renderer.setViewport(0,innerHeight-MAINH,innerWidth,MAINH);renderer.setScissor(0,innerHeight-MAINH,innerWidth,MAINH);renderer.render(scene,camera);
+    const VH=FULLH?innerHeight:MAINH;renderer.setViewport(0,innerHeight-VH,innerWidth,VH);renderer.setScissor(0,innerHeight-VH,innerWidth,VH);renderer.render(scene,camera);
     const r=stripBox;if(r&&r.width){const sv=shotGrp.visible,pv=player.visible;shotGrp.visible=false;player.visible=false;
       renderer.setViewport(r.left,innerHeight-r.bottom,r.width,r.height);renderer.setScissor(r.left,innerHeight-r.bottom,r.width,r.height);renderer.render(scene,stripCam);
       shotGrp.visible=sv;player.visible=pv;}
@@ -2491,20 +2845,23 @@ if(window.teeAttente)window.teeAttente.pret(); // 4A · La table attend : la car
 /* précédent / suivant (nav.js) : l'écran en cours, et comment y revenir */
 window.TEE_NAV={cid:CID,rev:()=>REV?REV.id:'',
   snap(){const fab=document.getElementById('vipFab');
-    const t=clubOpen?'club':mode==='game'&&!shotBar.hidden&&selShot>=0?(moving?'mv':'shot')+selShot:fab&&fab.classList.contains('open')?'fab':'';
+    if(RPQ)return {s:RPQ.s,g:CID,r:'',h:0,t:''};
+    const t=MES.on&&MES.ph!=='out'?'mes':clubOpen?'club':mode==='game'&&!shotBar.hidden&&selShot>=0?(moving?'mv':'shot')+selShot:fab&&fab.classList.contains('open')?'fab':'';
     return {s:REV?'rev':REP?'rep':mode,g:CID,r:REV?REV.id:'',h:REV&&G?curHole():mode==='explore'?sel:0,t};},
   go(d){
+    if(MES.on&&d.t!=='mes')mesCloseNow();
     if(REP&&d.s!=='rep')repLeave(); // Repérage pendant la partie : on revient d'abord à la partie
-    if(d.s==='rep'){if(!REP){if(mode!=='game'){const g=load();if(g){G=g;enterGame();}}repEnter();}
-      if(REP){if(d.h&&d.h!==sel)repGo(d.h);else if(!d.h&&sel){sel=0;setHoles();renderCard();updateDist();camRep();}}}
+    if(d.s==='rep'){if(!REP){if(mode!=='game'){const g=load();if(g){G=g;enterGame();}}repEnter(d.h);}
+      else if(mode==='explore'){if(d.h&&d.h!==sel)repGo(d.h);else if(!d.h&&sel)rpRise();}}
     else if(d.s==='rev'){if(REV&&d.h&&d.h!==curHole()){const i=order().indexOf(d.h);if(i>=0){G.i=i;showHole();}}}
-    else if(d.s==='game'){if(mode!=='game'){const g=load();if(g){G=g;enterGame();}}}
-    else if(d.s==='explore'){if(mode!=='explore')document.getElementById('explore').click();
-      if(d.h&&d.h!==sel)repGo(d.h);else if(!d.h&&sel){sel=0;setHoles();renderCard();updateDist();camMenu();}}
-    else if(mode!=='menu')showMenu();
+    else if(d.s==='game'){if(mode!=='game'&&!RPQ){const g=load();if(g){G=g;enterGame();}}}
+    else if(d.s==='explore'){if(mode!=='explore')rpOpen(d.h);
+      else if(d.h&&d.h!==sel)repGo(d.h);else if(!d.h&&sel)rpRise();}
+    else if(mode!=='menu'){if(mode==='explore')rpToMenu();else showMenu();}
     const t=d.t||'',fab=document.getElementById('vipFab');
     if(clubOpen&&t!=='club')closeClub();
     if(fab&&fab.classList.contains('open')&&t!=='fab')document.getElementById('vipVeil').click();
+    if(t==='mes'&&!MES.on&&(mode==='game'||(mode==='explore'&&sel)))mesOpen();
     if(mode==='game'){const m=/^(shot|mv)(\d+)$/.exec(t);
       if(moving&&!(m&&m[1]==='mv'))document.getElementById('shotMove').click();
       if(m){const i=+m[2];if(selShot!==i&&i<shotsOf(curHole()).length)selectShot(i);if(m[1]==='mv'&&!moving&&selShot===i)document.getElementById('shotMove').click();}

@@ -44,5 +44,17 @@ Ce dossier contient la nouvelle version de Tee Line, construite lot par lot à p
   - 4C · Le tracé du trou : pendant l'appui long, le papier gagne COUP de gauche à droite. Ensuite, tout le trou se dessine du départ au drapeau, puis le score du trou et TROU 2 → apparaissent.
   - Les traits des coups sont fins, avec une largeur fixe en pixels, et les étiquettes de distance ont disparu. La ligne de jeu est un pointillé encre, le point du joueur est plus petit et tous les drapeaux sont vermillon.
   - Avec « Réduire les animations » de l'iPhone, rien ne bouge.
+- **Lot 4 · Avant de jouer, Repérage et Mesure** (16 décembre 2026)
+  - 1A · Parcours : en haut, ‹ et le nom du parcours, puis À plusieurs et Repérage. La carte est vue de dessus, sans rotation. En bas, un tableau à doubles filets : sur un 18 trous, TROUS (18 ou 9) et 1ER TROU (1 ou 10) ; partout, REPÈRES avec sa seule pastille de couleur, qui s'ouvre sur les couleurs. Puis DÉPART. Une partie en cours affiche EN COURS, NOUVELLE et REPRENDRE. Sur un 9 trous, on part toujours du 1.
+  - Repérage 1B : on arrive sur tout le parcours, chaque trou en pointillé avec son numéro dans une case, et le tableau TROU, PAR, M (deux blocs sur un 18 trous). Le trou en cours, ou le dernier survolé, est encadré.
+  - 3B · Plonger : toucher un numéro ou une colonne du tableau fait descendre la caméra sur le trou (420 ms). La fiche du trou montre la longueur en grand et les trous comme une ligne de tableur (deux lignes sur un 18 trous). La grille en haut à gauche fait remonter.
+  - 3C · Glisser : sur un trou, un doigt qui glisse vers la gauche ou la droite (ou un numéro de la bande) passe au trou voisin ; la carte glisse pendant que le numéro et la longueur roulent. Deux doigts zooment.
+  - 2A · Prendre de la hauteur : depuis la partie, « ··· » puis les jumelles. Le panneau s'efface, la caméra monte jusqu'au parcours entier, l'étiquette devient REPÉRAGE. La croix refait le chemin à l'envers jusqu'à la partie.
+  - Mesure 1B : les distances sont écrites sur la carte, dans des cases (de l'origine au point en encre, du point au drapeau en gris), et il ne reste que MOI · DÉPART · LIBRE en bas. Sans GPS sur le parcours, MOI est grisé et la mesure part du départ.
+  - Mesure 2A : la mesure s'ouvre depuis « ··· » en partie (elle était inaccessible depuis le lot 3a) ou avec la règle de Repérage. Le point part de toi en laissant un trait, puis les chiffres arrivent. « ··· » devient la croix qui ferme.
+  - 3A, 3B, 3C : on déplace le point au doigt, les chiffres suivent sans animation ; LIBRE détache l'origine (elle se pose à 100 m du point si la distance le permet) ; un appui long dessine un cercle autour du point, puis les arcs tous les 50 m sortent un à un.
+  - Sur un trou, la carte de Repérage prend la texture fine du trou une fois la caméra arrivée.
+  - Les anciens boutons sur la carte (jumelles, règle, Reprendre, fiche du trou) disparaissent.
+  - Les panneaux posés sur la carte ont un papier à 99,6 % d'opacité : sans ce presque rien, Chrome (en test) ne dessinait pas le haut de la carte.
 
 À la bascule : copier ces fichiers à la racine, remettre `RACINE` à `''` (ou retirer la constante), reprendre le manifeste et le service worker de la racine, puis supprimer ce dossier.
