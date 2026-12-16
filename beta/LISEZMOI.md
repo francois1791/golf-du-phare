@@ -8,4 +8,15 @@ Ce dossier contient la nouvelle version de Tee Line, construite lot par lot à p
 - Mêmes comptes, mêmes parties : seule l'apparence change.
 - Le service worker de la beta prend le réseau d'abord, pour voir chaque lot dès qu'il est en ligne.
 
+## Lots livrés
+
+- **Lot 1 · Les bases** (16 décembre 2026)
+  - Les couleurs sont le papier, l'encre et le vermillon. Le mode sombre est retiré : le bouton, la ligne des réglages et la palette sombre de la carte.
+  - Seules les polices IBM Plex Mono et IBM Plex Sans Condensed restent, sans Barlow ni italique.
+  - Les filets font 1 px.
+  - Le nouveau logo associe le symbole des courbes de niveau et le nom « tee lıne », dont le point du i est vermillon. Il est dessiné une seule fois dans `index.html` (`#tlSym`) et repris ailleurs avec `<use>`.
+  - Le bouton du compte est carré.
+  - Les icônes de l'app sont refaites à partir du symbole.
+  - La beta ne réécrit pas le réglage `golf-theme` de l'app actuelle.
+
 À la bascule : copier ces fichiers à la racine, remettre `RACINE` à `''` (ou retirer la constante), reprendre le manifeste et le service worker de la racine, puis supprimer ce dossier.

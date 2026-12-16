@@ -15,20 +15,20 @@
 <link rel="icon" href="icon-192.png">
 <link rel="stylesheet" href="../fonts/fonts.css">
 <style>
-:root{color-scheme:dark;--pan:#1a1033;--ink:#f4f9ef;--mut:#bcd3c2;--lime:#ffc83d;--acc:#ff6f59;--sky:#9fd8f5;--line:rgba(255,255,255,.15)}
+:root{color-scheme:light;--pan:#1a1033;--ink:#f4f9ef;--mut:#bcd3c2;--lime:#ffc83d;--acc:#ff6f59;--sky:#9fd8f5;--line:rgba(255,255,255,.15)}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0;height:100%;overflow:hidden;background:linear-gradient(#cfe9f5,#eef5e8 70%);font:15px/1.45 Barlow,system-ui,sans-serif;color:var(--ink);-webkit-user-select:none;user-select:none}
+html,body{margin:0;height:100%;overflow:hidden;background:linear-gradient(#cfe9f5,#eef5e8 70%);font:15px/1.45 "IBM Plex Sans Condensed",system-ui,sans-serif;color:var(--ink);-webkit-user-select:none;user-select:none}
 #view{position:fixed;inset:0}
 canvas{display:block;outline:none;touch-action:none}
 #panel{position:fixed;top:calc(12px + env(safe-area-inset-top));left:calc(12px + env(safe-area-inset-left));width:320px;max-height:calc(100% - 24px - env(safe-area-inset-top));overflow:auto;background:var(--pan);border-radius:18px;padding:16px 16px 12px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
-h1{font:800 28px/1.05 "Barlow Condensed",Barlow,sans-serif;margin:0 0 2px}
+h1{font:600 28px/1.05 "IBM Plex Mono",monospace;margin:0 0 2px}
 .sub{color:var(--mut);font-size:13px;margin:0 0 12px}
 button{font:inherit;color:inherit;cursor:pointer;border:1px solid var(--line);background:rgba(255,255,255,.07);border-radius:10px;min-height:42px}
 button:hover{background:rgba(255,255,255,.15)}
 button:focus-visible{outline:2px solid var(--lime);outline-offset:1px}
 button.on{background:var(--lime);color:var(--pan);border-color:var(--lime)}
 #card{margin:12px 0 10px;padding:12px;border-radius:12px;background:rgba(255,255,255,.07);min-height:92px}
-#card h2{font:800 21px/1.1 "Barlow Condensed",sans-serif;margin:0 0 4px}
+#card h2{font:600 21px/1.1 "IBM Plex Mono",monospace;margin:0 0 4px}
 #card .tees{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px}
 #card .tees span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;background:var(--c);border:1px solid rgba(255,255,255,.6);vertical-align:-1px}
 #gps{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:12px;background:#163f32;margin-bottom:10px}
@@ -37,15 +37,15 @@ button.on{background:var(--lime);color:var(--pan);border-color:var(--lime)}
 #gps.demo .dot{background:#ffb020}
 #gps b{display:block;font-size:14px}
 #gps span{font-size:12.5px;color:var(--mut)}
-#dist{font:800 22px/1 "Barlow Condensed",sans-serif;color:var(--lime);margin-left:auto;text-align:right}
-#dist small{display:block;font:600 11px Barlow,sans-serif;color:var(--mut)}
+#dist{font:600 22px/1 "IBM Plex Mono",monospace;color:var(--lime);margin-left:auto;text-align:right}
+#dist small{display:block;font:600 11px "IBM Plex Sans Condensed",sans-serif;color:var(--mut)}
 .row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
 .row button{flex:1 1 auto;padding:0 10px;font-size:13.5px;font-weight:700}
 details{font-size:12.5px;color:var(--mut);border-top:1px solid var(--line);padding-top:8px;margin-top:4px}
 summary{cursor:pointer;color:var(--ink);font-weight:700;min-height:28px}
 details ul{padding-left:18px;margin:6px 0}
-#load{position:fixed;inset:0;display:grid;place-items:center;background:var(--pan);font:700 16px Barlow,sans-serif;z-index:5;text-align:center;padding:20px}
-#load b{display:block;font:800 36px/1.05 "Barlow Condensed",sans-serif;margin-bottom:10px}
+#load{position:fixed;inset:0;display:grid;place-items:center;background:var(--pan);font:600 16px "IBM Plex Sans Condensed",sans-serif;z-index:5;text-align:center;padding:20px}
+#load b{display:block;font:600 36px/1.05 "IBM Plex Mono",monospace;margin-bottom:10px}
 #tog{display:none}
 .hgrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
 .hgrid button{font-weight:800}
@@ -54,7 +54,7 @@ details ul{padding-left:18px;margin:6px 0}
 #menu .mc{width:min(420px,100%);background:var(--pan);border-radius:22px;padding:22px;box-shadow:0 20px 50px rgba(0,0,0,.35);display:grid;gap:10px}
 #menu h1{font-size:38px}
 .lab{margin:6px 0 0;font-weight:800;font-size:13px;color:var(--mut)}
-button.big{min-height:54px;font:800 19px "Barlow Condensed",Barlow,sans-serif;background:var(--acc);border-color:var(--acc);color:#fff;border-radius:14px}
+button.big{min-height:54px;font:600 19px "IBM Plex Mono",monospace;background:var(--acc);border-color:var(--acc);color:#fff;border-radius:14px}
 button.big:hover{background:#ff8571}
 button.big.alt{background:var(--lime);border-color:var(--lime);color:var(--pan)}
 button.ghost{background:none;font-weight:700}
@@ -67,26 +67,26 @@ body.game #view canvas{touch-action:none}
 .bar{position:fixed;left:50%;transform:translateX(-50%);width:min(560px,calc(100% - 16px));background:var(--pan);border-radius:18px;box-shadow:0 8px 24px rgba(0,0,0,.25);display:flex;align-items:center;gap:8px;padding:8px;z-index:2}
 #gTop{top:calc(8px + env(safe-area-inset-top))}
 #gBot{bottom:calc(8px + env(safe-area-inset-bottom));padding:10px}
-.ttl{flex:1;text-align:center;line-height:1.1}.ttl b{display:block;font:800 26px/1 "Barlow Condensed",sans-serif}.ttl span{font-size:12px;color:var(--mut)}
-.nav{width:44px;font:800 28px/1 "Barlow Condensed",sans-serif;flex:none}
+.ttl{flex:1;text-align:center;line-height:1.1}.ttl b{display:block;font:600 26px/1 "IBM Plex Mono",monospace}.ttl span{font-size:12px;color:var(--mut)}
+.nav{width:44px;font:600 28px/1 "IBM Plex Mono",monospace;flex:none}
 .nav:disabled{opacity:.3}
 .opt{width:44px;padding:0;flex:none;display:grid;place-items:center}
 #gDot{flex:none;width:12px;height:12px;border-radius:50%;background:#7a8f86}
 #gDot.live{background:#3ba7ff}#gDot.demo{background:#ffb020}
 #gBot .strokes{display:flex;align-items:center;gap:4px;flex:none}
-#gBot .strokes button{width:40px;min-height:44px;font:800 22px "Barlow Condensed",sans-serif;border-radius:12px}
-.sv{text-align:center;min-width:36px}.cnt{min-width:64px;padding:0 6px}.cnt b{font-size:34px!important}.sv b{display:block;font:800 26px/1 "Barlow Condensed",sans-serif}.sv small{color:var(--mut);font-size:11px}
+#gBot .strokes button{width:40px;min-height:44px;font:600 22px "IBM Plex Mono",monospace;border-radius:12px}
+.sv{text-align:center;min-width:36px}.cnt{min-width:64px;padding:0 6px}.cnt b{font-size:34px!important}.sv b{display:block;font:600 26px/1 "IBM Plex Mono",monospace}.sv small{color:var(--mut);font-size:11px}
 #ball{width:78px;height:78px;min-height:78px;border-radius:50%;background:#163f32;border:2px solid var(--lime);display:grid;place-items:center;padding:4px 0 2px;flex:none;margin-top:-26px;box-shadow:0 6px 16px rgba(0,0,0,.3)}
-#ball svg{width:44px;height:44px}#ball span{font:800 12px Barlow,sans-serif;margin-top:-6px}
+#ball svg{width:44px;height:44px}#ball span{font:600 12px "IBM Plex Sans Condensed",sans-serif;margin-top:-6px}
 #ball:active,#holed:active{transform:scale(.94)}
 #holed{width:52px;height:52px;min-height:52px;border-radius:50%;flex:none;display:grid;place-items:center;background:#fff2;border:2px solid #ff6f59;align-self:flex-end;margin-left:-6px}
 #holed.on{background:#ff6f59}
 #ball.done{opacity:.4}
-.rem{flex:1;text-align:right;line-height:1.1}.rem b{display:block;font:800 34px/1 "Barlow Condensed",sans-serif;color:var(--lime)}.rem small{color:var(--mut);font-size:11.5px}
+.rem{flex:1;text-align:right;line-height:1.1}.rem b{display:block;font:600 34px/1 "IBM Plex Mono",monospace;color:var(--lime)}.rem small{color:var(--mut);font-size:11.5px}
 .pill{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(216px + env(safe-area-inset-bottom));z-index:2;padding:0 18px;background:var(--lime);color:var(--pan);border-radius:30px;font-weight:800;box-shadow:0 6px 16px rgba(0,0,0,.25)}
 #shotBar{bottom:calc(216px + env(safe-area-inset-bottom));width:min(420px,calc(100% - 16px));padding:8px 8px 8px 16px}
 #shotBar[hidden]{display:none}
-#shotBar b{font:800 20px "Barlow Condensed",sans-serif}#shotS{flex:1;font-size:12.5px;color:var(--mut)}
+#shotBar b{font:600 20px "IBM Plex Mono",monospace}#shotS{flex:1;font-size:12.5px;color:var(--mut)}
 #shotBar button{padding:0 12px;font-weight:700}
 #shotDel{width:48px;padding:0!important;display:grid;place-items:center;background:#7a2318;border-color:#ff6f59;color:#fff}
 #shotX{width:44px;padding:0!important}
@@ -94,26 +94,26 @@ body.game #view canvas{touch-action:none}
 #sheet{position:fixed;inset:0;z-index:4;background:rgba(13,42,33,.45);display:grid;align-items:end;justify-items:center}
 #sheet[hidden]{display:none}
 .sh{width:min(560px,100%);max-height:85%;overflow:auto;background:var(--pan);border-radius:20px 20px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));display:grid;gap:10px}
-.shh{display:flex;align-items:center;justify-content:space-between}.shh h2{margin:0;font:800 24px "Barlow Condensed",sans-serif}.shh button{padding:0 14px;font-weight:700}
-#sTot{font-size:14px;color:var(--mut)}#sTot b{font:800 22px "Barlow Condensed",sans-serif;color:var(--ink);margin-right:8px}
+.shh{display:flex;align-items:center;justify-content:space-between}.shh h2{margin:0;font:600 24px "IBM Plex Mono",monospace}.shh button{padding:0 14px;font-weight:700}
+#sTot{font-size:14px;color:var(--mut)}#sTot b{font:600 22px "IBM Plex Mono",monospace;color:var(--ink);margin-right:8px}
 body.menu #panel{display:none}
 body:not(.menu) #menu{display:none}
 .gh{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:8px}
 .gh h1{margin:0}#gSub{color:var(--mut);font-size:13.5px}
 .strokes{display:flex;align-items:center;gap:8px;padding:10px;border-radius:12px;background:rgba(255,255,255,.07);margin-bottom:8px}
-.strokes button{width:52px;min-height:52px;font:800 26px "Barlow Condensed",sans-serif;border-radius:12px}
-.sv{text-align:center;min-width:54px}.sv b{display:block;font:800 30px/1 "Barlow Condensed",sans-serif}.sv small{color:var(--mut);font-size:11.5px}
-#sTot{margin-left:auto;text-align:right;font-size:13px;color:var(--mut)}#sTot b{display:block;font:800 20px/1.1 "Barlow Condensed",sans-serif;color:var(--ink)}
+.strokes button{width:52px;min-height:52px;font:600 26px "IBM Plex Mono",monospace;border-radius:12px}
+.sv{text-align:center;min-width:54px}.sv b{display:block;font:600 30px/1 "IBM Plex Mono",monospace}.sv small{color:var(--mut);font-size:11.5px}
+#sTot{margin-left:auto;text-align:right;font-size:13px;color:var(--mut)}#sTot b{display:block;font:600 20px/1.1 "IBM Plex Mono",monospace;color:var(--ink)}
 #nextTee{width:100%;margin-bottom:8px;font-size:16px}
 .play{display:flex;align-items:center;gap:12px;margin-bottom:8px}
 #ball{width:96px;min-height:96px;border-radius:50%;background:#163f32;border:2px solid var(--lime);display:grid;place-items:center;padding:6px 0 4px;flex:none}
-#ball span{font:800 13px Barlow,sans-serif;margin-top:-4px}
+#ball span{font:600 13px "IBM Plex Sans Condensed",sans-serif;margin-top:-4px}
 #ball:active,#holed:active{transform:scale(.94)}
 #holed{width:52px;height:52px;min-height:52px;border-radius:50%;flex:none;display:grid;place-items:center;background:#fff2;border:2px solid #ff6f59;align-self:flex-end;margin-left:-6px}
 #holed.on{background:#ff6f59}
 #ball.done{opacity:.4}
 #ball.no{opacity:.45}
-.rem{flex:1;text-align:right}.rem b{display:block;font:800 44px/1 "Barlow Condensed",sans-serif;color:var(--lime)}.rem small{color:var(--mut);font-size:12.5px}
+.rem{flex:1;text-align:right}.rem b{display:block;font:600 44px/1 "IBM Plex Mono",monospace;color:var(--lime)}.rem small{color:var(--mut);font-size:12.5px}
 .teeRow{display:flex;gap:6px;margin-bottom:8px}
 .teeRow button{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;font-weight:700;font-size:13px;min-height:40px}
 .teeRow i{flex:none;width:14px;height:14px;border-radius:50%;background:var(--c);border:1px solid rgba(255,255,255,.7)}
@@ -145,7 +145,7 @@ body.game #dist{display:none}
 /* ===== Style Direct Biarritz (habillage TV) ===== */
 :root{--pan:#1d1640;--ink:#fff;--mut:#c3bbe0;--lime:#ffc83d;--acc:#e63946;--line:rgba(255,255,255,.16);--vio:#3b1d8f;--gold:#ffc83d;--bink:#1a1033}
 html,body{background:#0f0b1f}
-h1,.ttl b,.shh h2,#load b,button.big,.pill,#shotBar b{font-style:italic;text-transform:uppercase;letter-spacing:.01em}
+h1,.ttl b,.shh h2,#load b,button.big,.pill,#shotBar b{font-style:normal;text-transform:uppercase;letter-spacing:.01em}
 #load{background:#0f0b1f}
 #panel,#menu .mc{border-radius:6px;border-top:4px solid var(--gold)}
 #menu{background:linear-gradient(rgba(15,11,31,.2),rgba(15,11,31,.7))}
@@ -164,16 +164,16 @@ button.on{background:var(--gold);border-color:var(--gold);color:var(--bink)}
 #gTop #gSub{color:#5b5277;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:12.5px}
 #gBot{background:#0f0b1f;border-radius:3px;box-shadow:0 -1px 0 rgba(255,255,255,.08)}
 #gBot .sv small,#remS{text-transform:uppercase;letter-spacing:.12em;font-weight:700}
-.cnt b{font-style:italic}
+.cnt b{font-style:normal}
 #ball{background:var(--vio);border:3px solid #fff}
-#ball span{font-style:italic;text-transform:uppercase;font-weight:700}
+#ball span{font-style:normal;text-transform:uppercase;font-weight:700}
 #holed{border-radius:6px;background:rgba(230,57,70,.22);border:2px solid #e63946}
 #holed.on{background:#e63946}
-.rem b{display:inline-block;background:var(--gold);color:var(--bink);font-style:italic;padding:2px 12px 0;transform:skewX(-10deg)}
+.rem b{display:inline-block;background:var(--gold);color:var(--bink);font-style:normal;padding:2px 12px 0;transform:skewX(-10deg)}
 .rem small{display:block}
 #gTop .nav:disabled{opacity:1;color:rgba(255,255,255,.3)}
 #strip{background:transparent;border-radius:3px;box-shadow:none;outline:1px solid rgba(255,255,255,.12)}
-.pill{background:var(--gold);color:var(--bink);border-radius:3px;text-transform:uppercase;font-style:italic}
+.pill{background:var(--gold);color:var(--bink);border-radius:3px;text-transform:uppercase;font-style:normal}
 #shotBar{background:#fff;color:var(--bink)}
 #shotBar #shotS{color:#5b5277}
 #shotBar.moving{outline-color:var(--gold)}
@@ -185,7 +185,7 @@ button.on{background:var(--gold);border-color:var(--gold);color:var(--bink)}
 #menu .mc{margin:auto}
 @media(max-width:700px){#menu .mc{margin:auto auto 0}}
 @media(orientation:landscape) and (max-height:500px){#menu .mc{margin:8px auto}
- body.game::after{content:"Tournez votre téléphone en vertical pour jouer";position:fixed;inset:0;z-index:9;background:#0f0b1f;color:#fff;display:grid;place-items:center;text-align:center;padding:30px;font:italic 800 26px/1.1 "Barlow Condensed",sans-serif;text-transform:uppercase}}
+ body.game::after{content:"Tournez votre téléphone en vertical pour jouer";position:fixed;inset:0;z-index:9;background:#0f0b1f;color:#fff;display:grid;place-items:center;text-align:center;padding:30px;font:600 26px/1.1 "IBM Plex Mono",monospace;text-transform:uppercase}}
 #gBot{height:calc(92px);flex-wrap:nowrap}
 #remS{letter-spacing:.05em!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;max-width:100%}
 .rem{min-width:0}.rem b{white-space:nowrap;font-size:30px!important}.rem b#remV.small{font-size:20px!important;padding-top:4px}#gBot .cnt{min-width:44px;padding:0 2px}#gBot{gap:6px}
@@ -194,13 +194,13 @@ button.on{background:var(--gold);border-color:var(--gold);color:var(--bink)}
 #pen.on{background:var(--gold);border-color:var(--gold)}
 #pen:active{transform:scale(.94)}
 #ball.drop{background:var(--gold);border-color:#fff}#ball.drop span{color:var(--bink)}
-#ball.drop svg{display:none}#ball .dr{display:none;font:italic 800 22px/1 "Barlow Condensed",sans-serif;color:var(--bink);text-transform:uppercase}#ball.drop .dr{display:block}
+#ball.drop svg{display:none}#ball .dr{display:none;font:600 22px/1 "IBM Plex Mono",monospace;color:var(--bink);text-transform:uppercase}#ball.drop .dr{display:block}
 #ball.prov{border-style:dashed;border-color:var(--gold)}
 #nextTee{top:calc(74px + env(safe-area-inset-top));bottom:auto;width:min(560px,calc(100% - 16px));min-height:46px;padding:0 14px;font-size:17px;z-index:3;display:block}
 #nextTee[hidden]{display:none}
 body:not(.game) #nextTee{display:none}
 #gTop .nav.go{background:var(--gold);color:var(--bink)}
-#gpsPill{position:fixed;left:50%;transform:translateX(-50%);top:calc(74px + env(safe-area-inset-top));z-index:2;padding:4px 12px;border-radius:3px;font:700 13px Barlow,sans-serif;background:#ffb020;color:#1a1033;white-space:nowrap;pointer-events:none}
+#gpsPill{position:fixed;left:50%;transform:translateX(-50%);top:calc(74px + env(safe-area-inset-top));z-index:2;padding:4px 12px;border-radius:3px;font:600 13px "IBM Plex Sans Condensed",sans-serif;background:#ffb020;color:#1a1033;white-space:nowrap;pointer-events:none}
 #gpsPill.live{background:#3ba7ff;color:#fff}
 #gpsPill[hidden],body:not(.game) #gpsPill{display:none}
 #toast{position:fixed;left:50%;transform:translateX(-50%);top:calc(108px + env(safe-area-inset-top));width:min(420px,calc(100% - 24px));z-index:5;background:#fff;color:var(--bink);border-left:5px solid var(--gold);padding:10px 12px;display:flex;gap:10px;align-items:center;box-shadow:0 8px 24px rgba(0,0,0,.35);font-weight:600;font-size:14.5px;line-height:1.3}
@@ -218,28 +218,27 @@ body:not(.game) #nextTee{display:none}
 .dlg .sh{max-height:90%}
 .dlg p{margin:0;color:var(--mut);font-size:14.5px}
 .pbtn{display:block;text-align:left;padding:10px 14px;min-height:60px;width:100%;background:rgba(255,255,255,.07)}
-.pbtn b{display:block;font:italic 800 20px/1.1 "Barlow Condensed",sans-serif;text-transform:uppercase;color:var(--gold)}
+.pbtn b{display:block;font:600 20px/1.1 "IBM Plex Mono",monospace;text-transform:uppercase;color:var(--gold)}
 .pbtn span{font-size:13px;color:var(--mut)}
 .shf{position:sticky;bottom:calc(-16px - env(safe-area-inset-bottom));background:var(--pan);display:grid;gap:8px;padding:8px 0 4px;margin-bottom:-4px}
 .big.danger{background:#e63946;border-color:#e63946;color:#fff}
 #score td.pn{font-size:11px;color:#ff8a7a}
 #score tr.sub th{background:rgba(255,255,255,.06)}
 .endH{text-align:center;display:grid;gap:4px;padding:6px 0}
-.endH b{font:italic 800 64px/1 "Barlow Condensed",sans-serif;color:var(--gold)}
+.endH b{font:600 64px/1 "IBM Plex Mono",monospace;color:var(--gold)}
 .endH span{color:var(--mut);font-size:14px}
 .stats{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
 .stats div{background:rgba(255,255,255,.07);padding:6px 10px;text-align:center;min-width:64px}
-.stats b{display:block;font:italic 800 24px/1 "Barlow Condensed",sans-serif}
+.stats b{display:block;font:600 24px/1 "IBM Plex Mono",monospace}
 .stats small{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
-/* ===== Style Carte topo (papier / encre, clair et sombre) ===== */
+/* ===== Style Carte topo (papier / encre) ===== */
 :root{--pp:#ece4d2;--ik:#2b2a26;--ac:#e4572e;--mu:#6b665a;--ln:rgba(43,42,38,.22);--soft:rgba(43,42,38,.06);color-scheme:light}
-body.dark{--pp:#171612;--ik:#ece4d2;--mu:#a49d8c;--ln:rgba(236,228,210,.22);--soft:rgba(236,228,210,.07);color-scheme:dark}
 :root,body{--pan:var(--pp);--ink:var(--ik);--mut:var(--mu);--lime:var(--ac);--gold:var(--ik);--bink:var(--pp);--vio:var(--ik);--acc:var(--ac);--line:var(--ln)}
-html,body{background:var(--pp)!important;color:var(--ik);font-family:"IBM Plex Sans Condensed",Barlow,system-ui,sans-serif}
+html,body{background:var(--pp)!important;color:var(--ik);font-family:"IBM Plex Sans Condensed",system-ui,sans-serif}
 h1,.ttl b,.shh h2,#load b,button.big,.pill,#shotBar b,.pbtn b,.endH b,.stats b,.cnt b,.sv b,.rem b,#dist,#card h2,.hgrid button{font-family:"IBM Plex Mono",monospace!important;font-style:normal!important}
 h1,.shh h2,#load b{font-weight:600!important;text-transform:none!important;letter-spacing:-.01em}
 #load{background:var(--pp);color:var(--ik)}
-button{border-radius:0!important;border:1.5px solid var(--ik);background:transparent;color:var(--ik)}
+button{border-radius:0!important;border:1px solid var(--ik);background:transparent;color:var(--ik)}
 button:hover{background:var(--soft)}
 button:focus-visible{outline:2px solid var(--ac)}
 button.on{background:var(--ik)!important;color:var(--pp)!important;border-color:var(--ik)!important}
@@ -249,12 +248,12 @@ button.big.danger{background:var(--ac)!important;border-color:var(--ac)!importan
 button.ghost{border-color:transparent}
 .lab,.sub,#gSub,.sv small,.rem small,#sLab,#remS,.stats small{font-family:"IBM Plex Sans Condensed",sans-serif;text-transform:uppercase;letter-spacing:.12em!important;font-weight:600!important;color:var(--mu)!important;font-style:normal}
 #menu{background:color-mix(in srgb,var(--pp) 55%,transparent)}
-#menu .mc,#panel,.sh{background:var(--pp)!important;color:var(--ik);border-radius:0!important;border:1.5px solid var(--ik)!important;border-top:4px solid var(--ik)!important;box-shadow:0 18px 40px rgba(0,0,0,.18)}
+#menu .mc,#panel,.sh{background:var(--pp)!important;color:var(--ik);border-radius:0!important;border:1px solid var(--ik)!important;border-top:4px solid var(--ik)!important;box-shadow:0 18px 40px rgba(0,0,0,.18)}
 .teeRow i{border-color:var(--ik)}
 #gps{background:var(--soft)!important;border:1px solid var(--ln)}
 #card{background:var(--soft);border-radius:0}
 /* top bar */
-#gTop{left:0!important;transform:none!important;width:100%!important;top:0!important;height:calc(56px + env(safe-area-inset-top))!important;padding:env(safe-area-inset-top) 8px 0 14px!important;background:var(--pp)!important;color:var(--ik)!important;clip-path:none!important;border-bottom:1.5px solid var(--ik);border-radius:0!important;box-shadow:none!important;gap:2px!important;align-items:center!important}
+#gTop{left:0!important;transform:none!important;width:100%!important;top:0!important;height:calc(56px + env(safe-area-inset-top))!important;padding:env(safe-area-inset-top) 8px 0 14px!important;background:var(--pp)!important;color:var(--ik)!important;clip-path:none!important;border-bottom:1px solid var(--ik);border-radius:0!important;box-shadow:none!important;gap:2px!important;align-items:center!important}
 #gTop .ttl{order:0;text-align:left;display:flex;align-items:baseline;gap:10px}
 #gTop .ttl b{font-size:26px!important;font-weight:600!important;color:var(--ik)!important;text-transform:none!important}
 #gTop #gSub{color:var(--mu)!important;font-size:12px!important}
@@ -264,21 +263,19 @@ button.ghost{border-color:transparent}
 /* map toggles */
 #mapTg{position:fixed;right:10px;top:calc(66px + env(safe-area-inset-top));z-index:3;display:flex;gap:6px}
 body.menu #credit{display:none}
-#mapTg .seg{display:flex;border:1.5px solid var(--ik);background:var(--pp)}
+#mapTg .seg{display:flex;border:1px solid var(--ik);background:var(--pp)}
 #mapTg .seg button{border:0;min-height:36px;height:36px;padding:0 11px;font:600 11.5px "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;background:var(--pp);color:var(--ik)}
 #mapTg .seg button.on{background:var(--ik)!important;color:var(--pp)!important}
 #mapTg .seg button.busy{opacity:.5}
-#tgDark{width:39px;min-height:39px;height:39px;padding:0;display:grid;place-items:center;background:var(--pp);border:1.5px solid var(--ik)}
-#tgDark .sun,body.dark #tgDark .moon{display:none}body.dark #tgDark .sun{display:block}
 #credit{display:none;position:fixed;left:12px;bottom:calc(196px + env(safe-area-inset-bottom));z-index:2;font:500 9px "IBM Plex Mono",monospace;color:var(--ik);opacity:.75;pointer-events:none}
 body.photo.game #credit{display:block}
 body:not(.game) #credit{display:none}
 /* strip + bottom bar: one band */
-#strip{left:0!important;transform:none!important;width:100%!important;border-radius:0!important;outline:0!important;background:transparent!important;border-top:1.5px solid var(--ik);box-shadow:none!important;bottom:calc(92px + env(safe-area-inset-bottom))!important;height:84px!important}
+#strip{left:0!important;transform:none!important;width:100%!important;border-radius:0!important;outline:0!important;background:transparent!important;border-top:1px solid var(--ik);box-shadow:none!important;bottom:calc(92px + env(safe-area-inset-bottom))!important;height:84px!important}
 #gBot{left:0!important;transform:none!important;width:100%!important;bottom:0!important;border-radius:0!important;background:var(--pp)!important;box-shadow:none!important;height:calc(92px + env(safe-area-inset-bottom))!important;padding:6px 14px calc(8px + env(safe-area-inset-bottom))!important;gap:8px!important;color:var(--ik)}
 #gBot .cnt{border-right:1px solid var(--ln);padding-right:8px!important;min-width:50px!important}
 #gBot .cnt b{font-size:28px!important;font-weight:600!important;color:var(--ik)}
-#ball{width:auto!important;height:50px!important;min-height:50px!important;margin:0!important;padding:0 16px!important;border-radius:0!important;border:1.5px solid var(--ik)!important;background:var(--ik)!important;color:var(--pp)!important;display:flex!important;align-items:center;gap:8px;box-shadow:none!important;flex:none}
+#ball{width:auto!important;height:50px!important;min-height:50px!important;margin:0!important;padding:0 16px!important;border-radius:0!important;border:1px solid var(--ik)!important;background:var(--ik)!important;color:var(--pp)!important;display:flex!important;align-items:center;gap:8px;box-shadow:none!important;flex:none}
 #ball svg.bi{width:22px!important;height:22px!important;display:block}
 #ball span{font:600 15px "IBM Plex Sans Condensed",sans-serif!important;letter-spacing:.14em;text-transform:uppercase;margin:0!important;color:var(--pp)!important}
 #ball.drop{background:var(--ac)!important;border-color:var(--ac)!important}
@@ -286,25 +283,25 @@ body:not(.game) #credit{display:none}
 #ball.drop svg.bi{display:none}
 #ball.prov{border-style:dashed!important;background:transparent!important;color:var(--ik)!important}#ball.prov span{color:var(--ik)!important}
 #ball.done,#ball.no{opacity:.35}
-#holed,#pen{width:46px!important;height:50px!important;min-height:50px!important;border-radius:0!important;background:transparent!important;border:1.5px solid var(--ik)!important;color:var(--ik)}
+#holed,#pen{width:46px!important;height:50px!important;min-height:50px!important;border-radius:0!important;background:transparent!important;border:1px solid var(--ik)!important;color:var(--ik)}
 #holed.on{background:var(--ik)!important;color:var(--pp)!important}
 #pen.on{background:var(--ac)!important;border-color:var(--ac)!important}
 .rem b{background:none!important;transform:none!important;padding:0!important;color:var(--ac)!important;font-weight:600!important;font-size:26px!important}
 #remS{font-size:10px!important;letter-spacing:.06em!important}
 /* overlays */
 .pill,#nextTee{background:var(--ik)!important;color:var(--pp)!important;border-radius:0!important;font:600 14px "IBM Plex Mono",monospace!important;text-transform:uppercase;letter-spacing:.08em;left:12px!important;transform:none!important;width:calc(100% - 24px)!important;top:calc(112px + env(safe-area-inset-top))!important}
-#gpsPill{left:10px!important;transform:none!important;top:calc(66px + env(safe-area-inset-top))!important;max-width:calc(100% - 72px);white-space:normal!important;line-height:1.25;border-radius:0!important;font:600 11px "IBM Plex Mono",monospace!important;padding:6px 8px!important;background:var(--pp)!important;color:var(--ik)!important;border:1.5px solid var(--ik)}
+#gpsPill{left:10px!important;transform:none!important;top:calc(66px + env(safe-area-inset-top))!important;max-width:calc(100% - 72px);white-space:normal!important;line-height:1.25;border-radius:0!important;font:600 11px "IBM Plex Mono",monospace!important;padding:6px 8px!important;background:var(--pp)!important;color:var(--ik)!important;border:1px solid var(--ik)}
 #gpsPill.live{background:var(--ik)!important;color:var(--pp)!important}
-#toast{top:calc(112px + env(safe-area-inset-top))!important;background:var(--pp)!important;color:var(--ik)!important;border:1.5px solid var(--ik)!important;border-left:5px solid var(--ac)!important;border-radius:0}
+#toast{top:calc(112px + env(safe-area-inset-top))!important;background:var(--pp)!important;color:var(--ik)!important;border:1px solid var(--ik)!important;border-left:5px solid var(--ac)!important;border-radius:0}
 #toast button{background:var(--ik)!important;color:var(--pp)!important}
-#shotBar,#provBar{left:0!important;transform:none!important;width:100%!important;border-radius:0!important;background:var(--pp)!important;color:var(--ik)!important;border-top:1.5px solid var(--ik);bottom:calc(176px + env(safe-area-inset-bottom))!important;box-shadow:none!important}
+#shotBar,#provBar{left:0!important;transform:none!important;width:100%!important;border-radius:0!important;background:var(--pp)!important;color:var(--ik)!important;border-top:1px solid var(--ik);bottom:calc(176px + env(safe-area-inset-bottom))!important;box-shadow:none!important}
 #shotBar #shotS{color:var(--mu)!important}
 #shotDel{background:var(--ac)!important;border-color:var(--ac)!important;color:#fff!important}
 #provFound{background:var(--ik)!important;color:var(--pp)!important}#provLost{background:var(--ac)!important;color:#fff!important;border-color:var(--ac)!important}
 .dlg,#sheet{background:color-mix(in srgb,var(--pp) 40%,rgba(0,0,0,.35))!important}
 .sh{border-bottom:0!important}
 .shf{background:var(--pp)!important}
-.pbtn{background:var(--soft)!important;border:1.5px solid var(--ln)!important}
+.pbtn{background:var(--soft)!important;border:1px solid var(--ln)!important}
 .pbtn b{color:var(--ik)!important;font-size:16px!important;font-weight:600!important;text-transform:none!important}
 #score tr.cur td{background:var(--soft)!important}#score td.u{color:var(--ac)!important}
 .endH b{color:var(--ac)!important;font-weight:600!important}
@@ -316,18 +313,23 @@ body:not(.game) #credit{display:none}
 #pick .pc{width:min(440px,100%);margin:auto;display:grid;gap:8px}
 #pick h1{font-size:34px;margin:0}
 #pick .sub{margin:0 0 10px}
-#pick .zone{margin:14px 0 2px;padding-bottom:4px;border-bottom:1.5px solid var(--ik)}
-.pWm{font:600 15px "IBM Plex Mono",monospace;letter-spacing:.22em}
+#pick .zone{margin:14px 0 2px;padding-bottom:4px;border-bottom:1px solid var(--ik)}
+/* logo : symbole des courbes de niveau + « tee lıne », le point du i en vermillon (comme le trou au centre du symbole) */
+.tlLogo{display:inline-flex;align-items:center;gap:10px;color:var(--ik);line-height:1}
+.tlLogo svg{width:26px;height:26px;flex:none;display:block}
+.tlNm{font:600 15px/1 "IBM Plex Mono",monospace;letter-spacing:0;white-space:nowrap;text-transform:none}
+.tlI{position:relative}
+.tlI::after{content:"";position:absolute;left:50%;top:.24em;width:.17em;height:.17em;margin-left:-.085em;border-radius:50%;background:var(--ac)}
 #pick .pc{gap:0!important;margin:0 auto!important}
 #pick .pTop{min-height:44px;margin-bottom:6px}
 .memB{border:0!important;background:none!important;padding:0!important;min-height:44px;min-width:44px;justify-content:flex-end}
 .memB span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.memB i{width:38px;height:38px;border:1px solid var(--ln);border-radius:50%!important;display:grid;place-items:center;color:var(--ik);font:600 16px "IBM Plex Mono",monospace;font-style:normal}
-.memB.in i{background:var(--ik);color:var(--pp);border-color:var(--ik)}
+.memB i{width:44px;height:44px;box-sizing:border-box;border:1px solid var(--ik);border-radius:0!important;display:grid;place-items:center;color:var(--mu);font:500 13px "IBM Plex Mono",monospace;font-style:normal}
+.memB.in i{background:transparent;color:var(--mu);border-color:var(--ik)}
 .pZone{margin:18px 0 10px;font:600 12px "IBM Plex Mono",monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--mu)}
 .pGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .pTile{display:block;text-align:left;padding:0!important;border:0!important;background:none!important;color:var(--ik)!important;min-width:0}
-.pTile .pImg{position:relative;display:block;aspect-ratio:1;padding:14px;background:color-mix(in srgb,var(--ik) 7%,var(--pp));border:1.5px solid transparent}
+.pTile .pImg{position:relative;display:block;aspect-ratio:1;padding:14px;background:color-mix(in srgb,var(--ik) 7%,var(--pp));border:1px solid transparent}
 .pTile.sel .pImg{border-color:var(--ln)}
 .pTile img{width:100%;height:100%;object-fit:contain;display:block}
 .pTile em{position:absolute;top:8px;left:8px;font:700 10px "IBM Plex Sans Condensed",sans-serif;font-style:normal;letter-spacing:.1em;text-transform:uppercase;background:var(--ac);color:#fff;padding:3px 6px}
@@ -335,7 +337,7 @@ body:not(.game) #credit{display:none}
 #pick .joinB{justify-content:center;gap:10px!important;margin:26px 0 0!important;min-height:46px;padding:0 14px!important;border:1px solid var(--ln)!important;font:600 13px "IBM Plex Sans Condensed",sans-serif;letter-spacing:.1em;text-transform:uppercase}
 #chg{justify-self:start;min-height:34px;padding:0 10px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin-top:-6px}
 /* compte joueur (facultatif) */
-.joinB{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 14px!important;margin:0 0 14px;background:transparent!important;color:var(--ik)!important;border:1.5px solid var(--ik)!important;border-radius:0!important;min-height:58px}
+.joinB{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 14px!important;margin:0 0 14px;background:transparent!important;color:var(--ik)!important;border:1px solid var(--ik)!important;border-radius:0!important;min-height:58px}
 .joinB span{flex:1;display:grid}.joinB b{font:600 16px "IBM Plex Mono",monospace}.joinB small{font:500 12.5px "IBM Plex Sans Condensed",sans-serif;color:var(--mu)}.joinB em{font-style:normal;font:600 22px "IBM Plex Mono",monospace}
 #mjNew{margin-top:8px}#mjNew[hidden]{display:none}
 .pTop,.mTop{display:flex;align-items:center;justify-content:space-between;gap:10px}
@@ -345,7 +347,7 @@ body:not(.game) #credit{display:none}
 .acctBtn.in{background:var(--ik);color:var(--pp);border-color:var(--ik)}
 #accBody{display:grid;gap:10px}
 #accBody.busy{opacity:.55;pointer-events:none}
-#accBody input{font:500 17px Barlow,system-ui,sans-serif;width:100%;min-height:48px;padding:0 12px;border:1.5px solid var(--ik);background:var(--soft);color:var(--ik);border-radius:0;-webkit-user-select:text;user-select:text}
+#accBody input{font:500 17px "IBM Plex Sans Condensed",system-ui,sans-serif;width:100%;min-height:48px;padding:0 12px;border:1px solid var(--ik);background:var(--soft);color:var(--ik);border-radius:0;-webkit-user-select:text;user-select:text}
 #accCode{font:600 26px "IBM Plex Mono",monospace!important;letter-spacing:.35em;text-align:center}
 #accBody .big{display:flex;align-items:center;justify-content:center;gap:8px}
 .accOr{text-align:center;font-size:12px!important;letter-spacing:.08em;text-transform:uppercase}
@@ -354,7 +356,7 @@ body:not(.game) #credit{display:none}
 .accRow{display:flex;gap:8px;align-items:center}.accRow input{flex:1}.accRow button{padding:0 14px;font-weight:700;min-height:48px}
 .accRow span{flex:1;font-weight:600}
 .accHead{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.accType{font:600 12px "IBM Plex Mono",monospace;letter-spacing:.1em;text-transform:uppercase;padding:4px 8px;border:1.5px solid var(--ik)}
+.accType{font:600 12px "IBM Plex Mono",monospace;letter-spacing:.1em;text-transform:uppercase;padding:4px 8px;border:1px solid var(--ik)}
 .accType.t-abonne,.accType.t-master{background:var(--ik);color:var(--pp)}.accType.t-pro{background:var(--ac);border-color:var(--ac);color:#fff}
 .accMail{font-size:13px;color:var(--mu)}
 .accOkLine{color:var(--ik)!important;font-weight:600}
@@ -377,7 +379,7 @@ body:not(.game) #credit{display:none}
 #accBody .lab{margin:8px 0 -4px}
 #accMail{border-width:2px!important}
 .accBoxes{position:relative;display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin:6px 0 2px}
-.accBoxes span{height:60px;border:1.5px solid var(--ik);background:var(--soft);display:grid;place-items:center;font:600 28px "IBM Plex Mono",monospace}
+.accBoxes span{height:60px;border:1px solid var(--ik);background:var(--soft);display:grid;place-items:center;font:600 28px "IBM Plex Mono",monospace}
 .accBoxes span.cur{border:2.5px solid var(--ac)}
 #accBody .accBoxes input{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;border:0;padding:0;caret-color:transparent}
 .accLinks{display:flex;justify-content:space-between;gap:10px}
@@ -389,7 +391,7 @@ body:not(.game) #credit{display:none}
 .accFoot{margin-top:18px!important;color:var(--mu)}
 .accGarde{display:flex;align-items:baseline;gap:10px;padding:12px 0;margin:4px 0 6px;border-top:1px solid var(--ln);border-bottom:1px solid var(--ln)}
 .accGarde b{font:600 24px 'IBM Plex Mono',monospace}.accGarde em{font:600 17px 'IBM Plex Mono',monospace;color:var(--ac);font-style:normal}.accGarde span{margin-left:auto;color:var(--mu);font-size:15px}
-.accBugT{width:100%;font:16px/1.45 'IBM Plex Sans Condensed',sans-serif;color:var(--ik);background:transparent;border:1.5px solid var(--ik);border-radius:0;padding:12px;margin:10px 0 14px;resize:vertical}
+.accBugT{width:100%;font:16px/1.45 'IBM Plex Sans Condensed',sans-serif;color:var(--ik);background:transparent;border:1px solid var(--ik);border-radius:0;padding:12px;margin:10px 0 14px;resize:vertical}
 .accCtbL{margin-top:22px;border-top:1px solid var(--ln)!important}
 .accDemo{position:relative;height:280px;margin:20px -20px 0;overflow:hidden;background:#24371f;cursor:pointer}
 .accDemo svg{position:absolute;inset:0;width:100%;height:100%}
@@ -415,27 +417,26 @@ body:not(.game) #credit{display:none}
 .shMem .big{width:100%}.shMem .shMemS{text-align:center;color:var(--mu);font-size:14.5px;margin:8px 0 0}
 .shMemL{display:flex;justify-content:center;gap:30px;margin-top:16px}
 .shMemL button{background:none;border:0;border-bottom:1px solid var(--ln);border-radius:0;padding:4px 0;color:var(--mu);font:500 14px 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;min-height:40px}
-.accFace{display:flex;flex-direction:column;align-items:center;text-align:center;border:1.5px solid var(--ik);background:var(--soft);padding:22px 18px;margin-top:4px}
+.accFace{display:flex;flex-direction:column;align-items:center;text-align:center;border:1px solid var(--ik);background:var(--soft);padding:22px 18px;margin-top:4px}
 .accFace b{font:600 20px "IBM Plex Mono",monospace;margin-top:10px}.accFace p{font-size:14.5px;color:var(--mu);margin-top:6px!important;line-height:1.4}
 .accCard{position:relative;overflow:hidden;background:#2b2a26;color:#ece4d2;padding:16px 18px;min-height:190px;display:flex;flex-direction:column;margin-top:8px}
-body.dark .accCard{background:#ece4d2;color:#2b2a26}
 .accTopo{position:absolute;right:-50px;top:-30px;width:260px;height:260px;fill:none;stroke:currentColor;opacity:.2;pointer-events:none}
 .accCardT{display:flex;justify-content:space-between;align-items:center}.accCardT b{font:600 13px "IBM Plex Mono",monospace;letter-spacing:.2em}
-.accCard .accType{border:0;background:transparent;color:inherit;outline:1.5px solid currentColor}
+.accCard .tlLogo{color:inherit;gap:8px}.accCard .tlLogo svg{width:20px;height:20px}.accCard .tlNm{font-size:13px}
+.accCard .accType{border:0;background:transparent;color:inherit;outline:1px solid currentColor}
 .accCard .accType.t-master,.accCard .accType.t-abonne{background:#ffc83d;color:#2b2a26;outline:0}.accCard .accType.t-pro{background:var(--ac);color:#fff;outline:0}
 .accCard small{margin-top:26px;font:600 11px "IBM Plex Sans Condensed",sans-serif;letter-spacing:.14em;text-transform:uppercase;opacity:.6}
 .accCard strong{font:600 32px/1.08 "IBM Plex Mono",monospace;overflow-wrap:anywhere}
 .accCardB{margin-top:auto;padding-top:14px;display:flex;justify-content:space-between;gap:10px;font:500 11.5px "IBM Plex Mono",monospace;opacity:.75}
 .accCardB span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .accTiles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.accTile{display:flex;align-items:center;gap:10px;padding:10px 12px!important;border:1.5px solid var(--ik);text-align:left;min-height:62px;background:transparent;color:var(--ik)}
+.accTile{display:flex;align-items:center;gap:10px;padding:10px 12px!important;border:1px solid var(--ik);text-align:left;min-height:62px;background:transparent;color:var(--ik)}
 .accTile span{display:grid;min-width:0}.accTile b{font-size:15px;font-weight:700}.accTile small{font-size:12px;color:var(--mu);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .accTile.off{opacity:.55}
 /* VIP contributeur : borne géodésique orange sur la carte de membre */
 .accType.accVip{background:var(--ac)!important;color:#fff!important;outline:0!important;display:inline-flex;align-items:center;gap:6px}
 .accGeo{position:absolute;right:22px;top:58px;opacity:.95}.accCard.vip .accVd{color:#f08a68;opacity:1}
-body.dark .accCard.vip .accVd{color:#c4421f}
-.accVst{display:flex;gap:18px;border-top:1.5px solid var(--ik);border-bottom:1.5px solid var(--ik);padding:9px 2px;margin-top:10px}
+.accVst{display:flex;gap:18px;border-top:1px solid var(--ik);border-bottom:1px solid var(--ik);padding:9px 2px;margin-top:10px}
 .accVst b{display:block;font:600 22px "IBM Plex Mono",monospace;white-space:nowrap}.accVst small{font:600 10px "IBM Plex Sans Condensed",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mu)}
 .accTile.accTV{grid-column:1/3;border:2px solid var(--ac);position:relative}
 .accBdg{position:absolute;top:-8px;right:-6px;min-width:22px;height:22px;border-radius:11px;background:var(--ac);color:#fff;font:600 12px/19px "IBM Plex Mono",monospace;font-style:normal;text-align:center;padding:0 5px;border:2px solid var(--pp)}
@@ -456,19 +457,19 @@ body.dark .accCard.vip .accVd{color:#c4421f}
 .accGame em{font:600 22px/1 "IBM Plex Mono",monospace;font-style:normal;text-align:right;display:grid}.accGame em small{font:600 10px "IBM Plex Sans Condensed",sans-serif;letter-spacing:.08em;text-transform:uppercase}
 .accWait{border-left:4px solid var(--ac);padding-left:8px}
 /* rond « club du prochain coup » : sous le bouton nuit, menu en cascade */
-#clubFab{position:fixed;right:10px;top:calc(113px + env(safe-area-inset-top));z-index:8;width:42px;height:42px;min-height:42px;padding:0;border-radius:50%!important;background:var(--pp);border:1.5px solid var(--ik);color:var(--ik);display:none;place-items:center;font:600 15px "IBM Plex Mono",monospace;transition:transform .35s cubic-bezier(.3,1.6,.5,1),background .2s}
+#clubFab{position:fixed;right:10px;top:calc(113px + env(safe-area-inset-top));z-index:8;width:42px;height:42px;min-height:42px;padding:0;border-radius:50%!important;background:var(--pp);border:1px solid var(--ik);color:var(--ik);display:none;place-items:center;font:600 15px "IBM Plex Mono",monospace;transition:transform .35s cubic-bezier(.3,1.6,.5,1),background .2s}
 body.game.clubs #clubFab{display:grid}
 /* « Mes parties » : liste en cartes (une barre par trou) + partie ouverte = journal des clubs */
 #mp{position:fixed;inset:0;z-index:60;background:var(--pp);color:var(--ik);display:flex;flex-direction:column;font-family:"IBM Plex Sans Condensed",sans-serif;padding-top:env(safe-area-inset-top)}
 #mp[hidden]{display:none}
 #mp button{font:inherit;color:inherit;background:transparent;border:0;border-radius:0;min-height:0;text-align:left;padding:0}
-.mpTop{display:flex;align-items:center;gap:8px;min-height:56px;padding:0 6px 0 14px;border-bottom:1.5px solid var(--ik);flex:none}
+.mpTop{display:flex;align-items:center;gap:8px;min-height:56px;padding:0 6px 0 14px;border-bottom:1px solid var(--ik);flex:none}
 .mpTop b{font:600 21px "IBM Plex Mono",monospace;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mpTop small{font:600 11px "IBM Plex Sans Condensed",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mu);white-space:nowrap}
 #mp #mpBack{font:600 26px/1 "IBM Plex Mono",monospace;width:30px;min-height:44px;margin-left:-6px}
 #mp #mpX{width:44px;min-height:44px;display:grid;place-items:center}
 #mpBody{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:14px 14px calc(24px + env(safe-area-inset-bottom))}
-#mp .mpCard{display:block;width:100%;border:1.5px solid var(--ik);padding:12px;margin-bottom:10px}
+#mp .mpCard{display:block;width:100%;border:1px solid var(--ik);padding:12px;margin-bottom:10px}
 #mp .mpCard:active,#mp .mpRow:active{background:var(--soft)}
 .mpL1{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.mpL1 b{font-size:16px;font-weight:600}.mpL1 small{color:var(--mu);font-size:12.5px}
 .mpL2,.mpSum{display:flex;align-items:baseline;gap:10px;margin-top:4px;flex-wrap:wrap}
@@ -485,12 +486,12 @@ body.game.clubs #clubFab{display:grid}
 #mp .mpRow{display:flex;align-items:center;gap:10px;width:100%;padding:9px 0;border-bottom:1px solid var(--ln)}
 .mpN{font:600 15px "IBM Plex Mono",monospace;width:22px;flex:none}
 .mpS{display:inline-grid;place-items:center;width:26px;height:26px;flex:none;font:600 14px "IBM Plex Mono",monospace;margin-right:4px}
-.mpS.b{border-radius:50%;border:1.5px solid var(--ac);color:var(--ac)}
+.mpS.b{border-radius:50%;border:1px solid var(--ac);color:var(--ac)}
 .mpS.e{border-radius:50%;box-shadow:0 0 0 1.5px var(--ac),0 0 0 3.5px var(--pp),0 0 0 5px var(--ac);color:var(--ac)}
-.mpS.o{border:1.5px solid var(--ik)}.mpS.d{border:1.5px solid var(--ik);box-shadow:0 0 0 2px var(--pp),0 0 0 3.5px var(--ik)}
+.mpS.o{border:1px solid var(--ik)}.mpS.d{border:1px solid var(--ik);box-shadow:0 0 0 2px var(--pp),0 0 0 3.5px var(--ik)}
 .mpChain{flex:1;display:flex;flex-wrap:wrap;align-items:center;gap:3px 4px;min-width:0}
 .mpC{display:inline-grid;justify-items:center}.mpC small{font:500 9.5px "IBM Plex Mono",monospace;color:var(--mu);min-height:11px}
-.mpP{display:inline-grid;place-items:center;align-content:center;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--ik);background:#ece4d2;color:#2b2a26}
+.mpP{display:inline-grid;place-items:center;align-content:center;width:34px;height:34px;border-radius:50%;border:1px solid var(--ik);background:#ece4d2;color:#2b2a26}
 .mpP svg{width:20px;height:20px}.mpP b{font:600 8px/1 "IBM Plex Mono",monospace;margin-top:-2px}
 .mpP.nu i{width:8px;height:8px;border-radius:50%;background:#2b2a26}
 .mpP.pen{border-color:var(--ac);color:var(--ac);font:600 12px "IBM Plex Mono",monospace;border-style:dashed}
@@ -509,7 +510,7 @@ body.game.clubs #toast{left:12px!important;transform:none!important;width:calc(1
 #clubFab:active{transform:scale(.9)}
 #clubVeil{position:fixed;inset:0;z-index:7;background:rgba(43,42,38,.18);opacity:0;pointer-events:none;transition:opacity .3s}
 #clubVeil.on{opacity:1;pointer-events:auto}
-#clubMenu .c{position:fixed;z-index:8;width:46px;height:46px;min-height:46px;padding:0;border-radius:50%!important;background:var(--pp);border:1.5px solid var(--ik);color:var(--ik);display:grid;place-items:center;align-content:center;font:600 15px/1 "IBM Plex Mono",monospace;box-shadow:0 4px 10px rgba(0,0,0,.18);opacity:0;transform:translate(0,0) scale(.2);transition:transform .45s cubic-bezier(.3,1.5,.5,1),opacity .2s}
+#clubMenu .c{position:fixed;z-index:8;width:46px;height:46px;min-height:46px;padding:0;border-radius:50%!important;background:var(--pp);border:1px solid var(--ik);color:var(--ik);display:grid;place-items:center;align-content:center;font:600 15px/1 "IBM Plex Mono",monospace;box-shadow:0 4px 10px rgba(0,0,0,.18);opacity:0;transform:translate(0,0) scale(.2);transition:transform .45s cubic-bezier(.3,1.5,.5,1),opacity .2s}
 #clubMenu .c svg{width:26px;height:26px;display:block;margin-top:2px}#clubMenu .c b{font:600 11px/1 "IBM Plex Mono",monospace;margin-top:-1px}
 #clubMenu .c small{font:600 7.5px/1.2 "IBM Plex Sans Condensed",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mu)}
 #clubMenu .c.sel{outline:3px solid var(--ac);outline-offset:2px}
@@ -526,10 +527,10 @@ body:has(#sheet:not([hidden])) #nextTee{display:none!important}
 body:has(#gBot.done) #nextTee{top:auto!important;bottom:calc(22px + env(safe-area-inset-bottom))!important;left:auto!important;right:12px!important;width:calc(100% - 162px)!important;min-height:50px!important;z-index:5!important;box-shadow:none!important}
 body:has(#gBot.done) #clubFab,body:has(#gBot.done) #vipFab,body:has(#sheet:not([hidden])) #clubFab,body:has(#sheet:not([hidden])) #vipFab{display:none!important}
 #gBot.done #sLab{color:var(--ac)!important}
-.accTiles #accMP{border:1.5px solid var(--ik)!important}
+.accTiles #accMP{border:1px solid var(--ik)!important}
 #mpX[hidden]{display:none!important}
 #accOk[hidden]{display:none!important}
-#gTop .nav,#bOpt,#clubFab,#tgDark,#vipFab{min-width:44px!important;min-height:44px!important;width:44px!important;height:44px!important}
+#gTop .nav,#bOpt,#clubFab,#vipFab{min-width:44px!important;min-height:44px!important;width:44px!important;height:44px!important}
 #startGrid button{min-height:44px!important}#chg{min-height:44px!important;white-space:nowrap}
 /* ===== Épure (déc. 2026) : rien qui ne serve pas au moment présent ===== */
 #mS,.mTop .acctBtn{display:none!important}
@@ -549,7 +550,7 @@ body:not(.explore) #mapTg{display:none!important}
 #sTot:empty{display:none}
 .shh button#closeSheet{width:44px;padding:0!important;border:0!important;background:transparent!important;font-size:0!important}
 .shh button#closeSheet::after{content:"✕";font-size:22px;color:var(--ik)}
-.sc9{display:grid;grid-template-columns:44px repeat(9,1fr) 40px;border-top:1.5px solid var(--ik);margin:10px 0 2px;font:500 13px "IBM Plex Mono",monospace;text-align:center}
+.sc9{display:grid;grid-template-columns:44px repeat(9,1fr) 40px;border-top:1px solid var(--ik);margin:10px 0 2px;font:500 13px "IBM Plex Mono",monospace;text-align:center}
 .sc9>*{padding:7px 0;border-bottom:1px solid var(--ln)}
 .sc9 .h{color:var(--mu);font-size:11px}.sc9 .l{text-align:left;font:600 10px "IBM Plex Sans Condensed",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mu);align-self:center}
 .sc9 .t{font-weight:600}.sc9 .u{color:var(--ac)}.sc9 .cur{background:var(--soft)}
@@ -558,7 +559,6 @@ body:not(.explore) #mapTg{display:none!important}
 .scTot b{font:600 28px "IBM Plex Mono",monospace;color:var(--ik);letter-spacing:0}
 .shRow{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:52px;margin-top:14px;padding:0 2px!important;background:transparent!important;border:0!important;border-top:1px solid var(--ln)!important;border-bottom:1px solid var(--ln)!important;color:var(--ik)!important;font:500 15px "IBM Plex Sans Condensed",sans-serif!important;text-transform:none!important;letter-spacing:0!important}
 .shRow i{width:42px;height:24px;border-radius:12px;background:var(--ln);position:relative}.shRow i::after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:var(--pp);transition:left .2s}
-body.dark .shRow i{background:var(--ac)}body.dark .shRow i::after{left:21px}
 .shf{display:flex;justify-content:space-between;gap:10px;margin-top:6px}
 .shf button{flex:1;min-height:48px!important;background:transparent!important;border:0!important;color:var(--ik)!important;font:600 14px "IBM Plex Sans Condensed",sans-serif!important;letter-spacing:.02em!important;text-transform:none!important;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 .shf #bNew{color:var(--ac)!important}
@@ -571,7 +571,7 @@ body.dark .shRow i{background:var(--ac)}body.dark .shRow i::after{left:21px}
 /* déplacer un coup : consigne posée au-dessus de la barre, carte libre (2026-12-14) */
 #shotHint{display:none;position:absolute;left:0;right:0;bottom:100%;margin:0 0 10px;text-align:center;pointer-events:none}
 #shotBar.moving #shotHint{display:block}
-#shotHint span{display:inline-block;padding:6px 10px;background:var(--pp);color:var(--ik);border:1.5px solid var(--ik);font:600 11px "IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase}
+#shotHint span{display:inline-block;padding:6px 10px;background:var(--pp);color:var(--ik);border:1px solid var(--ik);font:600 11px "IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase}
 #shotBar.moving{outline:0!important}
 #shotBar.moving #shotMove{background:var(--ik)!important;color:var(--pp)!important;border-color:var(--ik)!important}
 /* bande d'avancée : glisser vers le bas pour la ranger, vers le haut pour la sortir (mémorisé) */
@@ -582,7 +582,7 @@ html.stripOff #strip::before{top:9px;opacity:.45}
 html.stripOff #shotBar,html.stripOff #provBar{bottom:calc(114px + env(safe-area-inset-bottom))!important}
 html.stripOff #credit{bottom:calc(134px + env(safe-area-inset-bottom))}
 /* ===== Charte « Trait fin » (2026-12-14) : filets fins, ronds, pas de cadre ; la couleur ne sert qu'à dire quelque chose ===== */
-:root{--vip:#e8742c;--hl:rgba(43,42,38,.55)}body.dark{--vip:#f08a3e;--hl:rgba(236,228,210,.5)}
+:root{--vip:#e8742c;--hl:rgba(43,42,38,.55)}
 /* chargement neutre */
 #load{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:26px;background:var(--pp)!important;color:var(--ik)!important;transition:opacity .4s}
 #load.out{opacity:0;pointer-events:none;transition:opacity .5s}
@@ -764,8 +764,8 @@ body.inGame #repCard{padding-bottom:calc(86px + env(safe-area-inset-bottom))}
 #sheet{display:flex!important;flex-direction:column;align-items:stretch!important;background:transparent!important}
 #sheet[hidden]{display:none!important}
 #sheet .shTop{flex:1 1 auto;min-height:calc(124px + env(safe-area-inset-top));background:var(--pp);display:flex;flex-direction:column;justify-content:flex-end;padding:calc(12px + env(safe-area-inset-top)) 18px 12px;overflow:hidden}
-#shWin{flex:none;height:84px;border-top:1.5px solid var(--ik)}
-#sheet .sh{flex:none;width:100%!important;max-height:calc(100% - 208px - env(safe-area-inset-top))!important;border:0!important;border-top:1.5px solid var(--ik)!important;border-radius:0!important;box-shadow:none!important;padding:14px 18px calc(18px + env(safe-area-inset-bottom))!important;display:block!important;overscroll-behavior:contain}
+#shWin{flex:none;height:84px;border-top:1px solid var(--ik)}
+#sheet .sh{flex:none;width:100%!important;max-height:calc(100% - 208px - env(safe-area-inset-top))!important;border:0!important;border-top:1px solid var(--ik)!important;border-radius:0!important;box-shadow:none!important;padding:14px 18px calc(18px + env(safe-area-inset-bottom))!important;display:block!important;overscroll-behavior:contain}
 #sheet .sh::before{content:"";display:block;width:38px;height:4px;border-radius:2px;background:var(--ln);margin:-4px auto 8px}
 #sheet:not([hidden]) .sh{animation:shUp .52s cubic-bezier(.22,1,.36,1) backwards}
 #sheet:not([hidden]) .shTop{animation:shIn .42s ease backwards}
@@ -788,15 +788,14 @@ body.inGame #repCard{padding-bottom:calc(86px + env(safe-area-inset-bottom))}
 #sheet .sc9{margin:10px 0 2px}
 #sheet .shRow{margin-top:8px}
 #sheet .shf{display:grid!important;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
-#sheet .shf button{display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px!important;padding:0 12px!important;border:1.5px solid var(--ik)!important;border-radius:0!important;background:transparent!important;color:var(--ik)!important;font:600 13px "IBM Plex Sans Condensed",sans-serif!important;letter-spacing:.16em!important;text-transform:uppercase!important;text-decoration:none!important;white-space:nowrap}
+#sheet .shf button{display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px!important;padding:0 12px!important;border:1px solid var(--ik)!important;border-radius:0!important;background:transparent!important;color:var(--ik)!important;font:600 13px "IBM Plex Sans Condensed",sans-serif!important;letter-spacing:.16em!important;text-transform:uppercase!important;text-decoration:none!important;white-space:nowrap}
 #sheet .shf button svg{flex:none}
 #sheet .shf #bNew{border-color:var(--ac)!important;color:var(--ac)!important}
 #sheet .shf #bQuit{background:var(--ik)!important;color:var(--pp)!important}
 #sheet.end .shf #bNew{border-color:var(--ik)!important;color:var(--ik)!important;letter-spacing:.1em!important}
 #sheet .shf button:active{transform:scale(.98)}
 #sheet.end .shf #bQuit{font:600 13px "IBM Plex Sans Condensed",sans-serif!important;letter-spacing:.16em!important}
-#sheet #shDark[hidden]{display:none!important}
-.shWx{display:grid;grid-template-columns:1fr 1fr;background:var(--pp);border:1.5px solid var(--ik);padding:12px 14px}
+.shWx{display:grid;grid-template-columns:1fr 1fr;background:var(--pp);border:1px solid var(--ik);padding:12px 14px}
 .shWx>div{display:grid;gap:3px;align-content:start}.shWx>div+div{border-left:1px solid var(--ln);padding-left:12px}
 .shWx b{font:500 24px "IBM Plex Mono",monospace;letter-spacing:-.02em;display:flex;align-items:center;gap:6px;color:var(--ik)}
 .shWx b.acc{color:var(--ac)}
@@ -852,7 +851,8 @@ html.rise #pick>.pc,html.rise #menu{animation:teeRise .6s cubic-bezier(.2,.7,.2,
 </style>
 </head>
 <body class="menu">
-<script>try{if(JSON.parse(localStorage.getItem('golf-theme')||'{}').dark)document.body.classList.add('dark');}catch(e){}</script>
+<!-- logo Tee Line : le symbole des courbes de niveau, réutilisé partout par <use href="#tlSym"> -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="tlSym" viewBox="10.22 8.92 89.45 89.45"><path d="M96.1,51.0 C96.1,52.7 95.9,54.5 95.5,56.2 C95.1,57.8 94.4,59.5 93.7,61.1 C92.9,62.6 91.9,64.1 90.8,65.5 C89.8,66.9 88.5,68.3 87.2,69.5 C86.0,70.7 84.5,71.8 83.1,72.9 C81.7,73.9 80.2,74.8 78.7,75.7 C77.2,76.6 75.7,77.4 74.2,78.1 C72.7,78.9 71.1,79.5 69.6,80.2 C68.1,80.8 66.5,81.4 64.9,82.0 C63.4,82.6 61.8,83.2 60.2,83.7 C58.6,84.2 56.9,84.7 55.2,85.1 C53.5,85.5 51.8,85.8 50.0,86.1 C48.2,86.4 46.4,86.6 44.5,86.6 C42.7,86.7 40.8,86.7 38.9,86.5 C37.1,86.3 35.2,86.0 33.4,85.5 C31.6,85.0 29.8,84.4 28.1,83.6 C26.4,82.8 24.8,81.9 23.4,80.8 C22.0,79.8 20.6,78.5 19.5,77.3 C18.3,76.0 17.3,74.5 16.5,73.1 C15.7,71.6 15.1,70.1 14.7,68.5 C14.2,67.0 13.9,65.4 13.8,63.9 C13.7,62.4 13.7,60.8 13.9,59.3 C14.0,57.8 14.3,56.4 14.6,55.0 C15.0,53.6 15.4,52.3 15.9,51.0 C16.4,49.7 16.9,48.5 17.5,47.3 C18.0,46.1 18.6,45.0 19.2,43.9 C19.8,42.8 20.4,41.7 21.1,40.7 C21.7,39.7 22.4,38.6 23.1,37.6 C23.8,36.6 24.5,35.6 25.2,34.7 C26.0,33.7 26.8,32.7 27.7,31.8 C28.6,30.9 29.5,30.0 30.5,29.1 C31.5,28.3 32.5,27.4 33.7,26.7 C34.8,25.9 36.0,25.2 37.3,24.6 C38.5,24.0 39.9,23.4 41.2,22.9 C42.6,22.4 44.1,22.0 45.5,21.7 C47.0,21.4 48.5,21.1 50.0,21.0 C51.5,20.8 53.1,20.7 54.6,20.7 C56.2,20.7 57.8,20.8 59.4,20.9 C61.0,21.0 62.6,21.2 64.2,21.5 C65.8,21.8 67.4,22.2 69.1,22.6 C70.7,23.0 72.3,23.6 73.9,24.2 C75.6,24.8 77.2,25.5 78.7,26.3 C80.3,27.1 81.9,28.0 83.3,29.0 C84.8,30.0 86.3,31.1 87.6,32.4 C88.9,33.6 90.1,34.9 91.2,36.3 C92.2,37.8 93.2,39.3 93.9,40.9 C94.7,42.5 95.3,44.1 95.6,45.8 C96.0,47.5 96.2,49.3 96.2,51.0 Z" fill="none" stroke="currentColor" stroke-width="5"/><path d="M84.7,49.0 C84.7,50.2 84.3,51.4 83.9,52.6 C83.5,53.7 82.9,54.8 82.3,55.9 C81.6,56.9 80.8,57.9 80.0,58.8 C79.1,59.7 78.2,60.5 77.2,61.3 C76.3,62.0 75.3,62.7 74.3,63.4 C73.3,64.0 72.2,64.6 71.2,65.1 C70.2,65.6 69.2,66.1 68.2,66.6 C67.2,67.0 66.2,67.5 65.2,67.9 C64.2,68.3 63.2,68.7 62.2,69.1 C61.2,69.5 60.2,69.9 59.1,70.2 C58.1,70.6 57.0,70.9 55.9,71.2 C54.8,71.5 53.7,71.7 52.5,71.9 C51.3,72.1 50.1,72.2 48.9,72.3 C47.7,72.3 46.5,72.3 45.3,72.1 C44.1,72.0 42.9,71.7 41.7,71.4 C40.6,71.1 39.4,70.6 38.4,70.1 C37.3,69.5 36.3,68.8 35.4,68.1 C34.6,67.4 33.8,66.6 33.1,65.7 C32.4,64.8 31.8,63.9 31.4,62.9 C30.9,62.0 30.6,61.0 30.3,60.0 C30.1,59.0 30.0,58.0 29.9,57.1 C29.8,56.1 29.9,55.1 30.0,54.2 C30.0,53.3 30.2,52.4 30.4,51.5 C30.6,50.6 30.8,49.8 31.1,49.0 C31.3,48.2 31.6,47.4 31.9,46.7 C32.1,45.9 32.4,45.2 32.7,44.4 C33.0,43.7 33.4,43.0 33.7,42.3 C34.0,41.6 34.4,40.9 34.8,40.2 C35.2,39.5 35.6,38.8 36.1,38.2 C36.5,37.5 37.0,36.8 37.6,36.2 C38.1,35.5 38.8,34.9 39.4,34.3 C40.1,33.7 40.8,33.2 41.5,32.7 C42.3,32.2 43.1,31.7 44.0,31.3 C44.8,30.8 45.7,30.4 46.6,30.1 C47.5,29.8 48.5,29.5 49.5,29.3 C50.5,29.0 51.5,28.8 52.5,28.7 C53.5,28.5 54.6,28.4 55.7,28.4 C56.7,28.3 57.8,28.3 58.9,28.3 C60.1,28.4 61.2,28.4 62.3,28.6 C63.5,28.7 64.7,28.9 65.9,29.1 C67.0,29.3 68.3,29.6 69.4,30.0 C70.6,30.4 71.8,30.8 73.0,31.4 C74.2,31.9 75.3,32.5 76.4,33.2 C77.5,33.9 78.5,34.7 79.5,35.6 C80.4,36.5 81.3,37.5 82.0,38.5 C82.7,39.5 83.3,40.6 83.8,41.8 C84.3,42.9 84.6,44.1 84.8,45.3 C84.9,46.6 84.9,47.8 84.8,49.0 Z" fill="none" stroke="currentColor" stroke-width="5"/><path d="M72.2,47.5 C72.1,48.1 71.9,48.8 71.6,49.4 C71.3,50.0 70.9,50.5 70.4,51.1 C70.0,51.6 69.5,52.1 69.0,52.5 C68.5,52.9 68.0,53.3 67.5,53.7 C66.9,54.1 66.4,54.4 65.9,54.7 C65.3,55.0 64.8,55.2 64.3,55.5 C63.8,55.7 63.2,56.0 62.7,56.2 C62.2,56.4 61.8,56.6 61.3,56.8 C60.8,57.0 60.3,57.3 59.8,57.5 C59.3,57.7 58.8,57.9 58.3,58.1 C57.8,58.2 57.2,58.4 56.7,58.6 C56.1,58.7 55.6,58.9 55.0,59.0 C54.4,59.1 53.8,59.1 53.2,59.1 C52.6,59.2 52.0,59.1 51.4,59.0 C50.8,59.0 50.2,58.8 49.6,58.6 C49.1,58.4 48.5,58.2 48.0,57.9 C47.5,57.6 47.0,57.3 46.6,56.9 C46.2,56.5 45.8,56.1 45.5,55.6 C45.2,55.2 44.9,54.7 44.7,54.3 C44.5,53.8 44.4,53.3 44.2,52.8 C44.1,52.4 44.1,51.9 44.0,51.4 C44.0,50.9 44.0,50.5 44.0,50.0 C44.0,49.6 44.0,49.2 44.1,48.7 C44.1,48.3 44.2,47.9 44.3,47.5 C44.3,47.1 44.4,46.7 44.5,46.3 C44.6,45.9 44.7,45.5 44.8,45.1 C44.9,44.8 45.0,44.4 45.1,44.0 C45.3,43.6 45.4,43.2 45.6,42.8 C45.8,42.5 46.0,42.1 46.2,41.7 C46.5,41.4 46.7,41.0 47.0,40.6 C47.3,40.3 47.7,40.0 48.0,39.7 C48.4,39.4 48.7,39.1 49.2,38.8 C49.6,38.5 50.0,38.3 50.4,38.1 C50.9,37.8 51.4,37.6 51.9,37.4 C52.4,37.3 52.9,37.1 53.4,37.0 C53.9,36.8 54.4,36.7 55.0,36.6 C55.6,36.5 56.1,36.4 56.7,36.4 C57.3,36.3 57.9,36.3 58.5,36.3 C59.1,36.2 59.8,36.2 60.4,36.3 C61.1,36.3 61.7,36.4 62.4,36.5 C63.1,36.6 63.8,36.7 64.4,36.9 C65.1,37.1 65.8,37.3 66.5,37.6 C67.1,37.9 67.8,38.3 68.4,38.7 C69.0,39.1 69.5,39.5 70.0,40.0 C70.5,40.5 71.0,41.1 71.3,41.7 C71.7,42.3 72.0,42.9 72.2,43.5 C72.4,44.2 72.5,44.9 72.5,45.5 C72.5,46.2 72.4,46.9 72.3,47.5 Z" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="56.5" cy="47" r="5.6" fill="#e4572e"/></symbol></svg>
 <div id="veil" aria-hidden="true"></div>
 <script>
 /* fondu papier : teeVeil(fn) avant de quitter la page (le voile reste posé pendant le rechargement),
@@ -868,7 +868,7 @@ html.rise #pick>.pc,html.rise #menu{animation:teeRise .6s cubic-bezier(.2,.7,.2,
  addEventListener('pageshow',e=>{if(e.persisted)down();});} // page reprise du cache : on lève le voile
 </script>
 <div id="pick" hidden><div class="pc">
- <div class="pTop"><b class="pWm">TEE LINE</b><button class="acctBtn memB"><span>Espace membre</span><i><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></i></button></div>
+ <div class="pTop"><span class="tlLogo" role="img" aria-label="Tee Line"><svg width="26" height="26" aria-hidden="true"><use href="#tlSym"/></svg><span class="tlNm" aria-hidden="true">tee l<span class="tlI">ı</span>ne</span></span><button class="acctBtn memB"><span>Espace membre</span><i><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></i></button></div>
  <div id="pickVip"></div>
  <div id="pickList"></div>
  <button id="pickJoin" class="joinB"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg>Rejoindre une partie</button>
@@ -904,7 +904,6 @@ html.rise #pick>.pc,html.rise #menu{animation:teeRise .6s cubic-bezier(.2,.7,.2,
   </details>
  </section>
 </aside>
-<div id="mapTg"><button id="tgDark" aria-label="Mode sombre"><svg class="moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg></button></div>
 <div id="gTop" class="bar">
  <button id="prevH" class="nav" aria-label="Trou précédent"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
  <div class="ttl"><b id="gT">Trou 1</b><span id="gSub"></span></div>
@@ -951,8 +950,7 @@ html.rise #pick>.pc,html.rise #menu{animation:teeRise .6s cubic-bezier(.2,.7,.2,
  <div id="endBox" hidden></div>
  <div id="sTot"></div>
  <div id="score"></div>
- <button class="shRow" id="shDark">Mode sombre<i></i></button>
- <div class="shMem"><button id="bMem" class="big">Devenez membre Tee Line</button><p class="shMemS">Gratuitement, en un clic. Votre partie est gardée.</p>
+  <div class="shMem"><button id="bMem" class="big">Devenez membre Tee Line</button><p class="shMemS">Gratuitement, en un clic. Votre partie est gardée.</p>
   <div class="shMemL"><button id="bMemNew">Nouvelle partie</button><button id="bMemQuit">Accueil</button></div></div>
  <div class="shf"><button id="bNew" class="big">Abandonner</button>
  <button id="bQuit" class="ghost"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11.2L12 4l8.5 7.2"/><path d="M6 9.6V20h12V9.6"/><path d="M10 20v-5.5h4V20"/></svg>Accueil</button></div>
@@ -1016,7 +1014,6 @@ const COURSES={
   notes:['Relief : IGN RGE ALTI (sol nu, maille ≈ 1,2 m), exagéré ×2 pour la lisibilité.','Greens, départs, bunkers, fairways, obstacles d\'eau et lignes de jeu : OpenStreetMap (© contributeurs, licence ODbL).','Par, handicaps et distances (jaune, rouge, orange) : carte de score du Golf de Chiberta.','Départs jaunes et rouges placés sur les aires de départ cartographiées ; départs orange des trous 1, 2, 3, 5, 6, 7 et 9 estimés sur la ligne de jeu, à la distance de la carte (± 10 à 15 m).','Distance au drapeau : à vol d\'oiseau, avec la précision du GPS du téléphone (souvent 3 à 10 m).']}
 };
 let CID=null;
-try{if(JSON.parse(localStorage.getItem('golf-theme')||'{}').dark)document.body.classList.add('dark');}catch(e){}
 try{const q=new URLSearchParams(location.search).get('golf');if(q&&COURSES[q])CID=q;}catch(e){}
 /* accueil : les parcours rangés par zone ; rien n'est chargé avant le choix */
 const ZONES={Biarritz:'43°29′N · 1°33′O',Anglet:'43°31′N · 1°31′O'};
@@ -1049,7 +1046,7 @@ document.getElementById('mS').textContent=CO.sub;
 document.getElementById('notes').innerHTML=CO.notes.map(t=>`<li>${t}</li>`).join('');
 /* parcours introuvable (réseau coupé, erreur du serveur) : un message et Réessayer, plutôt qu'une animation sans fin */
 function pasDeReseau(){const l=document.getElementById('load');l.classList.remove('out');l.setAttribute('aria-label','Pas de réseau');
-  l.innerHTML=`<b style="margin:0">Pas de réseau</b><button id="lRetry" style="font:600 15px 'IBM Plex Mono',monospace;padding:14px 28px;border:1.5px solid currentColor;background:none;color:inherit;border-radius:0">Réessayer</button><button id="lHome" style="font:500 14px 'IBM Plex Sans Condensed',sans-serif;background:none;border:0;color:inherit;opacity:.7;text-decoration:underline">Accueil</button>`;
+  l.innerHTML=`<b style="margin:0">Pas de réseau</b><button id="lRetry" style="font:600 15px 'IBM Plex Mono',monospace;padding:14px 28px;border:1px solid currentColor;background:none;color:inherit;border-radius:0">Réessayer</button><button id="lHome" style="font:500 14px 'IBM Plex Sans Condensed',sans-serif;background:none;border:0;color:inherit;opacity:.7;text-decoration:underline">Accueil</button>`;
   document.getElementById('lRetry').onclick=()=>{location.href=location.pathname+'?golf='+CID;};document.getElementById('lHome').onclick=()=>{location.href=location.pathname;};}
 let D;try{D=await getJSON(CO.file,{'data.json':927526,'data-ilbarritz.json':591044,'data-chiberta.json':1474776,'data-imperatrice.json':544074}[CO.file]);}
 catch(e){console.warn('chargement du parcours',e);pasDeReseau();await new Promise(()=>{});} // on s'arrête là : le bouton recharge la page
@@ -1071,13 +1068,12 @@ function hAt(x,z){
 }
 const H=(x,z)=>hAt(x,z)*E;
 const BASE=-14;
-/* ===== thème Carte topo : clair/sombre, plan/photo ===== */
-const THM={dark:false,photo:false};try{const o=JSON.parse(localStorage.getItem('golf-theme')||'{}');THM.dark=!!o.dark;}catch(e){}
+/* ===== thème Carte topo : papier, plan/photo ===== */
+const THM={photo:false};
 const K={};
-function setK(){Object.assign(K,THM.dark?{ink:'#ece4d2',paper:'#171612',acc:'#e4572e',fade:[0.09,0.086,0.07]}:{ink:'#2b2a26',paper:'#ece4d2',acc:'#e4572e',fade:[0.925,0.894,0.824]});
-  document.body.classList.toggle('dark',THM.dark);document.body.classList.toggle('photo',THM.photo);
-  const m=document.querySelector('meta[name=theme-color]');if(m)m.content=K.paper;
-  try{localStorage.setItem('golf-theme',JSON.stringify(THM));}catch(e){}}
+function setK(){Object.assign(K,{ink:'#2b2a26',paper:'#ece4d2',acc:'#e4572e',fade:[0.925,0.894,0.824]});
+  document.body.classList.toggle('photo',THM.photo);
+  const m=document.querySelector('meta[name=theme-color]');if(m)m.content=K.paper;}
 setK();
 const ORTHO=new Image();let orthoP=null;
 function loadOrtho(){if(!orthoP)orthoP=new Promise((ok,ko)=>{ORTHO.onload=()=>ok(ORTHO);ORTHO.onerror=ko;ORTHO.src='ortho.jpg';}).then(()=>ORTHO.decode?ORTHO.decode().catch(()=>{}):0);return orthoP;}
@@ -1148,8 +1144,7 @@ const demC=document.createElement('canvas');demC.width=dw;demC.height=dh;{const 
  for(let i=0;i<dw*dh;i++){const sea=dem[i]<=0.3;im.data.set(sea?[72,196,230,255]:[214,234,172,255],i*4);}demC.getContext('2d').putImageData(im,0,0);}
 const meadow=document.createElement('canvas');meadow.width=dw*2;meadow.height=dh*2;{const q=meadow.getContext('2d');q.imageSmoothingEnabled=true;q.drawImage(demC,0,0,dw*2,dh*2);}
 function paintGround(g,cx,cz,sx,CW,CH){
-const PAL=THM.dark?{rough:'#343e2b',grove:'#2a3322',fairway:'#4b5b3d',fw2:'#465538',tee:'#4f6040',green:'#6a8f48',sand:'#6e6347',water:'#24424f',path:'#6a604c',line:'#ece4d2',cont:'#c9a86a'}
- :{rough:'#c3d49c',grove:'#a9c086',fairway:'#e4eec0',fw2:'#dbe7b4',tee:'#dfe9bf',green:'#b2da7c',sand:'#f6e7b8',water:'#a8d0e2',path:'#a8977a',line:'#4f5f3c',cont:'#8a6f45'};
+const PAL={rough:'#c3d49c',grove:'#a9c086',fairway:'#e4eec0',fw2:'#dbe7b4',tee:'#dfe9bf',green:'#b2da7c',sand:'#f6e7b8',water:'#a8d0e2',path:'#a8977a',line:'#4f5f3c',cont:'#8a6f45'};
 g.imageSmoothingEnabled=true;g.fillStyle=PAL.rough;g.fillRect(0,0,CW,CH);
 function path(a){g.beginPath();for(const r of [a.p,...(Array.isArray(a.h)?a.h:[])]){r.forEach(([x,z],i)=>i?g.lineTo(cx(x),cz(z)):g.moveTo(cx(x),cz(z)));g.closePath();}}
 function stripes(c1,c2,w,ang){const p=document.createElement('canvas');p.width=p.height=w*2;const q=p.getContext('2d');q.fillStyle=c1;q.fillRect(0,0,w*2,w*2);q.fillStyle=c2;q.fillRect(0,0,w,w*2);const pat=g.createPattern(p,'repeat');pat.setTransform(new DOMMatrix().rotate(ang));return pat;}
@@ -1166,8 +1161,8 @@ const ORDER=['scrub','wood','grove','beach','rock','rough','fairway','driving_ra
 g.lineJoin=g.lineCap='round';
 for(const k of ORDER){const st=ST[k];for(const a of D.areas) if(a.k===k){path(a);g.fillStyle=st.f;g.fill('evenodd');if(st.s){g.lineWidth=Math.max(0.8,st.w*sx);g.strokeStyle=st.s;g.globalAlpha=0.8;g.stroke();g.globalAlpha=1;}}}
 for(const l of D.lines){if(l.k!=='path')continue;g.beginPath();l.p.forEach(([x,z],i)=>i?g.lineTo(cx(x),cz(z)):g.moveTo(cx(x),cz(z)));g.setLineDash([1.6*sx,1.2*sx]);g.lineWidth=Math.max(0.8,0.5*sx);g.strokeStyle=PAL.path;g.stroke();g.setLineDash([]);}
-g.save();g.globalCompositeOperation='soft-light';g.globalAlpha=THM.dark?0.55:0.45;g.drawImage(hsC,cx(x0),cz(z0),WM*sx,HM*sx);g.restore();
-drawContours(g,cx,cz,sx,PAL.cont,THM.dark?0.45:0.55);
+g.save();g.globalCompositeOperation='soft-light';g.globalAlpha=0.45;g.drawImage(hsC,cx(x0),cz(z0),WM*sx,HM*sx);g.restore();
+drawContours(g,cx,cz,sx,PAL.cont,0.55);
 }
 // keep only the course: everything outside its outline becomes transparent
 {g.save();g.globalCompositeOperation='destination-in';g.beginPath();
@@ -1190,10 +1185,9 @@ function holeTexture(h){const key=h.n+teeC;if(hTex&&hKey===key)return hTex;if(hT
 
 function repaint(){seed=11;g.clearRect(0,0,CW,CH);paintGround(g,cx,cz,sx,CW,CH);tex.needsUpdate=true;hKey='';
   if(terrain.material.map!==tex&&typeof G!=='undefined'&&G&&mode==='game'){terrain.material.map=holeTexture(holeBy(curHole()));terrain.material.needsUpdate=true;}}
-function themeUI(){document.getElementById('tgDark').setAttribute('aria-label',THM.dark?'Mode clair':'Mode sombre');FU.uBg.value.set(...K.fade);}
+function themeUI(){FU.uBg.value.set(...K.fade);}
 async function setTheme(o){if(o.photo&&!THM.photo){document.getElementById('tgPhoto').classList.add('busy');try{await loadOrtho();}catch(e){document.getElementById('tgPhoto').classList.remove('busy');return;}document.getElementById('tgPhoto').classList.remove('busy');}
   Object.assign(THM,o);setK();themeUI();repaint();if(typeof applyThemeMats==='function')applyThemeMats();}
-document.getElementById('tgDark').onclick=()=>setTheme({dark:!THM.dark});
 themeUI();
 /* ---------- terrain block (game board) ---------- */
 const tg=new THREE.PlaneGeometry(WM,HM,dw-1,dh-1);tg.rotateX(-Math.PI/2);tg.translate(XC,0,ZC);
@@ -1543,7 +1537,7 @@ function holeView(n){if(mode==='game')return topView(n);const h=holeBy(n);
 
 /* ---------- modes: menu, explore, game ---------- */
 let mode='menu';
-function setMode(m){const was=mode;mode=m;document.body.className=m;document.body.classList.toggle('dark',THM.dark);dispatchEvent(new CustomEvent('tee:mode',{detail:m}));if(bldMesh)bldMesh.visible=m!=='game';toastEl.hidden=true;controls.enabled=m!=='game';numGrp.visible=m!=='game';if(was==='game'&&m!=='game'){camReset();terrain.material.map=tex;camera.up.set(0,1,0);avatar.scale.setScalar(2.2);RB=1;controls.target.copy(GC.tgt);}fitView();}
+function setMode(m){const was=mode;mode=m;document.body.className=m;dispatchEvent(new CustomEvent('tee:mode',{detail:m}));if(bldMesh)bldMesh.visible=m!=='game';toastEl.hidden=true;controls.enabled=m!=='game';numGrp.visible=m!=='game';if(was==='game'&&m!=='game'){camReset();terrain.material.map=tex;camera.up.set(0,1,0);avatar.scale.setScalar(2.2);RB=1;controls.target.copy(GC.tgt);}fitView();}
 const KEY=CO.key+'.partie.v1';
 let G=null; // {start, i, strokes:{n:count}}
 let REV=null; // partie revue depuis « Mes parties » : lecture seule, rien n'est enregistré
@@ -2000,7 +1994,7 @@ function renderScore(){const o=order(),cur=curHole(),end=allDone();let tp=0,ts=0
   if(end){const d=ts-tp,cnt=[0,0,0,0,0];for(const h of o.map(holeBy)){const x=G.strokes[h.n]-h.par;cnt[x<=-2?0:x===-1?1:x===0?2:x===1?3:4]++;}
     const pen=o.reduce((a,n)=>a+penCount(n),0);
     eb.innerHTML=`<div class="endH"><b>${ts}</b><span>${d===0?'Par':(d>0?'+':'')+d} · par ${tp}${pen?` · ${pen} pénalité${pen>1?'s':''}`:''}</span></div><div class="stats">${[['Eagle ou mieux',cnt[0]],['Birdies',cnt[1]],['Pars',cnt[2]],['Bogeys',cnt[3]],['Doubles et +',cnt[4]]].filter(x=>x[1]).map(([l,v])=>`<div><b>${v}</b><small>${l}</small></div>`).join('')}</div>`;}
-  document.getElementById('shDark').hidden=end;document.getElementById('bNew').innerHTML=end?'Nouvelle partie':SH_FLAG+'Abandonner';shInfo();}
+  document.getElementById('bNew').innerHTML=end?'Nouvelle partie':SH_FLAG+'Abandonner';shInfo();}
 /* Réglages en partie (Feuille douce) : chrono, chiffres de la partie, vent, nuit, bande de position en haut */
 const SH_FLAG='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 21.5V3"/><path d="M6 4h11l-2.4 3.6L17 11.2H6"/></svg>';
 const shHM=d=>d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
@@ -2060,7 +2054,6 @@ function shWind(){shWindShow();if(shWxBusy||(shWx&&Date.now()-shWx.t<15*60e3)||!
   document.getElementById('closeSheet').onclick=closeSoft;
   sheet.onclick=e=>{if(e.target===sheet||e.target.closest('.shTop')||e.target.id==='shWin')closeSoft();};}
 
-document.getElementById('shDark').onclick=()=>document.getElementById('tgDark').click();
 function checkZone(){} // the player moves to the next hole himself; the banner stays until then
 
 /* ---------- explore UI ---------- */

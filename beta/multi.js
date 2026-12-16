@@ -42,11 +42,11 @@ const css=`
 #mj.att{background:transparent;pointer-events:none;overflow:hidden}
 #mj.att>*{pointer-events:auto}
 .mjPg{width:min(460px,100%);margin:0 auto;min-height:100%;position:relative;padding:env(safe-area-inset-top) 0 calc(100px + env(safe-area-inset-bottom))}
-.mjTop{height:52px;border-bottom:1.5px solid var(--ik);display:flex;align-items:center;gap:8px;padding:0 10px 0 6px;position:sticky;top:0;background:var(--pp);z-index:2}
+.mjTop{height:52px;border-bottom:1px solid var(--ik);display:flex;align-items:center;gap:8px;padding:0 10px 0 6px;position:sticky;top:0;background:var(--pp);z-index:2}
 .mjTop b{font:600 21px "IBM Plex Mono",monospace;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mjTop small{font:600 11px "IBM Plex Sans Condensed";letter-spacing:.1em;text-transform:uppercase;color:var(--mu);white-space:nowrap}
 .mjTop button{min-width:44px;min-height:44px;border:0;background:none;color:var(--ik);font:600 24px "IBM Plex Mono",monospace;padding:0}
-.mjTop button.t{font:600 11.5px "IBM Plex Sans Condensed";letter-spacing:.1em;text-transform:uppercase;border:1.5px solid var(--ik);min-height:34px;padding:0 10px}
+.mjTop button.t{font:600 11.5px "IBM Plex Sans Condensed";letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--ik);min-height:34px;padding:0 10px}
 .mjPad{padding:14px 16px}
 .mjLab{font:600 10.5px "IBM Plex Sans Condensed";letter-spacing:.12em;text-transform:uppercase;color:var(--mu)}
 .mjNote{font-size:13.5px;color:var(--mu);line-height:1.4;margin:0}
@@ -58,10 +58,10 @@ const css=`
 .mjNm{font:600 17px "IBM Plex Sans Condensed"}.mjSub{font-size:12.5px;color:var(--mu)}
 .mjTag{font:600 10px "IBM Plex Sans Condensed";letter-spacing:.1em;text-transform:uppercase;border:1.2px solid var(--ik);padding:2px 6px;white-space:nowrap}
 .mjTag.m{border-color:var(--mu);color:var(--mu)}
-.mjQr{background:#ece4d2;border:1.5px solid var(--ik);padding:9px;flex:none}
+.mjQr{background:#ece4d2;border:1px solid var(--ik);padding:9px;flex:none}
 .mjQr svg{display:block;width:100%;height:auto}
 .mjBtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:54px;border:0;background:var(--ik);color:var(--pp);font:600 15px "IBM Plex Mono",monospace;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
-.mjBtn.o{background:transparent;color:var(--ik);border:1.5px solid var(--ik)}
+.mjBtn.o{background:transparent;color:var(--ik);border:1px solid var(--ik)}
 .mjBtn:disabled{opacity:.45}
 .mjBtn:hover{background:var(--ik)}.mjBtn.o:hover{background:transparent}
 .mjBtn .k{background:var(--ac);color:#fff;padding:2px 7px;letter-spacing:.04em}
@@ -71,24 +71,24 @@ const css=`
 .mjIn{width:100%;border:0;border-bottom:2px solid var(--ik);background:transparent;color:var(--ik);font:600 24px "IBM Plex Mono",monospace;padding:8px 0;border-radius:0;outline:none}
 .mjIn:focus{border-bottom-color:var(--ac)}
 .mjTees{display:flex;gap:6px;margin-top:8px}
-.mjTees button{flex:1;min-height:58px;border:1.5px solid var(--ik);background:transparent;color:var(--ik);display:grid;justify-items:center;align-content:center;gap:2px;font:600 13px "IBM Plex Sans Condensed";padding:4px 0}
+.mjTees button{flex:1;min-height:58px;border:1px solid var(--ik);background:transparent;color:var(--ik);display:grid;justify-items:center;align-content:center;gap:2px;font:600 13px "IBM Plex Sans Condensed";padding:4px 0}
 .mjTees button.sel{border:2.5px solid var(--ac);background:rgba(228,87,46,.08)}
 .mjTees small{font:500 10.5px "IBM Plex Mono",monospace;color:var(--mu)}
 .mjCols{display:flex;gap:12px;margin-top:10px}
 .mjCols button{width:42px;height:42px;min-height:42px;border-radius:50%!important;border:3px solid var(--pp);box-shadow:0 0 0 1.2px var(--ik);padding:0}
 .mjCols button.sel{box-shadow:0 0 0 2.5px var(--ac)}
-.mjBox{border:1.5px solid var(--ik);display:grid;grid-template-columns:1fr 1fr}
+.mjBox{border:1px solid var(--ik);display:grid;grid-template-columns:1fr 1fr}
 .mjBox>div{padding:10px 12px}.mjBox>div+div{border-left:1px solid var(--ln)}
 .mjBox b{font-size:17px;display:block}
 .mjCode{display:flex;gap:10px;margin-top:10px;position:relative}
-.mjCode span{flex:1;height:64px;border:1.5px solid var(--ik);display:grid;place-items:center;font:600 34px "IBM Plex Mono",monospace}
+.mjCode span{flex:1;height:64px;border:1px solid var(--ik);display:grid;place-items:center;font:600 34px "IBM Plex Mono",monospace}
 .mjCode span.cur{box-shadow:inset 0 -4px 0 var(--ac)}
 .mjCode input{position:absolute;inset:0;opacity:0;font-size:16px}
 .mjCam{position:relative;height:300px;background:#2b2f27;overflow:hidden}
 .mjCam video{width:100%;height:100%;object-fit:cover}
 .mjCam i{position:absolute;width:44px;height:44px;border:4px solid #ece4d2}
 .mjCam p{position:absolute;left:0;right:0;bottom:10px;text-align:center;color:#ece4d2;font-size:14.5px;margin:0}
-.mjSheet{position:fixed;left:0;right:0;bottom:0;background:var(--pp);border-top:1.5px solid var(--ik);box-shadow:0 -8px 30px rgba(0,0,0,.18);padding:10px 16px calc(16px + env(safe-area-inset-bottom));width:min(460px,100%);margin:0 auto}
+.mjSheet{position:fixed;left:0;right:0;bottom:0;background:var(--pp);border-top:1px solid var(--ik);box-shadow:0 -8px 30px rgba(0,0,0,.18);padding:10px 16px calc(16px + env(safe-area-inset-bottom));width:min(460px,100%);margin:0 auto}
 .mjBan{position:fixed;left:12px;right:12px;top:calc(12px + env(safe-area-inset-top));background:var(--ik);color:var(--pp);padding:12px 14px;display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px;max-width:436px;margin:0 auto}
 .mjBan i{width:10px;height:10px;border-radius:50%;background:var(--ac);animation:mjPulse 1.4s infinite}
 @keyframes mjPulse{50%{opacity:.25}}
@@ -110,19 +110,19 @@ const css=`
 .mjPast span{width:16px;height:16px;font:600 10px/16px "IBM Plex Mono",monospace;text-align:center;color:#2b2a26}
 .mjPast .b{background:var(--ac);color:#fff;border-radius:50%}.mjPast .p{background:#bfd48c}.mjPast .o{background:#d9d0bb}.mjPast .d{background:#2b2a26;color:#ece4d2}
 .mjHead{background:var(--ik);color:var(--pp);display:flex;padding:8px 16px;font:600 11px "IBM Plex Sans Condensed";letter-spacing:.12em}
-.mjTabs{position:fixed;left:0;right:0;bottom:0;height:calc(60px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);border-top:1.5px solid var(--ik);display:flex;background:var(--pp);width:min(460px,100%);margin:0 auto}
+.mjTabs{position:fixed;left:0;right:0;bottom:0;height:calc(60px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);border-top:1px solid var(--ik);display:flex;background:var(--pp);width:min(460px,100%);margin:0 auto}
 .mjTabs button{flex:1;border:0;background:none;color:var(--mu);font:600 12px "IBM Plex Sans Condensed";letter-spacing:.06em;text-transform:uppercase}
 .mjTabs button.sel{color:var(--ik);box-shadow:inset 0 3px 0 var(--ac)}
 table.mjSc{border-collapse:collapse;width:100%;font:600 14px "IBM Plex Mono",monospace}
-.mjSc th{font:600 10.5px "IBM Plex Sans Condensed";letter-spacing:.06em;text-transform:uppercase;color:var(--mu);padding:6px 0;border-bottom:1.5px solid var(--ik);text-align:center}
+.mjSc th{font:600 10.5px "IBM Plex Sans Condensed";letter-spacing:.06em;text-transform:uppercase;color:var(--mu);padding:6px 0;border-bottom:1px solid var(--ik);text-align:center}
 .mjSc td{text-align:center;height:36px;border-bottom:1px solid var(--ln);padding:0}
 .mjSc td:first-child,.mjSc th:first-child{text-align:left;padding-left:2px}
-.mjSc .b{display:inline-grid;place-items:center;width:27px;height:27px;border-radius:50%;border:1.5px solid var(--ac);color:var(--ac)}
+.mjSc .b{display:inline-grid;place-items:center;width:27px;height:27px;border-radius:50%;border:1px solid var(--ac);color:var(--ac)}
 .mjSc .o{display:inline-grid;place-items:center;width:26px;height:26px;border:1.3px solid var(--ik)}
 .mjSc .d{display:inline-grid;place-items:center;width:26px;height:26px;border:1.3px solid var(--ik);outline:1.3px solid var(--ik);outline-offset:2px}
 .mjSc tr.cur td{background:rgba(228,87,46,.09)}
-.mjSc tr.tot td{border-top:1.5px solid var(--ik);font-weight:600}
-.mjWin{display:flex;align-items:center;gap:14px;border:1.5px solid var(--ik);padding:16px}
+.mjSc tr.tot td{border-top:1px solid var(--ik);font-weight:600}
+.mjWin{display:flex;align-items:center;gap:14px;border:1px solid var(--ik);padding:16px}
 .mjKeep{margin-top:18px;border:2px solid var(--ac);padding:16px;background:rgba(228,87,46,.05)}
 .mjKeep h3{font:600 22px/1.15 "IBM Plex Mono",monospace;margin:0}
 .mjChk{width:26px;height:26px;border-radius:50%;background:var(--ik);color:var(--pp);display:grid;place-items:center;font:600 14px "IBM Plex Mono",monospace;flex:none}
@@ -169,7 +169,7 @@ export async function creer(o){ // o = {parcours, nom, trou, depart} → résout
       const js=S.joueurs||[],n=js.length;
       if(vue==='grand'){root.innerHTML=`<div class="mjPg">${top('À plusieurs',o.nom,'‹')}<div class="mjPad" style="padding-top:18px">
         <div class="mjLab" style="text-align:center">Faites scanner ce code</div>
-        <div style="margin:12px auto 0;width:min(320px,100%);border:1.5px solid var(--ik)">
+        <div style="margin:12px auto 0;width:min(320px,100%);border:1px solid var(--ik)">
           <div style="padding:20px;background:#ece4d2">${qr}</div>
           <div style="border-top:1.5px dashed var(--ik);display:flex;justify-content:space-between;align-items:center;padding:12px 16px">
             <div><div class="mjLab">Code</div><b class="mjMono" style="font-size:34px;letter-spacing:.12em">${esc(r.code)}</b></div>
@@ -178,7 +178,7 @@ export async function creer(o){ // o = {parcours, nom, trou, depart} → résout
         <div style="display:flex;justify-content:center;gap:8px;margin-top:18px">${js.map(j=>dot(j,34)).join('')}</div></div>
         <div class="mjBas"><button class="mjBtn" data-v="salon">Salle d’attente <span class="k">${n}</span></button></div></div>`;}
       else{root.innerHTML=`<div class="mjPg">${top('Partie à plusieurs',`${n}/4`,'×')}
-        <div class="mjPad" style="display:flex;gap:14px;align-items:center;border-bottom:1.5px solid var(--ik);padding:16px">
+        <div class="mjPad" style="display:flex;gap:14px;align-items:center;border-bottom:1px solid var(--ik);padding:16px">
           <div class="mjQr" data-t style="width:150px;cursor:zoom-in">${qr}</div>
           <div style="flex:1;min-width:0"><b class="mjMono" style="font-size:40px;letter-spacing:.1em;line-height:1.1">${esc(r.code)}</b>
           <div style="font-size:13.5px;line-height:1.4;margin-top:6px"><b>${esc(o.nom)}</b><br>trou ${o.trou}</div></div></div>
@@ -393,7 +393,7 @@ export function ouvrirClassement(v='lb',maj,back){if(back!==undefined)clBack=bac
   root.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>ouvrirClassement(b.dataset.tab));}
 function dernier(js){let best=null;for(const j of js){const d=j.etat?.d;if(d&&(!best||d.at>best.d.at))best={j,d};}
   if(!best)return '';const {j,d}=best;
-  return `<div style="margin-top:20px;border:1.5px solid var(--ik);padding:12px 14px"><div class="mjLab">Dernier coup</div><div style="display:flex;align-items:center;gap:10px;margin-top:6px">${dot(j,24)}<span style="font-size:15px"><b>${esc(j.prenom)}</b> · trou ${d.t} · ${d.trou?'dans le trou':`coup ${d.n}${d.c?' · '+esc(court(d.c)):''}${d.m?' · '+d.m+' m':''}`}</span></div></div>`;}
+  return `<div style="margin-top:20px;border:1px solid var(--ik);padding:12px 14px"><div class="mjLab">Dernier coup</div><div style="display:flex;align-items:center;gap:10px;margin-top:6px">${dot(j,24)}<span style="font-size:15px"><b>${esc(j.prenom)}</b> · trou ${d.t} · ${d.trou?'dans le trou':`coup ${d.n}${d.c?' · '+esc(court(d.c)):''}${d.m?' · '+d.m+' m':''}`}</span></div></div>`;}
 
 /* ---------- mon résumé : gardé dans le téléphone, envoyé dès que possible ---------- */
 let PUB=null,envT=0,envoiEnCours=false;
@@ -459,11 +459,11 @@ function garder(j,js,vue='mail',mail='',msg=''){
         await rafraichir().catch(()=>{});bienvenue(j);}catch(e){garder(j,js,'code',mail,errFr(e));}};}
 }
 function bienvenue(j){const r=j.r,d=new Date();const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
-  ouvrir(`<div class="mjPg"><div class="mjTop" style="justify-content:center"><b style="flex:none;letter-spacing:.06em">TEE LINE</b></div><div class="mjPad" style="padding-top:22px">
+  ouvrir(`<div class="mjPg"><div class="mjTop" style="justify-content:center"><span class="tlLogo" role="img" aria-label="Tee Line"><svg width="26" height="26" aria-hidden="true"><use href="#tlSym"/></svg><span class="tlNm" aria-hidden="true">tee l<span class="tlI">ı</span>ne</span></span></div><div class="mjPad" style="padding-top:22px">
     <div style="display:flex;align-items:center;gap:12px">${dot(j,50)}<div><div class="mjLab">Membre depuis aujourd’hui</div><b style="font:600 26px/1.1 'IBM Plex Mono',monospace">Bienvenue, ${esc(j.prenom)}</b></div></div>
     <div style="margin-top:16px"><div class="mjRow"><span class="mjChk">✓</span><div><div class="mjNm" style="font-size:16px">Partie du ${d.toLocaleDateString('fr-FR',{day:'numeric',month:'short'})} enregistrée</div><div class="mjSub">${esc(ctx.nom||'')} · ${r.tot} · départ ${esc((TEEN[j.depart]||'').toLowerCase())}</div></div></div>
-      ${PASSKEY?`<div class="mjRow" id="mjFaceL"><span class="mjChk" style="background:transparent;color:var(--ik);border:1.5px solid var(--ik)">◎</span><div style="flex:1"><div class="mjNm" style="font-size:16px">Face ID</div><div class="mjSub">connexion en un regard</div></div><button class="mjTag" id="mjFace" style="min-height:36px;background:none;color:var(--ik)">Activer</button></div>`:''}</div>
-    ${standalone?'':`<div style="margin-top:18px;border:1.5px solid var(--ik);padding:14px"><b style="font:600 17px 'IBM Plex Mono',monospace">Tee Line sur votre écran d’accueil</b>
+      ${PASSKEY?`<div class="mjRow" id="mjFaceL"><span class="mjChk" style="background:transparent;color:var(--ik);border:1px solid var(--ik)">◎</span><div style="flex:1"><div class="mjNm" style="font-size:16px">Face ID</div><div class="mjSub">connexion en un regard</div></div><button class="mjTag" id="mjFace" style="min-height:36px;background:none;color:var(--ik)">Activer</button></div>`:''}</div>
+    ${standalone?'':`<div style="margin-top:18px;border:1px solid var(--ik);padding:14px"><b style="font:600 17px 'IBM Plex Mono',monospace">Tee Line sur votre écran d’accueil</b>
       <div style="display:flex;gap:10px;margin-top:10px;align-items:center;font-size:14.5px"><span class="mjMono" style="color:var(--ac)">1</span>Touchez <svg width="18" height="22" viewBox="0 0 20 24" aria-label="Partager"><path d="M10 15V2M5 7l5-5 5 5" fill="none" stroke="#2f7df0" stroke-width="2"/><path d="M6 10H3v12h14V10h-3" fill="none" stroke="#2f7df0" stroke-width="2"/></svg> en bas de Safari</div>
       <div style="display:flex;gap:10px;margin-top:8px;font-size:14.5px"><span class="mjMono" style="color:var(--ac)">2</span>« Sur l’écran d’accueil »</div>
       <div style="display:flex;gap:10px;margin-top:8px;font-size:14.5px"><span class="mjMono" style="color:var(--ac)">3</span>« Ajouter » : l’icône Tee Line apparaît</div></div>`}

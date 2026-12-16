@@ -297,25 +297,25 @@ const CSS=`
 #st{position:fixed;inset:0;z-index:61;background:var(--pp);color:var(--ik);display:flex;flex-direction:column;font-family:"IBM Plex Sans Condensed",sans-serif;padding-top:env(safe-area-inset-top)}
 #st[hidden]{display:none}
 #st button{font:inherit;color:inherit;background:transparent;border:0;border-radius:0;min-height:0;text-align:left;padding:0;cursor:pointer}
-.stTop{display:flex;align-items:center;gap:8px;min-height:56px;padding:0 6px 0 14px;border-bottom:1.5px solid var(--ik);flex:none}
+.stTop{display:flex;align-items:center;gap:8px;min-height:56px;padding:0 6px 0 14px;border-bottom:1px solid var(--ik);flex:none}
 .stTop b{font:600 22px "IBM Plex Mono",monospace;flex:1}.stTop small{font:600 11px "IBM Plex Sans Condensed";letter-spacing:.1em;text-transform:uppercase;color:var(--mu)}
 #st #stX{width:44px;min-height:44px;display:grid;place-items:center}
 #stBody{flex:1;overflow-y:auto;padding:0 14px 24px;-webkit-overflow-scrolling:touch}
-.stTabs{flex:none;display:flex;border-top:1.5px solid var(--ik);padding-bottom:env(safe-area-inset-bottom)}
+.stTabs{flex:none;display:flex;border-top:1px solid var(--ik);padding-bottom:env(safe-area-inset-bottom)}
 #st .stTab{flex:1;min-height:54px;text-align:center;font:600 12px "IBM Plex Sans Condensed";letter-spacing:.06em;text-transform:uppercase;color:var(--mu)}
 #st .stTab.on{color:var(--ik);box-shadow:inset 0 3px 0 var(--ac)}
 .stLab{font:600 10.5px "IBM Plex Sans Condensed";letter-spacing:.12em;text-transform:uppercase;color:var(--mu)}
 .stNote{font-size:12px;color:var(--mu);line-height:1.35}.stMt{margin-top:14px!important;display:block}
 .stVide{color:var(--mu);font-size:14px;padding:16px 0}.stErr{color:var(--ac);font-weight:600;font-size:14px;padding:12px 0 0}
 .stFlt{display:flex;gap:6px;padding:10px 0;overflow-x:auto;margin:0 -14px;padding-left:14px;padding-right:14px;border-bottom:1px solid var(--ln);scrollbar-width:none}
-#st .stChip{flex:none;font:600 12px "IBM Plex Sans Condensed";padding:7px 10px;border:1.5px solid var(--ik);white-space:nowrap}
+#st .stChip{flex:none;font:600 12px "IBM Plex Sans Condensed";padding:7px 10px;border:1px solid var(--ik);white-space:nowrap}
 #st .stChip.on,#st .stSeg .on,#st .stHole.on{background:var(--ik);color:var(--pp)}
 .stHero{display:flex;align-items:flex-end;gap:10px;margin:12px 0 4px}.stHero>div{flex:1}
 .stBig{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.stBig b{font:600 44px/1 "IBM Plex Mono",monospace}
 .stTr{font:600 11px "IBM Plex Mono",monospace;color:var(--mu)}.stTr.u{color:var(--ac)}
 .stSpark{color:var(--ik);flex:none}
 .stH{font:600 20px/1.2 "IBM Plex Sans Condensed";margin:16px 0 8px}
-.stBox{border:1.5px solid var(--ik);padding:8px 12px 2px}
+.stBox{border:1px solid var(--ik);padding:8px 12px 2px}
 .stLR{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;margin-top:12px}.stBox .stLR{margin:0}
 #st .stSec{display:flex;align-items:center;gap:8px;width:100%;min-height:52px;border-bottom:1px solid var(--ln)}#st .stSec:last-child{border-bottom:0}
 .stSec.on .stSecL{color:var(--ac)}
@@ -325,31 +325,31 @@ const CSS=`
 .stBox+.stNote{margin-top:6px}
 .stRow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--ln);font-size:14.5px}
 .stRow>b{font:600 15px "IBM Plex Mono",monospace;text-align:right}
-.stKp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1.5px solid var(--ik);margin-top:16px}
+.stKp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid var(--ik);margin-top:16px}
 .stKp>div{padding:10px 11px 11px;border-right:1px solid var(--ln);border-bottom:1px solid var(--ln)}.stKp>div:nth-child(2n){border-right:0}
 .stKp b{display:block;font:600 30px/1.05 "IBM Plex Mono",monospace;margin-top:3px}.stKp b small{font-size:14px}
 .stKp em{font-size:11.5px;color:var(--mu);font-style:normal;display:block;margin-top:2px;line-height:1.3}
 .stPars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:6px}
-.stPars>div{border:1.5px solid var(--ik);padding:8px 10px}.stPars b{display:block;font:600 22px "IBM Plex Mono",monospace}.stPars small{font-size:12px;color:var(--mu)}
-.stCl{flex:none;display:inline-grid;place-items:center;align-content:center;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--ik);background:#ece4d2;color:#2b2a26}
+.stPars>div{border:1px solid var(--ik);padding:8px 10px}.stPars b{display:block;font:600 22px "IBM Plex Mono",monospace}.stPars small{font-size:12px;color:var(--mu)}
+.stCl{flex:none;display:inline-grid;place-items:center;align-content:center;width:34px;height:34px;border-radius:50%;border:1px solid var(--ik);background:#ece4d2;color:#2b2a26}
 .stCl svg{width:58%;height:58%}.stCl b{font:600 8px/1 "IBM Plex Mono",monospace;margin-top:-2px}
-.stLong{display:flex;gap:12px;align-items:center;border:1.5px solid var(--ik);padding:10px 12px;margin-top:12px}
+.stLong{display:flex;gap:12px;align-items:center;border:1px solid var(--ik);padding:10px 12px;margin-top:12px}
 .stLong>div>b{display:block;font:600 30px/1 "IBM Plex Mono",monospace;margin:2px 0}
 .stClub{padding:5px 0;justify-content:flex-start}.stClub svg{flex:none;color:var(--ik)}.stClub>b{width:52px;font-size:16px}.stClub>b small{font-size:10px}.stClub .stNote{width:30px;text-align:right}
 .tk{stroke:var(--ln)}
 .stAxe{position:relative;height:14px;margin-left:40px;font:500 9.5px "IBM Plex Mono",monospace;color:var(--mu)}.stAxe span{position:absolute;transform:translateX(-50%);white-space:nowrap}
 .stHoles{display:flex;gap:5px;padding:9px 0;overflow-x:auto;scrollbar-width:none}
-#st .stHole{flex:none;width:34px;height:34px;display:grid;place-items:center;text-align:center;font:600 12px "IBM Plex Mono",monospace;border:1.5px solid var(--ln)}
+#st .stHole{flex:none;width:34px;height:34px;display:grid;place-items:center;text-align:center;font:600 12px "IBM Plex Mono",monospace;border:1px solid var(--ln)}
 #st .stHole.off{color:var(--mu);opacity:.55}
 .stTrou{display:flex;gap:12px;align-items:flex-start}
-.stMapW{position:relative;flex:none;border:1.5px solid var(--ik);line-height:0;overflow:hidden}
+.stMapW{position:relative;flex:none;border:1px solid var(--ik);line-height:0;overflow:hidden}
 .stDep{position:absolute;left:6px;bottom:6px;background:var(--pp);padding:1px 4px;line-height:1.3}
 .stTrouD{flex:1;min-width:0}
 .stBig2{display:flex;align-items:baseline;gap:8px;margin:2px 0 8px}.stBig2 b{font:600 40px/1 "IBM Plex Mono",monospace}
 .stLine{padding:7px 0;border-bottom:1px solid var(--ln)}.stLine b{display:block;font:600 15px "IBM Plex Mono",monospace}
 .stLeg{display:grid;gap:6px;font-size:12.5px;margin-top:12px}.stLeg i{display:inline-block;width:11px;height:11px;border-radius:50%;background:#2b2a26;vertical-align:-1px;margin-right:5px;box-shadow:0 0 0 1.5px var(--pp)}.stLeg i.u{background:#e4572e}
-body.dark .stLeg i:not(.u){background:#ece4d2}
-.stSeg{display:flex;border:1.5px solid var(--ik);margin:12px 0 4px}#st .stSeg button{flex:1;text-align:center;min-height:36px;font:600 12.5px "IBM Plex Sans Condensed"}
+
+.stSeg{display:flex;border:1px solid var(--ik);margin:12px 0 4px}#st .stSeg button{flex:1;text-align:center;min-height:36px;font:600 12.5px "IBM Plex Sans Condensed"}
 .stEvo{display:block;margin-top:6px;color:var(--ik);overflow:visible}.stEvo text{font:500 10px "IBM Plex Mono",monospace;fill:var(--mu)}.stEvo text.lb{font-weight:600;font-size:11px;fill:var(--ik);paint-order:stroke;stroke:var(--pp);stroke-width:4px;stroke-linejoin:round}
 .stEvo .pa{stroke:var(--mu);opacity:.5}.stEvo .pt{fill:var(--pp);stroke:var(--mu);stroke-width:1.5}
 .stVoileOn{position:relative;overflow:hidden!important}

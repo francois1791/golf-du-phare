@@ -178,7 +178,7 @@ function draw(){
     const pm=rv.length?rv.reduce((a,x)=>a+(+x.precision_m||0),0)/rv.length:null;
     const vd=prof?.vip_depuis?new Date(prof.vip_depuis).toLocaleDateString('fr-FR',{month:'short',year:'numeric'}):'';
     h=`<div class="accCard${vip?' vip':''}"><svg class="accTopo" viewBox="0 0 260 260" aria-hidden="true">${[...Array(9)].map((_,i)=>`<ellipse cx="150" cy="120" rx="${20+i*16}" ry="${12+i*11}" transform="rotate(-25 150 120)"/>`).join('')}</svg>
-      <div class="accCardT"><b>TEE LINE</b>${vip&&!mst?`<span class="accType accVip">${GEO(13,'#fff')} VIP contributeur</span>`:`<span class="accType t-${ty}">${TYPES[ty]}</span>`}</div>
+      <div class="accCardT"><span class="tlLogo" role="img" aria-label="Tee Line"><svg width="26" height="26" aria-hidden="true"><use href="#tlSym"/></svg><span class="tlNm" aria-hidden="true">tee l<span class="tlI">ı</span>ne</span></span>${vip&&!mst?`<span class="accType accVip">${GEO(13,'#fff')} VIP contributeur</span>`:`<span class="accType t-${ty}">${TYPES[ty]}</span>`}</div>
       <strong>${esc(prof?.pseudo||'Sans pseudo')}</strong>${vip?`<span class="accGeo">${GEO(70,'#e4572e')}</span>`:''}
       <div class="accCardB"><span></span><span${vip?' class="accVd"':''}>${vip&&vd?'Contributeur depuis '+esc(vd):depuis()?'Membre depuis '+esc(depuis()):''}</span></div></div>
     ${vip&&!mst?`<div class="accVst"><span><b>${nv}</b><small>relevés validés</small></span><span><b>${na}</b><small>en attente</small></span><span><b>${pm!=null?'±'+pm.toFixed(1).replace('.',',')+' m':'–'}</b><small>précision moy.</small></span></div>`:''}
