@@ -1271,6 +1271,10 @@ body.game #gBot{background:rgba(236,228,210,.996)!important}
 #mp .mpVide,#mp .mpErr{font:500 14px/1.5 "IBM Plex Mono",monospace}
 #mp .mpSum em{font:500 104px/.82 "IBM Plex Mono",monospace!important;letter-spacing:-.03em;color:var(--ik)}
 #mp .mpRow{border-radius:0!important}
+/* ===== Lot 6 · panneaux posés sur la carte de partie : le même papier à 99,6 % (sinon Chrome laisse le haut de la carte vide) ===== */
+body.game #shotBar,body.game #provBar,body.game #penDlg .sh{background:rgba(236,228,210,.996)!important}
+/* ===== Lot 6 · Réduire les animations : rien ne glisse ni ne s'efface, partout (les évènements de fin arrivent quand même) ===== */
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:1ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:1ms!important;transition-delay:0s!important;scroll-behavior:auto!important}}
 </style>
 <style>
 /* Fondu papier entre deux écrans principaux (retour à l'accueil, au départ du parcours…) */
@@ -2624,7 +2628,7 @@ function fitView(){camera.aspect=innerWidth/innerHeight;renderer.setSize(innerWi
   camera.updateProjectionMatrix();}
 addEventListener('resize',fitView);{const ro=new ResizeObserver(()=>fitView());ro.observe(panel);ro.observe(document.querySelector('#menu .mc'));ro.observe(repCard);}
 addEventListener('keydown',e=>{if(e.target.tagName==='BUTTON'&&(e.key==='Enter'||e.key===' '))return;if(e.key==='Escape'){if(MES.on)mesClose();else if(REP)repLeave();else softMenu();}});
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;try{matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',e=>{reduce=e.matches;});}catch(e){}
 /* ===== Lot 4 · Repérage (1B, 3B, 3C, 2A), Mesure (1B, 2A, 3A à 3C) et écran du parcours (1A) ===== */
 const $i=id=>document.getElementById(id);
 const rpTop=$i('rpTop'),rpTab=$i('rpTab'),rpHole=$i('rpHole'),rpOvG=$i('rpOv'),rpHoG=$i('rpHo'),rpMeG=$i('rpMe'),rpNums=$i('rpNums'),rpBig=$i('rpBig'),rpStrip=$i('rpStrip'),
@@ -2873,7 +2877,7 @@ function mesDraw(){if(!MES.on)return;for(const o of H18)if(o.h.n===MES.n)o.lab.v
   const now=performance.now(),f=v=>v.toFixed(1),free=MES.o==='free',t=mesTgt(),pin=mesPin();
   let o=mesOrg();if(free&&MES.Aa){const k=EZP(Math.min(1,(now-MES.Aa.t0)/420));o=mesLerp(MES.Aa.from,MES.Aa.to,k);if(k>=1)MES.Aa=null;}
   // 2A : le point part de l'origine en laissant un trait (420 ms) ; puis les pointillés et les chiffres
-  let k=1,tr=0,dots=1;
+  let k=1,tr=0,dots=1;if(MES.ph==='in'&&reduce)MES.ph='on';
   if(MES.ph==='in'&&!reduce){const e=now-MES.t0;k=EZP(Math.min(1,e/420));tr=e<420?1:Math.max(0,1-(e-420)/160);dots=Math.min(1,Math.max(0,(e-420)/160));if(e>620)MES.ph='on';}
   else if(MES.ph==='out'){const e=now-MES.t0;k=1-EZP(Math.min(1,e/420));tr=k>0?1:0;dots=Math.max(0,1-e/100);}
   const O=mesP(o),Tw=k<1?mesLerp(o,t,k):t,T=mesP(Tw),Pn=mesP(pin),d=mesD(o,t);let s='',l='';

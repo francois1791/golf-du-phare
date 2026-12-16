@@ -132,6 +132,85 @@ html.mjOn body.game #nextTee,html.mjOn body.game .pill{top:calc(162px + env(safe
 html.mjOn body.game #gpsPill{top:calc(116px + env(safe-area-inset-top))!important}
 html.mjOn body.game #toast{top:calc(158px + env(safe-area-inset-top))}
 html.mjWait #menu{display:none}
+/* ===== Lot 6 · À plusieurs (P1D), Rejoindre (P1C), attente, classement : le papier des planches ===== */
+#mj{color:var(--mu);font:500 14px "IBM Plex Mono",monospace}
+#mj .mjPg{padding:0 0 calc(110px + env(safe-area-inset-bottom))}
+#mj .mjTop{height:auto;min-height:0;padding:var(--tS) 24px 0;border:0;gap:14px;background:var(--pp)}
+#mj .mjTop::after{content:"";position:absolute;left:24px;right:24px;bottom:-24px;height:24px;background:linear-gradient(var(--pp),transparent);pointer-events:none}
+#mj .mjTop button[data-x]{flex:none;width:44px;height:44px;min-width:0;min-height:0!important;box-sizing:border-box;border:1px solid var(--ik)!important;background:var(--pp)!important;color:var(--mu)!important;font:400 20px/1 "IBM Plex Mono",monospace!important;display:grid;place-items:center;padding:0!important}
+#mj .mjTop b{flex:1;min-width:0;font:500 13px/1 "IBM Plex Mono",monospace!important;letter-spacing:.22em;text-transform:uppercase;color:var(--mu)}
+#mj .mjTop small{font:500 11px "IBM Plex Mono",monospace;letter-spacing:.16em;color:var(--mu)}
+#mj .mjTop button.t{font:500 11px "IBM Plex Mono",monospace!important;letter-spacing:.16em;min-height:0!important;height:32px}
+#mj .mjPad{padding:24px 24px 0}
+#mj .mjLab{font:500 11px "IBM Plex Mono",monospace!important;letter-spacing:.16em;text-transform:uppercase;color:var(--mu)}
+#mj .mjNote{font:400 14px/1.4 "IBM Plex Sans Condensed",sans-serif;color:var(--mu)}
+#mj .mjMsg{font:400 14px/1.4 "IBM Plex Sans Condensed",sans-serif;color:var(--ac);font-weight:400}
+#mj b,#mj .mjMono{font-weight:500!important}
+.mjDot{border:0!important;box-shadow:none!important;font-weight:500!important}
+#mj .mjRow{gap:14px;padding:14px 0;border-bottom:1px solid rgba(43,42,38,.3)}
+#mj .mjNm{font:500 14px "IBM Plex Mono",monospace!important;color:var(--ik)}
+#mj .mjNm span{font:500 11px "IBM Plex Mono",monospace!important;letter-spacing:.12em;text-transform:uppercase}
+#mj .mjSub{font:500 11px "IBM Plex Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--mu);margin-top:4px}
+#mj .mjQr{background:var(--pp);border:1px solid var(--ik);padding:10px}
+#mj .mjBas{left:0;right:0;padding:0 24px var(--bS);background:var(--pp);gap:12px}
+#mj .mjBas::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:24px;background:linear-gradient(transparent,var(--pp));pointer-events:none}
+#mj .mjBtn{min-height:0;height:48px;font:500 12px "IBM Plex Mono",monospace!important;letter-spacing:.16em!important;border:1px solid var(--ik);background:var(--ik);color:var(--pp)}
+#mj .mjBtn.o{background:transparent;color:var(--ik)}
+#mj .mjBtn:disabled{opacity:1;background:transparent;color:var(--mu);border-color:var(--ln)}
+#mj b.mjMono{color:var(--ik)}
+#mj .mjBtn .k{background:none;color:inherit;padding:0;letter-spacing:inherit}#mj .mjBtn .k::before{content:"· "}
+#mj .mjLien{font:500 11px "IBM Plex Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--mu);text-decoration:none;min-height:44px}
+#mj .mjIn{border-bottom:1px solid var(--ik);font:500 20px "IBM Plex Mono",monospace;padding:10px 0}
+#mj .mjIn:focus{border-bottom-color:var(--ik);box-shadow:inset 0 -1px 0 var(--ik)}
+#mj .mjCode{gap:12px}
+#mj .mjCode span{height:64px;font:500 34px "IBM Plex Mono",monospace;color:var(--ik)}
+#mj .mjCode span.cur{box-shadow:inset 0 0 0 2px var(--ik)}
+#mj .mjTees{gap:0;border:1px solid var(--ik);height:44px;box-sizing:border-box}
+#mj .mjTees button{min-height:0!important;height:auto;border:0!important;border-left:1px solid var(--ln)!important;display:flex;gap:8px;align-items:center;justify-content:center;font:500 11px "IBM Plex Mono",monospace!important;letter-spacing:.12em;text-transform:uppercase;color:var(--mu)!important;background:none!important;padding:0}
+#mj .mjTees button:first-child{border-left:0!important}
+#mj .mjTees button.sel{border:0!important;border-left:1px solid var(--ln)!important;background:none!important;color:var(--ik)!important;box-shadow:inset 0 0 0 2px var(--ik)}
+#mj .mjTees button.sel:first-child{border-left:0!important}
+#mj .mjTees .mjSq{width:11px!important;height:11px!important;border-width:1px;margin:0}
+#mj .mjCam{background:#2b2a26;margin:24px 24px 0;height:260px}
+#mj .mjCam p{font:500 11px "IBM Plex Mono",monospace;letter-spacing:.16em;text-transform:uppercase}
+#mj .mjCam i{border-width:2px}
+#mj .mjHead{background:none;color:var(--mu);border-bottom:1px solid var(--ik);margin:24px 24px 0;padding:0 0 10px;font:500 11px "IBM Plex Mono",monospace;letter-spacing:.16em}
+#mj .mjLb{padding:14px 0;margin:0 24px;border-bottom:1px solid rgba(43,42,38,.3)}
+#mj .mjLb.moi{background:none}
+#mj .mjLb div[style*="font:600 18px"]{font:500 14px "IBM Plex Mono",monospace!important;color:var(--ik)}
+#mj .mjLb b.mjMono{font-size:16px!important;color:var(--ik)}
+#mj .mjPast span{font-weight:500}#mj .mjPast .p{background:#d4c6a3}#mj .mjPast .o{background:#e4dac2}
+#mj .mjTabs{left:24px;right:24px;bottom:var(--bS);height:36px;padding:0;border:1px solid var(--ik);width:auto;box-sizing:border-box;background:var(--pp)}
+#mj .mjTabs button{min-height:0!important;border:0!important;border-left:1px solid var(--ln)!important;font:500 11px "IBM Plex Mono",monospace!important;letter-spacing:.08em;color:var(--mu)!important;background:none!important}
+#mj .mjTabs button:first-child{border-left:0!important}
+#mj .mjTabs button.sel{color:var(--ik)!important;box-shadow:inset 0 0 0 2px var(--ik)}
+#mj table.mjSc{font:500 14px "IBM Plex Mono",monospace}
+#mj .mjSc th{font:500 11px "IBM Plex Mono",monospace;letter-spacing:.12em;color:var(--mu)}
+#mj .mjSc tr.cur td{background:none;box-shadow:inset 0 -2px 0 var(--ik)}
+#mj .mjWin{border:0;border-top:1px solid var(--ik);border-bottom:1px solid var(--ik);padding:18px 0}
+#mj .mjKeep{border:0;border-top:1px solid var(--ik);background:none;padding:18px 0 0}
+#mj .mjKeep h3{font:500 13px/1 "IBM Plex Mono",monospace;letter-spacing:.22em;text-transform:uppercase;color:var(--ik)}
+#mj .mjChk{border-radius:0;font-weight:500}
+/* attente (invité) */
+#mj .mjBan{left:24px;right:24px;top:var(--tS);height:44px;padding:0 14px;box-sizing:border-box;background:var(--pp);color:var(--ik);border:1px solid var(--ik);font:500 12px "IBM Plex Mono",monospace;letter-spacing:.16em;text-transform:uppercase;max-width:none}
+#mj .mjBan i{width:6px;height:6px;border-radius:0}
+#mj .mjBan .mjMono{letter-spacing:.16em}
+#mj .mjSheet{left:0;right:0;width:auto;box-shadow:none;background:rgba(236,228,210,.996);padding:24px 24px var(--bS)}
+#mj .mjGrid4{text-align:left;gap:12px}
+#mj .mjGrid4 .mjNm{font-size:13px!important;margin-top:10px}#mj .mjGrid4 .mjSub{font-size:10px}
+html.mjWait #menu,html.mjWait #mTop{display:none!important}
+/* en partie : la bande des joueurs sous l'en-tête, et la bulle d'un coup */
+#mjBand{left:24px;right:24px;top:calc(var(--tS) + 56px);height:40px;box-sizing:border-box;padding:0;gap:0;border:1px solid var(--ik);background:rgba(236,228,210,.996)}
+#mjBand>div{padding:0 8px;gap:8px;border-left:1px solid var(--ln)}#mjBand>div:first-child{border-left:0}
+#mjBand>div.moi{box-shadow:inset 0 0 0 2px var(--ik)}
+#mjBand .mjDot{width:18px!important;height:18px!important;font-size:9px!important}
+#mjBand b{font:500 13px "IBM Plex Mono",monospace;color:var(--ik)}
+#mjBand small{font:500 9px "IBM Plex Mono",monospace;letter-spacing:.12em;text-transform:uppercase}
+#mjBand small.off{color:var(--ac)}
+html.mjOn #gMenu{z-index:7}
+#mjBulle{left:24px;right:24px;top:calc(var(--tS) + 108px);background:var(--pp);color:var(--ik);border:1px solid var(--ik);padding:0 12px;min-height:40px;box-sizing:border-box;font:500 12px "IBM Plex Mono",monospace;letter-spacing:.04em;max-width:none}
+#mjBulle .mjDot{width:16px!important;height:16px!important;font-size:8px!important}
+#mjBulle small{font:500 10px "IBM Plex Mono",monospace;letter-spacing:.12em;text-transform:uppercase}
 `;
 const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
 const root=document.createElement('div');root.id='mj';root.hidden=true;root.setAttribute('role','dialog');document.body.appendChild(root);
@@ -156,11 +235,11 @@ let chan=null,pollT=0,onChange=null;
 export async function creer(o){ // o = {parcours, nom, trou, depart} → résout {id, code, trou_debut, depart, couleur} au lancement
   const couleur=COULEURS[Math.floor(Math.random()*COULEURS.length)];
   const prenom=(profilLocal()?.pseudo||'Hôte').slice(0,20);
-  ouvrir(`<div class="mjPg">${top('Partie à plusieurs','')}<div class="mjPad"><p class="mjNote">Création de la partie…</p></div></div>`);
+  ouvrir(`<div class="mjPg">${top('À plusieurs','')}<div class="mjPad"><p class="mjNote">Création de la partie…</p></div></div>`);
   let r;
   try{const c=await client();const {data,error}=await c.rpc('creer_salon',{p_parcours:o.parcours,p_trou:o.trou,p_prenom:prenom,p_couleur:couleur,p_depart:o.depart});
     if(error)throw error;r=Array.isArray(data)?data[0]:data;moi=(await moiId())?.id;}
-  catch(e){ouvrir(`<div class="mjPg">${top('Partie à plusieurs','')}<div class="mjPad"><p class="mjMsg">${esc(errFr(e))}</p></div><div class="mjBas"><button class="mjBtn o" data-x>Retour</button></div></div>`);
+  catch(e){ouvrir(`<div class="mjPg">${top('À plusieurs','')}<div class="mjPad"><p class="mjMsg">${esc(errFr(e))}</p></div><div class="mjBas"><button class="mjBtn o" data-x>Retour</button></div></div>`);
     root.querySelector('[data-x]').onclick=fermer;return null;}
   const qr=await qrSvg(lienPartie(r.code));
   return new Promise(res=>{
@@ -168,20 +247,18 @@ export async function creer(o){ // o = {parcours, nom, trou, depart} → résout
     const draw=()=>{if(!S||root.hidden)return;
       const js=S.joueurs||[],n=js.length;
       if(vue==='grand'){root.innerHTML=`<div class="mjPg">${top('À plusieurs',o.nom,'‹')}<div class="mjPad" style="padding-top:18px">
-        <div class="mjLab" style="text-align:center">Faites scanner ce code</div>
         <div style="margin:12px auto 0;width:min(320px,100%);border:1px solid var(--ik)">
           <div style="padding:20px;background:#ece4d2">${qr}</div>
           <div style="border-top:1.5px dashed var(--ik);display:flex;justify-content:space-between;align-items:center;padding:12px 16px">
             <div><div class="mjLab">Code</div><b class="mjMono" style="font-size:34px;letter-spacing:.12em">${esc(r.code)}</b></div>
             <div style="text-align:right;font-size:13px;line-height:1.35"><b>${esc(o.nom)}</b><br>départ au trou ${o.trou}<br><span style="color:var(--mu)">valable 12 h</span></div></div></div>
-        <p class="mjNote" style="text-align:center;margin:16px 10px 0">L’autre joueur ouvre l’appareil photo de son iPhone et vise le code. Pas besoin de compte.</p>
         <div style="display:flex;justify-content:center;gap:8px;margin-top:18px">${js.map(j=>dot(j,34)).join('')}</div></div>
         <div class="mjBas"><button class="mjBtn" data-v="salon">Salle d’attente <span class="k">${n}</span></button></div></div>`;}
-      else{root.innerHTML=`<div class="mjPg">${top('Partie à plusieurs',`${n}/4`,'×')}
-        <div class="mjPad" style="display:flex;gap:14px;align-items:center;border-bottom:1px solid var(--ik);padding:16px">
+      else{root.innerHTML=`<div class="mjPg">${top('À plusieurs',`${n}/4`,'×')}
+        <div class="mjPad" style="display:flex;gap:18px;align-items:center;border-bottom:1px solid var(--ik);padding:24px 0;margin:0 24px">
           <div class="mjQr" data-t style="width:150px;cursor:zoom-in">${qr}</div>
           <div style="flex:1;min-width:0"><b class="mjMono" style="font-size:40px;letter-spacing:.1em;line-height:1.1">${esc(r.code)}</b>
-          <div style="font-size:13.5px;line-height:1.4;margin-top:6px"><b>${esc(o.nom)}</b><br>trou ${o.trou}</div></div></div>
+          <div class="mjSub" style="margin-top:10px;line-height:1.6">${esc(o.nom)}<br>Trou ${o.trou}</div></div></div>
         <div class="mjPad" style="padding-top:4px">${js.map(j=>ligne(j)).join('')}
 </div>
         <div class="mjBas"><button class="mjBtn" data-go ${n<2?'disabled':''}>${n<2?'En attente d’un joueur':`Lancer la partie <span class="k">${n} joueurs</span>`}</button></div></div>`;}
@@ -198,7 +275,8 @@ export async function creer(o){ // o = {parcours, nom, trou, depart} → résout
 }
 function ligne(j){const role=j.joueur===S?.salon?.hote?'Hôte':j.invite?'Invité·e · sans compte':'Compte Tee Line';
   return `<div class="mjRow">${dot(j,30)}<div style="flex:1;min-width:0"><div class="mjNm">${esc(j.prenom)}${j.joueur===moi?' <span style="color:var(--mu);font-size:13px;font-weight:500">(vous)</span>':''}</div>${j.joueur===S?.salon?.hote?'<div class="mjSub">hôte</div>':''}</div></div>`;}
-function top(t,sub,x='×',btn){return `<div class="mjTop"><button data-x aria-label="${x==='‹'?'Retour':'Fermer'}">${x}</button><b>${esc(t)}</b>${btn?`<button class="t" data-t>${esc(btn)}</button>`:`<small>${esc(sub||'')}</small>`}</div>`;}
+const IX={'‹':'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>','×':'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>'};
+function top(t,sub,x='×',btn){return `<div class="mjTop"><button data-x aria-label="${x==='‹'?'Retour':'Fermer'}">${IX[x]||x}</button><b>${esc(t)}</b>${btn?`<button class="t" data-t>${esc(btn)}</button>`:`<small>${esc(sub||'')}</small>`}</div>`;}
 function ouvrir(h,cls=''){root.className=cls;root.innerHTML=h;root.hidden=false;root.scrollTop=0;}
 function fermer(){root.hidden=true;root.className='';root.innerHTML='';document.documentElement.classList.remove('mjWait');stopCam();}
 function alerte(t){const m=root.querySelector('.mjMsg')||Object.assign(document.createElement('p'),{className:'mjMsg'});m.textContent=t;(root.querySelector('.mjPad')||root).appendChild(m);}
@@ -237,14 +315,13 @@ export function rejoindre(o){return new Promise(res=>{
 let cam=null,camT=0;
 function stopCam(){clearInterval(camT);camT=0;if(cam){cam.getTracks().forEach(t=>t.stop());cam=null;}}
 function saisirCode(courses,fin,msg=''){
-  ouvrir(`<div class="mjPg">${top('Rejoindre une partie','')}
+  ouvrir(`<div class="mjPg">${top('Rejoindre','')}
     <div class="mjCam" id="mjCam" hidden><video playsinline muted></video>
       <i style="left:calc(50% - 110px);top:40px;border-right:0;border-bottom:0"></i><i style="right:calc(50% - 110px);top:40px;border-left:0;border-bottom:0"></i>
       <i style="left:calc(50% - 110px);top:216px;border-right:0;border-top:0"></i><i style="right:calc(50% - 110px);top:216px;border-left:0;border-top:0"></i>
-      <p>Visez le code affiché sur le téléphone de l’hôte</p></div>
-    <div class="mjPad"><div class="mjLab" id="mjOu">Tapez le code de la partie</div>
+      <p>QR de l’hôte</p></div>
+    <div class="mjPad"><div class="mjLab" id="mjOu">Code</div>
       <label class="mjCode"><span></span><span></span><span></span><span></span><input id="mjC" inputmode="numeric" autocomplete="one-time-code" maxlength="4" aria-label="Code à 4 chiffres"></label>
-      <p class="mjNote" style="margin-top:12px">Le code à 4 chiffres est sous le QR, sur le téléphone de l’hôte.</p>
       ${msg?`<p class="mjMsg">${esc(msg)}</p>`:''}</div>
     <div class="mjBas"><button class="mjBtn" id="mjGo" disabled>Rejoindre</button></div></div>`);
   const inp=$('mjC'),sp=[...root.querySelectorAll('.mjCode span')],go=$('mjGo');
@@ -255,7 +332,7 @@ function saisirCode(courses,fin,msg=''){
   // caméra : seulement si le téléphone le permet ; sinon le code suffit
   if(navigator.mediaDevices?.getUserMedia)navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'},audio:false}).then(async s=>{
     if(root.hidden||!$('mjCam')){s.getTracks().forEach(t=>t.stop());return;}
-    cam=s;const box=$('mjCam'),v=box.querySelector('video');box.hidden=false;$('mjOu').textContent='ou tapez le code';v.srcObject=s;await v.play().catch(()=>{});
+    cam=s;const box=$('mjCam'),v=box.querySelector('video');box.hidden=false;$('mjOu').textContent='Ou le code';v.srcObject=s;await v.play().catch(()=>{});
     const jsQR=await script('../vendor/jsqr.js','jsQR').catch(()=>null);if(!jsQR)return;
     const cv=document.createElement('canvas'),g=cv.getContext('2d',{willReadFrequently:true});
     camT=setInterval(()=>{if(!v.videoWidth)return;const w=480,h=Math.round(w*v.videoHeight/v.videoWidth);cv.width=w;cv.height=h;g.drawImage(v,0,0,w,h);
@@ -264,13 +341,13 @@ function saisirCode(courses,fin,msg=''){
 }
 
 async function invitation(code,courses,fin,retour){
-  ouvrir(`<div class="mjPg">${top('Tee Line','')}<div class="mjPad"><p class="mjNote">Recherche de la partie ${esc(code)}…</p></div></div>`);
+  ouvrir(`<div class="mjPg">${top('Rejoindre','')}<div class="mjPad"><p class="mjNote">Recherche de la partie ${esc(code)}…</p></div></div>`);
   root.querySelector('[data-x]').onclick=()=>fin(null);
   let info=null,err='';
   try{const c=await client();const {data,error}=await c.rpc('infos_salon',{p_code:code});if(error)throw error;info=Array.isArray(data)?data[0]:data;if(!info)err='Ce code ne correspond à aucune partie en attente de départ.';}
   catch(e){err=errFr(e);}
   if(!info||!courses[info.parcours]){if(retour)return saisirCode(courses,fin,err||'Partie introuvable.');
-    ouvrir(`<div class="mjPg">${top('Tee Line','')}<div class="mjPad"><p class="mjMsg">${esc(err||'Partie introuvable.')}</p></div><div class="mjBas"><button class="mjBtn o" id="mjAutre">Taper un code</button></div></div>`);
+    ouvrir(`<div class="mjPg">${top('Rejoindre','')}<div class="mjPad"><p class="mjMsg">${esc(err||'Partie introuvable.')}</p></div><div class="mjBas"><button class="mjBtn o" id="mjAutre">Taper un code</button></div></div>`);
     root.querySelector('[data-x]').onclick=()=>fin(null);$('mjAutre').onclick=()=>saisirCode(courses,fin);return;}
   if(info.nb>=4){const u=await moiId().catch(()=>null);/* déjà dedans : on laisse passer */ if(!u){err='La partie est complète (4 joueurs).';}}
   const co=courses[info.parcours],tees=co.tees||['white','yellow','blue','red'];
@@ -278,16 +355,15 @@ async function invitation(code,courses,fin,retour){
   try{const m=JSON.parse(localStorage.getItem('tee.mj.moi')||'{}');if(m.prenom&&!prenom)prenom=m.prenom;if(m.depart&&tees.includes(m.depart))depart=m.depart;if(m.couleur)couleur=m.couleur;}catch(e){}
   const hote={prenom:info.hote_prenom||'Votre hôte',couleur:'#2b2a26'};
   const draw=async(msg='')=>{const u=await moiId().catch(()=>null);const anon=!u||u.is_anonymous;
-    root.innerHTML=`<div class="mjPg"><div class="mjTop"><button data-x aria-label="Fermer">×</button><b></b></div>
+    root.innerHTML=`<div class="mjPg">${top('Invitation','')}
     <div class="mjPad" style="padding-top:20px">
-      <div style="display:flex;align-items:center;gap:12px">${dot(hote,46)}<div><b style="font:600 24px/1.15 'IBM Plex Mono',monospace">${esc(hote.prenom)} vous invite</b><div class="mjSub" style="margin-top:4px;font-size:14px">${esc(co.name)} · trou ${info.trou_debut}</div></div></div>
-      <label class="mjLab" style="display:block;margin-top:18px" for="mjP">Votre prénom</label>
+      <div style="display:flex;align-items:center;gap:12px">${dot(hote,46)}<div><b style="font:500 20px/1.15 'IBM Plex Mono',monospace;color:var(--ik)">${esc(hote.prenom)} vous invite</b><div class="mjSub" style="margin-top:6px">${esc(co.name)} · trou ${info.trou_debut}</div></div></div>
+      <label class="mjLab" style="display:block;margin-top:24px" for="mjP">Prénom</label>
       <input id="mjP" class="mjIn" maxlength="20" autocomplete="given-name" value="${esc(prenom)}" placeholder="Prénom">
-      <div class="mjLab" style="margin-top:18px">Votre départ</div>
+      <div class="mjLab" style="margin-top:24px">Départ</div>
       <div class="mjTees">${tees.map(t=>`<button data-tee="${t}" class="${t===depart?'sel':''}" aria-pressed="${t===depart}">${sq(t,16)}<span>${TEEN[t]}</span></button>`).join('')}</div>
-      ${anon?'<p class="mjNote" style="margin-top:16px">Sans compte. Vous pourrez garder la partie à la fin.</p>':''}
       ${msg||err?`<p class="mjMsg">${esc(msg||err)}</p>`:''}</div>
-    <div class="mjBas"><button class="mjBtn" id="mjJoin" ${err?'disabled':''}>Rejoindre la partie</button>${anon&&ON?'<button class="mjLien" id="mjCompte">J’ai déjà un compte Tee Line</button>':''}</div></div>`;
+    <div class="mjBas"><button class="mjBtn" id="mjJoin" ${err?'disabled':''}>Rejoindre la partie</button>${anon&&ON?'<button class="mjLien" id="mjCompte">J’ai un compte</button>':''}</div></div>`;
     const p=$('mjP');p.oninput=()=>{prenom=p.value;};
     root.querySelectorAll('[data-tee]').forEach(b=>b.onclick=()=>{depart=b.dataset.tee;root.querySelectorAll('[data-tee]').forEach(x=>{x.classList.toggle('sel',x===b);x.setAttribute('aria-pressed',x===b);});});
     root.querySelectorAll('[data-col]').forEach(b=>b.onclick=()=>{couleur=b.dataset.col;root.querySelectorAll('[data-col]').forEach(x=>x.classList.toggle('sel',x===b));});
@@ -377,7 +453,6 @@ export function ouvrirClassement(v='lb',maj,back){if(back!==undefined)clBack=bac
       <b class="mjMono" style="width:58px;text-align:right;font-size:25px;${r.pos===1&&r.n?'color:var(--ac)':''}">${vs(r.vsPar)}</b>
       <span class="mjMono" style="width:54px;text-align:right;color:${r.off?'#c2410c':'var(--mu)'};font-size:15px">${r.fin?'F':r.t||'–'}${r.off?' ●':''}</span></div>`;}).join('')}
     <div class="mjPad">
-    ${js.some(j=>j.r.off)?'<p class="mjNote" style="margin-top:10px">● hors ligne : ses coups arriveront dès qu’il retrouve du réseau.</p>':''}
     ${dernier(js)}</div></div>`;}
   else{const tr=t=>`<tr class="${js.some(j=>j.joueur===moi&&j.r.t===t&&!j.r.fin)?'cur':''}"><td>${t}</td><td style="color:var(--mu)">${P[t-1]}</td>${js.map(j=>{const s=j.etat?.s?.[t];return `<td>${s==null?(j.r.t===t&&!j.r.fin&&j.r.k?`<span style="color:var(--mu);font-size:11px">${j.r.k} c.</span>`:''):`<span class="${cls(s,P[t-1])}">${s}</span>`}</td>`;}).join('')}</tr>`;
     const somme=(ts,j)=>{let a=0,n=0;for(const t of ts){const s=j.etat?.s?.[t];if(s!=null){a+=s;n++;}}return n?a:'';};
@@ -426,7 +501,7 @@ export async function ouvrirFin(){if(!S)return;
       <div style="text-align:right"><b class="mjMono" style="font-size:38px;line-height:1">${w.r.tot}</b><div class="mjMono" style="color:var(--ac);font-size:16px">${vs(w.r.vsPar)}</div></div></div>
     ${js.slice(1).map(j=>`<div class="mjRow" style="padding:13px 4px"><b class="mjMono" style="font-size:21px;width:30px">${esc(j.posTxt)}</b>${dot(j,36)}<div style="flex:1"><div class="mjNm">${esc(j.prenom)}${j.joueur===moi?' <span style="color:var(--mu);font-size:13px">(vous)</span>':''}</div><div class="mjSub">${j.r.fin?'partie finie':`en cours · trou ${j.r.t||'–'}`}</div></div><div style="text-align:right"><b class="mjMono" style="font-size:21px">${j.r.tot||'–'}</b><div class="mjMono" style="font-size:12px;color:var(--mu)">${vs(j.r.vsPar)}</div></div></div>`).join('')}
     <div class="mjLab" style="margin-top:18px">Trou par trou · écart au par</div><div style="margin-top:6px">${courbe()}</div>
-    <p class="mjNote" style="margin-top:10px">Votre carte est enregistrée dans « Mes parties ».</p></div>
+    </div>
     <div class="mjBas" style="grid-template-columns:1fr 1fr"><button class="mjBtn o" id="mjSc" style="letter-spacing:.05em">Carte de score</button><button class="mjBtn" id="mjOk" style="letter-spacing:.05em">Fermer</button></div></div>`);
   root.querySelector('[data-x]').onclick=fermer;$('mjOk').onclick=fermer;$('mjSc').onclick=()=>ouvrirClassement('sc',false,ouvrirFin);}
 
@@ -436,17 +511,13 @@ function garder(j,js,vue='mail',mail='',msg=''){
   ouvrir(`<div class="mjPg">${top('Partie terminée',ctx.nom||'')}<div class="mjPad" style="padding-top:16px">
     <div style="display:flex;align-items:center;gap:14px">${dot(j,56)}<div style="flex:1"><div class="mjLab" style="color:var(--ac)">${place===1?'1re':place+'e'} sur ${js.length} · bravo ${esc(j.prenom)}</div><b style="font:600 30px/1.1 'IBM Plex Mono',monospace">${r.tot} <span style="font-size:18px;color:var(--ac)">${vs(r.vsPar)}</span></b></div></div>
     <div class="mjKeep"><h3>Gardez cette partie</h3>
-      ${vue==='mail'?`<p style="font-size:14.5px;line-height:1.4;margin:6px 0 0">Votre carte, vos ${r.tot} coups sur la carte et vos premières stats restent à vous. Gratuit, il suffit d’un email.</p>
-      <label class="mjLab" style="display:block;margin-top:12px" for="mjM">Votre email</label><input id="mjM" class="mjIn" type="email" inputmode="email" autocomplete="email" value="${esc(mail)}" style="font-size:19px">
-      <button class="mjBtn" id="mjSend" style="margin-top:14px">Recevoir mon code</button><p class="mjNote" style="margin-top:8px">Puis Face ID : jamais de mot de passe.</p>`
-      :`<p style="font-size:14.5px;line-height:1.4;margin:6px 0 0">Code envoyé à <b>${esc(mail)}</b>. Tapez-le ici, ou touchez le lien de l’email.</p>
+      ${vue==='mail'?`<label class="mjLab" style="display:block;margin-top:18px" for="mjM">E-mail</label><input id="mjM" class="mjIn" type="email" inputmode="email" autocomplete="email" value="${esc(mail)}">
+      <button class="mjBtn" id="mjSend" style="margin-top:18px">Recevoir le code</button>`
+      :`<p class="mjNote" style="margin:12px 0 0">Code envoyé à ${esc(mail)}</p>
       <label class="mjCode"><span></span><span></span><span></span><span></span><span></span><span></span><input id="mjK" inputmode="numeric" autocomplete="one-time-code" maxlength="6" aria-label="Code à 6 chiffres"></label>
-      <button class="mjBtn" id="mjVer" style="margin-top:14px">Garder ma partie</button><button class="mjLien" id="mjAutreMail">Changer d’adresse</button>`}
+      <button class="mjBtn" id="mjVer" style="margin-top:18px">Garder ma partie</button><button class="mjLien" id="mjAutreMail">Changer d’adresse</button>`}
       ${msg?`<p class="mjMsg">${esc(msg)}</p>`:''}</div>
-    <div class="mjLab" style="margin-top:18px">Avec votre compte gratuit</div>
-    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px">${[['Mes parties','revoir chaque trou'],['Statistiques','façon tour pro'],['Vos scores','sur tous les golfs']].map(([a,b])=>`<div style="border-top:2px solid var(--ik);padding-top:6px"><b style="font-size:14.5px">${a}</b><div class="mjNote" style="font-size:12px">${b}</div></div>`).join('')}</div>
-    <p style="text-align:center;margin-top:12px"><button class="mjLien" id="mjPlus">Plus tard</button></p>
-    <p class="mjNote" style="text-align:center">Votre partie reste dans ce téléphone 7 jours.</p></div></div>`);
+    <p style="text-align:center;margin-top:12px"><button class="mjLien" id="mjPlus">Plus tard</button></p></div></div>`);
   root.querySelector('[data-x]').onclick=fermer;$('mjPlus').onclick=fermer;
   const ok=$('mjSend');if(ok)ok.onclick=async()=>{const m=($('mjM').value||'').trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m))return garder(j,js,'mail',m,'Adresse email invalide.');
     ok.disabled=true;try{const c=await client();const {error}=await c.auth.updateUser({email:m},{emailRedirectTo:location.origin+location.pathname});if(error)throw error;garder(j,js,'code',m);}

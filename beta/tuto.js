@@ -3,17 +3,17 @@
 (function(){
 const KEY='tee.tuto';
 let S={off:false,seen:{}};try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o)S={off:!!o.off,seen:o.seen||{},hole1:o.hole1};}catch(e){}
-const css=`#tuto{position:fixed;inset:0;z-index:60;pointer-events:none;color:var(--ik);font-family:"IBM Plex Sans Condensed",system-ui,sans-serif}
+const css=`#tuto{position:fixed;inset:0;z-index:60;pointer-events:none;color:var(--ik);font-family:"IBM Plex Mono",monospace}
 #tuto .tL{position:absolute;inset:0;width:100%;height:100%;overflow:visible}#tuto .tL line{stroke:var(--ik);stroke-width:1}
 #tuto .tR{position:absolute;border:1px solid var(--ac);box-sizing:border-box}
-#tuto .tC{position:absolute;width:min(292px,calc(100vw - 32px));background:var(--pp);border:1px solid var(--ik);padding:14px 16px 6px;pointer-events:auto;box-sizing:border-box;animation:tutoIn .32s cubic-bezier(.2,.8,.2,1) both}
-#tuto .tT{font:600 16px/1.3 "IBM Plex Sans Condensed",sans-serif}
-#tuto .tS{font:500 14px/1.35 "IBM Plex Sans Condensed",sans-serif;color:var(--mu);margin-top:4px}
-#tuto .tF{display:flex;justify-content:space-between;align-items:center;margin-top:4px;font:600 11px/1 "IBM Plex Mono",monospace;letter-spacing:.14em;text-transform:uppercase}
+#tuto .tC{position:absolute;width:min(292px,calc(100vw - 48px));background:var(--pp);border:1px solid var(--ik);padding:16px 16px 0;pointer-events:auto;box-sizing:border-box;animation:tutoIn .2s ease-out both}
+#tuto .tT{font:500 14px/1.4 "IBM Plex Mono",monospace;color:var(--ik)}
+#tuto .tS{font:400 14px/1.4 "IBM Plex Sans Condensed",sans-serif;color:var(--mu);margin-top:6px}
+#tuto .tF{display:flex;justify-content:space-between;align-items:center;margin-top:12px;border-top:1px solid var(--ln);font:500 11px/1 "IBM Plex Mono",monospace;letter-spacing:.16em;text-transform:uppercase}
 #tuto .tN{color:var(--mu)}#tuto .tA{display:flex;gap:4px;margin-right:-10px}
 #tuto .tA button{font:inherit;letter-spacing:inherit;text-transform:inherit;border:0!important;background:none!important;color:var(--ik)!important;min-height:44px;padding:0 10px;cursor:pointer}
 #tuto .tA .tP{color:var(--mu)!important}#tuto .tA button[hidden]{display:none}
-@keyframes tutoIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes tutoIn{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){#tuto .tC{animation:none}}
 #shAide i{background:var(--ln)!important}#shAide i::after{left:3px!important}
 #shAide.aOn i{background:var(--ac)!important}#shAide.aOn i::after{left:21px!important}
@@ -32,34 +32,37 @@ const shotA=document.createElement('i');shotA.id='tutoShot';shotA.setAttribute('
 shotA.style.cssText='position:fixed;width:26px;height:26px;pointer-events:none;left:-99px;top:-99px';
 const placeShot=()=>{const p=window.teeShotXY&&window.teeShotXY();if(!p){shotA.style.left='-99px';return false;}shotA.style.left=(p[0]-13)+'px';shotA.style.top=(p[1]-13)+'px';return p[1]>90&&p[1]<innerHeight-200;};
 
+// ancre sur le point de la mesure (le point est dessiné sur la carte, #mesPt ne sert qu'à le situer)
+const mesA=document.createElement('i');mesA.id='tutoMes';mesA.setAttribute('aria-hidden','true');
+mesA.style.cssText='position:fixed;width:28px;height:28px;pointer-events:none;left:-99px;top:-99px';
+const placeMes=()=>{const e=$('#mesPt');if(!e||!e.style.left){mesA.style.left='-99px';return false;}mesA.style.left=(parseFloat(e.style.left)-14)+'px';mesA.style.top=(parseFloat(e.style.top)-14)+'px';return true;};
+
 // Groupes : chaque groupe s'affiche sur un écran, une bulle après l'autre, avec un compteur.
 const G=[
  {id:'pick',when:()=>open('#pick'),steps:[
   {id:'pick1',sel:'#pickList .hRows',rect:1,pad:4,t:'Choisissez votre parcours.'},
-  {id:'pick2',sel:'#pick .memB i, #pick .memB',pad:6,t:'Votre espace membre.',s:'Facultatif pour jouer seul.'}]},
- {id:'menu',when:()=>B.classList.contains('menu')&&!open('#pick')&&open('#startGrid'),steps:[
-  {id:'menu1',sel:'#startGrid',rect:1,t:'Trou de départ : faites glisser.'},
-  {id:'menu2',sel:'#teeMenu',t:'Votre couleur de départ.'},
-  {id:'menu3',sel:'#explore svg, #explore',pad:6,t:'Repérage : visitez les trous.'}]},
+  {id:'pick2',sel:'#pick .memB',pad:4,t:'Votre espace membre.',s:'Facultatif pour jouer seul.'}]},
+ {id:'menu',when:()=>B.classList.contains('menu')&&!open('#pick')&&open('#mTab'),steps:[
+  {id:'menu2',sel:'#mTeeB',pad:4,t:'Votre couleur de départ.'},
+  {id:'menu3',sel:'#explore',pad:4,t:'Repérage : visitez les trous.'}]},
  {id:'jeu',when:()=>B.classList.contains('game'),steps:[
-  {id:'jeu1',sel:'#ball',t:'Sur votre balle, touchez ce rond.',s:'Le coup est noté là où vous êtes.'},
-  {id:'jeu2',sel:'#ball',t:'Balle dans le trou : gardez le doigt appuyé.',s:'Le cercle se remplit, le trou est fini.'}],
+  {id:'jeu1',sel:'#ball',pad:4,t:'Sur votre balle, touchez COUP.',s:'Le coup est noté là où vous êtes.'},
+  {id:'jeu2',sel:'#ball',pad:4,t:'Balle dans le trou : gardez le doigt sur COUP.',s:'Le trou se dessine, il est fini.'}],
   },
  {id:'coup',when:()=>B.classList.contains('game')&&strokes()>=1,steps:[
   {id:'coup1',sel:'#clubFab',pad:5,t:'Le club de ce coup.',s:'Touchez pour le choisir.',skipIf:()=>!vis($('#clubFab'))},
   {id:'coup2',sel:'#tutoShot',pad:6,t:'Touchez un coup pour le déplacer.',s:'Ou pour changer de club.',ready:placeShot}]},
  {id:'trou2',when:()=>B.classList.contains('game')&&S.hole1&&holeTxt()&&holeTxt()!==S.hole1,steps:[
-  {id:'trou1',sel:'#pen',pad:5,t:'Pénalité : hors limites, eau, balle perdue.'},
-  {id:'trou2',sel:'#bOpt',pad:4,t:'Carte de score et réglages.'},
-  {id:'rep0',sel:'#gRep',pad:5,t:'Repérage : regardez le parcours.',s:'Et mesurez une distance.'}]},
- {id:'mes',when:()=>B.classList.contains('explore')&&!B.classList.contains('mesOn'),steps:[
-  {id:'mes1',sel:'#gMes',pad:5,t:'Mesurer une distance.'}]},
- {id:'mes2',when:()=>B.classList.contains('explore')&&B.classList.contains('mesOn'),steps:[
-  {id:'mes2',sel:'#mesSeg',rect:1,pad:6,t:'Mesurer depuis vous, un départ, ou entre deux points.'},
-  {id:'mes3',sel:'#mesPt',pad:6,t:'Faites glisser le point sur la carte.',s:'Doigt appuyé dessus : arcs tous les 50\u00a0m.'}]},
+  {id:'trou1',sel:'#pen',pad:5,t:'Pénalité : hors limites, eau, balle perdue.',skipIf:()=>!vis($('#pen'))},
+  {id:'trou2',sel:'#bOpt',pad:4,t:'Carte de score, mesure et repérage.'}]},
+ {id:'mes',when:()=>B.classList.contains('explore')&&!B.classList.contains('mesOn')&&open('#rpMes'),steps:[
+  {id:'mes1',sel:'#rpMes',pad:4,t:'Mesurer une distance.'}]},
+ {id:'mes2',when:()=>B.classList.contains('mesOn'),steps:[
+  {id:'mes2',sel:'#mesSeg',rect:1,pad:4,t:'Depuis vous, le départ, ou un point libre.'},
+  {id:'mes3',sel:'#tutoMes',pad:6,ready:placeMes,t:'Faites glisser le point sur la carte.',s:'Doigt appuyé dessus : arcs tous les 50\u00a0m.'}]},
 ];
 // jamais par-dessus : chargement, feuilles, fenêtres, Déplacer un coup, cascade des clubs, revue de partie
-const busy=()=>(open('#load')&&!$('#load').classList.contains('out')&&!open('#pick'))||open('#sheet')||open('#penDlg')||open('#cfm')||open('#acc')||open('#mp')||open('#shotBar')||open('#clubMenu.open')||!!$('#clubFab.open')||B.classList.contains('review')||open('#toast')||document.documentElement.classList.contains('shOpen')||!!document.querySelector('dialog[open]');
+const busy=()=>(open('#load')&&!$('#load').classList.contains('out')&&!open('#pick'))||open('#sheet')||open('#penDlg')||open('#cfm')||open('#acc')||open('#mp')||open('#shotBar')||open('#clubMenu.open')||!!$('#clubFab.open')||B.classList.contains('review')||open('#toast')||document.documentElement.classList.contains('shOpen')||!!document.querySelector('dialog[open]')||open('#st')||open('#vipM')||open('#vipA')||open('#mj')||B.classList.contains('vipEd')||B.classList.contains('mesOn')&&!open('#mesSeg');
 
 let el=null,cur=null,grp=null,stable=0,lastKey='';
 function hide(){if(el){el.remove();el=null;}cur=null;grp=null;}
@@ -81,7 +84,7 @@ function render(g,step,tg){
 function place(tg){
  if(!el||!cur)return;const r=tg.getBoundingClientRect(),pad=cur.pad??8,W=innerWidth,H=innerHeight;
  const q={l:r.left-pad,t:r.top-pad,w:r.width+2*pad,h:r.height+2*pad};const ring=el.querySelector('.tR');
- Object.assign(ring.style,{left:q.l+'px',top:q.t+'px',width:q.w+'px',height:q.h+'px',borderRadius:cur.rect?'0':Math.min(q.w,q.h)/2+'px'});
+ Object.assign(ring.style,{left:q.l+'px',top:q.t+'px',width:q.w+'px',height:q.h+'px',borderRadius:'0'});
  const c=el.querySelector('.tC');const cw=c.offsetWidth,ch=c.offsetHeight,below=(r.top+r.height/2)<H*.5,gap=30;
  const x=Math.min(Math.max(16,r.left+r.width/2-cw/2),W-16-cw);let y=below?q.t+q.h+gap:q.t-gap-ch;y=Math.max(12,Math.min(H-12-ch,y));
  c.style.left=x+'px';c.style.top=y+'px';
@@ -105,7 +108,7 @@ new MutationObserver(()=>{if(cur&&cur.id==='coup2'&&open('#shotBar')){mark(cur);
 addEventListener('resize',()=>{if(cur){const tg=target(cur);if(tg)place(tg);}});
 setInterval(tick,450);
 const loop=()=>{if(cur&&el&&el.style.visibility!=='hidden'){if(cur.ready)cur.ready();const tg=target(cur);if(tg)place(tg);}requestAnimationFrame(loop);};requestAnimationFrame(loop);
-B.appendChild(shotA);
+B.appendChild(shotA);B.appendChild(mesA);
 
 // Interrupteurs « Bulles d'aide » : feuille de réglages en partie et Espace membre
 function setOff(off){S.off=off;if(!off){S.seen={};delete S.hole1;}save();sync();if(off)hide();}

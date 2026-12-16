@@ -64,5 +64,12 @@ Ce dossier contient la nouvelle version de Tee Line, construite lot par lot à p
   - B · Édition sur la carte (VIP et master) : dans « ··· », le drapeau. TROU 1 | ÉDITION : on choisit P ou une couleur de départ, la carte cadre le repère, puis PLACER. La mesure GPS dure 20 s (un filet vermillon avance, la précision et ses barres), ou, pour le master, À LA MAIN : la mire reste au centre et la carte glisse dessous, puis POSER ICI. Ensuite l'écart en vermillon et la précision, REFAIRE | ENVOYER (APPLIQUER pour le master). La croix ramène à la partie.
   - Espace master et Mes relevés : même papier, onglets carrés, vignettes couleur papier, REFUSER | VALIDER. Sur l'accueil, une ligne « 2 relevés à valider ».
   - Le rond orange et sa cascade disparaissent.
+- **Lot 6 · Finitions** (16 décembre 2026)
+  - P1D · À plusieurs (hôte) : ×, À PLUSIEURS et 2/4 en haut ; le QR à gauche, le code en grand, le parcours et le trou ; les joueurs en lignes ; LANCER LA PARTIE · 2 JOUEURS. Le grand QR n'a plus de consigne.
+  - P1C · Rejoindre : CODE et quatre cases carrées (la case en cours est encadrée), la caméra si le téléphone la permet, REJOINDRE. Puis l'invitation : PRÉNOM, DÉPART en cases, REJOINDRE LA PARTIE. L'attente de l'hôte : une case EN ATTENTE DE PAUL · 4821 en haut, les joueurs en bas.
+  - En partie à plusieurs : la bande des joueurs est une rangée de cases sous l'en-tête (la vôtre encadrée) ; le classement et la carte de score ont des onglets carrés. L'écran « Gardez cette partie » ne garde que l'e-mail et le code.
+  - Bulles d'aide : papier, filet encre, cadre vermillon carré. Elles montrent ce qui existe aujourd'hui : REPÈRES et Repérage sur l'écran du parcours, COUP, le menu « ··· », la règle de Repérage, puis MOI · DÉPART · LIBRE et le point de la mesure (aussi en partie). Elles ne passent jamais par-dessus les statistiques, l'Espace master, l'édition du trou ni À plusieurs.
+  - Réduire les animations : avec le réglage de l'iPhone, plus rien ne glisse ni ne s'efface, partout (aussi dans les écrans des lots 4 à 6), et le réglage est suivi même s'il change pendant que l'app est ouverte.
+  - Le panneau du coup choisi et celui de la pénalité ont le même papier à 99,6 % que les autres panneaux posés sur la carte.
 
 À la bascule : copier ces fichiers à la racine, remettre `RACINE` à `''` (ou retirer la constante), reprendre le manifeste et le service worker de la racine, puis supprimer ce dossier.
