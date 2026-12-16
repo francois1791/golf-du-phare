@@ -916,7 +916,8 @@ body.game #gBot #ball em{font:500 13px "IBM Plex Mono",monospace!important;color
 body.game #gBot #ball.drop{background:var(--ac)!important}
 body.game #gBot #ball.done,body.game #gBot #ball.no{opacity:.35}
 /* appui long sur COUP = balle dans le trou : un filet vermillon se remplit sous le mot */
-body.game #gBot #ball::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--ac);transform:scaleX(var(--f,0));transform-origin:0 50%}
+/* 4C : pendant l'appui long, le papier gagne COUP de gauche à droite ; plein = balle dans le trou */
+body.game #gBot #ball::after{content:"Coup";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;box-sizing:border-box;border:1px solid var(--ik);background:var(--pp);color:var(--ik);font:500 13px "IBM Plex Mono",monospace;letter-spacing:.22em;text-indent:.22em;text-transform:uppercase;clip-path:inset(0 calc(100% - var(--f,0) * 100%) 0 0)}
 /* fin de trou (3A) : le score du trou en grand, son nom, et TROU 2 → */
 body.game #gBot.done .rem,body.game #gBot.done #ball{display:none!important}
 body.game #gBot.done .cnt{display:block!important;border:0!important;padding:0!important;min-width:0!important;text-align:left!important}
@@ -1047,6 +1048,21 @@ body.game #shotMove,body.game #shotDel,body.game #shotDel::after{text-transform:
 #sheet.end .shSt>div:nth-child(2n+1)>*{padding-left:0}
 #sheet.end .shSt>div:nth-child(n+3) .shLab{border-top:1px solid var(--ln)}
 .shEndAct[hidden]{display:none!important}
+/* ===== Partie (lot 3c) : 1B Tracé, 2B Rouleau, 3C La carte d'abord, 4C Le tracé du trou ===== */
+/* 2B · Rouleau : chaque chiffre de la distance est une colonne 0 à 9 qui glisse */
+#remV .rl{display:inline-flex}
+#remV .dg{display:inline-block;height:.82em;overflow:hidden;vertical-align:bottom}
+#remV .dg i{display:block;font-style:normal;transition:transform .16s cubic-bezier(.2,.7,.2,1)}
+#remV .dg .dv{display:block;height:.82em;line-height:.82;font:inherit;color:inherit}
+/* 3C · le numéro du trou roule dans l'étiquette pendant que la carte glisse */
+.gTag .tr{display:inline-block;height:1em;overflow:hidden;vertical-align:bottom;line-height:1}
+.gTag .tr i{display:block;font-style:normal;transition:transform .16s cubic-bezier(.2,.7,.2,1)}
+.gTag .tr b{display:block;height:1em;font-weight:inherit}
+.gTag .tr i.up.go,.gTag .tr i.dn{transform:translateY(-50%)}.gTag .tr i.dn.go{transform:none}
+/* 4C · après le tracé du trou (420 ms), le score du trou et TROU 2 → apparaissent */
+@keyframes g4c{from{opacity:0}to{opacity:1}}
+body.game #gBot.trace.done .cnt,body.game #gBot.trace.done #nextTee{animation:g4c .16s ease-out .42s both}
+@media (prefers-reduced-motion:reduce){#remV .dg i,.gTag .tr i{transition:none}body.game #gBot.trace.done .cnt,body.game #gBot.trace.done #nextTee{animation:none}}
 </style>
 <style>
 /* Fondu papier entre deux écrans principaux (retour à l'accueil, au départ du parcours…) */
@@ -1543,7 +1559,7 @@ function label(txt,fill){fill=fill||K.ink;const lt=parseInt(fill.slice(1,3),16)>
   const s=new THREE.Sprite(new THREE.SpriteMaterial({map:t,depthTest:false,transparent:true}));s.renderOrder=10;s.scale.set(20,20,1);return s;}
 const holeGrp=new THREE.Group(),numGrp=new THREE.Group();scene.add(holeGrp,numGrp);
 const lineMat=new THREE.LineDashedMaterial({color:'#ffffff',dashSize:5,gapSize:4,transparent:true,opacity:0.95,depthTest:false});
-const lineSel=new THREE.LineDashedMaterial({color:'#ff6f59',dashSize:7,gapSize:3,depthTest:false});
+const lineSel=new THREE.LineDashedMaterial({color:'#2b2a26',dashSize:1.1,gapSize:2.6,depthTest:false});
 const poleG=new THREE.CylinderGeometry(0.3,0.3,13,8);poleG.translate(0,6.5,0);
 const flagG=new THREE.PlaneGeometry(7,4.6);flagG.translate(3.5,10.6,0);
 const poleM=new THREE.MeshLambertMaterial({color:'#ffffff'});
@@ -1556,7 +1572,7 @@ function pinTex(){if(pinT&&pinK===K.ink)return pinT;pinK=K.ink;pinT=canvasTex(q=
   q.fillStyle=K.ink;q.globalAlpha=.45;q.beginPath();q.ellipse(12,124,9,3,0,0,7);q.fill();},64,128);return pinT;}
 let pinTG=null;function pinTexG(){if(pinTG)return pinTG;pinTG=canvasTex(q=>{q.strokeStyle='#8f897b';q.lineWidth=3;q.lineCap='round';q.beginPath();q.moveTo(12,124);q.lineTo(12,10);q.stroke();q.fillStyle='#8f897b';q.beginPath();q.moveTo(13.5,10);q.lineTo(56,26);q.lineTo(13.5,42);q.closePath();q.fill();},64,128);return pinTG;}
 const H18=D.holes.map(h=>{
-  const flagT=canvasTex(q=>{q.fillStyle=h.n%2?'#ff4d3d':'#ffc93c';q.fillRect(0,0,160,104);q.fillStyle=h.n%2?'#fff':K.ink;q.font='800 76px "IBM Plex Mono", monospace';q.textAlign='center';q.textBaseline='middle';q.fillText(h.n,80,58);},160,104);
+  const flagT=canvasTex(q=>{q.fillStyle=K.acc;q.fillRect(0,0,160,104);},160,104);
   const o={h,line:null,flag:new THREE.Group(),lab:label(String(h.n))};o.texN=o.lab.material.map;o.texA=label(String(h.n),K.acc).material.map;
   const fl=new THREE.Mesh(flagG,new THREE.MeshLambertMaterial({map:flagT,side:THREE.DoubleSide}));
   o.flag.add(new THREE.Mesh(poleG,poleM),fl,new THREE.Mesh(cupG,cupM));o.flag.children.forEach(m=>m.castShadow=true);o.flagMesh=fl;
@@ -1641,12 +1657,19 @@ function updatePlayer(){if(!player.visible)return;player.position.set(P.x,H(P.x,
   const sh=onHole();acc.visible=ring.visible=avatar.visible=sh;if(!sh)remSp.visible=false;
   if(mode==='game'&&G){const off=sh&&!nearHoleAt(P.x,P.z);FU.uXo.value=off?1:0;FU.uX.value.set(P.x,P.z);const want=off?tex:holeTexture(holeBy(curHole()));if(terrain.material.map!==want)terrain.material.map=want;
     for(const m of teeMs)if(m.userData.hole===sel&&m.userData.c===teeC)m.visible=!(sh&&Math.hypot(P.x-m.userData.p[0],P.z-m.userData.p[1])<7);}}
+/* 2B · Rouleau : chaque chiffre est une colonne 0 à 9 qui glisse (160 ms) ; nombre de chiffres différent = sans rouler */
+function rouleau(el,v){const s=String(v),old=el.dataset.v||'';if(old===s&&el.querySelector('.rl'))return;el.dataset.v=s;
+  const col=c=>`translateY(${-(+c)*10}%)`;
+  if(old.length!==s.length||!/^\d+$/.test(old)||!el.querySelector('.rl')){
+    el.innerHTML=`<span class="n rl">${[...s].map(c=>`<span class="dg"><i style="transform:${col(c)}">${'0123456789'.split('').map(x=>`<span class="dv">${x}</span>`).join('')}</i></span>`).join('')}</span><span class="u">m</span>`;
+    el.setAttribute('aria-label',`${s} mètres`);return;}
+  el.querySelectorAll('.dg i').forEach((i,k)=>{i.style.transform=col(s[k]);});el.setAttribute('aria-label',`${s} mètres`);}
 function updateDist(){
   const h=holeBy(sel);distEl.textContent='';remSp.visible=false;
-  const remV=document.getElementById('remV'),remS=document.getElementById('remS');remV.innerHTML='<span class="n">—</span><span class="u">m</span>';remS.textContent=REV?'trou pas fini':demoOn?'touchez la carte':'attente du GPS';
+  const remV=document.getElementById('remV'),remS=document.getElementById('remS');remV.dataset.v='';remV.innerHTML='<span class="n">—</span><span class="u">m</span>';remS.textContent=REV?'trou pas fini':demoOn?'touchez la carte':'attente du GPS';
   if(mode==='game'&&G&&G.done&&G.done[curHole()]){remV.textContent='Trou fini';remS.textContent=`${G.strokes[curHole()]} coup${G.strokes[curHole()]>1?'s':''}`;updatePlayer();gameCam();drawStrip();return;}
   if(!player.visible||!h)return;
-  {const [px,pz]=pinOf(h);const d=Math.round(Math.hypot(px-P.x,pz-P.z));remV.innerHTML=`<span class="n">${d}</span><span class="u">m</span>`;remSp.visible=false;
+  {const [px,pz]=pinOf(h);const d=Math.round(Math.hypot(px-P.x,pz-P.z));rouleau(remV,d);remSp.visible=false;
    remS.textContent=onHole()?'au drapeau':'hors du golf';}
   const [px,pz]=pinOf(h);const d=Math.round(Math.hypot(px-P.x,pz-P.z));const dz=Math.round(hAt(px,pz)-hAt(P.x,P.z));
   distEl.append(d+' m');const sm=document.createElement('small');sm.textContent=`drapeau ${h.n}${Math.abs(dz)>=1?` · ${dz>0?'+':''}${dz} m`:''}`;distEl.append(sm);
@@ -1729,7 +1752,7 @@ function topView(n){const h=holeBy(n);const [tx,tz]=teeOf(h),[px,pz]=pinOf(h);co
   const c=new THREE.Vector3(tx+dx/2,0,tz+dz/2);c.y=H(c.x,c.z);
   fly(new THREE.Vector3(c.x-ux*d*0.03,c.y+d,c.z-uz*d*0.03),c);}
 /* game camera: fixed top view that follows the player, pin towards the top of the screen */
-let RB=1,MAINH=0,ZF=1;const GC={tgt:new THREE.Vector3(),pos:new THREE.Vector3(),up:new THREE.Vector3(0,0,-1),gt:new THREE.Vector3(),gp:new THREE.Vector3(),gu:new THREE.Vector3(0,0,-1),snap:true,ox:0,oz:0,zm:1.45};
+let RB=1,MAINH=0,ZF=1,PPM=2,GLIDE=false,TRACE=null;const GC={tgt:new THREE.Vector3(),pos:new THREE.Vector3(),up:new THREE.Vector3(0,0,-1),gt:new THREE.Vector3(),gp:new THREE.Vector3(),gu:new THREE.Vector3(0,0,-1),snap:true,ox:0,oz:0,zm:1.45};
 const ZDEF=1.45; // vue un peu plus large que le trou : on voit où l'on peut rater
 function camReset(){GC.ox=0;GC.oz=0;GC.zm=ZDEF;}
 function freeH(){const t=document.getElementById('gTop').getBoundingClientRect().bottom,st=document.getElementById('strip').getBoundingClientRect(),g=document.getElementById('gBot').getBoundingClientRect();
@@ -1749,9 +1772,9 @@ function gameCam(snap){if(mode!=='game'||!G)return;const h=holeBy(curHole());con
     dist=Math.max(distC,Math.min((d+75)*Hc/(2*tf*avail),distC*7));const vis=2*dist*tf*avail/Hc,o=Math.max(0,Math.min(vis/2-28,d/2+12));cx=A[0]+ux*o;cz=A[1]+uz*o;}
   cx+=GC.ox;cz+=GC.oz;dist*=GC.zm; // vue déplacée à la main (un ou deux doigts)
   GC.gt.set(cx,H(cx,cz),cz);GC.gp.set(cx,GC.gt.y+dist,cz);GC.gu.set(ux,0,uz);
-  {const ppm=Hc/(2*dist*tf),sc=15/ppm/3.6;avatar.scale.setScalar(sc);RB=sc/2.2;ZF=(Weff/wide)/ppm;}
+  {const ppm=Hc/(2*dist*tf),sc=7/ppm/3.6;avatar.scale.setScalar(sc);RB=sc/1.2;ZF=(Weff/wide)/ppm;PPM=ppm;}
   if(snap||GC.snap){GC.tgt.copy(GC.gt);GC.pos.copy(GC.gp);GC.up.copy(GC.gu);GC.snap=false;}}
-function stepGameCam(dt){const k=reduce?1:1-Math.exp(-dt*3.5);GC.tgt.lerp(GC.gt,k);GC.pos.lerp(GC.gp,k);GC.up.lerp(GC.gu,k).normalize();
+function stepGameCam(dt){const k=reduce?1:1-Math.exp(-dt*(GC.fast&&performance.now()<GC.fast?12:3.5));GC.tgt.lerp(GC.gt,k);GC.pos.lerp(GC.gp,k);GC.up.lerp(GC.gu,k).normalize();
   camera.position.copy(GC.pos);camera.up.copy(GC.up);camera.lookAt(GC.tgt);}
 /* bottom strip: the whole hole laid flat, tee on the left, flag on the right, with every shot */
 const stripCam=new THREE.OrthographicCamera(-1,1,1,-1,1,8000);let stripBox=null;
@@ -2024,12 +2047,17 @@ function enterGame(){G.shots=G.shots||{};if(G.tee)teeC=G.tee;if(!G.col){G.col=PC
   discM.color.set(K.ink);ring.material.color.set(K.ink);setMode('game');showHole();clubUI();
   if(G.mj&&!REV)MJ.suivre(G.mj);else MJ.cacher();
   }
+/* 3C : le numéro de l'étiquette roule (160 ms) quand on change de trou en glissant */
+function rollTag(el,w,v){const old=el.dataset.v;el.dataset.v=v;
+  if(!GLIDE||old===undefined||+old===+v||matchMedia('(prefers-reduced-motion: reduce)').matches){el.textContent=`${w} ${v}`;return;}
+  const up=+v>+old;el.innerHTML=`${w}&nbsp;<span class="tr"><i class="${up?'up':'dn'}"><b>${up?old:v}</b><b>${up?v:old}</b></i></span>`;
+  const i=el.querySelector('i');requestAnimationFrame(()=>requestAnimationFrame(()=>i.classList.add('go')));setTimeout(()=>{if(el.dataset.v==String(v))el.textContent=`${w} ${v}`;},260);}
 function showHole(){closeClub();camReset();const n=curHole(),h=holeBy(n);sel=n;selShot=-1;moving=false;shotBar.hidden=true;toastEl.hidden=true;penDlg.hidden=true;document.getElementById('nextH').classList.remove('go');document.getElementById('gBot').classList.remove('done');
   if(demoOn&&!REV){const [tx,tz]=shotsOf(n).length&&!(G.done&&G.done[n])?lastPos(n):teeOf(h);P.x=tx;P.z=tz;P.acc=0;player.visible=true;}
-  document.getElementById('gTagT').textContent=`Trou ${n}`;document.getElementById('gTagP').textContent=`Par ${h.par}`;
+  rollTag(document.getElementById('gTagT'),'Trou',n);rollTag(document.getElementById('gTagP'),'Par',h.par);
   gT.textContent=`Trou ${n}`;gSub.textContent=REV?`par ${h.par} · ${REV.quand}`:`par ${h.par} · ${h.dist[teeC]||h.dist[CO.main]||'?'} m`;
   document.getElementById('prevH').disabled=G.i===0;document.getElementById('nextH').disabled=!!REV&&G.i>=GL()-1;
-  renderStrokes();setFocus(true);terrain.material.map=holeTexture(h);setStripCam();renderShots();updateDist();gameCam(true);nextTee.hidden=true;gpsPill.hidden=false;markDone();drawOthers();if(G.done&&G.done[n])showDone();}
+  renderStrokes();setFocus(true);terrain.material.map=holeTexture(h);setStripCam();renderShots();updateDist();if(GLIDE)GC.fast=performance.now()+800;gameCam(!GLIDE);GLIDE=false;nextTee.hidden=true;gpsPill.hidden=false;markDone();drawOthers();if(G.done&&G.done[n])showDone();}
 function markDone(){const n=curHole(),d=!!(G&&G.done&&G.done[n]);ballB.classList.toggle('done',d);document.getElementById('holed').classList.toggle('on',d);document.getElementById('remV').classList.toggle('small',d);
   ballB.classList.toggle('drop',!d&&G.drop===n);ballB.classList.toggle('prov',!d&&G.prov===n);penB.disabled=d;penB.style.opacity=d?.35:'';
   ballB.setAttribute('aria-label',G.drop===n?'Drop ici':'Enregistrer le coup');provBar.hidden=d||G.prov!==n;}
@@ -2050,7 +2078,7 @@ function addShot(force){const n=curHole();if(G.done&&G.done[n])return;
   if(!force&&!sh.length&&dd<10){toast("Vous êtes encore au départ. Touchez Coup là où votre balle s'est arrêtée.",'Enregistrer quand même',()=>addShot(true));return;}
   if(!force&&sh.length&&dd<5){toast('Une balle est déjà enregistrée ici.','Ajouter quand même',()=>addShot(true));return;}
   sh.push([...pos,G.prov===n&&sh.some(e=>KIND(e)==='q')?'v':'',useClub(),Date.now()]);try{localStorage.setItem('golfPhare.aide','1');}catch(e){}
-  afterShots();}
+  TRACE='last';afterShots();}
 ballB.onclick=()=>{if(ballB._held){ballB._held=false;return;}closeClub();addShot(false);};
 /* Deux temps : toucher = coup, appui long (0,7 s) = balle dans le trou ; l'anneau se remplit, lâcher avant annule */
 {let base=0,dir=0,ts=0,raf=0;const now=()=>performance.now();
@@ -2089,7 +2117,7 @@ document.getElementById('provLost').onclick=()=>resolveProv(false);
 document.getElementById('holed').onclick=()=>{const n=curHole();G.done=G.done||{};
   if(G.done[n]){showDone();return;}
   if(G.prov===n)resolveProv(false);if(G.drop===n)G.drop=0;
-  const [px,pz]=pinOf(holeBy(n));closeClub();const sh=(G.shots[n]=G.shots[n]||[]);sh.push([px,pz,'',useClub(),Date.now()]);G.done[n]=true;afterShots();showDone();};
+  const [px,pz]=pinOf(holeBy(n));closeClub();const sh=(G.shots[n]=G.shots[n]||[]);sh.push([px,pz,'',useClub(),Date.now()]);G.done[n]=true;TRACE='all';const gb=document.getElementById('gBot');gb.classList.add('trace');setTimeout(()=>gb.classList.remove('trace'),900);afterShots();showDone();};
 const scoreWord=d=>({'-3':'Albatros','-2':'Eagle','-1':'Birdie','0':'Par','1':'Bogey','2':'Double bogey'}[d]||(d>0?`+${d}`:`${d}`));
 function showDone(){const n=curHole(),h=holeBy(n),k=G.strokes[n]||0,d=k-h.par;
   const word=k===1?'Trou en un':scoreWord(d);selectShot(-1);toastEl.hidden=true;gpsPill.hidden=true;
@@ -2142,21 +2170,34 @@ function renderShots(){
   shotHits.length=0;
   if(mode!=='game'||!G)return;gameCam();const n=curHole(),sh=shotsOf(n),done=G.done&&G.done[n],z=Math.max(1,ZF);
   // each ball marks where a shot landed: tee -> ball 1 -> ball 2 ...; a thin line runs from the last ball to the player
-  const pts=[teeOf(holeBy(n)),...sh];const live=player.visible&&onHole()&&sh.length&&!done;if(live)pts.push([P.x,P.z]);
+  const pts=[teeOf(holeBy(n)),...sh];const live=player.visible&&onHole()&&sh.length&&!done;if(live)pts.push([P.x,P.z]);const segs=[],marks=[];
   for(let i=1;i<pts.length;i++){const [ax,az]=pts[i-1],[bx,bz]=pts[i];const d=Math.hypot(bx-ax,bz-az);if(d<3)continue;
     const cv=arc(ax,az,bx,bz);const isLive=live&&i===pts.length-1,k=isLive?'':KIND(pts[i]),thin=isLive||k==='d';
-    {const o=new THREE.Mesh(new THREE.TubeGeometry(cv,40,(thin?0.3:0.62)*z,8),arcOut);o.renderOrder=5;shotGrp.add(o);}
-    if(!thin){const w=new THREE.Mesh(new THREE.TubeGeometry(cv,40,0.3*z,8),k==='v'?arcProv:arcIn);w.renderOrder=6;shotGrp.add(w);}
-    if(k==='d')continue;
-    const cl=!isLive&&pts[i][3]?court(pts[i][3])+' · ':'',tt=`${cl}${Math.round(d)} m`;
-    const m=cv.getPoint(0.5);const tg=distTag(tt,isLive?K.acc:K.ink);tg.position.copy(m);tg.position.y+=3;shotGrp.add(tg);}
+    const seg={i,len:d,m:[]};segs.push(seg);
+    {const o=new THREE.Mesh(new THREE.TubeGeometry(cv,40,(thin?.7:1.9)/PPM,8),arcOut);o.renderOrder=5;shotGrp.add(o);seg.m.push(o);}
+    if(!thin){const w=new THREE.Mesh(new THREE.TubeGeometry(cv,40,.8/PPM,8),k==='v'?arcProv:arcIn);w.renderOrder=6;shotGrp.add(w);seg.m.push(w);}}
   const labs=entryLabels(sh,done);
   sh.forEach(([x,zz],i)=>{const L=labs[i];if(!L)return;const y=H(x,zz)+2.6;
-    const on=i===selShot;const num=shotMark(L,on);num.position.set(x,y,zz);shotGrp.add(num);
+    const on=i===selShot;const num=shotMark(L,on);num.position.set(x,y,zz);shotGrp.add(num);marks.push({i,sp:num});
     num.userData.i=i;shotHits.push({i,x,y,z:zz,sp:num});
 });
+  if(TRACE){traceAnim(TRACE,segs,marks,sh.length);TRACE=null;}
   drawStrip();
 }
+/* 1B · Tracé : le trait du dernier coup se dessine (420 ms), puis son repère apparaît (160 ms).
+   4C · Le tracé du trou : tout le trou se dessine du départ au drapeau, puis les repères. */
+function traceAnim(kind,segs,marks,ns){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const S=kind==='all'?segs.filter(g=>g.i<=ns):segs.filter(g=>g.i===ns);if(!S.length)return;
+  const M=kind==='all'?marks:marks.filter(k=>k.i===ns-1),tot=S.reduce((a,g)=>a+g.len,0)||1,T0=performance.now(),D=420,P=160;
+  const full=new Map();for(const g of S)for(const o of g.m){full.set(o,o.geometry.index.count);o.geometry.setDrawRange(0,0);}
+  for(const k of M){k.base=k.sp.scale.clone();k.sp.material.opacity=0;}
+  const ease=t=>1-Math.pow(1-t,3);
+  const step=()=>{const t=Math.min(1,(performance.now()-T0)/D),run=ease(t)*tot;let acc=0;
+    for(const g of S){const f=Math.max(0,Math.min(1,(run-acc)/(g.len||1)));acc+=g.len;
+      for(const o of g.m){if(!o.parent)continue;const c=full.get(o),q=48;o.geometry.setDrawRange(0,Math.round(c*f/q)*q);}}
+    const u=Math.max(0,Math.min(1,(performance.now()-T0-D)/P));
+    for(const k of M){if(!k.sp.parent)continue;k.sp.material.opacity=u;k.sp.scale.copy(k.base).multiplyScalar(.6+.4*ease(u));}
+    if(t<1||u<1)requestAnimationFrame(step);};requestAnimationFrame(step);}
 function selectShot(i){if(!G)return;if(i>=0)closeClub();const was=selShot;selShot=i;moving=false;shotBar.classList.remove('moving');const sh=shotsOf(curHole());
   if(i<0||i>=sh.length){selShot=-1;shotBar.hidden=true;if(GC.ox||GC.oz||GC.zm!==ZDEF){camReset();gameCam();}if(was>=0)renderShots();return;}
   const k=KIND(sh[i]),num=sh.slice(0,i+1).filter(e=>KIND(e)!=='d').length;
@@ -2243,7 +2284,7 @@ function renderTees(){const el=document.getElementById('teeMenu');el.innerHTML=T
   el.querySelectorAll('button').forEach(b=>b.onclick=()=>{teeC=b.dataset.c;try{localStorage.setItem(CO.key+'.tee',teeC);}catch(e){}renderTees();menuUI();});}
 document.getElementById('prevH').onclick=()=>{if(G.i>0){G.i--;save();showHole();}};
 document.getElementById('nextH').onclick=()=>{if(G.i<GL()-1){G.i++;save();showHole();}else if(!REV)openSheet();};
-nextTee.onclick=()=>{if(G.i<GL()-1){G.i++;save();showHole();}else if(REV)revBack();else openSheet();};
+nextTee.onclick=()=>{if(G.i<GL()-1){G.i++;save();GLIDE=true;showHole();}else if(REV)revBack();else openSheet();};
 const allDone=()=>G&&order().every(n=>G.done&&G.done[n]);
 function openSheet(){selectShot(-1);sheet.hidden=false;renderStrokes();renderScore();sheet.querySelector('.sh').scrollTop=0;}
 /* Partie · menu « ··· » (1C Cascade, 2C Croix) : Accueil, Carte de score, Mesurer, Repérage. Un toucher sur la carte le referme. */
@@ -2268,7 +2309,7 @@ document.getElementById('shAct').onclick=e=>{const b=e.target.closest('[data-a]'
 document.getElementById('shStats').onclick=()=>import('./statistiques.js').then(m=>m.ouvrir());
 /* carte de score : toucher le numéro d'un trou y emmène (les flèches ‹ › ne sont plus sur la carte) */
 scoreEl.addEventListener('click',e=>{const c=e.target.closest('.h');if(sheet.classList.contains('end')||!c||!/^\d+$/.test(c.textContent.trim())||mode!=='game'||!G)return;
-  const i=order().indexOf(+c.textContent.trim());if(i<0)return;document.getElementById('closeSheet').click();if(G.i!==i){G.i=i;save();showHole();}});
+  const i=order().indexOf(+c.textContent.trim());if(i<0)return;document.getElementById('closeSheet').click();if(G.i!==i){G.i=i;save();GLIDE=true;showHole();}});
 document.getElementById('closeSheet').onclick=()=>{sheet.hidden=true;};
 sheet.onclick=e=>{if(e.target===sheet)sheet.hidden=true;};
 document.getElementById('bNew').onclick=()=>{const go=()=>{sheet.hidden=true;G=null;save();softMenu();};
