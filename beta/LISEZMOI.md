@@ -30,12 +30,12 @@ Ce dossier contient la nouvelle version de Tee Line, construite lot par lot à p
   - Un appui long sur COUP enregistre la balle dans le trou : un filet vermillon se remplit sous le mot.
   - Menu « ··· » (1C Cascade et 2C Croix) : Accueil, Carte de score, Mesurer, Repérage. « ··· » devient une croix. Un toucher sur la carte referme le menu sans rien faire d'autre.
   - 3A · Fin de trou : le score du trou en grand, son nom, puis TROU 2 →.
-  - 3B · Carte de score : lignes Pénalité +1, Mesurer, Repérage. On touche le numéro d'un trou pour y aller, à la place des flèches ‹ ›.
+  - 3B · Carte de score : la ligne Pénalité +1. On touche le numéro d'un trou pour y aller, à la place des flèches ‹ ›.
   - La carte passe en style topo : papier, filets encre, courbes de niveau, eau pâle, arbres couleur papier. Les teintes compensent l'éclairage 3D, et le joueur est un point encre.
 - **Lot 3b · Les feuilles de la partie** (16 décembre 2026)
   - 2C · Coup choisi : une feuille en bas avec « COUP 1 · 212 M » et ×, la grille des clubs (abonnés), puis Déplacer | Supprimer.
   - 2D · Pénalité : deux lignes, hors limites et zone à pénalité. La balle provisoire n'est plus proposée.
-  - 3B · Carte de score : une page de papier avec des tableaux à doubles filets (score, coups, temps, fin vers ; vent, nuit ; la carte). Les lignes Pénalité, Mesurer et Repérage suivent, puis « Bulles d'aide » en NON | OUI.
+  - 3B · Carte de score : une page de papier avec des tableaux à doubles filets (score, coups, temps, fin vers ; vent, nuit ; la carte). Suivent la ligne Pénalité +1, puis « Bulles d'aide » en NON | OUI. Mesurer et Repérage ne sont que dans le menu « ··· ».
   - 3C · Fin de partie : le score en grand, PAR · PÉNALITÉS, et huit chiffres (temps, meilleur trou, plus long drive, distance, birdies, pars, trous le plus rapide et le plus long). Puis la carte, et rien d'autre : pas de boutons, comme sur la planche 3C validée. La croix ramène à l'accueil.
 - **Lot 3c · Les animations de partie** (16 décembre 2026)
   - 1B · Tracé : après COUP, le trait du coup se dessine (420 ms), puis son repère apparaît.

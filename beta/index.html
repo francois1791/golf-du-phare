@@ -1174,7 +1174,7 @@ html.rise #menu{animation:teeRise .6s cubic-bezier(.2,.7,.2,1) both}
  <div id="endBox" hidden></div>
  <div id="sTot"></div>
  <div id="score"></div>
- <div class="shAct" id="shAct"><button data-a="pen"><span>Pénalité</span><em>+1</em><i><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></i></button><button data-a="mes"><span>Mesurer</span><em></em><i><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></i></button><button data-a="rep"><span>Repérage</span><em></em><i><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></i></button></div>
+ <div class="shAct" id="shAct"><button data-a="pen"><span>Pénalité</span><em>+1</em><i><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></i></button></div>
   <div class="shMem"><button id="bMem" class="big">Devenez membre Tee Line</button><p class="shMemS">Gratuitement, en un clic. Votre partie est gardée.</p>
   <div class="shMemL"><button id="bMemNew">Nouvelle partie</button><button id="bMemQuit">Accueil</button></div></div>
  <div class="shf"><button id="bNew" class="big">Abandonner</button>
@@ -2301,9 +2301,9 @@ for(const ev of ['pointerup','click'])addEventListener(ev,e=>{if(!menuAvale)retu
 addEventListener('pointercancel',()=>{menuAvale=false;},true);
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!gMenu.hidden)menuPartie(false);});
 addEventListener('tee:mode',()=>menuPartie(false));
-/* Carte de score (3B) : Pénalité, Mesurer, Repérage ; la feuille se range, puis l'action */
+/* Carte de score (3B) : Pénalité ; la feuille se range, puis l'action (Mesurer et Repérage sont dans le menu « ··· ») */
 document.getElementById('shAct').onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;document.getElementById('closeSheet').click();
-  const go={pen:()=>document.getElementById('pen').click(),mes:()=>document.getElementById('gMes').click(),rep:()=>document.getElementById('gRep').click()}[b.dataset.a];
+  const go={pen:()=>document.getElementById('pen').click()}[b.dataset.a];
   setTimeout(go,300);};
 /* carte de score : toucher le numéro d'un trou y emmène (les flèches ‹ › ne sont plus sur la carte) */
 scoreEl.addEventListener('click',e=>{const c=e.target.closest('.h');if(sheet.classList.contains('end')||!c||!/^\d+$/.test(c.textContent.trim())||mode!=='game'||!G)return;
