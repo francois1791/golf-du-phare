@@ -39,11 +39,11 @@ async function coups(id){
 
 function barres(g){const f=finis(g);if(!f.length)return '';
   return `<div class="mpBars" aria-hidden="true">${f.map(([,s,p])=>{const x=s-p;return `<i class="${x<0?'u':x===0?'p':''}" style="height:${x<0?7:x===0?11:Math.min(30,11+x*7)}px"></i>`;}).join('')}</div>`;}
-function carte(g){const b=bilan(g),n=g.trous??b.n;
-  return `<button class="mpCard" data-id="${esc(g.id)}"><span class="mpL1"><b>${esc(nomParcours(g.parcours))}</b><small>${quand(g.debut)}</small></span>
-  <span class="mpL2"><em>${b.n?b.coups:(g.total??0)}</em>${b.n?`<span class="mpDv${b.coups<b.par?' u':''}">${ecart(b.coups-b.par)}</span>`:''}${(()=>{const t=[n!==(PARCOURS[g.parcours]?.par?.length||n)?`${n} trou${n>1?'s':''}`:'',g.fin?'':'en cours',g.attente?'en attente d\'envoi':''].filter(Boolean).join(' · ');return t?`<small>${t}</small>`:'';})()}</span>
-  ${barres(g)}</button>`;}
-
+const jourC=d=>new Date(d).toLocaleDateString('fr-FR',{day:'numeric',month:'short'});
+function carte(g){const b=bilan(g),n=g.trous??b.n,full=PARCOURS[g.parcours]?.par?.length||n,enCours=!g.fin;
+  const ord=ordre(g),sc=g.scores||[],cur=enCours?ord.find(k=>sc[k-1]==null)||ord.at(-1):0;
+  const sous=[enCours?`<i class="mpDash"></i>Trou ${cur}`:'',n!==full&&!enCours?`${n} trous`:'',g.attente?'En attente':''].filter(Boolean).join(' · ');
+  return `<button class="mpCard" data-id="${esc(g.id)}"><span class="mpD">${jourC(g.debut)}</span><span class="mpG"><b>${esc(nomParcours(g.parcours))}</b>${sous?`<small>${sous}</small>`:''}</span><span class="mpSc">${enCours?'—':b.n?b.coups:(g.total??'—')}</span><i class="mpCh"></i></button>`;}
 // symbole du score : rond birdie, double rond eagle, carré bogey, double carré au-delà
 const symb=(s,p,fini)=>{if(!fini)return `<span class="mpS">${s||'·'}</span>`;const x=s-p;return `<span class="mpS ${x<=-2?'e':x===-1?'b':x===1?'o':x>=2?'d':''}">${s}</span>`;};
 function pastille(c){
@@ -68,13 +68,16 @@ function detail(g){
 
 function dessiner(){
   const el=$('mpBody'),t=$('mpT'),st=$('mpSub'),bk=$('mpBack');if(!el)return;
-  if(vue==='partie'&&cur){t.textContent=nomParcours(cur.parcours);st.textContent=quand(cur.debut);bk.hidden=false;$('mpX').hidden=true;el.innerHTML=detail(cur);
+  if(vue==='partie'&&cur){t.textContent=nomParcours(cur.parcours);st.textContent=jourC(cur.debut);bk.hidden=false;$('mpX').hidden=true;$('mp').classList.add('mpIn');el.innerHTML=detail(cur);
     el.querySelectorAll('.mpRow').forEach(r=>r.onclick=()=>revoir(cur,+r.dataset.trou));
     const on=(id,f)=>{const e=$(id);if(e)e.onclick=f;};
     on('mpDelA',()=>{supp=1;dessiner();el.scrollTop=el.scrollHeight;});on('mpDelNo',()=>{supp=0;dessiner();});on('mpDelOk',()=>supprimer(cur));return;}
-  t.textContent='Mes parties';st.textContent='';bk.hidden=true;$('mpX').hidden=false;
+  t.textContent='Mes parties';st.textContent='';bk.hidden=true;$('mpX').hidden=false;$('mp').classList.remove('mpIn');
+  const ans=[...new Set(games.map(g=>new Date(g.debut).getFullYear()))].sort();
   el.innerHTML=(erreur?`<p class="mpErr">${esc(erreur)}</p>`:'')
-    +(games.map(carte).join('')||(charge?'<p class="mpVide">Chargement…</p>':'<p class="mpVide">Aucune partie pour l\'instant.</p>'));
+    +(games.length?`<div class="mpTab"><div class="mpHd"><span>Date</span><span>Parcours</span><span>Score</span><span></span></div>${games.map(carte).join('')}<div class="mpDbl"></div></div>
+      <div class="mpFoot"><span>${games.length} partie${games.length>1?'s':''}</span><span>${ans.length?ans[0]+(ans.length>1?'–'+ans.at(-1):''):''}</span></div>`
+      :(charge?'<p class="mpVide">Chargement…</p>':'<p class="mpVide">Aucune partie pour l\'instant.</p>'));
   el.querySelectorAll('.mpCard[data-id]').forEach(c=>c.onclick=()=>ouvrirPartie(c.dataset.id));
   const sb=$('mpStats');if(sb)sb.onclick=()=>import('./statistiques.js').then(m=>m.ouvrir());
 }

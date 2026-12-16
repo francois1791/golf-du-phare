@@ -56,5 +56,13 @@ Ce dossier contient la nouvelle version de Tee Line, construite lot par lot à p
   - Sur un trou, la carte de Repérage prend la texture fine du trou une fois la caméra arrivée.
   - Les anciens boutons sur la carte (jumelles, règle, Reprendre, fiche du trou) disparaissent.
   - Les panneaux posés sur la carte ont un papier à 99,6 % d'opacité : sans ce presque rien, Chrome (en test) ne dessinait pas le haut de la carte.
+- **Lot 5 · Compte, statistiques et édition du parcours** (16 décembre 2026)
+  - P4A · Mon compte : la pastille 2 (initiale dans un carré, statut ABONNÉ en or, VIP en vermillon sombre, MASTER encre et or, DEPUIS …), puis un tableau à doubles filets : Mes parties, Statistiques, Espace master ou Mes relevés, Invités, Pseudo, Face ID, Signaler un problème, Bulles d'aide, Confidentialité. Se déconnecter en bas.
+  - P4D · Espace membre : E-MAIL, Recevoir le code, Face ID, et une seule petite ligne.
+  - P4B · Mes parties : un tableau DATE, PARCOURS, SCORE ; une partie en cours montre son trou.
+  - Statistiques : RÉSUMÉ, CLUBS, TROUS, ÉVOLUTION en haut. Clubs : la règle C3 (les écarts entre clubs en vermillon) et, en touchant un club, sa distance coup par coup (C6). Trous : la carte du trou et ses chiffres (T2). Évolution : la courbe E1 avec sa moyenne et la période, puis les records.
+  - B · Édition sur la carte (VIP et master) : dans « ··· », le drapeau. TROU 1 | ÉDITION : on choisit P ou une couleur de départ, la carte cadre le repère, puis PLACER. La mesure GPS dure 20 s (un filet vermillon avance, la précision et ses barres), ou, pour le master, À LA MAIN : la mire reste au centre et la carte glisse dessous, puis POSER ICI. Ensuite l'écart en vermillon et la précision, REFAIRE | ENVOYER (APPLIQUER pour le master). La croix ramène à la partie.
+  - Espace master et Mes relevés : même papier, onglets carrés, vignettes couleur papier, REFUSER | VALIDER. Sur l'accueil, une ligne « 2 relevés à valider ».
+  - Le rond orange et sa cascade disparaissent.
 
 À la bascule : copier ces fichiers à la racine, remettre `RACINE` à `''` (ou retirer la constante), reprendre le manifeste et le service worker de la racine, puis supprimer ce dossier.

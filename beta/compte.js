@@ -109,7 +109,7 @@ function draw(){
   const b=$('accBody');let h='';
   const note=msg?`<p class="accMsg${good?' ok':''}">${esc(msg)}</p>`:'';
   clearInterval(tick);clearInterval(demoT);
-  $('accTl').textContent=user&&!anon()?'Mon compte':'Connexion';
+  $('accTl').textContent=user&&!anon()?'Mon compte':'Espace membre';$('acc').classList.toggle('accIn',!!user&&!anon()&&!view);
   if(!ON){
     h=`<h2 class="accH">Votre compte<br>Tee Line</h2><p>Les comptes arrivent bientôt. L'app reste entièrement utilisable sans compte : vos parties restent dans ce téléphone.</p>`;
   }else if((!user||anon())&&view==='code'){
@@ -126,13 +126,12 @@ function draw(){
     ${note}<button id="accSend" class="big">Recevoir le code ›</button>
     <p class="accSmall accFoot">Un code à 6 chiffres arrive par email. Jamais de mot de passe.</p>`;
   }else if(!user||anon()){
-    h=`<h2 class="accH">Espace membre</h2>
-    <p class="accTxt">${anon()?'Gardez vos parties : un code à 6 chiffres arrive par email.':'Un code à 6 chiffres arrive par email. Pas de mot de passe.'}</p>
-    <input id="accMail" type="email" inputmode="email" autocomplete="email" placeholder="vous@exemple.fr" value="${esc(mail)}" aria-label="Adresse email">
-    ${note}<button id="accSend" class="big">Recevoir le code ›</button>
+    h=`<div class="accLog"><label class="accLab" for="accMail">E-mail</label>
+    <input id="accMail" type="email" inputmode="email" autocomplete="email" placeholder="prenom@exemple.fr" value="${esc(mail)}">
+    ${note}<button id="accSend" class="big">Recevoir le code</button>
     ${APPLE?`<button id="accApple" class="big alt">Se connecter avec Apple</button>`:''}
-    ${PASSKEY?`<div class="accFid">${ic('face',28,1.6)}<span><b>Déjà membre sur ce téléphone ?</b></span><button id="accPk">Face ID</button></div>`:''}
-    <p class="accSmall accFoot">Sans compte, tout reste dans ce téléphone. <a href="confidentialite.html" target="_blank">Vos données</a></p>`;
+    ${PASSKEY?`<button id="accPk" class="big alt">${ic('face',20,1.6)} Face ID</button>`:''}
+    <p class="accSmall accFoot">Code à 6 chiffres par e-mail. <a href="confidentialite.html" target="_blank">Vos données</a></p></div>`;
   }else if(view==='face'){
     h=`<h2 class="accH">Bienvenue${prof?.pseudo?', '+esc(prof.pseudo):''}</h2>
     <div class="accFace">${ic('face',84,1.1)}<b>Activer Face ID</b><p>La prochaine fois, entrez d'un regard, sans email ni code.</p></div>
@@ -177,24 +176,23 @@ function draw(){
     const rv=rel||[],nv=rv.filter(x=>x.statut==='valide').length,na=rv.filter(x=>x.statut==='attente').length,nn=rv.filter(x=>x.statut!=='attente'&&!x.vu_le).length;
     const pm=rv.length?rv.reduce((a,x)=>a+(+x.precision_m||0),0)/rv.length:null;
     const vd=prof?.vip_depuis?new Date(prof.vip_depuis).toLocaleDateString('fr-FR',{month:'short',year:'numeric'}):'';
-    h=`<div class="accCard${vip?' vip':''}"><svg class="accTopo" viewBox="0 0 260 260" aria-hidden="true">${[...Array(9)].map((_,i)=>`<ellipse cx="150" cy="120" rx="${20+i*16}" ry="${12+i*11}" transform="rotate(-25 150 120)"/>`).join('')}</svg>
-      <div class="accCardT"><span class="tlLogo" role="img" aria-label="Tee Line"><svg width="26" height="26" aria-hidden="true"><use href="#tlSym"/></svg><span class="tlNm" aria-hidden="true">tee l<span class="tlI">ı</span>ne</span></span>${vip&&!mst?`<span class="accType accVip">${GEO(13,'#fff')} VIP contributeur</span>`:`<span class="accType t-${ty}">${TYPES[ty]}</span>`}</div>
-      <strong>${esc(prof?.pseudo||'Sans pseudo')}</strong>${vip?`<span class="accGeo">${GEO(70,'#e4572e')}</span>`:''}
-      <div class="accCardB"><span></span><span${vip?' class="accVd"':''}>${vip&&vd?'Contributeur depuis '+esc(vd):depuis()?'Membre depuis '+esc(depuis()):''}</span></div></div>
-    ${vip&&!mst?`<div class="accVst"><span><b>${nv}</b><small>relevés validés</small></span><span><b>${na}</b><small>en attente</small></span><span><b>${pm!=null?'±'+pm.toFixed(1).replace('.',',')+' m':'–'}</b><small>précision moy.</small></span></div>`:''}
-    <div class="accTiles">
-      <button id="accMP" class="accTile">${ic('list',20)}<span><b>Mes parties</b>${wait?'<small>En attente d\'envoi</small>':''}</span></button>
-      <button id="accST" class="accTile">${ic('chart',20)}<span><b>Statistiques</b></span></button>
-      ${mst?`<button id="accVM" class="accTile accTV">${GEO(24,'#e4572e')}<span><b>Espace master</b>${na||nRet||nCand?`<small>${[na?`${na} relevé${na>1?'s':''} à valider`:'',nCand?`${nCand} candidature${nCand>1?'s':''}`:'',nRet?`${nRet} retour${nRet>1?'s':''}`:''].filter(Boolean).join(' · ')}</small>`:''}</span>${na+nRet+nCand?`<i class="accBdg">${na+nRet+nCand}</i>`:''}</button>`:''}
-      ${vip&&!mst?`<button id="accVR" class="accTile accTV">${GEO(24,'#e4572e')}<span><b>Mes relevés</b></span>${nn?`<i class="accBdg">${nn}</i>`:''}</button>`:''}</div>
+    const st=mst?['master','Master']:vip?['vip','VIP']:ty==='abonne'?['abonne','Abonné']:['','Gratuit'],ini=[...(prof?.pseudo||'?').trim()][0]?.toUpperCase()||'?';
+    const dep=(vip&&!mst&&vd?vd:depuis()).replace('.','').toUpperCase();
+    const li=(id,l,v='',chev=true,cls='')=>`<button ${id?`id="${id}"`:''} type="button" class="accLine${cls}"><span>${l}</span><em>${v}</em>${chev?'<i class="accCh"></i>':''}</button>`;
+    h=`<div class="accMe ${st[0]}"><span class="accIni">${esc(ini)}</span><span class="accWho"><b>${esc(prof?.pseudo||'Sans pseudo')}</b><span class="accSt">${st[0]?`<i>${st[1]}</i>`:`${st[1]}${dep?' · ':''}`}${dep?`<span>Depuis ${esc(dep)}</span>`:''}</span></span></div>
+    <div class="accLines"><div class="accDbl"></div>
+    ${li('accMP','Mes parties',wait?'En attente':'')}
+    ${li('accST','Statistiques')}
+    ${mst?li('accVM','Espace master',na+nRet+nCand?String(na+nRet+nCand):'',true,' acc')+'':''}
+    ${vip&&!mst?li('accVR','Mes relevés',String(nv+na)+(nn?` · ${nn} nouveau${nn>1?'x':''}`:'')):''}
+    ${inv?li('accInv','Invités',String(guests.length||'')):''}
+    ${li('accPs','Pseudo',esc(prof?.pseudo||'À choisir'))}
+    ${PASSKEY?(keys.length?li('','Face ID','Activé',false):li('accAddPk','Face ID','Activer')):''}
+    ${li('accBug','Signaler un problème')}
+    <a class="accLine" href="confidentialite.html" target="_blank"><span>Confidentialité</span><em></em><i class="accCh"></i></a><div class="accDbl b"></div></div>
     ${wait?`<p class="accSmall accWait">${wait} partie${wait>1?'s':''} en attente d'envoi : elle${wait>1?'s':''} partir${wait>1?'ont':'a'} dès que le réseau revient.</p>`:''}
-    <div class="accLines">${row('accPs','edit','Pseudo',esc(prof?.pseudo||'À choisir'))}
-    ${PASSKEY?(keys.length?row('','face','Face ID',`✓ Activé${keys.length>1?' ('+keys.length+')':''}`,false):row('accAddPk','face','Face ID','Activer')):''}
-    ${inv?row('accInv','users','Invités',esc(guests.map(g=>g.pseudo).join(', ')||'')):''}
-    ${row('accBug','mail','Signaler un problème')}
-    <a class="accLine" href="confidentialite.html" target="_blank">${ic('shield',19)}<span>Vos données</span><em></em>${ic('chev',17)}</a>
-    ${row('accOut','out','Se déconnecter','',false)}</div>
-    ${note}<button id="accDel" class="accDelBtn">${ic('trash',16)} Supprimer mon compte</button>`;
+    ${note}<button id="accOut" type="button" class="accOutB">Se déconnecter</button>
+    <button id="accDel" type="button" class="accDelBtn">Supprimer mon compte</button>`;
   }
   b.innerHTML=h;b.classList.toggle('busy',busy);b.parentElement.scrollTop=0;
   const on=(id,f)=>{const e=$(id);if(e)e.onclick=f;};

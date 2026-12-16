@@ -1187,9 +1187,90 @@ body.inGame #mesCard{padding:0!important}
 /* en partie : « ··· » devient la croix qui ferme la mesure */
 body.game.mesOn #bOpt .dots{display:none}body.game.mesOn #bOpt .cross{display:block}
 body.game.mesOn #gpsPill,body.game.mesOn #toast,body.game.mesOn #shotBar{display:none!important}
+body.game.vipEd #bOpt .dots{display:none}body.game.vipEd #bOpt .cross{display:block}
+body.game.vipEd #gpsPill,body.game.vipEd #toast,body.game.vipEd #shotBar,body.game.vipEd #clubFab,body.vipEd #vipToast{display:none!important}
+#gMenu .vipB{display:none}body.vipr #gMenu .vipB{display:grid}#gMenu.in button:nth-child(5){animation-delay:160ms}
 /* panneaux posés sur la carte : un papier à peine translucide (sinon Chrome laisse le haut de la carte vide) */
 body.game #gBot{background:rgba(236,228,210,.996)!important}
 @media (prefers-reduced-motion:reduce){.tlTag .tr i,#rpBig .dg i,.rpStrip .fr,#mesSeg .fr{transition:none}}
+/* ===== Lot 5 : Mon compte (P4A, 2 La pastille), Espace membre (P4D), Mes parties (P4B) ===== */
+#acc{color:var(--mu)}
+#acc .accPg{width:auto!important;max-width:560px;padding:var(--tS) 24px calc(36px + env(safe-area-inset-bottom))!important}
+#acc .accTop{height:44px;min-height:44px!important;justify-content:flex-start!important;gap:14px}
+#acc #accX{width:44px;height:44px;min-height:44px!important;box-sizing:border-box;flex:none;border:1px solid var(--ik)!important;background:var(--pp)!important;padding:0!important;display:grid!important;place-items:center;font-size:0!important;color:var(--mu)!important;border-radius:0!important;gap:0}
+#acc #accX svg{width:16px;height:16px;stroke-width:1.4}
+#acc #accX{display:flex!important;align-items:center;justify-content:center;line-height:0}
+#acc #accTl{visibility:visible!important;font:500 13px/1 "IBM Plex Mono",monospace!important;letter-spacing:.22em!important;text-transform:uppercase;color:var(--mu)!important}
+#acc #accBody{gap:0!important;padding-top:0!important;display:block!important}
+#acc #accBody>*+*{margin-top:12px}
+.accMe{display:flex;align-items:center;gap:16px;margin-top:32px!important}
+.accIni{width:64px;height:64px;box-sizing:border-box;flex:none;border:1px solid var(--ik);display:grid;place-items:center;font:500 24px "IBM Plex Mono",monospace;color:var(--ik)}
+.accMe.abonne .accIni{background:#ffc83d;color:#2b2a26}.accMe.vip .accIni{background:#b63b17;color:#ece4d2}.accMe.master .accIni{background:#2b2a26;color:#ffc83d}
+.accWho{display:flex;flex-direction:column;gap:8px;min-width:0}
+.accWho>b{font:500 14px "IBM Plex Mono",monospace;color:var(--ik);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.accSt{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font:500 11px "IBM Plex Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--mu)}
+.accSt i{font-style:normal;padding:3px 6px 2px}
+.accMe.abonne .accSt i{background:#ffc83d;color:#2b2a26}.accMe.vip .accSt i{background:#b63b17;color:#ece4d2}.accMe.master .accSt i{background:#2b2a26;color:#ffc83d}
+#acc .accLines{margin-top:32px!important;display:block!important;border:0!important;gap:0!important}
+.accDbl{height:5px;box-sizing:border-box;border-top:1px solid var(--ik);border-bottom:1px solid var(--ik)}.accDbl.b{height:3px;border-top:0}
+#acc .accLine{display:grid!important;grid-template-columns:minmax(0,1fr) auto 32px;align-items:stretch;width:100%;height:52px;min-height:52px!important;box-sizing:border-box;margin:0!important;padding:0!important;border:0!important;border-bottom:1px solid rgba(43,42,38,.3)!important;
+  border-radius:0!important;background:none!important;color:var(--mu)!important;text-decoration:none!important;font:500 14px "IBM Plex Mono",monospace!important;text-transform:none!important;letter-spacing:0!important;box-shadow:none!important;gap:0!important;text-align:left}
+#acc .accLine:nth-last-child(2){border-bottom-color:var(--ik)!important}
+#acc .accLine>svg{display:none!important}
+#acc .accLine>span{display:flex;align-items:center;min-width:0;white-space:nowrap;overflow:hidden}
+#acc .accLine>em{display:flex;align-items:center;justify-content:flex-end;padding-right:14px;font-style:normal;font-size:14px;color:var(--ik);white-space:nowrap;max-width:none!important;overflow:visible!important}
+#acc .accLine>span{font:500 14px "IBM Plex Mono",monospace!important;color:var(--mu)}
+#acc .accLine.acc>em{color:#b63b17}
+#acc .accLine>.accCh{display:grid;place-items:center;border-left:1px solid var(--ln)}
+#acc .accLine>.accCh::after,#mp .mpCh::after{content:"";width:6px;height:6px;border-top:1.4px solid var(--mu);border-right:1.4px solid var(--mu);transform:rotate(45deg);margin-left:-3px}
+#acc .accLine:active{background:rgba(43,42,38,.06)!important}
+#acc .accOutB{display:flex;align-items:center;justify-content:center;width:100%;height:56px;margin-top:32px!important;box-sizing:border-box;border:1px solid var(--ik)!important;background:none!important;color:var(--mu)!important;
+  font:500 13px "IBM Plex Mono",monospace!important;letter-spacing:.22em!important;text-indent:.22em;text-transform:uppercase!important;border-radius:0!important;padding:0!important;box-shadow:none!important}
+#acc .accDelBtn{display:block;margin:20px auto 0!important;background:none!important;border:0!important;color:var(--mu)!important;font:500 11px "IBM Plex Mono",monospace!important;letter-spacing:.16em!important;text-transform:uppercase!important;
+  text-decoration:underline;text-underline-offset:3px;padding:8px!important;min-height:0!important;box-shadow:none!important}
+#acc .accDelBtn svg{display:none}
+/* P4D · Espace membre : E-MAIL, le champ, le bouton */
+#acc .accLog{display:flex;flex-direction:column;margin-top:calc(34vh - 110px)}
+#acc .accLab{font:500 11px "IBM Plex Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--mu)}
+#acc input{height:56px;min-height:56px!important;box-sizing:border-box;border:1px solid var(--ik)!important;background:none!important;padding:0 16px!important;font:500 16px "IBM Plex Mono",monospace!important;color:var(--ik)!important;border-radius:0!important;box-shadow:none!important}
+#acc .accLog #accMail{margin-top:10px!important}
+#acc #accBody .big{height:56px;min-height:56px!important;width:100%;box-sizing:border-box;margin-top:12px!important;border:0!important;border-radius:0!important;background:var(--ik)!important;color:var(--pp)!important;box-shadow:none!important;
+  display:flex;align-items:center;justify-content:center;gap:10px;font:500 13px "IBM Plex Mono",monospace!important;letter-spacing:.22em!important;text-indent:.22em;text-transform:uppercase!important;padding:0!important}
+#acc #accBody .big.alt,#acc #accBody .ghost{background:none!important;color:var(--mu)!important;border:1px solid var(--ik)!important}
+#acc #accBody .ghost{height:56px;width:100%;margin-top:12px!important;font:500 13px "IBM Plex Mono",monospace!important;letter-spacing:.22em!important;text-transform:uppercase!important;border-radius:0!important}
+#acc #accBody .big.danger{background:var(--ac)!important}
+#acc .accH{font:500 22px/1.2 "IBM Plex Mono",monospace!important;color:var(--ik);margin:32px 0 0!important;letter-spacing:0!important}
+#acc .accTxt,#acc #accBody p{font:500 14px/1.5 "IBM Plex Mono",monospace;color:var(--mu)}
+#acc .accSmall{font-size:12px!important;line-height:1.5}
+#acc .accFoot{margin-top:20px!important}
+#acc .accMsg{color:var(--ac)!important;font-weight:500}
+/* P4B · Mes parties : un tableau DATE | PARCOURS | SCORE */
+#mp{color:var(--mu);padding-top:var(--tS);font-family:"IBM Plex Mono",monospace!important}
+#mp .mpTop{height:44px;min-height:44px!important;padding:0 24px!important;border:0!important;gap:14px!important}
+#mp #mpX,#mp #mpBack{order:-1;flex:none;width:44px!important;height:44px!important;min-height:44px!important;box-sizing:border-box;border:1px solid var(--ik)!important;display:grid!important;place-items:center;margin:0!important;padding:0!important;font-size:0!important;color:var(--mu)!important}
+#mp #mpX[hidden],#mp #mpBack[hidden]{display:none!important}
+#mp .mpTop b{flex:0 1 auto!important;font:500 13px/1 "IBM Plex Mono",monospace!important;letter-spacing:.22em;text-transform:uppercase;color:var(--mu)}
+#mp .mpTop small{margin-left:auto;font:500 11px "IBM Plex Mono",monospace!important;letter-spacing:.16em!important}
+#mp #mpBody{padding:32px 24px calc(32px + env(safe-area-inset-bottom))!important}
+.mpTab{border-top:1px solid var(--ik);padding-top:2px}
+.mpHd{display:grid;grid-template-columns:72px minmax(0,1fr) 56px 32px;height:28px;box-sizing:border-box;border-top:1px solid var(--ik);border-bottom:1px solid var(--ik);font-size:11px;letter-spacing:.16em;text-transform:uppercase}
+.mpHd span{display:flex;align-items:center}.mpHd span+span{border-left:1px solid var(--ln);padding-left:10px}
+#mp .mpCard{display:grid!important;grid-template-columns:72px minmax(0,1fr) 56px 32px;align-items:stretch;width:100%;height:56px;box-sizing:border-box;padding:0!important;margin:0!important;border:0!important;border-bottom:1px solid rgba(43,42,38,.3)!important;background:none!important;color:var(--mu);text-align:left;font:500 14px "IBM Plex Mono",monospace!important}
+#mp .mpCard:last-of-type{border-bottom-color:var(--ik)!important}
+#mp .mpCard:active{background:rgba(43,42,38,.06)!important}
+.mpCard>span{display:flex;align-items:center;min-width:0}
+.mpCard>span+span,.mpCard>.mpCh{border-left:1px solid var(--ln)}
+.mpG{flex-direction:column;align-items:flex-start!important;justify-content:center;gap:4px;padding-left:10px}
+.mpG b{font-weight:500;font-size:14px;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.mpG small{display:flex;align-items:center;gap:8px;font-size:11px;line-height:14px;letter-spacing:.14em;text-transform:uppercase}
+.mpDash{width:14px;height:2px;background:var(--ac);flex:none}
+.mpSc{justify-content:flex-end;padding-right:10px}
+.mpCh{display:grid;place-items:center}
+.mpDbl{height:3px;border-bottom:1px solid var(--ik)}
+.mpFoot{display:flex;justify-content:space-between;margin-top:8px;font-size:11px;letter-spacing:.16em;text-transform:uppercase}
+#mp .mpVide,#mp .mpErr{font:500 14px/1.5 "IBM Plex Mono",monospace}
+#mp .mpSum em{font:500 104px/.82 "IBM Plex Mono",monospace!important;letter-spacing:-.03em;color:var(--ik)}
+#mp .mpRow{border-radius:0!important}
 </style>
 <style>
 /* Fondu papier entre deux écrans principaux (retour à l'accueil, au départ du parcours…) */
@@ -1263,7 +1344,7 @@ html.rise #menu{animation:teeRise .6s cubic-bezier(.2,.7,.2,1) both}
  <button id="nextH" class="nav" aria-label="Trou suivant"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
  <button id="revBack" class="opt" aria-label="Retour à la partie"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
  <button id="bOpt" class="opt" aria-label="Menu de la partie" aria-expanded="false" aria-controls="gMenu"><svg class="dots" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg><svg class="cross" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button>
- <nav id="gMenu" aria-label="Menu de la partie" hidden><button data-m="home" aria-label="Accueil"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7M6 9.5V20h12V9.5M10 20v-5h4v5"/></svg></button><button data-m="carte" aria-label="Carte de score"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="3.5" y="4" width="17" height="16"/><path d="M3.5 9.5h17M3.5 15h17M9.5 4v16"/></svg></button><button data-m="mesure" aria-label="Mesurer une distance"><svg viewBox="0 0 40 40" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 26.5l17-17 4 4-17 17z"/><path d="M14 22l2.4 2.4M17.4 18.6l1.6 1.6M20.8 15.2l2.4 2.4M24.2 11.8l1.6 1.6"/></svg></button><button data-m="rep" aria-label="Repérage"><svg viewBox="0 0 40 40" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><rect x="11" y="18.4" width="7.4" height="10.8" rx="3.1"/><rect x="21.6" y="18.4" width="7.4" height="10.8" rx="3.1"/><rect x="12.7" y="13" width="4.1" height="5.4" rx="1"/><rect x="23.2" y="13" width="4.1" height="5.4" rx="1"/><path d="M18.4 21.4h3.2M18.4 24.4h3.2"/></svg></button></nav>
+ <nav id="gMenu" aria-label="Menu de la partie" hidden><button data-m="home" aria-label="Accueil"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7M6 9.5V20h12V9.5M10 20v-5h4v5"/></svg></button><button data-m="carte" aria-label="Carte de score"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="3.5" y="4" width="17" height="16"/><path d="M3.5 9.5h17M3.5 15h17M9.5 4v16"/></svg></button><button data-m="mesure" aria-label="Mesurer une distance"><svg viewBox="0 0 40 40" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 26.5l17-17 4 4-17 17z"/><path d="M14 22l2.4 2.4M17.4 18.6l1.6 1.6M20.8 15.2l2.4 2.4M24.2 11.8l1.6 1.6"/></svg></button><button data-m="rep" aria-label="Repérage"><svg viewBox="0 0 40 40" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><rect x="11" y="18.4" width="7.4" height="10.8" rx="3.1"/><rect x="21.6" y="18.4" width="7.4" height="10.8" rx="3.1"/><rect x="12.7" y="13" width="4.1" height="5.4" rx="1"/><rect x="23.2" y="13" width="4.1" height="5.4" rx="1"/><path d="M18.4 21.4h3.2M18.4 24.4h3.2"/></svg></button><button data-m="edit" class="vipB" aria-label="Édition du trou"><svg viewBox="0 0 40 40" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M15 31V9.5"/><path d="M15 10.5h12.5l-3.2 4.6 3.2 4.6H15"/><path d="M10.5 31h9"/></svg></button></nav>
 </div>
 <button id="gRep" aria-label="Repérage du parcours"><svg viewBox="0 0 40 40" width="30" height="30" fill="none" stroke="currentColor" aria-hidden="true"><g stroke-width="1.5" stroke-linejoin="round"><rect x="11" y="18.4" width="7.4" height="10.8" rx="3.1"/><rect x="21.6" y="18.4" width="7.4" height="10.8" rx="3.1"/><rect x="12.7" y="13" width="4.1" height="5.4" rx="1"/><rect x="23.2" y="13" width="4.1" height="5.4" rx="1"/><path d="M18.4 21.4h3.2M18.4 24.4h3.2"/></g></svg></button>
 <button id="repBack" hidden><span>Reprendre</span><small id="repBackT"></small></button>
@@ -1833,12 +1914,13 @@ function gMove(){const g=gInfo();if(!gest||!gest.a)return;
   gameCam(true);camNow();const w=groundAt(g.x,g.y);if(!w)return;
   GC.ox=Math.max(-1500,Math.min(1500,GC.ox+gest.a.x-w.x));GC.oz=Math.max(-1500,Math.min(1500,GC.oz+gest.a.z-w.z));gameCam(true);camNow();}
 renderer.domElement.addEventListener('gesturestart',e=>e.preventDefault());
-renderer.domElement.addEventListener('pointerdown',e=>{PT.set(e.pointerId,[e.clientX,e.clientY]);
+renderer.domElement.addEventListener('pointerdown',e=>{PT.set(e.pointerId,[e.clientX,e.clientY]);if(VED)VED.g=null;
   if(PT.size===1){down=[e.clientX,e.clientY];multi=false;gest=null;}else{multi=true;if(mode==='game')gStart();}});
 renderer.domElement.addEventListener('pointermove',e=>{if(!PT.has(e.pointerId))return;PT.set(e.pointerId,[e.clientX,e.clientY]);if(mode!=='game')return;
+  if(VED&&VED.on){veMove();return;}
   if(!gest&&PT.size===1&&down&&Math.hypot(e.clientX-down[0],e.clientY-down[1])>6)gStart(down[0],down[1]);
   if(gest)gMove();});
-const ptEnd=e=>{PT.delete(e.pointerId);if(PT.size&&mode==='game'&&gest)gStart();else if(!PT.size)gest=null;};
+const ptEnd=e=>{PT.delete(e.pointerId);if(VED)VED.g=null;if(PT.size&&mode==='game'&&gest)gStart();else if(!PT.size)gest=null;};
 renderer.domElement.addEventListener('pointercancel',e=>{ptEnd(e);if(!PT.size)multi=false;});
 renderer.domElement.addEventListener('pointerup',e=>{const wasMulti=multi;ptEnd(e);if(wasMulti){if(!PT.size)multi=false;return;}
   if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>6||mode==='menu')return;
@@ -1891,7 +1973,7 @@ const ZDEF=1.45; // vue un peu plus large que le trou : on voit où l'on peut ra
 function camReset(){GC.ox=0;GC.oz=0;GC.zm=ZDEF;}
 function freeH(){const t=document.getElementById('gTop').getBoundingClientRect().bottom,st=document.getElementById('strip').getBoundingClientRect(),g=document.getElementById('gBot').getBoundingClientRect();
   const b=st.height>0?Math.min(st.top,g.top):g.height>0?g.top:0;return [t,b>t?b:innerHeight-200];}
-function gameCam(snap){if(mode!=='game'||!G)return;const h=holeBy(curHole());const T=teeOf(h),Pn=pinOf(h),sh=REV?[]:G.shots[curHole()]||[],done=!REV&&G.done&&G.done[curHole()];
+function gameCam(snap){if(mode!=='game'||!G||(VED&&VED.on))return;const h=holeBy(curHole());const T=teeOf(h),Pn=pinOf(h),sh=REV?[]:G.shots[curHole()]||[],done=!REV&&G.done&&G.done[curHole()];
   let A=T;if(!done){if(player.visible&&onHole())A=[P.x,P.z];else if(sh.length)A=sh.at(-1);}
   if(done)A=Pn;
   const Hc=MAINH||innerHeight,[t]=freeH(),avail=Math.max(150,Hc-t),tf=Math.tan(THREE.MathUtils.degToRad(camera.fov/2));
@@ -2372,6 +2454,7 @@ function pickShot(){if(!tapXY)return -1;const t=ray.intersectObjects(shotHits.ma
   for(const s of shotHits){V2.set(s.x,s.y,s.z).project(camera);const x=r.left+(V2.x+1)/2*r.width,y=r.top+(1-V2.y)/2*hh,d=Math.hypot(x-tapXY[0],y-tapXY[1]);if(d<=bd){bd=d;best=s.i;}}
   return best;}
 function onMapTap(){ // returns true when the tap was used by the shot tools
+  if(VED&&VED.on)return true;
   if(mode==='explore')return false;
   if(false){const r=renderer.domElement.getBoundingClientRect(),v=new THREE.Vector3();let best=0,bd=30;
     for(const o of H18){if(!o.lab.visible)continue;v.copy(o.lab.position).project(camera);if(v.z>1)continue;const d=Math.hypot((v.x+1)/2*r.width-tapXY[0]+r.left,(1-v.y)/2*r.height-tapXY[1]+r.top);if(d<bd){bd=d;best=o.h.n;}}
@@ -2402,9 +2485,9 @@ function menuPartie(open){open=open===undefined?gMenu.hidden:open;if(open===!gMe
   bOpt.classList.toggle('open',open);bOpt.setAttribute('aria-expanded',String(open));clearTimeout(gMenu._t);
   if(open){gMenu.hidden=false;gMenu.classList.remove('out','in');void gMenu.offsetWidth;gMenu.classList.add('in');}
   else{gMenu.classList.remove('in');gMenu.classList.add('out');gMenu._t=setTimeout(()=>{gMenu.hidden=true;gMenu.classList.remove('out');},110);}}
-bOpt.onclick=()=>{if(MES.on&&MES.mode==='game'){mesClose();return;}menuPartie();};
+bOpt.onclick=()=>{if(VED&&VED.on){VIP.fermer();return;}if(MES.on&&MES.mode==='game'){mesClose();return;}menuPartie();};
 gMenu.onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;menuPartie(false);
-  ({home:()=>document.getElementById('bQuit').click(),carte:openSheet,mesure:()=>document.getElementById('gMes').click(),rep:()=>document.getElementById('gRep').click()})[b.dataset.m]();};
+  ({home:()=>document.getElementById('bQuit').click(),carte:openSheet,mesure:()=>document.getElementById('gMes').click(),rep:()=>document.getElementById('gRep').click(),edit:()=>VIP.ouvrirReleve()})[b.dataset.m]();};
 // toucher ailleurs (la carte) : le menu se referme, et ce toucher ne fait rien d'autre
 addEventListener('pointerdown',e=>{if(gMenu.hidden||gMenu.classList.contains('out')||e.target.closest('#gMenu,#bOpt'))return;menuPartie(false);menuAvale=true;e.preventDefault();e.stopPropagation();},true);
 for(const ev of ['pointerup','click'])addEventListener(ev,e=>{if(!menuAvale)return;e.preventDefault();e.stopPropagation();if(ev==='click')menuAvale=false;},true);
@@ -2753,6 +2836,33 @@ function mesCloseNow(){if(!MES.on)return;const inG=MES.mode==='game';MES.on=fals
     setTimeout(()=>{if(mode==='game'&&!MES.on&&!REP)setFull(false);},reduce?0:200);}
   else{FULLH=false;if(mode==='explore'){rpCtl();if(sel){fade(rpHole,true,160);fade(rpHoG,true,160);fade(rpMesB,true,160);fade(rpGridB,true,160);}}}
   setHoles();}
+/* ===== Lot 5 · Édition du trou (VIP, master) : la carte de partie sur tout l'écran, sous le panneau du relevé ===== */
+var VED={on:false,g:null};
+function veOpen(){if(VED.on||mode!=='game'||!G||REV)return;if(MES.on)mesCloseNow();selectShot(-1);menuPartie(false);if(clubOpen)closeClub();
+  VED.on=true;VED.g=null;setFull(true);GC.gt.copy(GC.tgt);GC.gp.copy(GC.pos);fade(gBotEl,false,100);}
+function veClose(){if(!VED.on)return;VED.on=false;VED.g=null;camReset();
+  if(mode!=='game')return;fade(gBotEl,false,0);fade(gBotEl,true,160);gameCam();
+  setTimeout(()=>{if(mode==='game'&&!MES.on&&!REP&&!VED.on)setFull(false);},reduce?0:200);}
+/* la bande libre : sous l'en-tête, au-dessus du panneau du relevé */
+function veBand(){const t=document.getElementById('gTop').getBoundingClientRect().bottom,s=document.getElementById('vipSh'),b=s&&!s.hidden&&s.offsetHeight?s.getBoundingClientRect().top:innerHeight;return [t,b];}
+function veCentre(){const [t,b]=veBand();return [innerWidth/2,(t+b)/2];}
+/* le point q au centre de la bande libre, m mètres sur la largeur de l'écran ; la caméra y glisse */
+function veVue(q,m){if(!q||!VED.on)return;const tf=Math.tan(THREE.MathUtils.degToRad(camera.fov/2)),Hc=MAINH||innerHeight,y0=(Hc+freeH()[0])/2,yc=veCentre()[1],
+  ppm=innerWidth/Math.max(20,m),dist=Hc/(2*tf*ppm),u=new THREE.Vector3(GC.gu.x,0,GC.gu.z).normalize(),a=(y0-yc)/ppm,x=q[0]-u.x*a,z=q[1]-u.z*a;
+  GC.gt.set(x,H(x,z),z);GC.gp.set(x,GC.gt.y+dist,z);}
+/* le sol sous un point de l'écran */
+function veRay(X,Y){const r=renderer.domElement.getBoundingClientRect();ndc.set((X-r.left)/r.width*2-1,-(Y-r.top)/r.height*2+1);ray.setFromCamera(ndc,camera);}
+function veSol(X,Y){camNow();veRay(X,Y);const h=ray.intersectObject(terrain)[0];if(h)return [h.point.x,h.point.z];gPlane.constant=-GC.tgt.y;const w=ray.ray.intersectPlane(gPlane,new THREE.Vector3());return w?[w.x,w.z]:null;}
+function veGr(X,Y){veRay(X,Y);return ray.ray.intersectPlane(gPlane,new THREE.Vector3());}
+function veTaille(){const tf=Math.tan(THREE.MathUtils.degToRad(camera.fov/2)),ppm=(MAINH||innerHeight)/(2*Math.max(1,GC.pos.y-GC.tgt.y)*tf);avatar.scale.setScalar(7/ppm/3.6);}
+/* un doigt fait glisser la carte (le point touché reste sous le doigt), deux doigts zooment */
+function veMove(){const g=gInfo();
+  if(!VED.g){if(PT.size===1&&down&&Math.hypot(g.x-down[0],g.y-down[1])<=6)return;
+    GC.gt.copy(GC.tgt);GC.gp.copy(GC.pos);camNow();gPlane.constant=-GC.tgt.y;VED.g={a:veGr(g.x,g.y),d:g.d,h:GC.pos.y-GC.tgt.y};}
+  const s=VED.g;if(!s.a)return;
+  if(s.d>10&&g.d>10)GC.pos.y=GC.tgt.y+Math.min(1800,Math.max(25,s.h*s.d/g.d));
+  camNow();const w=veGr(g.x,g.y);if(!w)return;const dx=s.a.x-w.x,dz=s.a.z-w.z;
+  GC.tgt.x+=dx;GC.tgt.z+=dz;GC.pos.x+=dx;GC.pos.z+=dz;GC.gt.copy(GC.tgt);GC.gp.copy(GC.pos);camNow();}
 mesEl.btn.onclick=()=>MES.on?mesClose():mesOpen();
 // LIBRE : le point A quitte l'origine et se pose à 100 m du point
 function mesFree(){const B=MES.B,O=MES.A,d=mesD(O,B);if(d<140||reduce)return;const to=mesLerp(B,O,100/d);MES.Aa={from:O.slice(),to,t0:performance.now()};MES.A=to;}
@@ -2797,7 +2907,7 @@ renderer.setAnimationLoop(()=>{
   const now=performance.now();
   if(mode==='game'&&now-actif>2000&&now-lastF<62&&!camBouge())return;
   const t=now/1000,dt=Math.min((now-lastF)/1000,0.1);lastF=now;
-  if(mode==='game'){if(!(MES.on&&MES.mode==='game'))stepGameCam(dt);}
+  if(mode==='game'){if(!(MES.on&&MES.mode==='game'))stepGameCam(dt);if(VED&&VED.on)veTaille();}
   else if(CT.on)camStep();
   else if(anim.t<1){anim.t=reduce?1:Math.min(1,(performance.now()-anim.s)/1800);const k=ease(anim.t);camera.position.lerpVectors(anim.p0,anim.p1,k);controls.target.lerpVectors(anim.t0,anim.t1,k);}
   {const d=focusT-FU.uFocus.value;FU.uFocus.value=Math.abs(d)<0.02||reduce?focusT:FU.uFocus.value+Math.sign(d)*Math.min(Math.abs(d),dt*2.5);}
@@ -2833,7 +2943,8 @@ renderTees();markStart();
 function majSurcharges(){for(const t of D.tees)if(TEEC[t.c]&&!teeMs.some(m=>m.userData===t)){const m=new THREE.Mesh(teeGeo,new THREE.MeshLambertMaterial({color:TEEC[t.c]}));m.castShadow=true;m.userData=t;holeGrp.add(m);teeMs.push(m);}
   for(const m of teeMs)if(m.userData.h)m.userData.hole=m.userData.h;
   if(mode==='game'&&G){setFocus(true);gameCam(true);}else setHoles();}
-VIP.brancher({golf:CID,D,tees:TEES,curHole:()=>G&&mode==='game'?curHole():sel||1,pos:()=>player.visible?{x:P.x,z:P.z,acc:P.acc}:null,applique:majSurcharges});
+VIP.brancher({golf:CID,D,tees:TEES,curHole:()=>G&&mode==='game'?curHole():sel||1,pos:()=>player.visible?{x:P.x,z:P.z,acc:P.acc}:null,applique:majSurcharges,
+  ouvrir:veOpen,fermer:veClose,vue:veVue,proj:mesP,sol:veSol,centre:veCentre});
 VIP.rafraichirSurcharges(D,CID,majSurcharges);
 /* jouer à plusieurs : l'hôte crée la partie depuis le menu (abonnés et master) */
 const mjNew=document.getElementById('mjNew');
@@ -2844,9 +2955,9 @@ if(RV)enterReview(RV);else{showMenu();if(JOIN){const j=JOIN;JOIN=null;MJ.attendr
 if(window.teeAttente)window.teeAttente.pret(); // 4A · La table attend : la carte est prête, la table s'ouvre dessus
 /* précédent / suivant (nav.js) : l'écran en cours, et comment y revenir */
 window.TEE_NAV={cid:CID,rev:()=>REV?REV.id:'',
-  snap(){const fab=document.getElementById('vipFab');
+  snap(){
     if(RPQ)return {s:RPQ.s,g:CID,r:'',h:0,t:''};
-    const t=MES.on&&MES.ph!=='out'?'mes':clubOpen?'club':mode==='game'&&!shotBar.hidden&&selShot>=0?(moving?'mv':'shot')+selShot:fab&&fab.classList.contains('open')?'fab':'';
+    const t=MES.on&&MES.ph!=='out'?'mes':clubOpen?'club':mode==='game'&&!shotBar.hidden&&selShot>=0?(moving?'mv':'shot')+selShot:VED&&VED.on?'ved':'';
     return {s:REV?'rev':REP?'rep':mode,g:CID,r:REV?REV.id:'',h:REV&&G?curHole():mode==='explore'?sel:0,t};},
   go(d){
     if(MES.on&&d.t!=='mes')mesCloseNow();
@@ -2858,9 +2969,9 @@ window.TEE_NAV={cid:CID,rev:()=>REV?REV.id:'',
     else if(d.s==='explore'){if(mode!=='explore')rpOpen(d.h);
       else if(d.h&&d.h!==sel)repGo(d.h);else if(!d.h&&sel)rpRise();}
     else if(mode!=='menu'){if(mode==='explore')rpToMenu();else showMenu();}
-    const t=d.t||'',fab=document.getElementById('vipFab');
+    const t=d.t||'';
     if(clubOpen&&t!=='club')closeClub();
-    if(fab&&fab.classList.contains('open')&&t!=='fab')document.getElementById('vipVeil').click();
+    if(VED&&VED.on&&t!=='ved')VIP.fermer();
     if(t==='mes'&&!MES.on&&(mode==='game'||(mode==='explore'&&sel)))mesOpen();
     if(mode==='game'){const m=/^(shot|mv)(\d+)$/.exec(t);
       if(moving&&!(m&&m[1]==='mv'))document.getElementById('shotMove').click();
@@ -2874,7 +2985,7 @@ dispatchEvent(new Event('tee:pret'));
  <div id="accBody"></div>
 </div></div>
 <div id="mp" hidden role="dialog" aria-label="Mes parties">
- <div class="mpTop"><button id="mpBack" aria-label="Retour à la liste" hidden>‹</button><b id="mpT">Mes parties</b><small id="mpSub"></small><button id="mpX" aria-label="Fermer"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+ <div class="mpTop"><button id="mpBack" aria-label="Retour à la liste" hidden><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><b id="mpT">Mes parties</b><small id="mpSub"></small><button id="mpX" aria-label="Retour"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button></div>
  <div id="mpBody"></div>
 </div>
 <script type="module" src="compte.js"></script>
