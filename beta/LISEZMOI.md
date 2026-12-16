@@ -25,5 +25,12 @@ Ce dossier contient la nouvelle version de Tee Line, construite lot par lot à p
   - 3D · La table s'ouvre : le haut monte, le bas descend, et le parcours se trace derrière. Au retour, la table se referme sur la même ligne. Les trois morceaux sont des copies de l'accueil (`.hCut`), d'où des styles en classes.
   - L'accueil n'affiche plus les vignettes de tracé ni les coordonnées.
   - 4A · La table attend (choisi après essai) : il n'y a plus d'écran de chargement. La ligne touchée reste grise et un filet vermillon s'y remplit pendant que le parcours se charge derrière l'accueil (`window.teeAttente`, nourri par `setLoad`). Quand la carte est prête, la table s'ouvre dessus. Sans réseau, l'accueil s'efface pour montrer « Pas de réseau ». Le dessin de chargement ne sert plus que si l'on arrive directement sur un parcours (par exemple en rechargeant la page).
+- **Lot 3a · L'écran de partie** (16 décembre 2026)
+  - 2A · En haut, l'étiquette TROU | PAR et « ··· » sont posés sur la carte. En bas, la distance en grand, AU DRAPEAU et COUP. Il n'y a plus de bande d'avancée, de compteur ni de +1 dans la barre.
+  - Un appui long sur COUP enregistre la balle dans le trou : un filet vermillon se remplit sous le mot.
+  - Menu « ··· » (1C Cascade et 2C Croix) : Accueil, Carte de score, Mesurer, Repérage. « ··· » devient une croix. Un toucher sur la carte referme le menu sans rien faire d'autre.
+  - 3A · Fin de trou : le score du trou en grand, son nom, puis TROU 2 →.
+  - 3B · Carte de score : lignes Pénalité +1, Mesurer, Repérage.
+  - La carte passe en style topo : papier, filets encre, courbes de niveau, eau pâle, arbres couleur papier. Les teintes compensent l'éclairage 3D, et le joueur est un point encre.
 
 À la bascule : copier ces fichiers à la racine, remettre `RACINE` à `''` (ou retirer la constante), reprendre le manifeste et le service worker de la racine, puis supprimer ce dossier.
