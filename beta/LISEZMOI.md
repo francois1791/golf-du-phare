@@ -36,7 +36,7 @@ Ce dossier contient la nouvelle version de Tee Line, construite lot par lot à p
   - 2C · Coup choisi : une feuille en bas avec « COUP 1 · 212 M » et ×, la grille des clubs (abonnés), puis Déplacer | Supprimer.
   - 2D · Pénalité : deux lignes, hors limites et zone à pénalité. La balle provisoire n'est plus proposée.
   - 3B · Carte de score : une page de papier avec des tableaux à doubles filets (score, coups, temps, fin vers ; vent, nuit ; la carte). Les lignes Pénalité, Mesurer et Repérage suivent, puis « Bulles d'aide » en NON | OUI.
-  - 3C · Fin de partie : le score en grand, PAR · PÉNALITÉS, et huit chiffres (temps, meilleur trou, plus long drive, distance, birdies, pars, trous le plus rapide et le plus long). La carte suit, puis Statistiques pour un joueur connecté, puis Nouvelle | Accueil. La croix ramène à l'accueil.
+  - 3C · Fin de partie : le score en grand, PAR · PÉNALITÉS, et huit chiffres (temps, meilleur trou, plus long drive, distance, birdies, pars, trous le plus rapide et le plus long). Puis la carte, et rien d'autre : pas de boutons, comme sur la planche 3C validée. La croix ramène à l'accueil.
 - **Lot 3c · Les animations de partie** (16 décembre 2026)
   - 1B · Tracé : après COUP, le trait du coup se dessine (420 ms), puis son repère apparaît.
   - 2B · Rouleau : chaque chiffre de la distance roule jusqu'à sa nouvelle valeur (160 ms).

@@ -1043,11 +1043,11 @@ body.game #shotMove,body.game #shotDel,body.game #shotDel::after{text-transform:
 #shChr .shBig b.acc{font-size:32px!important;letter-spacing:0!important;color:var(--ac)!important}
 #shChr>.shLab{display:block;margin-top:16px;font:500 11px "IBM Plex Mono",monospace!important;letter-spacing:.16em!important;text-transform:uppercase;color:var(--mu)!important}
 #sheet.end .shWx{display:none!important}
+#sheet.end .shf,#sheet.end .shMem{display:none!important} /* 3C validée : pas de boutons, la croix ramène à l'accueil */
 #sheet.end .shSt{grid-template-columns:1fr 1fr}
 #sheet.end .shSt>div:nth-child(2n+1){border-left:0!important}
 #sheet.end .shSt>div:nth-child(2n+1)>*{padding-left:0}
 #sheet.end .shSt>div:nth-child(n+3) .shLab{border-top:1px solid var(--ln)}
-.shEndAct[hidden]{display:none!important}
 /* ===== Partie (lot 3c) : 1B Tracé, 2B Rouleau, 3C La carte d'abord, 4C Le tracé du trou ===== */
 /* 2B · Rouleau : chaque chiffre de la distance est une colonne 0 à 9 qui glisse */
 #remV .rl{display:inline-flex}
@@ -1174,7 +1174,6 @@ html.rise #menu{animation:teeRise .6s cubic-bezier(.2,.7,.2,1) both}
  <div id="endBox" hidden></div>
  <div id="sTot"></div>
  <div id="score"></div>
- <div class="shAct shEndAct" id="shEndAct" hidden><button id="shStats"><span>Statistiques</span><em></em><i><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></i></button></div>
  <div class="shAct" id="shAct"><button data-a="pen"><span>Pénalité</span><em>+1</em><i><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></i></button><button data-a="mes"><span>Mesurer</span><em></em><i><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></i></button><button data-a="rep"><span>Repérage</span><em></em><i><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></i></button></div>
   <div class="shMem"><button id="bMem" class="big">Devenez membre Tee Line</button><p class="shMemS">Gratuitement, en un clic. Votre partie est gardée.</p>
   <div class="shMemL"><button id="bMemNew">Nouvelle partie</button><button id="bMemQuit">Accueil</button></div></div>
@@ -2306,7 +2305,6 @@ addEventListener('tee:mode',()=>menuPartie(false));
 document.getElementById('shAct').onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;document.getElementById('closeSheet').click();
   const go={pen:()=>document.getElementById('pen').click(),mes:()=>document.getElementById('gMes').click(),rep:()=>document.getElementById('gRep').click()}[b.dataset.a];
   setTimeout(go,300);};
-document.getElementById('shStats').onclick=()=>import('./statistiques.js').then(m=>m.ouvrir());
 /* carte de score : toucher le numéro d'un trou y emmène (les flèches ‹ › ne sont plus sur la carte) */
 scoreEl.addEventListener('click',e=>{const c=e.target.closest('.h');if(sheet.classList.contains('end')||!c||!/^\d+$/.test(c.textContent.trim())||mode!=='game'||!G)return;
   const i=order().indexOf(+c.textContent.trim());if(i<0)return;document.getElementById('closeSheet').click();if(G.i!==i){G.i=i;save();GLIDE=true;showHole();}});
@@ -2355,7 +2353,6 @@ function shInfo(){if(!G)return;const o=order(),end=allDone(),now=Date.now();
   const el=((end&&G.fin)||now)-(G.t0||now),pace=pl.length?el/pl.length:0,left=o.length-pl.length,eta=new Date(now+pace*left);
   const st=(l,v,c='')=>`<div><span class="shLab">${l}</span><b class="${c}">${v}</b></div>`;
   const cur=curHole();
-  document.getElementById('shEndAct').hidden=!(end&&!REV&&joueurConnecte());
   document.getElementById('sheetH').textContent=end?`Partie terminée · ${o.length} trous`:`Trou ${cur} · ${pl.length} joué${pl.length>1?'s':''} sur ${o.length}`;
   const chr=document.getElementById('shChr'),sst=document.getElementById('shSt');
   if(end){let best=0;for(const n of pl)if(!best||G.strokes[n]-holeBy(n).par<G.strokes[best]-holeBy(best).par)best=n;
