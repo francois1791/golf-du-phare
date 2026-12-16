@@ -30,7 +30,7 @@ Ce dossier contient la nouvelle version de Tee Line, construite lot par lot à p
   - Un appui long sur COUP enregistre la balle dans le trou : un filet vermillon se remplit sous le mot.
   - Menu « ··· » (1C Cascade et 2C Croix) : Accueil, Carte de score, Mesurer, Repérage. « ··· » devient une croix. Un toucher sur la carte referme le menu sans rien faire d'autre.
   - 3A · Fin de trou : le score du trou en grand, son nom, puis TROU 2 →.
-  - 3B · Carte de score : lignes Pénalité +1, Mesurer, Repérage.
+  - 3B · Carte de score : lignes Pénalité +1, Mesurer, Repérage. On touche le numéro d'un trou pour y aller, à la place des flèches ‹ ›.
   - La carte passe en style topo : papier, filets encre, courbes de niveau, eau pâle, arbres couleur papier. Les teintes compensent l'éclairage 3D, et le joueur est un point encre.
 
 À la bascule : copier ces fichiers à la racine, remettre `RACINE` à `''` (ou retirer la constante), reprendre le manifeste et le service worker de la racine, puis supprimer ce dossier.

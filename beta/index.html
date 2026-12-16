@@ -936,6 +936,7 @@ body.game #shotBar,body.game #provBar{bottom:calc(238px + max(20px,env(safe-area
 .shAct button:last-child{border-bottom:1px solid var(--ik)!important}
 .shAct button:active{background:rgba(43,42,38,.08)!important}
 body.review .shAct,#sheet.end .shAct{display:none}
+body.game #score .sc9 .h{cursor:pointer}
 </style>
 <style>
 /* Fondu papier entre deux écrans principaux (retour à l'accueil, au départ du parcours…) */
@@ -2148,6 +2149,9 @@ addEventListener('tee:mode',()=>menuPartie(false));
 document.getElementById('shAct').onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;document.getElementById('closeSheet').click();
   const go={pen:()=>document.getElementById('pen').click(),mes:()=>document.getElementById('gMes').click(),rep:()=>document.getElementById('gRep').click()}[b.dataset.a];
   setTimeout(go,300);};
+/* carte de score : toucher le numéro d'un trou y emmène (les flèches ‹ › ne sont plus sur la carte) */
+scoreEl.addEventListener('click',e=>{const c=e.target.closest('.h');if(!c||!/^\d+$/.test(c.textContent.trim())||mode!=='game'||!G)return;
+  const i=order().indexOf(+c.textContent.trim());if(i<0)return;document.getElementById('closeSheet').click();if(G.i!==i){G.i=i;save();showHole();}});
 document.getElementById('closeSheet').onclick=()=>{sheet.hidden=true;};
 sheet.onclick=e=>{if(e.target===sheet)sheet.hidden=true;};
 document.getElementById('bNew').onclick=()=>{const go=()=>{sheet.hidden=true;G=null;save();softMenu();};
