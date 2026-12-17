@@ -102,5 +102,10 @@ Ce dossier contient Tee Line telle qu'on la prépare, lot par lot, à partir des
   - ABANDONNER : garder le doigt appuyé 1,2 s (avant 1,8 s).
   - Écran du parcours : le premier trou n'est plus en vermillon ; son numéro est à l'encre pleine (chiffre papier) et son tracé un peu plus épais.
   - Le cercle qui bat autour du point bleu est dessiné en CSS, posé sur la carte : il reste fluide quand la carte se met au repos (l'image 3D passe alors à 16 images par seconde pour économiser la batterie, et le cercle saccadait).
+  - Drapeaux des trous voisins : de nouveau gris (un commentaire mal placé masquait la fin d'une ligne, ils étaient passés en vermillon pendant une vingtaine de minutes).
+
+- **Lot 9 · La carte en aplats, piste H2b « tonte marquée »** (18 décembre 2026, page « Carte · sur un trou » de la toile)
+  - Fairways en vert sauge avec des bandes de tonte, greens et départs plus soutenus, bunkers clairs, eau gris-bleu, rough un peu plus chaud. Sur tout le parcours (donc aussi sur l'écran du parcours) et sur le trou joué, pour qu'on ne voie pas de coupure autour du trou.
+  - Le trou joué (en partie et en Repérage) garde maintenant les traits de la gravure : avant, il était peint à part en traits très fins, et on ne le distinguait presque plus.
 
 À la bascule : copier ces fichiers à la racine, remettre `RACINE` à `''` (ou retirer la constante), reprendre le manifeste et le service worker de la racine, puis supprimer ce dossier.

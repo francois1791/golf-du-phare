@@ -1675,8 +1675,9 @@ const demC=document.createElement('canvas');demC.width=dw;demC.height=dh;{const 
  for(let i=0;i<dw*dh;i++){const sea=dem[i]<=0.3;im.data.set(sea?[72,196,230,255]:[214,234,172,255],i*4);}demC.getContext('2d').putImageData(im,0,0);}
 const meadow=document.createElement('canvas');meadow.width=dw*2;meadow.height=dh*2;{const q=meadow.getContext('2d');q.imageSmoothingEnabled=true;q.drawImage(demC,0,0,dw*2,dh*2);}
 function paintGround(g,cx,cz,sx,CW,CH,grav){
-const PAL={rough:'#dcd2b9',grove:'#d4c8ad',fairway:'#dcd2b9',fw2:'#dcd2b9',tee:'#dcd2b9',green:'#d6ccb1',sand:'#dfd6be',water:'#b2c5c2',path:'#8f8062',line:'#272620',cont:'#9c885e'}; // carte topo (lot 3) : teintes compensées de l'éclairage 3D, pour qu'à l'écran le terrain ait la couleur du papier
-const LW=grav?2.6*Math.min(1.4,Math.max(.5,Math.max(WM,HM)/1211)):1;if(grav){PAL.green='#cdc3a6';PAL.tee='#d3c9ae';} // 6F (17 déc.) : la gravure, sur la carte de tout le parcours ; le trait garde à l'écran l'épaisseur qu'il a au Phare
+// H2b (18 déc.) : aplats « tonte marquée » : fairways sauge avec des bandes de tonte, greens plus soutenus, bunkers clairs, eau gris-bleu
+const PAL={rough:'#d9cfb3',grove:'#c9c19b',fairway:'#c3c699',fw2:'#b5b98a',tee:'#bcc092',green:'#a8b680',sand:'#ebe2c9',water:'#a2b8ba',path:'#8f8062',line:'#272620',cont:'#9c885e'}; // carte topo (lot 3) : teintes compensées de l'éclairage 3D, pour qu'à l'écran le terrain ait la couleur du papier
+const LW=grav?2.6*Math.min(1.4,Math.max(.5,Math.max(WM,HM)/1211)):1; // 6F (17 déc.) : la gravure, sur la carte de tout le parcours, et depuis le 18 déc. aussi sur le trou joué ; le trait garde à l'écran l'épaisseur qu'il a au Phare
 g.imageSmoothingEnabled=true;g.fillStyle=PAL.rough;g.fillRect(0,0,CW,CH);
 function path(a){g.beginPath();for(const r of [a.p,...(Array.isArray(a.h)?a.h:[])]){r.forEach(([x,z],i)=>i?g.lineTo(cx(x),cz(z)):g.moveTo(cx(x),cz(z)));g.closePath();}}
 function stripes(c1,c2,w,ang){const p=document.createElement('canvas');p.width=p.height=w*2;const q=p.getContext('2d');q.fillStyle=c1;q.fillRect(0,0,w*2,w*2);q.fillStyle=c2;q.fillRect(0,0,w,w*2);const pat=g.createPattern(p,'repeat');pat.setTransform(new DOMMatrix().rotate(ang));return pat;}
@@ -1706,7 +1707,7 @@ function holeTexture(h){const key=h.n+teeC;if(hTex&&hKey===key)return hTex;if(hT
   const line=playLine(h),m=FU.uR.value+40;let xa=1e9,xb=-1e9,za=1e9,zb=-1e9;for(const [x,z] of line){xa=Math.min(xa,x-m);xb=Math.max(xb,x+m);za=Math.min(za,z-m);zb=Math.max(zb,z+m);}
   const w=xb-xa,d=zb-za,lim=Math.min(4096,maxT),sc=Math.min(14,lim/Math.max(w,d),Math.sqrt((small?7e6:12e6)/(w*d)));
   const c=document.createElement('canvas');c.width=Math.ceil(w*sc);c.height=Math.ceil(d*sc);const q=c.getContext('2d');
-  seed=11;paintGround(q,x=>(x-xa)*sc,z=>(z-za)*sc,sc,c.width,c.height);
+  seed=11;paintGround(q,x=>(x-xa)*sc,z=>(z-za)*sc,sc,c.width,c.height,true);
   const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=renderer.capabilities.getMaxAnisotropy();
   t.repeat.set(WM/w,HM/d);t.offset.set(-(xa-x0)/w,-(1-(zb-z0)/HM)*HM/d);hTex=t;hKey=key;FU.uFull.value=tex;FU.uRO.value.set(t.repeat.x,t.repeat.y,t.offset.x,t.offset.y);FU.uHasFull.value=1;return t;}
 

@@ -1,4 +1,4 @@
-const C='golf-phare-v58';
+const C='golf-phare-v59';
 const FONTS=['IBMPlexMono-500','IBMPlexMono-600','IBMPlexSansCondensed-500','IBMPlexSansCondensed-600','IBMPlexSansCondensed-700'].map(f=>`fonts/${f}.woff2`);
 const FILES=['./','index.html','nav.js','compte.js','clubs.js','parties.js','mesparties.js','statistiques.js','vip.js','parcours.js','vendor/supabase.js','config.js','confidentialite.html','traces/phare.svg','traces/ilbarritz.svg','traces/chiberta.svg','traces/imperatrice.svg','fonts/fonts.css',...FONTS,'data.json','data-imperatrice.json','data-ilbarritz.json','data-chiberta.json','vendor/three.module.min.js','vendor/OrbitControls.js','vendor/BufferGeometryUtils.js','manifest.webmanifest','icon-192.png','apple-touch-icon.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'})))));self.skipWaiting();});
