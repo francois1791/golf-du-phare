@@ -25,8 +25,6 @@ const css=`#tuto{position:fixed;inset:0;z-index:60;pointer-events:none;color:var
 @keyframes tutoIn{from{opacity:0}to{opacity:1}}
 @keyframes tutoWave{from{opacity:.9;outline-offset:0}to{opacity:0;outline-offset:16px}}
 @media (prefers-reduced-motion:reduce){#tuto.tGo .tR,#tuto.tGo .tC,#tuto.tGo .tZ{animation:none}#tuto .tW{display:none}}
-#shAide i{background:var(--ln)!important}#shAide i::after{left:3px!important}
-#shAide.aOn i{background:var(--ac)!important}#shAide.aOn i::after{left:21px!important}
 `;
 const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}};
@@ -61,7 +59,7 @@ const G=[
   {id:'mes3',sel:'#tutoMes',pad:6,ready:placeMes,t:'Le point sur la carte.',s:'Gardez le doigt dessus : les arcs apparaissent.'}]},
 ];
 // jamais par-dessus : chargement, feuilles, fenêtres, Déplacer un coup, cascade des clubs, revue de partie
-const busy=()=>(open('#load')&&!$('#load').classList.contains('out')&&!open('#pick'))||open('#sheet')||open('#penDlg')||open('#sortie')||open('#cfm')||open('#acc')||open('#mp')||open('#shotBar')||open('#clubMenu.open')||!!$('#clubFab.open')||B.classList.contains('review')||open('#toast')||document.documentElement.classList.contains('shOpen')||!!document.querySelector('dialog[open]')||open('#st')||open('#vipM')||open('#vipA')||open('#mj')||B.classList.contains('vipEd')||B.classList.contains('mesOn')&&!open('#mesSeg');
+const busy=()=>(open('#load')&&!$('#load').classList.contains('out')&&!open('#pick'))||open('#sheet')||open('#penDlg')||open('#sortie')||open('#cfm')||open('#acc')||open('#mp')||open('#shotBar')||open('#clubMenu.open')||!!$('#clubFab.open')||B.classList.contains('review')||open('#toast')||document.documentElement.classList.contains('shOpen')||!!document.querySelector('dialog[open]')||open('#st')||open('#vipM')||open('#vipA')||B.classList.contains('vipEd')||B.classList.contains('mesOn')&&!open('#mesSeg');
 
 let el=null,cur=null,grp=null,stable=0,lastKey='';
 function hide(){if(el){el.remove();el=null;}cur=null;grp=null;}
@@ -115,9 +113,9 @@ setInterval(tick,450);
 const loop=()=>{if(cur&&el&&el.style.visibility!=='hidden'){if(cur.ready)cur.ready();const tg=target(cur);if(tg)place(tg);}requestAnimationFrame(loop);};requestAnimationFrame(loop);
 B.appendChild(shotA);B.appendChild(mesA);
 
-// Interrupteurs « Bulles d'aide » : feuille de réglages en partie et Espace membre
+// Interrupteur « Bulles d'aide » : dans Mon compte
 function setOff(off){S.off=off;if(!off){S.seen={};delete S.hole1;}save();sync();if(off)hide();}
-function sync(){const a=$('#shAide');if(a){a.classList.toggle('aOn',!S.off);a.setAttribute('aria-pressed',String(!S.off));}
+function sync(){
  const m=$('#accTuto em');if(m)m.textContent=S.off?'Désactivées':'Activées';}
 function addRows(){
  const v=document.querySelector('#acc .accLines');if(v&&!$('#accTuto')){const a=document.createElement('button');a.className='accLine';a.id='accTuto';a.type='button';

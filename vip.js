@@ -317,9 +317,8 @@ function majMesure(){const t=Math.min(1,(Date.now()-M.t0)/DUREE),pr=$('vProg');i
   const s=$('vSec');if(s)s.textContent=Math.max(0,Math.ceil((DUREE-(Date.now()-M.t0))/1000))+' s';
   const st=$('vPose');if(st)st.disabled=Date.now()-M.t0<10000||M.fixes.length<3;
   if(M.fixes.length>=2){const m=moyenne(M.fixes);if(!M.vu){M.vu=true;H.vue&&H.vue(m.p,70);}const p=$('vPrec');if(p)p.innerHTML=`±${fr(m.prec)}<small>m</small>`;const b=$('vBars');if(b)b.innerHTML=barres(m.prec);}}
-function longueur(D,n,tee){const h=D.holes.find(h=>h.n===n);const L=[tee,...h.p.slice(1)];let s=0;for(let i=1;i<L.length;i++)s+=Math.hypot(L[i][0]-L[i-1][0],L[i][1]-L[i-1][1]);return Math.round(s);}
 const posé=()=>{const r=lireCache(H.golf).find(s=>s.trou===M.n&&s.genre===M.genre&&(M.genre==='drapeau'||s.couleur===M.c));if(!r||!r.le)return '';return 'Posé '+quand(r.le);};
-function dessin(){style();const sh=el('vipSh');sh.hidden=false;const D=H.D,p=profilLocal(),master=estMaster(p);
+function dessin(){style();const sh=el('vipSh');sh.hidden=false;const p=profilLocal(),master=estMaster(p);
   const nom=M.genre==='drapeau'?'drapeau':'départ',tp=$('gTagP');if(tp)tp.textContent=M.etat==='pret'?'Édition':M.genre==='drapeau'?'Drapeau':'Départ';
   const msg=M.msg?`<p class="vMsg${M.ok?' ok':''}">${esc(M.msg)}</p>`:'';let h='';
   if(M.etat==='envoye'){
@@ -388,7 +387,6 @@ async function surveiller(){const l=await compterAttente();if(!l)return;nbAtt=l.
     t.onclick=()=>{t.hidden=true;ouvrirMaster();};setTimeout(()=>{t.hidden=true;},9000);}
   vuMax=Math.max(vuMax,id)||-1;}
 function badge(){const b=document.querySelector('#gMenu .vipB');if(b)b.dataset.n=nbAtt&&estMaster(profilLocal())?nbAtt:'';}
-function badgeAncien(){const f=null;if(!f)return;const i=f.querySelector('i');if(nbAtt&&estMaster(profilLocal())){if(i)i.textContent=nbAtt;else f.insertAdjacentHTML('beforeend',`<i>${nbAtt}</i>`);}else if(i)i.remove();}
 
 /* ---------- accueil : bandeau master (à valider) ou contributeur (réponses) ---------- */
 export async function bandeau(box){if(!box)return;style();const p=profilLocal();box.innerHTML='';if(!ON||!p)return;

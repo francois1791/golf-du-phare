@@ -13,7 +13,7 @@ const clk=sel=>{const e=document.querySelector(sel);if(!e||e.hidden)return false
 // fenêtres par-dessus l'écran, de la plus haute à la plus basse, avec leur bouton de fermeture
 const LAYERS=[
   ['cfm','#cfmNo'],['penDlg','#penX'],['vipSh','#vShX'],['vipA','#vALater'],
-  ['mj','#mj [data-x]'],['st','#stX'],['vipM','#vDB','#vMX'],['mp','#mpX'],['acc','#accX'],['sheet','#closeSheet']];
+  ['st','#stX'],['vipM','#vDB','#vMX'],['mp','#mpX'],['acc','#accX'],['sheet','#closeSheet']];
 // celles qu'on sait rouvrir quand on revient dessus avec Suivant (les autres sont sautées)
 const OPEN={
   acc:()=>clk('.acctBtn.memB')||document.querySelector('.acctBtn')?.click(),

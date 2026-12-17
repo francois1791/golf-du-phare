@@ -4,7 +4,7 @@ const RACINE='../';
 // Tout se calcule à partir des parties enregistrées : position GPS de chaque coup, club s'il a été choisi,
 // et carte des fairways, bunkers et greens du parcours (fichiers data*.json). Rien de plus à saisir en jouant.
 import {ON,client} from './compte.js';
-import {profilLocal,dessinClub,court,CLUBS,CLUB,peutChoisirClub,estAbonne} from './clubs.js';
+import {profilLocal,CLUBS,CLUB,peutChoisirClub,estAbonne} from './clubs.js';
 import {PARCOURS,nomParcours} from './parcours.js';
 
 const FICHIER={phare:'data.json',ilbarritz:'data-ilbarritz.json',chiberta:'data-chiberta.json',imperatrice:'data-imperatrice.json'};
@@ -81,7 +81,7 @@ function analyse(t){
 }
 
 /* ---------- chargement ---------- */
-let TROUS=[],PARTIES=[],etat='vide',erreur='',onglet='res',filtre='tous',secteur=null,periode='6m',trouSel={},golfTrous=null,ptSel=null;
+let TROUS=[],PARTIES=[],etat='vide',erreur='',onglet='res',filtre='tous',periode='6m',trouSel={},golfTrous=null,ptSel=null;
 function enAttente(){try{const o=JSON.parse(localStorage.getItem('tee.envoi.v1'))||{};return Object.values(o).filter(e=>e.owner===moi());}catch(e){return [];}}
 async function charger(){
   etat='charge';erreur='';dessiner();
@@ -221,7 +221,6 @@ function vueTrous(){
   return parcoursRow()+sel+`<div class="stTrou"><div class="stMapW">${carteTrou(g,h,T)}</div><div class="stTrouD"><div class="tlDbl"></div>${L.map(r=>`<div class="stL2"><span>${r[0]}</span><b>${r[1]}</b></div>`).join('')}<div class="tlDbl b"></div></div></div>
   <div class="stFoot"><span class="stLeg"><span><i class="dt"></i>${p45?'Fairway':'Green'}</span><span><i class="dt u"></i>À côté</span></span><span>${T.length} ${p45?'drive':'départ'}${T.length>1?'s':''}</span></div>`;
 }
-function dist2(h){let d=0;for(let i=1;i<h.p.length;i++)d+=dist(h.p[i-1],h.p[i]);return d;}
 
 /* E1 · La courbe : un carré par partie, la moyenne des 5 dernières, la partie touchée en vermillon ; puis les records */
 function vueEvolution(){

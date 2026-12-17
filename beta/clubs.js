@@ -18,7 +18,6 @@ export function profilLocal(){try{return JSON.parse(localStorage.getItem(PK))||n
 export function setProfilLocal(p){try{p?localStorage.setItem(PK,JSON.stringify(p)):localStorage.removeItem(PK);}catch(e){}}
 // niveaux : invité (pas de compte) < membre (gratuit) < abonné ; master et VIP contributeur ont tout ce qu'a l'abonné
 export const estAbonne=p=>!!p&&(['abonne','master'].includes(p.type)||!!p.vip);
-export const estMembre=p=>!!p&&!p.anon; // compte avec email (pas l'invité anonyme d'une partie à plusieurs)
 // choix du club : abonnés (master et VIP compris)
 export const peutChoisirClub=estAbonne;
 

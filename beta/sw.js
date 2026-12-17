@@ -1,6 +1,6 @@
 // Version beta de la refonte : le réseau d'abord, pour voir chaque nouveau lot dès qu'il est en ligne.
 // Sans réseau (sur le parcours), on se sert de la dernière copie gardée. Ce service worker ne gère que beta/.
-const C='tee-line-beta-v17';
+const C='tee-line-beta-v18';
 self.addEventListener('install',e=>{self.skipWaiting();});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('tee-line-beta-')&&k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
 self.addEventListener('fetch',e=>{

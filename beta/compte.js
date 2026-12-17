@@ -2,17 +2,14 @@
 // puis Face ID / Touch ID (clé d'accès). Aucune donnée GPS envoyée ici.
 import {SUPABASE_URL,SUPABASE_KEY,APPLE} from './config.js';
 import {profilLocal,setProfilLocal,estAbonne} from './clubs.js';
-import {PARCOURS} from './parcours.js';
 
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const TYPES={gratuit:'Gratuit',abonne:'Abonné',pro:'Pro',master:'Master'};
 addEventListener('tee:vip',()=>{if(user&&!$('acc').hidden)refresh().then(draw,()=>{});});
 export const ON=!!(SUPABASE_URL&&SUPABASE_KEY)||!!window.__teeMock;
 const PASSKEY=!!window.PublicKeyCredential;
-let sb=null,user=null,prof=null,keys=[],guests=[],games=[],rel=null,nRet=0,nCand=0,cand=null,view='',mail='',busy=false,msg='',good=false;
+let sb=null,user=null,prof=null,keys=[],guests=[],rel=null,nRet=0,nCand=0,cand=null,view='',mail='',busy=false,msg='',good=false;
 let garde=null; // fin de partie sans compte : « Devenez membre » garde la partie jouée ({coups, ecart, golf})
-const GOLFS=Object.fromEntries(Object.entries(PARCOURS).map(([k,v])=>[k,v.nom]));
 
 // la bibliothèque Supabase n'est téléchargée que si on s'en sert
 const hasSession=()=>{try{return Object.keys(localStorage).some(k=>/^sb-.*-auth-token$/.test(k));}catch(e){return false;}};
@@ -29,7 +26,7 @@ const anon=()=>!!user?.is_anonymous;
 async function refresh(){
   const c=await client();
   const {data}=await c.auth.getSession();user=data?.session?.user||null;
-  prof=null;keys=[];guests=[];games=[];
+  prof=null;keys=[];guests=[];
   if(user){
     let r=await c.from('profils').select('pseudo,type_compte,contributeur,vip_depuis').eq('id',user.id).maybeSingle();
     if(r.error&&!r.data)r=await c.from('profils').select('pseudo,type_compte').eq('id',user.id).maybeSingle(); // base pas encore à jour
@@ -45,7 +42,6 @@ async function refresh(){
     nCand=0;cand=null; // devenir contributeur : candidatures en attente (master) ou la mienne (membre)
     if(prof.type_compte==='master'){try{const x=await c.from('candidatures').select('auteur',{count:'exact',head:true}).eq('statut','attente');if(!x.error)nCand=x.count||0;}catch(e){}}
     else if(!prof.contributeur&&!user.is_anonymous){try{const x=await c.from('candidatures').select('statut,cree_le').eq('auteur',user.id).maybeSingle();if(!x.error)cand=x.data;}catch(e){}}
-    const gr=await c.from('parties').select('id,parcours,debut,fin,total,trous').order('debut',{ascending:false}).limit(10);games=gr.data||[];
     if(PASSKEY&&c.auth.passkey){try{const k=await c.auth.passkey.list();keys=k.data||[];}catch(e){}}
     if(estAbonne(profilLocal())){const g=await c.from('invites').select('id,pseudo').order('cree_le');guests=g.data||[];}
   }else{setProfilLocal(null);rel=null;}
@@ -80,7 +76,6 @@ const I={
   list:'<path d="M8 6h13M8 12h13M8 18h13M3 6h1M3 12h1M3 18h1"/>',chart:'<path d="M4 20V4M4 20h16M8 16v-4M12 16V8M16 16v-6"/>',phone:'<rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/>',
   mail:'<rect x="3" y="5" width="18" height="14" rx="1"/><path d="m3 7 9 6 9-6"/>',lock:'<rect x="4" y="11" width="16" height="10" rx="1"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>'};
 const ic=(n,s=20,w=2)=>`<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[n]}</svg>`;
-const steps=()=>'';
 // démonstration « Devenir contributeur » : trois temps qui défilent (toucher la scène ou les points pour avancer)
 const DEMO=['Au drapeau, touchez le rond orange.','Le téléphone relève sa place en vingt secondes.','Nous validons : le drapeau bouge pour tout le monde.'];
 let demoI=0,demoT=0;
@@ -169,12 +164,12 @@ function draw(){
     ${note}<button id="accHome" class="ghost">‹ Retour au compte</button>`;
   }else{
     const ty=prof?.type_compte||'gratuit',inv=estAbonne(profilLocal());
-    const row=(id,icn,l,v='',chev=true)=>`<button ${id?`id="${id}"`:''} class="accLine">${ic(icn,19)}<span>${l}</span><em>${v}</em>${chev?ic('chev',17):''}</button>`;
-    const wait=Object.values(enAttenteMoi()).length,g=games[0];
-    const fmt=d=>new Date(d).toLocaleDateString('fr-FR',{day:'numeric',month:'short'});
+    
+    const wait=Object.values(enAttenteMoi()).length;
+    
     const vip=!!prof?.contributeur,mst=ty==='master';
     const rv=rel||[],nv=rv.filter(x=>x.statut==='valide').length,na=rv.filter(x=>x.statut==='attente').length,nn=rv.filter(x=>x.statut!=='attente'&&!x.vu_le).length;
-    const pm=rv.length?rv.reduce((a,x)=>a+(+x.precision_m||0),0)/rv.length:null;
+    
     const vd=prof?.vip_depuis?new Date(prof.vip_depuis).toLocaleDateString('fr-FR',{month:'short',year:'numeric'}):'';
     const st=mst?['master','Master']:vip?['vip','VIP']:ty==='abonne'?['abonne','Abonné']:['','Gratuit'],ini=[...(prof?.pseudo||'?').trim()][0]?.toUpperCase()||'?';
     const dep=(vip&&!mst&&vd?vd:depuis()).replace('.','').toUpperCase();
@@ -257,7 +252,7 @@ function draw(){
     await c.auth.signOut({scope:'local'});view='';await refresh();msg="Votre compte a été supprimé.";good=true;}));
 }
 function enAttenteMoi(){try{const o=JSON.parse(localStorage.getItem('tee.envoi.v1'))||{};return Object.fromEntries(Object.entries(o).filter(([,e])=>e.owner===user?.id));}catch(e){return {};}}
-addEventListener('tee:envoi',async()=>{if($('acc').hidden||!user||busy)return;try{const c=await client();const gr=await c.from('parties').select('id,parcours,debut,fin,total,trous').order('debut',{ascending:false}).limit(10);if(gr.data)games=gr.data;}catch(e){}draw();});
+addEventListener('tee:envoi',()=>{if($('acc').hidden||!user||busy)return;draw();});
 // fin de partie sans compte : ouvre directement « Devenez membre » (la partie est rangée dans le compte à la connexion)
 export function devenirMembre(info){garde=info||{};view='';open();}
 async function open(){

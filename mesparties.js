@@ -7,12 +7,10 @@ import {PARCOURS,nomParcours} from './parcours.js';
 
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const TEEN={white:'blancs',yellow:'jaunes',blue:'bleus',red:'rouges',orange:'orange'};
 let games=[],coupsDe={},vue='liste',cur=null,charge=false,erreur='',supp=0;
 
 const moi=()=>profilLocal()?.id||null;
 function enAttente(){try{const o=JSON.parse(localStorage.getItem('tee.envoi.v1'))||{};return Object.values(o).filter(e=>e.owner===moi());}catch(e){return [];}}
-const quand=d=>new Date(d).toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'short'});
 const ecart=x=>x===0?'par':(x>0?'+':'')+x;
 const ordre=g=>{const n=(PARCOURS[g.parcours]?.par||[]).length||18,s=g.trou_debut||1;return Array.from({length:n},(_,i)=>(s-1+i)%n+1);};
 // trous finis : [trou, coups, par]
@@ -37,8 +35,6 @@ async function coups(id){
   if(r.error)throw r.error;return coupsDe[id]=r.data||[];
 }
 
-function barres(g){const f=finis(g);if(!f.length)return '';
-  return `<div class="mpBars" aria-hidden="true">${f.map(([,s,p])=>{const x=s-p;return `<i class="${x<0?'u':x===0?'p':''}" style="height:${x<0?7:x===0?11:Math.min(30,11+x*7)}px"></i>`;}).join('')}</div>`;}
 const jourC=d=>new Date(d).toLocaleDateString('fr-FR',{day:'numeric',month:'short'});
 function carte(g){const b=bilan(g),n=g.trous??b.n,full=PARCOURS[g.parcours]?.par?.length||n,enCours=!g.fin;
   const ord=ordre(g),sc=g.scores||[],cur=enCours?ord.find(k=>sc[k-1]==null)||ord.at(-1):0;
