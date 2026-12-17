@@ -29,7 +29,7 @@ Bon à savoir : sur l'offre gratuite, un projet sans aucune connexion pendant 7 
 - Email OTP length : 6
 
 **Authentication > URL Configuration** :
-- Site URL : `https://francois1791.github.io/golf-du-phare/`
+- Site URL : `https://francois1791.github.io/teeline/`
 
 **Authentication > Passkeys** (Face ID) :
 - Activer
@@ -92,7 +92,7 @@ Réglage à faire une seule fois :
 1. Supabase > ton avatar > **Account preferences** > **Access Tokens** > **Generate new token**. Copie-le.
 2. Supabase > projet tee-line > **Project Settings** > **Database** > **Reset database password**. Copie le nouveau
    mot de passe (l'app ne s'en sert pas, rien ne casse).
-3. GitHub > dépôt golf-du-phare > **Settings** > **Secrets and variables** > **Actions** > **New repository secret** :
+3. GitHub > dépôt teeline > **Settings** > **Secrets and variables** > **Actions** > **New repository secret** :
    - nom `SUPABASE_ACCESS_TOKEN`, valeur = le jeton de l'étape 1 ;
    - nom `SUPABASE_DB_PASSWORD`, valeur = le mot de passe de l'étape 2.
 

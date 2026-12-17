@@ -2,9 +2,9 @@
 
 Carte 3D des golfs de la côte basque (Le Phare, Ilbarritz, Chiberta, L'Impératrice), utilisable sur iPhone avec le GPS.
 
-Site : https://francois1791.github.io/golf-du-phare/ (l'app principale, nouvelle version depuis le 17 décembre 2026).
+Site : https://francois1791.github.io/teeline/ (l'app principale, nouvelle version depuis le 17 décembre 2026).
 
-Canal d'essai : https://francois1791.github.io/golf-du-phare/beta/ (Tee Line β). Chaque changement s'y fait d'abord ; quand il est validé, `python3 beta/bascule.py` le fait passer dans l'app principale (voir [beta/LISEZMOI.md](beta/LISEZMOI.md)).
+Canal d'essai : https://francois1791.github.io/teeline/beta/ (Tee Line β). Chaque changement s'y fait d'abord ; quand il est validé, `python3 beta/bascule.py` le fait passer dans l'app principale (voir [beta/LISEZMOI.md](beta/LISEZMOI.md)).
 
 Jeu à plusieurs : mis de côté pour l'instant, gardé tel quel dans la branche `multijoueur` (avec l'ancienne app).
 

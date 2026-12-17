@@ -2,7 +2,7 @@
 
 Ce dossier contient Tee Line telle qu'on la prépare, lot par lot, à partir des pistes choisies sur le canvas de design.
 
-- Adresse de test : https://francois1791.github.io/golf-du-phare/beta/ (s'installe sur l'iPhone sous le nom « Tee Line β »).
+- Adresse de test : https://francois1791.github.io/teeline/beta/ (s'installe sur l'iPhone sous le nom « Tee Line β »).
 - **17 décembre 2026 · la bascule** : la refonte est devenue l'app principale, à la racine du site. Depuis, on change d'abord la bêta, on essaie avec Tee Line β, puis `python3 beta/bascule.py` (lancé depuis la racine du dépôt) copie la bêta à la racine : chemins `../` remplacés, nom « Tee Line », version du cache `golf-phare-vNN` montée de 1. On relit, on essaie, puis on fait le commit.
 - **Jeu à plusieurs mis de côté** (17 déc.) : plus de « Rejoindre une partie » à l'accueil, plus de « Jouer à plusieurs » sur l'écran du parcours, le lien `?j=1234` ne fait plus rien. Le module `multi.js` est remplacé par un module vide (constante `MJ` dans index.html) ; `multi.js`, `vendor/qrcode.js` et `vendor/jsqr.js` sont retirés. Tout est gardé dans la branche `multijoueur` (l'ancienne app à la racine, la bêta avec le jeu à plusieurs).
 - Les données des parcours, les tracés, les polices et les bibliothèques restent à la racine : la beta les lit avec `../` (constante `RACINE`).
