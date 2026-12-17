@@ -29,15 +29,15 @@ Bon à savoir : sur l'offre gratuite, un projet sans aucune connexion pendant 7 
 - Email OTP length : 6
 
 **Authentication > URL Configuration** :
-- Site URL : `https://francois1791.github.io/teeline/`
+- Site URL : `https://teeline.eu/`
 
 **Authentication > Passkeys** (Face ID) :
 - Activer
 - RP Display Name : `Tee Line`
-- RP ID : `francois1791.github.io`
-- RP Origins : `https://francois1791.github.io`
+- RP ID : `teeline.eu`
+- RP Origins : `https://teeline.eu`
 
-Attention : si l'adresse du site change un jour (nom de domaine à soi), les Face ID déjà enregistrés ne marcheront plus. Les joueurs se reconnectent alors une fois par email.
+Le 17 décembre 2026, le site est passé de `francois1791.github.io` à `teeline.eu` : les Face ID enregistrés avant ne marchent plus. Chacun se reconnecte une fois par email, puis réactive Face ID dans Mon compte. Ne plus changer de domaine : chaque changement refait perdre les Face ID.
 
 **Authentication > Emails > Templates** : dans **Confirm signup** ET **Magic Link**, remplacer le contenu par :
 
