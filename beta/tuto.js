@@ -1,5 +1,5 @@
 // Bulles d'aide (style Filet) : une bulle à la fois, la première fois qu'un bouton sert, puis plus jamais.
-// Désactivables dans la roue dentée (ligne « Bulles d'aide ») et dans l'Espace membre. Les rallumer fait tout revoir.
+// Désactivables dans Mon compte (ligne « Bulles d'aide »). Les rallumer fait tout revoir.
 (function(){
 const KEY='tee.tuto';
 let S={off:false,seen:{}};try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o)S={off:!!o.off,seen:o.seen||{},hole1:o.hole1};}catch(e){}
@@ -38,31 +38,20 @@ mesA.style.cssText='position:fixed;width:28px;height:28px;pointer-events:none;le
 const placeMes=()=>{const e=$('#mesPt');if(!e||!e.style.left){mesA.style.left='-99px';return false;}mesA.style.left=(parseFloat(e.style.left)-14)+'px';mesA.style.top=(parseFloat(e.style.top)-14)+'px';return true;};
 
 // Groupes : chaque groupe s'affiche sur un écran, une bulle après l'autre, avec un compteur.
+// 17 déc. : on ne garde que la partie (premier trou, puis le premier coup) et la mesure.
 const G=[
- {id:'pick',when:()=>open('#pick'),steps:[
-  {id:'pick1',sel:'#pickList .hRows',rect:1,pad:4,t:'Choisissez votre parcours.'},
-  {id:'pick2',sel:'#pick .memB',pad:4,t:'Votre espace membre.',s:'Facultatif pour jouer seul.'}]},
- {id:'menu',when:()=>B.classList.contains('menu')&&!open('#pick')&&open('#mTab'),steps:[
-  {id:'menu2',sel:'#mTeeB',pad:4,t:'Votre couleur de départ.'},
-  {id:'menu3',sel:'#explore',pad:4,t:'Repérage : visitez les trous.'}]},
  {id:'jeu',when:()=>B.classList.contains('game'),steps:[
-  {id:'jeu1',sel:'#ball',pad:4,t:'Sur votre balle, touchez COUP.',s:'Le coup est noté là où vous êtes.'},
-  {id:'jeu2',sel:'#ball',pad:4,t:'Balle dans le trou : gardez le doigt sur COUP.',s:'Le trou se dessine, il est fini.'}],
-  },
+  {id:'jeu1',sel:'#ball',pad:4,t:'Sur votre balle, touchez COUP.',s:'Balle dans le trou : gardez le doigt dessus.'},
+  {id:'jeuG',sel:'#gTagG',pad:4,t:'Le signal GPS.',s:'Vert : précis à 5\u00a0m. Orange : à 10\u00a0m. Rouge : au-delà.'}]},
  {id:'coup',when:()=>B.classList.contains('game')&&strokes()>=1,steps:[
-  {id:'coup1',sel:'#clubFab',pad:5,t:'Le club de ce coup.',s:'Touchez pour le choisir.',skipIf:()=>!vis($('#clubFab'))},
-  {id:'coup2',sel:'#tutoShot',pad:6,t:'Touchez un coup pour le déplacer.',s:'Ou pour changer de club.',ready:placeShot}]},
- {id:'trou2',when:()=>B.classList.contains('game')&&S.hole1&&holeTxt()&&holeTxt()!==S.hole1,steps:[
-  {id:'trou1',sel:'#pen',pad:5,t:'Pénalité : hors limites, eau, balle perdue.',skipIf:()=>!vis($('#pen'))},
-  {id:'trou2',sel:'#bOpt',pad:4,t:'Pénalité, carte de score, mesure et repérage.'}]},
- {id:'mes',when:()=>B.classList.contains('explore')&&!B.classList.contains('mesOn')&&open('#rpMes'),steps:[
-  {id:'mes1',sel:'#rpMes',pad:4,t:'Mesurer une distance.'}]},
+  {id:'coup2',sel:'#tutoShot',pad:6,t:'Touchez un coup pour le déplacer.',s:'Ou pour changer de club.',ready:placeShot},
+  {id:'menuP',sel:'#bOpt',pad:4,t:'Pénalité, carte de score, mesure, repérage et sortie.'}]},
  {id:'mes2',when:()=>B.classList.contains('mesOn'),steps:[
   {id:'mes2',sel:'#mesSeg',rect:1,pad:4,t:'Depuis vous, le départ, ou un point libre.'},
-  {id:'mes3',sel:'#tutoMes',pad:6,ready:placeMes,t:'Faites glisser le point sur la carte.',s:'Doigt appuyé dessus : arcs tous les 50\u00a0m.'}]},
+  {id:'mes3',sel:'#tutoMes',pad:6,ready:placeMes,t:'Le point sur la carte.',s:'Gardez le doigt dessus : les arcs apparaissent.'}]},
 ];
 // jamais par-dessus : chargement, feuilles, fenêtres, Déplacer un coup, cascade des clubs, revue de partie
-const busy=()=>(open('#load')&&!$('#load').classList.contains('out')&&!open('#pick'))||open('#sheet')||open('#penDlg')||open('#cfm')||open('#acc')||open('#mp')||open('#shotBar')||open('#clubMenu.open')||!!$('#clubFab.open')||B.classList.contains('review')||open('#toast')||document.documentElement.classList.contains('shOpen')||!!document.querySelector('dialog[open]')||open('#st')||open('#vipM')||open('#vipA')||open('#mj')||B.classList.contains('vipEd')||B.classList.contains('mesOn')&&!open('#mesSeg');
+const busy=()=>(open('#load')&&!$('#load').classList.contains('out')&&!open('#pick'))||open('#sheet')||open('#penDlg')||open('#sortie')||open('#cfm')||open('#acc')||open('#mp')||open('#shotBar')||open('#clubMenu.open')||!!$('#clubFab.open')||B.classList.contains('review')||open('#toast')||document.documentElement.classList.contains('shOpen')||!!document.querySelector('dialog[open]')||open('#st')||open('#vipM')||open('#vipA')||open('#mj')||B.classList.contains('vipEd')||B.classList.contains('mesOn')&&!open('#mesSeg');
 
 let el=null,cur=null,grp=null,stable=0,lastKey='';
 function hide(){if(el){el.remove();el=null;}cur=null;grp=null;}
@@ -115,7 +104,6 @@ function setOff(off){S.off=off;if(!off){S.seen={};delete S.hole1;}save();sync();
 function sync(){const a=$('#shAide');if(a){a.classList.toggle('aOn',!S.off);a.setAttribute('aria-pressed',String(!S.off));}
  const m=$('#accTuto em');if(m)m.textContent=S.off?'Désactivées':'Activées';}
 function addRows(){
- const d=$('#shAct')||$('#score');if(d&&d.closest('#sheet')&&!$('#shAide')){const a=document.createElement('button');a.className='shRow';a.id='shAide';a.type='button';a.innerHTML="Bulles d'aide<i></i>";a.onclick=()=>setOff(!S.off);d.after(a);sync();}
  const v=document.querySelector('#acc .accLines');if(v&&!$('#accTuto')){const a=document.createElement('button');a.className='accLine';a.id='accTuto';a.type='button';
   a.innerHTML='<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-4 3.5V16H4z"/><path d="M12 8.2v.1M12 10.6v3"/></svg><span>Bulles d\'aide</span><em></em>';
   a.onclick=()=>setOff(!S.off);const ref=v.querySelector('a.accLine');v.insertBefore(a,ref||null);sync();}}
