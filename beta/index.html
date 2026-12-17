@@ -1848,7 +1848,7 @@ function setHoles(){
     o.line=new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),o.h.n===sel?lineSel:lineMat);o.line.computeLineDistances();o.line.renderOrder=5;holeGrp.add(o.line);
     const gm=focusOn&&document.body.classList.contains('game'),nb=gm&&o.h.n!==sel; // en partie, les trous voisins gardent un drapeau et un numéro gris
     o.line.visible=show;o.flag.visible=show||nb;
-    o.pin.visible=gm;if(nb)o.pin.scale.set(.042,.0594,1);else o.pin.scale.set(.0666,.0943,1);o.pin.renderOrder=nb?12:14; // le drapeau du trou joué passe devant les numéros voisinsif(gm)o.pin.material.map=nb?pinTexG():pinTex();o.flag.children[0].visible=o.flag.children[1].visible=o.flag.children[2].visible=!gm;
+    o.pin.visible=gm;if(nb)o.pin.scale.set(.042,.0594,1);else o.pin.scale.set(.0666,.0943,1);o.pin.renderOrder=nb?12:14;/* le drapeau du trou joué passe devant les numéros voisins */if(gm)o.pin.material.map=nb?pinTexG():pinTex();o.flag.children[0].visible=o.flag.children[1].visible=o.flag.children[2].visible=!gm;
     const [px,pz]=pinOf(o.h);o.flag.position.set(px,H(px,pz)+0.05,pz);
     const [tx,tz]=o.h.p[0];
     if(focusOn&&o.h.n===sel)o.lab.position.set(px,H(px,pz)+24,pz);else o.lab.position.set(tx,H(tx,tz)+20,tz);
