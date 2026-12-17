@@ -98,18 +98,15 @@ Réglage à faire une seule fois :
 
 Pour vérifier : GitHub > onglet **Actions** > « Base Supabase » doit être vert après la fusion.
 
-## Jouer à plusieurs (chantier 5) : 2 cases à cocher une seule fois
+## Jouer à plusieurs : en pause
 
-La base se met à jour toute seule à la fusion (`migrations/20261213220000_jouer_a_plusieurs.sql`).
-Il reste deux réglages que seul le tableau de bord Supabase permet :
+Depuis le 17 décembre 2026, le jeu à plusieurs est rangé dans la branche `multijoueur`. Tant qu'il n'est pas
+revenu sur `main`, ces deux cases restent **décochées** dans **Authentication > Sign In / Providers** :
+- **Allow anonymous sign-ins** (sinon n'importe qui peut créer des comptes sans email) ;
+- **Allow manual linking**.
 
-1. **Authentication > Sign In / Providers** (en haut : « User Signups ») > cocher **Allow anonymous sign-ins** > Save.
-   Sans ça, un invité qui scanne le QR voit « Les invités ne sont pas encore activés ».
-2. Même page > cocher **Allow manual linking** > Save.
-   Sans ça, l'invité ne peut pas « garder sa partie » en ajoutant son email à la fin.
-
-Invités : un compte provisoire sans email. S'il ne garde pas sa partie, il est effacé au bout de 7 jours
-(tâche planifiée `pg_cron` si l'extension est disponible ; sinon lancer à la main dans SQL Editor :
+S'il revient un jour : recocher les deux. Les invités sont des comptes provisoires sans email ; ceux qui ne gardent
+pas leur partie sont effacés au bout de 7 jours (tâche `pg_cron`, ou à la main dans SQL Editor :
 `select public.purger_invites_anonymes();`).
 
 ## Sauvegardes
