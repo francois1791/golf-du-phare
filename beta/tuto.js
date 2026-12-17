@@ -1,20 +1,30 @@
-// Bulles d'aide (style Filet) : une bulle à la fois, la première fois qu'un bouton sert, puis plus jamais.
+// Bulles d'aide : une bulle à la fois, la première fois qu'un bouton sert, puis plus jamais.
+// Style « Annotation » (17 déc., P3 + A4) : pas de boîte ni de trait ; des repères d'angle vermillon sur la cible,
+// une onde qui part de la cible, puis le texte posé sur le papier, à côté.
 // Désactivables dans Mon compte (ligne « Bulles d'aide »). Les rallumer fait tout revoir.
 (function(){
 const KEY='tee.tuto';
 let S={off:false,seen:{}};try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o)S={off:!!o.off,seen:o.seen||{},hole1:o.hole1};}catch(e){}
+const AC='var(--ac)',K='linear-gradient('+AC+','+AC+')';
+const ANG=[['0 0','9px 1.5px'],['0 0','1.5px 9px'],['100% 0','9px 1.5px'],['100% 0','1.5px 9px'],['0 100%','9px 1.5px'],['0 100%','1.5px 9px'],['100% 100%','9px 1.5px'],['100% 100%','1.5px 9px']].map(([p,z])=>K+' '+p+'/'+z+' no-repeat').join(',');
 const css=`#tuto{position:fixed;inset:0;z-index:60;pointer-events:none;color:var(--ik);font-family:"IBM Plex Mono",monospace}
-#tuto .tL{position:absolute;inset:0;width:100%;height:100%;overflow:visible}#tuto .tL line{stroke:var(--ik);stroke-width:1}
-#tuto .tR{position:absolute;border:1px solid var(--ac);box-sizing:border-box}
-#tuto .tC{position:absolute;width:min(292px,calc(100vw - 48px));background:var(--pp);border:1px solid var(--ik);padding:16px 16px 0;pointer-events:auto;box-sizing:border-box;animation:tutoIn .2s ease-out both}
+#tuto .tZ{position:absolute;background:var(--pp)}
+#tuto .tR{position:absolute;box-sizing:border-box;background:${ANG}}
+#tuto .tW{position:absolute;box-sizing:border-box;outline:1px solid var(--ac);outline-offset:0;opacity:0}
+#tuto .tC{position:absolute;left:24px;width:min(calc(100vw - 48px),560px);pointer-events:auto;box-sizing:border-box}
+#tuto .tC::before{content:"";position:absolute;z-index:-1;left:-24px;right:-24px;top:-22px;bottom:-22px;background:linear-gradient(to bottom,rgba(236,228,210,0),var(--pp) 18px,var(--pp) calc(100% - 18px),rgba(236,228,210,0))}
 #tuto .tT{font:500 14px/1.4 "IBM Plex Mono",monospace;color:var(--ik)}
 #tuto .tS{font:400 14px/1.4 "IBM Plex Sans Condensed",sans-serif;color:var(--mu);margin-top:6px}
-#tuto .tF{display:flex;justify-content:space-between;align-items:center;margin-top:12px;border-top:1px solid var(--ln);font:500 11px/1 "IBM Plex Mono",monospace;letter-spacing:.16em;text-transform:uppercase}
+#tuto .tF{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font:500 11px/1 "IBM Plex Mono",monospace;letter-spacing:.16em;text-transform:uppercase}
 #tuto .tN{color:var(--mu)}#tuto .tA{display:flex;gap:4px;margin-right:-10px}
 #tuto .tA button{font:inherit;letter-spacing:inherit;text-transform:inherit;border:0!important;background:none!important;color:var(--ik)!important;min-height:44px;padding:0 10px;cursor:pointer}
 #tuto .tA .tP{color:var(--mu)!important}#tuto .tA button[hidden]{display:none}
+#tuto.tGo .tR{animation:tutoIn .18s ease-out both}
+#tuto.tGo .tW{animation:tutoWave .72s cubic-bezier(.2,.6,.3,1) .06s both}
+#tuto.tGo .tC,#tuto.tGo .tZ{animation:tutoIn .22s ease-out .26s both}
 @keyframes tutoIn{from{opacity:0}to{opacity:1}}
-@media (prefers-reduced-motion:reduce){#tuto .tC{animation:none}}
+@keyframes tutoWave{from{opacity:.9;outline-offset:0}to{opacity:0;outline-offset:16px}}
+@media (prefers-reduced-motion:reduce){#tuto.tGo .tR,#tuto.tGo .tC,#tuto.tGo .tZ{animation:none}#tuto .tW{display:none}}
 #shAide i{background:var(--ln)!important}#shAide i::after{left:3px!important}
 #shAide.aOn i{background:var(--ac)!important}#shAide.aOn i::after{left:21px!important}
 `;
@@ -30,7 +40,7 @@ const strokes=()=>parseInt($('#sVal')?.textContent||'0',10)||0;
 // ancre qui suit le dernier coup posé sur la carte (position fournie par l'app)
 const shotA=document.createElement('i');shotA.id='tutoShot';shotA.setAttribute('aria-hidden','true');
 shotA.style.cssText='position:fixed;width:26px;height:26px;pointer-events:none;left:-99px;top:-99px';
-const placeShot=()=>{const p=window.teeShotXY&&window.teeShotXY();if(!p){shotA.style.left='-99px';return false;}shotA.style.left=(p[0]-13)+'px';shotA.style.top=(p[1]-13)+'px';return p[1]>90&&p[1]<innerHeight-200;};
+const placeShot=()=>{const p=window.teeShotXY&&window.teeShotXY();if(!p){shotA.style.left='-99px';return false;}shotA.style.left=(p[0]-13)+'px';shotA.style.top=(p[1]-13)+'px';const gb=$('#gBot'),lim=gb&&vis(gb)?gb.getBoundingClientRect().top-12:innerHeight-200;return p[1]>90&&p[1]<lim;}; // le coup doit se voir, au-dessus du panneau du bas
 
 // ancre sur le point de la mesure (le point est dessiné sur la carte, #mesPt ne sert qu'à le situer)
 const mesA=document.createElement('i');mesA.id='tutoMes';mesA.setAttribute('aria-hidden','true');
@@ -41,7 +51,7 @@ const placeMes=()=>{const e=$('#mesPt');if(!e||!e.style.left){mesA.style.left='-
 // 17 déc. : on ne garde que la partie (premier trou, puis le premier coup) et la mesure.
 const G=[
  {id:'jeu',when:()=>B.classList.contains('game'),steps:[
-  {id:'jeu1',sel:'#ball',pad:4,t:'Sur votre balle, touchez COUP.',s:'Balle dans le trou : gardez le doigt dessus.'},
+  {id:'jeu1',sel:'#ball',pad:4,zone:'#gBot',t:'Sur votre balle, touchez COUP.',s:'Balle dans le trou : gardez le doigt dessus.'},
   {id:'jeuG',sel:'#gTagG',pad:4,t:'Le signal GPS.',s:'Vert : précis à 5\u00a0m. Orange : à 10\u00a0m. Rouge : au-delà.'}]},
  {id:'coup',when:()=>B.classList.contains('game')&&strokes()>=1,steps:[
   {id:'coup2',sel:'#tutoShot',pad:6,t:'Touchez un coup pour le déplacer.',s:'Ou pour changer de club.',ready:placeShot},
@@ -59,26 +69,32 @@ function mark(step){S.seen[step.id]=1;if(step.id==='jeu1'&&!S.hole1)S.hole1=hole
 function skipGroup(g){g.steps.forEach(mark);if(g.done)g.done();}
 function target(step){for(const s of step.sel.split(',')){const e=document.querySelector(s.trim());if(e&&vis(e))return e;}return null;}
 function nextStep(g){return g.steps.find(st=>!S.seen[st.id]&&!(st.skipIf&&st.skipIf()));}
+function go(){if(!el)return;el.classList.remove('tGo');void el.offsetWidth;el.classList.add('tGo');} // l'arrivée : repères, onde, puis le texte
 function render(g,step,tg){
  const steps=g.steps.filter(st=>!(st.skipIf&&st.skipIf()));const n=steps.length,i=steps.indexOf(step)+1;const last=!g.steps.slice(g.steps.indexOf(step)+1).some(st=>!S.seen[st.id]&&!(st.skipIf&&st.skipIf()));
+ const fresh=cur!==step;
  if(!el){el=document.createElement('div');el.id='tuto';el.setAttribute('role','dialog');el.setAttribute('aria-live','polite');
-  el.innerHTML='<svg class="tL" aria-hidden="true"><line/></svg><i class="tR"></i><div class="tC"><div class="tT"></div><div class="tS"></div><div class="tF"><span class="tN"></span><span class="tA"><button class="tP">Passer</button><button class="tX"></button></span></div></div>';
+  el.innerHTML='<i class="tZ"></i><i class="tW"></i><i class="tR"></i><div class="tC"><div class="tT"></div><div class="tS"></div><div class="tF"><span class="tN"></span><span class="tA"><button class="tP">Passer</button><button class="tX"></button></span></div></div>';
   B.appendChild(el);
   el.querySelector('.tX').onclick=e=>{e.stopPropagation();if(cur){mark(cur);if(grp&&!nextStep(grp)&&grp.done)grp.done();}hide();stable=1;tick();};
   el.querySelector('.tP').onclick=e=>{e.stopPropagation();if(grp)skipGroup(grp);hide();};}
  el.querySelector('.tT').textContent=step.t;const s=el.querySelector('.tS');s.textContent=step.s||'';s.hidden=!step.s;
  el.querySelector('.tN').textContent=n>1?i+' / '+n:'';el.querySelector('.tP').hidden=last;
  el.querySelector('.tX').innerHTML=last?'Compris':'Suivant <span aria-hidden="true">→</span>';
- cur=step;grp=g;place(tg);}
+ cur=step;grp=g;place(tg);if(fresh)go();}
+// le texte se pose au-dessus de la cible si elle est en bas de l'écran, sinon au-dessous ;
+// avec une zone (le panneau du bas), il en prend toute la place le temps de la bulle
 function place(tg){
- if(!el||!cur)return;const r=tg.getBoundingClientRect(),pad=cur.pad??8,W=innerWidth,H=innerHeight;
- const q={l:r.left-pad,t:r.top-pad,w:r.width+2*pad,h:r.height+2*pad};const ring=el.querySelector('.tR');
- Object.assign(ring.style,{left:q.l+'px',top:q.t+'px',width:q.w+'px',height:q.h+'px',borderRadius:'0'});
- const c=el.querySelector('.tC');const cw=c.offsetWidth,ch=c.offsetHeight,below=(r.top+r.height/2)<H*.5,gap=30;
- const x=Math.min(Math.max(16,r.left+r.width/2-cw/2),W-16-cw);let y=below?q.t+q.h+gap:q.t-gap-ch;y=Math.max(12,Math.min(H-12-ch,y));
- c.style.left=x+'px';c.style.top=y+'px';
- const ax=Math.min(Math.max(r.left+r.width/2,x+18),x+cw-18),ay=below?y:y+ch;const ex=Math.min(Math.max(ax,q.l+q.h/2),q.l+q.w-q.h/2),ey=below?q.t+q.h:q.t;
- const l=el.querySelector('.tL line');l.setAttribute('x1',ax);l.setAttribute('y1',ay);l.setAttribute('x2',ex);l.setAttribute('y2',ey);}
+ if(!el||!cur)return;const r=tg.getBoundingClientRect(),pad=cur.pad??8,H=innerHeight;
+ const q={l:r.left-pad,t:r.top-pad,w:r.width+2*pad,h:r.height+2*pad};
+ for(const k of ['.tR','.tW'])Object.assign(el.querySelector(k).style,{left:q.l+'px',top:q.t+'px',width:q.w+'px',height:q.h+'px'});
+ const c=el.querySelector('.tC');const ch=c.offsetHeight,below=(r.top+r.height/2)<H*.5,gap=20;
+ let y=below?q.t+q.h+gap:q.t-gap-ch;y=Math.max(12,Math.min(H-12-ch,y));c.style.top=y+'px';
+ const z=el.querySelector('.tZ'),ze=cur.zone&&document.querySelector(cur.zone);
+ if(ze&&vis(ze)){const zr=ze.getBoundingClientRect(),cs=getComputedStyle(ze),bt=parseFloat(cs.borderTopWidth)||0,bb=parseFloat(cs.borderBottomWidth)||0;
+  const top=below?r.bottom:zr.top+bt,bot=below?zr.bottom-bb:r.top;
+  Object.assign(z.style,{display:'',left:zr.left+'px',width:zr.width+'px',top:top+'px',height:Math.max(0,bot-top)+'px'});}
+ else z.style.display='none';}
 function tick(){
  if(S.off){hide();return;}
  if(busy()){if(el)el.style.visibility='hidden';stable=0;return;}
@@ -87,7 +103,7 @@ function tick(){
  if(!tg){if(el)el.style.visibility='hidden';stable=0;return;}
  const key=step.id+'|'+Math.round(tg.getBoundingClientRect().top);
  if(cur!==step){stable=key===lastKey?stable+1:0;lastKey=key;if(stable<1)return;} // attend que l'écran soit posé
- render(g,step,tg);el.style.visibility='';}
+ const back=!!el&&el.style.visibility==='hidden';render(g,step,tg);if(back)go();el.style.visibility='';}
 // toucher le bouton montré fait son action et ferme la bulle
 document.addEventListener('pointerdown',e=>{if(!cur||!el)return;if(e.target.closest('#tuto .tC'))return;const tg=target(cur);
  if(cur.id==='coup2'){return;}
