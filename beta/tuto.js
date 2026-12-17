@@ -54,7 +54,7 @@ const G=[
   {id:'coup2',sel:'#tutoShot',pad:6,t:'Touchez un coup pour le déplacer.',s:'Ou pour changer de club.',ready:placeShot}]},
  {id:'trou2',when:()=>B.classList.contains('game')&&S.hole1&&holeTxt()&&holeTxt()!==S.hole1,steps:[
   {id:'trou1',sel:'#pen',pad:5,t:'Pénalité : hors limites, eau, balle perdue.',skipIf:()=>!vis($('#pen'))},
-  {id:'trou2',sel:'#bOpt',pad:4,t:'Carte de score, mesure et repérage.'}]},
+  {id:'trou2',sel:'#bOpt',pad:4,t:'Pénalité, carte de score, mesure et repérage.'}]},
  {id:'mes',when:()=>B.classList.contains('explore')&&!B.classList.contains('mesOn')&&open('#rpMes'),steps:[
   {id:'mes1',sel:'#rpMes',pad:4,t:'Mesurer une distance.'}]},
  {id:'mes2',when:()=>B.classList.contains('mesOn'),steps:[
