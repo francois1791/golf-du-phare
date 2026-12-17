@@ -1,0 +1,10 @@
+{
+  "appId": "fr.fls.teeline",
+  "appName": "Tee Line",
+  "webDir": "www",
+  "backgroundColor": "#ece4d2",
+  "ios": {
+    "contentInset": "never",
+    "backgroundColor": "#ece4d2"
+  }
+}

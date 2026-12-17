@@ -8,5 +8,7 @@ Canal d'essai : https://francois1791.github.io/golf-du-phare/beta/ (Tee Line β)
 
 Jeu à plusieurs : mis de côté pour l'instant, gardé tel quel dans la branche `multijoueur` (avec l'ancienne app).
 
+App iPhone (Capacitor) : voir [IPHONE.md](IPHONE.md). Le projet Xcode est dans `ios/`.
+
 Comptes joueurs (facultatifs) : connexion par code email puis Face ID, serveur Supabase en Europe.
 Mise en route : voir [supabase/LISEZMOI.md](supabase/LISEZMOI.md). Confidentialité : `confidentialite.html`.

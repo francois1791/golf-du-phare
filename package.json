@@ -1,0 +1,21 @@
+{
+  "name": "tee-line",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Tee Line : l'app web (sans étape de build) et son emballage iPhone avec Capacitor.",
+  "type": "module",
+  "scripts": {
+    "www": "node outils/www.mjs",
+    "ios": "node outils/www.mjs && npx cap sync ios && node outils/ios-reglages.mjs && npx cap open ios"
+  },
+  "dependencies": {
+    "@capacitor/core": "^8.0.0",
+    "@capacitor/ios": "^8.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.0.0"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
