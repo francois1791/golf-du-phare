@@ -44,7 +44,7 @@ async function refresh(){
     if(prof.type_compte==='master'){try{const x=await c.from('candidatures').select('auteur',{count:'exact',head:true}).eq('statut','attente');if(!x.error)nCand=x.count||0;}catch(e){}}
     else if(!prof.contributeur&&!user.is_anonymous){try{const x=await c.from('candidatures').select('statut,cree_le').eq('auteur',user.id).maybeSingle();if(!x.error)cand=x.data;}catch(e){}}
     if(PASSKEY&&c.auth.passkey){try{const k=await c.auth.passkey.list();keys=k.data||[];}catch(e){}}
-    if(estAbonne(profilLocal())){const g=await c.from('invites').select('id,pseudo').order('cree_le');guests=g.data||[];}
+    // jeu à plusieurs en pause : la ligne « Invités » revient avec lui
   }else{setProfilLocal(null);rel=null;}
   labels();
   dispatchEvent(new CustomEvent('tee:compte'));
@@ -181,7 +181,6 @@ function draw(){
     ${li('accST','Statistiques')}
     ${mst?li('accVM','Espace master',na+nRet+nCand?String(na+nRet+nCand):'',true,' acc')+'':''}
     ${vip&&!mst?li('accVR','Mes relevés',String(nv+na)+(nn?` · ${nn} nouveau${nn>1?'x':''}`:'')):''}
-    ${inv?li('accInv','Invités',String(guests.length||'')):''}
     ${li('accPs','Pseudo',esc(prof?.pseudo||'À choisir'))}
     ${PASSKEY?(keys.length?li('','Face ID','Activé',false):li('accAddPk','Face ID','Activer')):''}
     ${li('accBug','Signaler un problème')}

@@ -152,7 +152,7 @@ const pied=(a,b)=>`<div class="stFoot"><span>${a}</span><span>${b||''}</span></d
 function vueResume(){
   const T=filtres(),P=partiesF(),s=stats(T),pl=plusLongDrive(T);
   const R=[ligne('Fairways touchés',s.fw!=null?s.fw+' %':'–'),ligne('Greens en régulation',s.gir!=null?s.gir+' %':'–'),ligne('Putts par trou',nf(s.putts)),
-    ligne('Scrambling',s.scr!=null?s.scr+' %':'–'),ligne('Drive moyen',s.drive?Math.round(s.drive)+' m':'–'),ligne('Plus long drive',pl?Math.round(pl.drive)+' m':'–'),ligne('Pénalités par partie',nf(s.pen))];
+    ligne('Pars sauvés',s.scr!=null?s.scr+' %':'–'),ligne('Drive moyen',s.drive?Math.round(s.drive)+' m':'–'),ligne('Plus long drive',pl?Math.round(pl.drive)+' m':'–'),ligne('Pénalités par partie',nf(s.pen))];
   return tableau(R)+pied(`${P.length} partie${P.length>1?'s':''}`,P.length?'Depuis '+MOIS(P[0].date):'');
 }
 
@@ -290,8 +290,8 @@ const CSS=`
 #st #stX{flex:none;width:44px;height:44px;box-sizing:border-box;border:1px solid var(--ik);display:grid;place-items:center}
 .stHd h1{margin:0;font:500 13px/1 "IBM Plex Mono",monospace!important;letter-spacing:.22em!important;text-transform:uppercase!important;color:var(--mu)}
 #st button.on{background:transparent!important;color:var(--ik)!important;border-color:var(--ln)!important}
-.stTabs{flex:none;display:flex;height:36px;box-sizing:border-box;border:1px solid var(--ik);margin:24px 24px 0}
-#st .stTab{flex:1;display:grid;place-items:center;text-align:center;font-size:11px;letter-spacing:.08em;text-transform:uppercase;border-left:1px solid var(--ln)}
+.stTabs{flex:none;display:flex;height:44px;box-sizing:border-box;border:1px solid var(--ik);margin:24px 24px 0}
+#st .stTab{flex:1;display:grid;place-items:center;text-align:center;font-size:12px;letter-spacing:.08em;text-transform:uppercase;border-left:1px solid var(--ln)}
 #st .stTab:first-child{border-left:0}
 #st .stTab.on{color:var(--ik);box-shadow:inset 0 0 0 2px var(--ik)}
 #stBody{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:16px 24px calc(40px + env(safe-area-inset-bottom));position:relative}

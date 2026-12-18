@@ -8,14 +8,17 @@
 <style>
 :root{--pp:#ece4d2;--ik:#2b2a26;--ac:#e4572e;--mu:#6b665a;--ln:rgba(43,42,38,.22)}
 html{background:var(--pp);color:var(--ik)}
-body{margin:0 auto;max-width:680px;padding:calc(24px + env(safe-area-inset-top)) 20px calc(40px + env(safe-area-inset-bottom));font:500 16px/1.55 "IBM Plex Sans Condensed",system-ui,sans-serif}
+body{margin:0 auto;max-width:560px;padding:max(16px,env(safe-area-inset-top)) 24px calc(40px + env(safe-area-inset-bottom));font:500 16px/1.55 "IBM Plex Sans Condensed",system-ui,sans-serif}
 h2{font:600 15px "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;margin:28px 0 8px;padding-bottom:4px;border-bottom:1.5px solid var(--ik)}
 .sub{color:var(--mu);margin:0 0 18px}
 ul{padding-left:20px}li{margin:4px 0}
 a{color:inherit}
 .todo{background:var(--ac);color:#fff;padding:0 4px}
-.back{display:inline-block;margin-bottom:18px;font:600 13px "IBM Plex Sans Condensed",sans-serif;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;padding:8px 0}
-h1{font:600 32px/1.1 "IBM Plex Mono",monospace;margin:0 0 4px}
+/* le même en-tête que dans l'app : le carré ‹ de 44 px et le titre en capitales */
+.top{display:flex;align-items:center;gap:14px;height:44px;margin:0 0 8px}
+.back{width:44px;height:44px;box-sizing:border-box;flex:none;display:grid;place-items:center;border:1px solid var(--ik);color:var(--mu);text-decoration:none}
+.back:active{background:rgba(43,42,38,.08)}
+h1{font:500 13px/1 "IBM Plex Mono",monospace;letter-spacing:.22em;text-transform:uppercase;color:var(--mu);margin:0}
 .ess{border:1.5px solid var(--ik);margin:18px 0 22px}
 .ess div{display:flex;gap:14px;padding:14px}.ess div+div{border-top:1px solid var(--ln)}
 .ess i{width:40px;height:40px;flex:none;background:var(--ik);color:var(--pp);display:grid;place-items:center}
@@ -32,8 +35,7 @@ details>div{padding:0 0 12px;font-size:15.5px}details>div p:first-child{margin-t
 </style>
 </head>
 <body>
-<a class="back" href="./">‹ Tee Line</a>
-<h1>Vos données</h1>
+<header class="top"><a class="back" href="./" aria-label="Retour"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></a><h1>Vos données</h1></header>
 <div class="ess"><div><i><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg></i><span><b>Sans compte, rien ne sort du téléphone</b><p>Votre position, vos parties et vos réglages restent dans l'appareil.</p></span></div><div><i><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m6 6 12 12"/></svg></i><span><b>Ni pub, ni suivi, ni revente</b><p>Aucun outil de mesure d'audience, aucun cookie de suivi.</p></span></div><div><i><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14"/></svg></i><span><b>Tout effacer en un geste</b><p>« Supprimer mon compte » efface tout, tout de suite et définitivement.</p></span></div></div>
 <details><summary>Ce que le compte enregistre</summary><div><ul>
 <li><b>Votre adresse email</b>, uniquement pour vous envoyer le code de connexion. Elle n'est ni affichée aux autres joueurs, ni utilisée pour de la publicité.</li>
@@ -56,5 +58,9 @@ details>div{padding:0 0 12px;font-size:15.5px}details>div p:first-child{margin-t
 <details><summary>Vos droits</summary><div><p>Vous pouvez à tout moment consulter, corriger, récupérer ou effacer vos données, ou vous opposer à leur utilisation, en écrivant au contact ci-dessus. Si une réponse ne vous satisfait pas, vous pouvez saisir la <a href="https://www.cnil.fr/fr/plaintes" rel="noopener">CNIL</a>.</p></div></details>
 <details><summary>Qui est responsable</summary><div><p>Tee Line est une application personnelle et non commerciale éditée par FLS. Contact pour toute question sur vos données : <a href="mailto:fls.teeline@proton.me">fls.teeline@proton.me</a>.</p></div></details>
 <p class="contact">Contact : <a href="mailto:fls.teeline@proton.me">fls.teeline@proton.me</a> · mise à jour le 17 décembre 2026</p>
+<script>
+// ‹ : revient d'où l'on vient ; ouverte dans un nouvel onglet, la page se ferme (sinon, retour à l'app)
+document.querySelector('.back').addEventListener('click',e=>{e.preventDefault();if(history.length>1){history.back();return;}window.close();setTimeout(()=>{location.href='./';},250);});
+</script>
 </body>
 </html>

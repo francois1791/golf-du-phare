@@ -2,7 +2,7 @@
 // Liste : une carte par partie, une barre par trou (orange = sous le par).
 // Partie ouverte : le journal des clubs, trou par trou ; toucher un trou le rejoue sur la carte.
 import {ON,client} from './compte.js';
-import {profilLocal,dessinClub,court} from './clubs.js';
+import {profilLocal,court,matiere} from './clubs.js';
 import {PARCOURS,nomParcours} from './parcours.js';
 
 const $=id=>document.getElementById(id);
@@ -47,7 +47,7 @@ function pastille(c){
   if(c.genre==='penalite')return `<span class="mpC"><span class="mpP pen">+1</span><small>pén.</small></span>`;
   if(c.genre==='drop')return `<span class="mpC"><span class="mpP drop">D</span><small>drop</small></span>`;
   if(c.genre==='perdu')return `<span class="mpC"><span class="mpP lost">✕</span><small>${m||'perdue'}</small></span>`;
-  if(c.club)return `<span class="mpC"><span class="mpP">${dessinClub(c.club)}<b>${esc(court(c.club))}</b></span><small>${m}</small></span>`;
+  if(c.club)return `<span class="mpC"><span class="mpP"><b>${esc(court(c.club))}</b><u style="background:${matiere(c.club)}"></u></span><small>${m}</small></span>`;
   return `<span class="mpC"><span class="mpP nu"><i></i></span><small>${m}</small></span>`;}
 function detail(g){
   const cs=coupsDe[g.id];const par=PARCOURS[g.parcours]?.par||[],b=bilan(g);
@@ -57,7 +57,7 @@ function detail(g){
     rows=ordre(g).filter(n=>parTrou[n]).map(n=>{const l=parTrou[n].sort((a,b)=>a.numero-b.numero),fini=l.some(c=>c.genre==='trou'),s=l.filter(c=>c.genre!=='drop').length;
       return `<button class="mpRow" data-trou="${n}" aria-label="Revoir le trou ${n} sur la carte"><b class="mpN">${n}</b>${symb(s,par[n-1],fini)}<span class="mpChain">${l.map(pastille).join('')}</span></button>`;}).join('')
       ||'<p class="mpVide">Aucun coup enregistré dans cette partie.</p>';}
-  return `<div class="mpSum"><em>${b.n?b.coups:(g.total??0)}</em>${b.n?`<span class="mpDv${b.coups<b.par?' u':''}">${ecart(b.coups-b.par)}</span>`:''}${g.fin?'':`<small>${b.n} trou${b.n>1?'s':''} · en cours</small>`}</div>
+  return `<div class="mpSum"><em>${b.n?b.coups:(g.total??0)}</em>${b.n?`<span class="mpDv${b.coups<b.par?' u':b.coups>b.par?' o':''}">${ecart(b.coups-b.par)}</span>`:''}${g.fin?'':`<small>${b.n} trou${b.n>1?'s':''} · en cours</small>`}</div>
   <div class="mpRows">${rows}</div>
   <div class="mpDel">${supp===1?`<p>La partie, ses coups et ses statistiques seront effacés.</p><div><button id="mpDelNo" class="mpDelB">Annuler</button><button id="mpDelOk" class="mpDelB d">Supprimer</button></div>`
     :supp===2?'<p>Suppression…</p>':`<button id="mpDelA" class="mpDelA">Supprimer cette partie</button>`}</div>`;}

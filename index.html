@@ -482,7 +482,7 @@ body.game.clubs #clubFab{display:grid}
 .mpL1{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.mpL1 b{font-size:16px;font-weight:600}.mpL1 small{color:var(--mu);font-size:12.5px}
 .mpL2,.mpSum{display:flex;align-items:baseline;gap:10px;margin-top:4px;flex-wrap:wrap}
 .mpL2 em,.mpSum em{font:600 32px/1 "IBM Plex Mono",monospace;font-style:normal}.mpSum em{font-size:40px}
-.mpDv{font:600 16px "IBM Plex Mono",monospace;color:var(--mu)}.mpDv.u{color:var(--ac)}
+.mpDv{font:600 16px "IBM Plex Mono",monospace;color:var(--mu)}.mpDv.u{color:var(--ok)}.mpDv.o{color:var(--ko)}
 .mpL2 small,.mpSum small{color:var(--mu);font-size:13px}
 .mpBars{display:flex;gap:2px;align-items:flex-end;height:30px;margin-top:8px}.mpBars i{flex:1;max-width:16px;background:var(--ik)}.mpBars i.u{background:var(--ac)}.mpBars i.p{background:var(--mu);opacity:.55}
 .mpHint{color:var(--mu);font-size:12.5px;margin:8px 0 4px}
@@ -494,15 +494,16 @@ body.game.clubs #clubFab{display:grid}
 #mp .mpRow{display:flex;align-items:center;gap:10px;width:100%;padding:9px 0;border-bottom:1px solid var(--ln)}
 .mpN{font:600 15px "IBM Plex Mono",monospace;width:22px;flex:none}
 .mpS{display:inline-grid;place-items:center;width:26px;height:26px;flex:none;font:600 14px "IBM Plex Mono",monospace;margin-right:4px}
-.mpS.b{border-radius:50%;border:1px solid var(--ac);color:var(--ac)}
-.mpS.e{border-radius:50%;box-shadow:0 0 0 1.5px var(--ac),0 0 0 3.5px var(--pp),0 0 0 5px var(--ac);color:var(--ac)}
+.mpS.b{border-radius:50%;border:1px solid var(--ok);color:var(--ok)}
+.mpS.e{border-radius:50%;box-shadow:0 0 0 1.5px var(--ok),0 0 0 3.5px var(--pp),0 0 0 5px var(--ok);color:var(--ok)}
 .mpS.o{border:1px solid var(--ik)}.mpS.d{border:1px solid var(--ik);box-shadow:0 0 0 2px var(--pp),0 0 0 3.5px var(--ik)}
 .mpChain{flex:1;display:flex;flex-wrap:wrap;align-items:center;gap:3px 4px;min-width:0}
-.mpC{display:inline-grid;justify-items:center}.mpC small{font:500 9.5px "IBM Plex Mono",monospace;color:var(--mu);min-height:11px}
+.mpC{display:inline-grid;justify-items:center}.mpC small{font:500 12px "IBM Plex Mono",monospace;color:var(--mu);min-height:14px}
 .mpP{display:inline-grid;place-items:center;align-content:center;width:34px;height:34px;border-radius:50%;border:1px solid var(--ik);background:#ece4d2;color:#2b2a26}
-.mpP svg{width:20px;height:20px}.mpP b{font:600 8px/1 "IBM Plex Mono",monospace;margin-top:-2px}
+.mpP svg{width:20px;height:20px}.mpP b{font:600 13px/1 "IBM Plex Mono",monospace}
+.mpP u{display:block;width:12px;height:2px;border-radius:1px;margin-top:4px;text-decoration:none}
 .mpP.nu i{width:8px;height:8px;border-radius:50%;background:#2b2a26}
-.mpP.pen{border-color:var(--ac);color:var(--ac);font:600 12px "IBM Plex Mono",monospace;border-style:dashed}
+.mpP.pen{border-color:var(--ko);color:var(--ko);font:600 12px "IBM Plex Mono",monospace;border-style:dashed}
 .mpP.drop,.mpP.lost{font:600 12px "IBM Plex Mono",monospace}
 .mpAr{font:600 10px "IBM Plex Mono",monospace;color:var(--mu);margin-bottom:12px}
 .mpGo{font:600 18px "IBM Plex Mono",monospace;color:var(--mu);flex:none}
@@ -872,7 +873,7 @@ body.game #gBot .cnt,body.game #gBot #pen,body.game #gBot #holed{display:none!im
 body.game #gBot .rem{display:block!important;text-align:left!important;flex:none;line-height:1}
 body.game #remV{display:flex!important;align-items:baseline;gap:8px;font:500 104px/.82 "IBM Plex Mono",monospace!important;letter-spacing:-.03em;color:var(--ik)!important;background:none!important;padding:0!important;transform:none!important;white-space:nowrap}
 body.game #remV .u{font-size:32px;letter-spacing:0;color:var(--mu)}
-body.game #remS{display:block;margin-top:14px;font:500 11px "IBM Plex Mono",monospace!important;letter-spacing:.16em!important;text-transform:uppercase;color:var(--mu)!important}
+body.game #remS{display:block;margin-top:14px;font:500 13px "IBM Plex Mono",monospace!important;letter-spacing:.16em!important;text-transform:uppercase;color:var(--mu)!important}
 body.game #gBot #ball,body.game #gBot #nextTee{position:absolute!important;left:24px!important;right:24px!important;top:auto!important;bottom:max(20px,calc(env(safe-area-inset-bottom) + 8px))!important;width:auto!important;
   height:64px!important;min-height:64px!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:var(--ik)!important;color:var(--pp)!important;
   display:flex!important;align-items:center;justify-content:center;gap:12px;box-shadow:none!important;overflow:hidden;transform:none!important;opacity:1}
@@ -1060,7 +1061,7 @@ body.menu #menu .mc::before{display:none!important}
 #menu .mAct button.big:active{background:#3d3b35!important}
 .mRow{display:grid;grid-template-columns:104px minmax(0,1fr);height:44px;box-sizing:border-box;border-bottom:1px solid rgba(43,42,38,.3)}
 #mTab .mRow:nth-last-child(2){border-bottom-color:var(--ik)}
-.mRow>.l{display:flex;align-items:center;min-width:0;font:500 11px "IBM Plex Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--mu)}
+.mRow>.l{display:flex;align-items:center;min-width:0;font:500 12px "IBM Plex Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--mu)}
 .mRow>.v{display:flex;min-width:0;border-left:1px solid var(--ln)}
 .mRow .t{display:flex;align-items:center;padding-left:10px;font:500 14px "IBM Plex Mono",monospace;color:var(--ik);white-space:nowrap;overflow:hidden}
 .mRow button.o,.mRow button.one,.mRow button.go{flex:1 1 0;display:flex;align-items:center;justify-content:center;height:43px;min-height:0!important;box-sizing:border-box;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;
@@ -1094,11 +1095,11 @@ body.explore #rpTab,body.explore #rpHole{display:block}
 .rpLabs{flex:0 0 56px}
 .rpLabs span,.rpCol span{display:flex;align-items:center;height:32px;box-sizing:border-box;border-bottom:1px solid rgba(43,42,38,.3)}
 .rpLabs span:last-child,.rpCol span:last-child{border-bottom-color:var(--ik)}
-.rpLabs span{font:500 11px "IBM Plex Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--mu)}
+.rpLabs span{font:500 12px "IBM Plex Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--mu)}
 button.rpCol{flex:1 1 0;min-width:0;display:block;height:auto!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;border-left:1px solid var(--ln)!important;border-radius:0!important;background:none!important;box-shadow:none!important;text-transform:none!important;letter-spacing:0!important}
 .rpCol span{justify-content:center;font:500 14px "IBM Plex Mono",monospace;color:var(--mu)}
 .rpCol span:first-child{color:var(--ik)}
-.rpCol span:last-child{font-size:11px}
+.rpCol span:last-child{font-size:13px}
 button.rpCol:active{background:rgba(43,42,38,.08)!important}
 .rpFr{position:absolute;top:5px;height:96px;left:calc(56px + (100% - 56px) / 9 * var(--i,0));width:calc((100% - 56px) / 9 + 1px);box-shadow:inset 0 0 0 2px var(--ik);pointer-events:none;display:none}
 .rpFr.on{display:block}
@@ -1112,10 +1113,10 @@ button.rpCol:active{background:rgba(43,42,38,.08)!important}
 #rpBig .dg .dv{display:block;height:.82em;line-height:.82}
 #rpHole .tlLab{margin-top:14px}
 .rpStrip{position:absolute;left:24px;right:24px;bottom:var(--bS);display:grid;grid-template-columns:repeat(9,minmax(0,1fr));border:1px solid var(--ik)}
-.rpStrip button{height:42px;min-height:0!important;min-width:0!important;box-sizing:border-box;margin:0!important;padding:0!important;border:0!important;border-left:1px solid var(--ln)!important;border-radius:0!important;background:none!important;box-shadow:none!important;
+.rpStrip button{height:44px;min-height:0!important;min-width:0!important;box-sizing:border-box;margin:0!important;padding:0!important;border:0!important;border-left:1px solid var(--ln)!important;border-radius:0!important;background:none!important;box-shadow:none!important;
   color:var(--mu)!important;font:500 14px "IBM Plex Mono",monospace!important;letter-spacing:0!important;display:grid;place-items:center}
 .rpStrip button:nth-child(9n+1){border-left:0!important}
-.rpStrip.two button{height:38px}
+.rpStrip.two button{height:44px}
 .rpStrip.two button:nth-child(n+10){border-top:1px solid var(--ln)!important}
 .rpStrip button.on{color:var(--ik)!important}
 .rpStrip button:active{background:rgba(43,42,38,.08)!important}
@@ -1132,13 +1133,13 @@ body.mesOn #mesCard{display:block!important}
 #mesCard{position:fixed!important;z-index:5!important;left:24px!important;right:24px!important;bottom:var(--bS)!important;top:auto!important;max-width:none!important;margin:0!important;padding:0!important;background:var(--pp)!important;box-shadow:none!important;border:0!important}
 body.inGame #mesCard{padding:0!important}
 #mesDots,#mesRow{display:none!important}
-#mesSeg{position:relative;display:flex!important;gap:0!important;height:32px;box-sizing:border-box;border:1px solid var(--ik);background:var(--pp)}
-#mesSeg button{flex:1 1 0;display:grid!important;place-items:center;height:30px!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;border-left:1px solid var(--ln)!important;border-radius:0!important;background:none!important;
-  color:var(--mu)!important;font:500 11px/1 "IBM Plex Mono",monospace!important;letter-spacing:.16em!important;text-indent:.16em;text-transform:uppercase!important;box-shadow:none!important}
+#mesSeg{position:relative;display:flex!important;gap:0!important;height:44px;box-sizing:border-box;border:1px solid var(--ik);background:var(--pp)}
+#mesSeg button{flex:1 1 0;display:grid!important;place-items:center;height:42px!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;border-left:1px solid var(--ln)!important;border-radius:0!important;background:none!important;
+  color:var(--mu)!important;font:500 13px/1 "IBM Plex Mono",monospace!important;letter-spacing:.16em!important;text-indent:.16em;text-transform:uppercase!important;box-shadow:none!important}
 #mesSeg button:first-of-type{border-left:0!important}
 #mesSeg button.sel{color:var(--ik)!important}
 #mesSeg button:disabled{opacity:.4}
-#mesSeg .fr{position:absolute;left:-1px;top:-1px;width:calc((100% + 2px) / 3);height:32px;box-shadow:inset 0 0 0 2px var(--ik);pointer-events:none;transform:translateX(calc(100% * var(--i,0) - var(--i,0) * 1px));transition:transform .26s cubic-bezier(.2,.7,.2,1)}
+#mesSeg .fr{position:absolute;left:-1px;top:-1px;width:calc((100% + 2px) / var(--n,3));height:44px;box-shadow:inset 0 0 0 2px var(--ik);pointer-events:none;transform:translateX(calc(100% * var(--i,0) - var(--i,0) * 1px));transition:transform .26s cubic-bezier(.2,.7,.2,1)}
 /* en partie : « ··· » devient la croix qui ferme la mesure */
 body.game.mesOn #bOpt .dots{display:none}body.game.mesOn #bOpt .cross{display:block}
 body.game.mesOn #gpsPill,body.game.mesOn #toast,body.game.mesOn #shotBar{display:none!important}
@@ -1239,14 +1240,14 @@ body.game #shotBar,body.game #provBar,body.game #penDlg .sh{background:rgba(236,
 #sortie[hidden]{display:none!important}
 #sortie .sxIn{width:min(345px,calc(100% - 48px));box-sizing:border-box;border:1px solid var(--ik);background:var(--pp)}
 #sortie button{position:relative;display:grid!important;grid-template-columns:56px minmax(0,1fr);align-items:stretch;width:100%;height:56px!important;min-height:56px!important;margin:0!important;padding:0!important;
-  border:0!important;border-radius:0!important;background:var(--pp)!important;color:var(--ik)!important;font:500 11px "IBM Plex Mono",monospace!important;letter-spacing:.16em!important;text-transform:uppercase!important;text-align:left;overflow:hidden;box-shadow:none!important;
+  border:0!important;border-radius:0!important;background:var(--pp)!important;color:var(--ik)!important;font:500 13px "IBM Plex Mono",monospace!important;letter-spacing:.16em!important;text-transform:uppercase!important;text-align:left;overflow:hidden;box-shadow:none!important;
   -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
 #sortie button+button{border-top:1px solid var(--ln)!important}
 #sortie button>i,#sortie .sxF>i{display:grid;place-items:center;border-right:1px solid var(--ln);font-style:normal}
 #sortie button>span,#sortie .sxF>span{display:flex;align-items:center;padding-left:16px}
-#sortie #sxAb{color:var(--ac)!important}
+#sortie #sxAb{color:var(--ko)!important}
 #sortie #sxRet{color:var(--mu)!important}
-#sortie .sxF{position:absolute;inset:0;display:grid;grid-template-columns:56px minmax(0,1fr);background:var(--ac);color:var(--pp);font:inherit;clip-path:inset(0 100% 0 0);pointer-events:none}
+#sortie .sxF{position:absolute;inset:0;display:grid;grid-template-columns:56px minmax(0,1fr);background:var(--ko);color:var(--pp);font:inherit;clip-path:inset(0 100% 0 0);pointer-events:none}
 #sortie .sxF>i{border-right-color:rgba(236,228,210,.4)}
 #sortie #sxAb.hold .sxF{clip-path:inset(0 0 0 0);transition:clip-path 1.2s linear}
 #sortie #sxMenu:active,#sortie #sxRet:active{background:rgba(43,42,38,.08)!important}
@@ -1262,8 +1263,8 @@ body.game #shotBar,body.game #provBar,body.game #penDlg .sh{background:rgba(236,
   margin:0!important;padding:14px 0 0!important;border:0!important;box-shadow:none!important;border-radius:0!important;background:var(--pp)!important;color:var(--ik)!important;text-align:center}
 #penDlg .pTiles #penHZ{border-left:1px solid var(--ik)!important}
 #penDlg .pTile .pq{width:172px;max-width:100%;height:74px;flex:none}
-#penDlg .pTiles .pTile b{margin-top:8px;font-size:11px!important;font-weight:500!important;line-height:1.2;letter-spacing:.16em!important;text-transform:uppercase!important;color:var(--ik)!important}
-#penDlg .pTiles .pTile span{margin-top:8px;font:500 10px/1.2 "IBM Plex Mono",monospace!important;letter-spacing:.14em!important;text-transform:uppercase!important;color:var(--mu)!important}
+#penDlg .pTiles .pTile b{margin-top:8px;font-size:13px!important;font-weight:500!important;line-height:1.2;letter-spacing:.16em!important;text-transform:uppercase!important;color:var(--ik)!important}
+#penDlg .pTiles .pTile span{margin-top:8px;font:500 12px/1.2 "IBM Plex Mono",monospace!important;letter-spacing:.14em!important;text-transform:uppercase!important;color:var(--mu)!important}
 #penDlg .pTiles .pTile:active{background:rgba(43,42,38,.08)!important}
 /* ===== Lot 7 (17 déc.) · partie B : le point GPS dans l'en-tête (8A) ; la barre noire n'est plus là ===== */
 body.game #gpsPill{display:none!important}
@@ -1311,6 +1312,49 @@ html.rise #menu{animation:teeRise .6s cubic-bezier(.2,.7,.2,1) both}
 /* le point GPS de l'en-tête se touche : il recentre la vue */
 body.game .gTagG{cursor:pointer;-webkit-tap-highlight-color:transparent}
 body.game .gTagG:active{background:rgba(43,42,38,.08)}
+/* ===== Lot 10 (18 déc.) · audit : vert sous le par, rouge au-dessus ; le vermillon garde la cible ===== */
+:root{--ok:#3a6e2c;--ko:#b0281e}
+/* GPS : la précision écrite quand elle baisse (« ±8 m ») */
+.gTagG b{font-weight:inherit}
+body.game .gTagG.mid b,body.game .gTagG.bad b{text-transform:none;letter-spacing:.04em}
+.gTagG.bad i{background:var(--ko)!important;border-color:var(--ko)!important}
+/* carte de score */
+#sheet .sc9 .u{color:var(--ok)!important}
+#sheet .shSt b.u{color:var(--ok)!important}#sheet .shSt b.o{color:var(--ko)!important}
+#sheet #shChr .shBig b.acc{color:var(--ik)!important}#sheet #shChr .shBig b.acc.u{color:var(--ok)!important}#sheet #shChr .shBig b.acc.o{color:var(--ko)!important}
+#sheet .shWx>div[hidden]{display:none!important}
+#sheet .shWx.solo{grid-template-columns:minmax(0,1fr)!important}
+#sheet .shWx b.acc{color:var(--ko)!important}
+#sheet .shWx #wxNs::before{content:none!important}#sheet .shWx #wxNs:not(:empty){margin-left:.6em}
+/* fin de partie : la maison, et ‹ pour revenir corriger un trou */
+#sheet .shh #shBack{position:relative;flex:none;width:44px!important;height:44px!important;min-height:44px!important;margin:0 0 0 -14px!important;padding:0!important;border:0!important;border-radius:0!important;background:none!important;color:var(--mu)!important;display:block!important;box-shadow:none!important}
+#sheet .shh #shBack[hidden]{display:none!important}
+#sheet .shh #shBack::after{content:"";position:absolute;left:50%;top:50%;margin:-9px 0 0 -9px;width:18px;height:18px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M15 5.5 8.5 12l6.5 6.5' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M15 5.5 8.5 12l6.5 6.5' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+#sheet .shh #shBack+h2{flex:1 1 auto;min-width:0}
+#sheet.end:not(.rv) .shh button#closeSheet::after{-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4.5 11 12 4.5l7.5 6.5M6.5 9.5V19.5h4v-5h3v5h4V9.5' fill='none' stroke='black' stroke-width='1.4' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat!important;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4.5 11 12 4.5l7.5 6.5M6.5 9.5V19.5h4v-5h3v5h4V9.5' fill='none' stroke='black' stroke-width='1.4' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat!important;width:20px!important;height:20px!important;margin:-10px 0 0 -10px!important}
+#sheet .shh #shBack:active,#sheet .shh button#closeSheet:active{background:rgba(43,42,38,.08)!important}
+/* fin de trou : le mot du résultat en grand */
+body.game #gBot.done #sLab{margin-top:16px;font:500 20px/1.1 "IBM Plex Mono",monospace!important;letter-spacing:.1em!important;color:var(--ik)!important}
+body.game #gBot.done #sLab.u{color:var(--ok)!important}body.game #gBot.done #sLab.o{color:var(--ko)!important}
+/* mesure : MOI retiré quand il n'y a pas de position */
+#mesSeg button[hidden]{display:none!important}
+#mesSeg button[hidden]+button{border-left:0!important}
+/* écran du parcours : la couleur des repères écrite */
+.mRow .c{gap:10px}
+.mRow .tn{font:500 12px/1 "IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--ik)}
+.mRow button.o.tee{flex-direction:column;gap:5px}
+.mRow button.o.tee .tn{color:inherit}
+/* écran du parcours : le bord du dessin s'efface au lieu d'être coupé net */
+body.menu #view>canvas{-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+/* écran large (ordinateur, tablette) : les panneaux restent dans une colonne de téléphone, au centre */
+@media(min-width:600px){
+  body.menu #menu .mc{transform:none!important;padding-left:max(24px,calc(50% - 196px))!important;padding-right:max(24px,calc(50% - 196px))!important}
+  body.game #gBot{padding-left:max(24px,calc(50% - 196px))!important;padding-right:max(24px,calc(50% - 196px))!important}
+  body.game #gBot #ball,body.game #gBot #nextTee{left:max(24px,calc(50% - 196px))!important;right:max(24px,calc(50% - 196px))!important}
+  body.menu #menu .mAct button.big{left:max(24px,calc(50% - 196px))!important;right:max(24px,calc(50% - 196px))!important}
+  .tlPan,#sheet .sh,#penDlg .sh{padding-left:max(24px,calc(50% - 196px))!important;padding-right:max(24px,calc(50% - 196px))!important}
+  .rpStrip,#mesCard{left:max(24px,calc(50% - 196px))!important;right:max(24px,calc(50% - 196px))!important}
+}
 </style>
 </head>
 <body class="menu">
@@ -1360,7 +1404,7 @@ body.game .gTagG:active{background:rgba(43,42,38,.08)}
  <button id="tog">Réduire</button>
  <div id="gps"><i class="dot"></i><div><b id="gpsT">Position du joueur</b><span id="gpsS"></span></div><div id="dist"></div></div>
  <section id="ex">
-  <h1 id="eT">Golf du Phare</h1>
+  <h1 id="eT">Le Phare</h1>
   <div id="grid" class="hgrid"></div>
   <div id="card"></div>
   <div class="row"><button id="all">Vue d'ensemble</button><button class="toMenu">Menu</button></div>
@@ -1371,7 +1415,7 @@ body.game .gTagG:active{background:rgba(43,42,38,.08)}
  </section>
 </aside>
 <div id="gTop" class="bar">
- <div id="gTag" class="gTag"><span id="gTagT" aria-live="polite">Trou 1</span><span id="gTagP">Par 4</span><span id="gTagG" class="gTagG off" role="button" tabindex="0" aria-label="Recentrer la vue (pas de position GPS sur le golf)"><i></i>GPS</span></div>
+ <div id="gTag" class="gTag"><span id="gTagT" aria-live="polite">Trou 1</span><span id="gTagP">Par 4</span><span id="gTagG" class="gTagG off" role="button" tabindex="0" aria-label="Recentrer la vue (pas de position GPS sur le golf)"><i></i><b>GPS</b></span></div>
  <button id="prevH" class="nav" aria-label="Trou précédent"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
  <div class="ttl"><b id="gT">Trou 1</b><span id="gSub"></span></div>
  <button id="nextH" class="nav" aria-label="Trou suivant"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
@@ -1416,7 +1460,7 @@ body.game .gTagG:active{background:rgba(43,42,38,.08)}
 <div id="sheet" hidden>
  <div id="shWin"></div>
  <div class="sh">
- <div class="shh"><h2 id="sheetH">Carte de score</h2><button id="closeSheet">Fermer</button></div>
+ <div class="shh"><button id="shBack" type="button" aria-label="Retour à la partie, pour corriger un trou" hidden></button><h2 id="sheetH">Carte de score</h2><button id="closeSheet">Fermer</button></div>
  <div id="shChr"></div>
  <div class="shSt" id="shSt"></div>
  <div class="shWx" id="shWx"><div><span class="shLab">Vent<small id="wxVs"></small></span><b id="wxV">—</b></div><div><span class="shLab">Nuit<small id="wxNs"></small></span><b id="wxN">—</b></div></div>
@@ -1576,8 +1620,8 @@ try{localStorage.setItem('golf.parcours',CID);}catch(e){}
 const CO=COURSES[CID];
 const LL_P=window.teeAttente?Promise.resolve():drawLines(CID); // 4A : l'accueil attend, l'écran de chargement ne sert pas
 if(!window.teeAttente)await Promise.race([LL_P,new Promise(r=>setTimeout(r,400))]);
-document.title=`${CO.name} · Tee Line`;
-for(const id of ['mT','eT'])document.getElementById(id).textContent=CO.name;
+document.title=`${CO.short||CO.name} · Tee Line`;
+for(const id of ['mT','eT'])document.getElementById(id).textContent=CO.short||CO.name;
 document.getElementById('mS').textContent=CO.sub;
 document.getElementById('notes').innerHTML=CO.notes.map(t=>`<li>${t}</li>`).join('');
 /* parcours introuvable (réseau coupé, erreur du serveur) : un message et Réessayer, plutôt qu'une animation sans fin */
@@ -1905,7 +1949,7 @@ const gpsPill=document.getElementById('gpsPill');
 /* 8A (17 déc.) : vert jusqu'à 5 m de précision, orange jusqu'à 10 m, rouge au-delà, rond vide loin du golf ou sans GPS */
 let gpsAcc=null;
 function gpsCell(cls){const c=document.getElementById('gTagG');if(!c)return;const a=cls==='live'?gpsAcc:null,k=a==null?'off':a<=5?'ok':a<=10?'mid':'bad';
-  c.className='gTagG '+k;c.setAttribute('aria-label',k==='off'?'Recentrer la vue (pas de position GPS sur le golf)':`Recentrer la vue sur ma position (GPS à ${Math.round(a)} m près)`);}
+  c.className='gTagG '+k;{const t=c.querySelector('b');if(t)t.textContent=k==='mid'||k==='bad'?'±'+Math.round(a)+' m':'GPS';}c.setAttribute('aria-label',k==='off'?'Recentrer la vue (pas de position GPS sur le golf)':`Recentrer la vue sur ma position (GPS à ${Math.round(a)} m près)`);}
 function setStatus(cls,t,s,short){gpsBox.className=cls;gpsT.textContent=t;gpsS.textContent=s;gpsPill.className=cls;gpsPill.textContent=short||t;gpsCell(cls);}
 function placePlayer(x,z,accM){if(REV)return;
   P.x=x;P.z=z;P.acc=accM;player.visible=true;updatePlayer();if(mode==='game'&&selShot<0)renderShots();
@@ -2221,8 +2265,8 @@ const mesLerp=(a,b,k)=>[a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k];
 function mesInit(){const h=holeBy(MES.n),pin=pinOf(h),tee=mesTee();
   MES.T=mesLerp(MES.o==='me'?[P.x,P.z]:tee,pin,.5);MES.A=mesLerp(tee,pin,.3);MES.B=mesLerp(tee,pin,.65);MES.arcs=0;}
 function mesUI(){if(!mesMe()&&MES.o==='me')MES.o='tee';
-  document.querySelectorAll('#mesSeg button').forEach(b=>{b.classList.toggle('sel',b.dataset.o===MES.o);b.setAttribute('aria-pressed',b.dataset.o===MES.o);if(b.dataset.o==='me')b.disabled=!mesMe();});
-  {const fr=document.querySelector('#mesSeg .fr');if(fr)fr.style.setProperty('--i',Math.max(0,['me','tee','free'].indexOf(MES.o)));}
+  document.querySelectorAll('#mesSeg button').forEach(b=>{b.classList.toggle('sel',b.dataset.o===MES.o);b.setAttribute('aria-pressed',b.dataset.o===MES.o);if(b.dataset.o==='me')b.hidden=!mesMe();});
+  {const vis=['me','tee','free'].filter(o=>o!=='me'||mesMe()),fr=document.querySelector('#mesSeg .fr');document.getElementById('mesSeg').style.setProperty('--n',vis.length);if(fr)fr.style.setProperty('--i',Math.max(0,vis.indexOf(MES.o)));}
   const t=mesTees(MES.n);mesEl.dots.hidden=MES.o!=='tee'||t.length<2;
   mesEl.dots.innerHTML=t.map(m=>`<button data-c="${m.userData.c}" class="${m.userData.c===MES.tc?'sel':''}" aria-label="Départ ${({white:'blanc',yellow:'jaune',blue:'bleu',red:'rouge',orange:'orange'})[m.userData.c]||''}"><i style="--c:${TEEC[m.userData.c]}"></i></button>`).join('');
   mesDraw();}
@@ -2366,7 +2410,7 @@ document.getElementById('holed').onclick=()=>{const n=curHole();G.done=G.done||{
 const scoreWord=d=>({'-3':'Albatros','-2':'Eagle','-1':'Birdie','0':'Par','1':'Bogey','2':'Double bogey'}[d]||(d>0?`+${d}`:`${d}`));
 function showDone(){const n=curHole(),h=holeBy(n),k=G.strokes[n]||0,d=k-h.par;
   const word=k===1?'Trou en un':scoreWord(d);selectShot(-1);toastEl.hidden=true;gpsPill.hidden=true;
-  nextTee.innerHTML=`<span>${G.i<GL()-1?'Trou '+order().at(G.i+1):'Fin de partie'}</span><i class="arr" aria-hidden="true"></i>`;document.getElementById('sLab').textContent=word;nextTee.hidden=false;document.getElementById('nextH').classList.add('go');document.getElementById('gBot').classList.add('done');}
+  nextTee.innerHTML=`<span>${G.i<GL()-1?'Trou '+order().at(G.i+1):'Fin de partie'}</span><i class="arr" aria-hidden="true"></i>`;{const l=document.getElementById('sLab');l.textContent=word;l.className=d<0?'u':d>0?'o':'';}nextTee.hidden=false;document.getElementById('nextH').classList.add('go');document.getElementById('gBot').classList.add('done');}
 /* recorded shots of the hole being played */
 const shotGrp=new THREE.Group();scene.add(shotGrp);
 const ballG=new THREE.SphereGeometry(1.5,20,14);
@@ -2552,8 +2596,8 @@ document.getElementById('shAct').onclick=e=>{const b=e.target.closest('[data-a]'
   const go={pen:()=>document.getElementById('pen').click()}[b.dataset.a];
   setTimeout(go,300);};
 /* carte de score : toucher le numéro d'un trou y emmène (les flèches ‹ › ne sont plus sur la carte) */
-scoreEl.addEventListener('click',e=>{const c=e.target.closest('.h');if(sheet.classList.contains('end')||!c||!/^\d+$/.test(c.textContent.trim())||mode!=='game'||!G)return;
-  const i=order().indexOf(+c.textContent.trim());if(i<0)return;document.getElementById('closeSheet').click();if(G.i!==i){G.i=i;save();GLIDE=true;showHole();}});
+scoreEl.addEventListener('click',e=>{const c=e.target.closest('.h');if(!c||!/^\d+$/.test(c.textContent.trim())||mode!=='game'||!G)return;
+  const i=order().indexOf(+c.textContent.trim());if(i<0)return;document.getElementById(sheet.classList.contains('end')&&!REV?'shBack':'closeSheet').click();if(G.i!==i){G.i=i;save();GLIDE=true;showHole();}});
 document.getElementById('closeSheet').onclick=()=>{sheet.hidden=true;};
 sheet.onclick=e=>{if(e.target===sheet)sheet.hidden=true;};
 document.getElementById('bNew').onclick=()=>{const go=()=>{sheet.hidden=true;G=null;save();softMenu();};
@@ -2582,12 +2626,13 @@ document.getElementById('bMem').onclick=()=>{const o=order(),ts=o.reduce((a,n)=>
   sheet.hidden=true;import('./compte.js').then(m=>m.devenirMembre({coups:ts,ecart:d===0?'Par':(d>0?'+':'−')+Math.abs(d),golf:CO.short||CO.name||''}));};
 function renderScore(){const o=order(),cur=curHole(),end=allDone();let tp=0,ts=0;
   sheet.classList.toggle('end',end);sheet.classList.toggle('invite',end&&COMPTES&&!REV&&!G.owner&&!G.mj&&!joueurConnecte());
-  const cell=n=>{const h=holeBy(n),s=G.strokes[n];if(s){tp+=h.par;ts+=s;}const c=s?(s<h.par?'u':''):'e';return `<b class="s ${c}${n===cur&&!end?' cur':''}">${s||'·'}</b>`;};
+  const cell=n=>{const h=holeBy(n),s=G.strokes[n],f=!!(G.done&&G.done[n]);if(s&&f){tp+=h.par;ts+=s;}const c=s?(f&&s<h.par?'u':''):'e';return `<b class="s ${c}${n===cur&&!end?' cur':''}">${s||'·'}</b>`;};
   const nums=o.slice().sort((a,b)=>a-b),rowsOf=l=>{let p=0,t=0;for(const n of l){p+=holeBy(n).par;t+=G.strokes[n]||0;}
     return `<span class="l">Trou</span>${l.map(n=>`<span class="h">${n}</span>`).join('')}<span class="h"></span><span class="l">Par</span>${l.map(n=>`<span>${holeBy(n).par}</span>`).join('')}<span class="t">${p}</span><span class="l">Coups</span>${l.map(cell).join('')}<span class="t">${t||'·'}</span>`;};
   const parts=nums.length>9?[nums.slice(0,9),nums.slice(9)]:[nums];
   scoreEl.innerHTML=parts.map(l=>`<div class="sc9">${rowsOf(l)}</div>`).join('')+(ts?`<div class="scTot"><span>Total</span><b>${ts}</b></div>`:'');
   const eb=document.getElementById('endBox');eb.hidden=!end;sTot.hidden=end;
+  {const fin=end&&!REV;sheet.classList.toggle('rv',!!REV);document.getElementById('shBack').hidden=!fin;document.getElementById('closeSheet').setAttribute('aria-label',fin?'Accueil':'Fermer');}
   if(end){const d=ts-tp,cnt=[0,0,0,0,0];for(const h of o.map(holeBy)){const x=G.strokes[h.n]-h.par;cnt[x<=-2?0:x===-1?1:x===0?2:x===1?3:4]++;}
     const pen=o.reduce((a,n)=>a+penCount(n),0);
     eb.innerHTML=`<div class="endH"><b>${ts}</b><span>${d===0?'Par':(d>0?'+':'')+d} · par ${tp}${pen?` · ${pen} pénalité${pen>1?'s':''}`:''}</span></div><div class="stats">${[['Eagle ou mieux',cnt[0]],['Birdies',cnt[1]],['Pars',cnt[2]],['Bogeys',cnt[3]],['Doubles et +',cnt[4]]].filter(x=>x[1]).map(([l,v])=>`<div><b>${v}</b><small>${l}</small></div>`).join('')}</div>`;}
@@ -2611,25 +2656,26 @@ function finStats(o){let drive=0,dist=0,birdies=0,pars=0,prevT=G.t0||0;const dur
     const last=sh.length?+sh.at(-1)[4]||0:0;if(last&&prevT)dur.push([n,Math.max(1,Math.round((last-prevT)/6e4))]);if(last)prevT=last;}
   dur.sort((a,b)=>a[1]-b[1]);return {drive,dist:Math.round(dist),birdies,pars,vite:dur[0],lent:dur.length>1?dur.at(-1):null};}
 function shInfo(){if(!G)return;const o=order(),end=allDone(),now=Date.now();
-  const pl=o.filter(n=>G.strokes[n]),ts=pl.reduce((a,n)=>a+G.strokes[n],0),tp=pl.reduce((a,n)=>a+holeBy(n).par,0),d=ts-tp;
+  const pl=o.filter(n=>G.strokes[n]&&G.done&&G.done[n]),ts=o.reduce((a,n)=>a+(G.strokes[n]||0),0),tp=pl.reduce((a,n)=>a+holeBy(n).par,0),d=pl.reduce((a,n)=>a+G.strokes[n],0)-tp,dc=!pl.length||!d?'':d<0?'u':'o';
   const ds=pl.length?(d===0?'Par':(d>0?'+':'−')+Math.abs(d)):'—';
   const el=((end&&G.fin)||now)-(G.t0||now),pace=pl.length?el/pl.length:0,left=o.length-pl.length,eta=new Date(now+pace*left);
   const st=(l,v,c='')=>`<div><span class="shLab">${l}</span><b class="${c}">${v}</b></div>`;
   const cur=curHole();
-  document.getElementById('sheetH').textContent=end?`Partie terminée · ${o.length} trous`:`Trou ${cur} · ${pl.length} joué${pl.length>1?'s':''} sur ${o.length}`;
+  document.getElementById('sheetH').textContent=end?'Partie terminée':`Trou ${cur} · ${pl.length} joué${pl.length>1?'s':''} sur ${o.length}`;
   const chr=document.getElementById('shChr'),sst=document.getElementById('shSt');
   if(end){let best=0;for(const n of pl)if(!best||G.strokes[n]-holeBy(n).par<G.strokes[best]-holeBy(best).par)best=n;
     const pen=o.reduce((a,n)=>a+penCount(n),0);
-    chr.innerHTML=`<span class="shBig"><b>${ts}</b><b class="acc">${ds}</b></span><span class="shLab">Par ${tp}${pen?` · ${pen} pénalité${pen>1?'s':''}`:''}</span>`;
+    chr.innerHTML=`<span class="shBig"><b>${ts}</b><b class="acc ${dc}">${ds}</b></span><span class="shLab">Par ${tp}${pen?` · ${pen} pénalité${pen>1?'s':''}`:''}</span>`;
     const F=finStats(o),mn=v=>v?`Trou ${v[0]} · ${v[1]} min`:'—';
     sst.innerHTML=st('Temps',shDur(el/1000))+st('Meilleur',best?`Trou ${best}`:'—')+st('Plus long drive',F.drive?`${F.drive} m`:'—')+st('Distance',F.dist?`${(F.dist/1000).toFixed(1).replace('.',',')} km`:'—')
       +st('Birdies',F.birdies)+st('Pars',F.pars)+st('Plus rapide',mn(F.vite))+st('Plus long',mn(F.lent));}
   else{chr.innerHTML=`<b>${shDur(el/1000)}</b><span class="shLab"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>depuis ${shHM(new Date(G.t0||now))}</span>`;
-    sst.innerHTML=st('Score',ds,'acc')+st('Coups',ts||'—')+st('Temps',shDur(el/1000))+st('Fin vers',pl.length?shHM(eta):'—');}
+    sst.innerHTML=st('Score',ds,dc)+st('Coups',ts||'—')+st('Temps',shDur(el/1000))+st('Fin vers',pl.length?shHM(eta):'—');}
   /* nuit */
   const dk=shDusk(new Date(now)),mn=Math.round((dk-now)/6e4),wn=document.getElementById('wxN');
-  wn.textContent=shHM(dk);wn.classList.toggle('acc',!end&&pl.length>0&&left>0&&eta>dk);
-  document.getElementById('wxNs').textContent=mn>0?`dans ${mn>=60?`${Math.floor(mn/60)} h ${String(mn%60).padStart(2,'0')}`:`${mn} min`}`:'passée';
+  const nuit=!end&&left>0&&mn>0&&now+(pl.length?pace:9e5)*left>dk;wn.parentNode.hidden=!nuit;document.getElementById('shWx').classList.toggle('solo',!nuit);
+  wn.textContent=shHM(dk);wn.classList.toggle('acc',nuit);
+  document.getElementById('wxNs').textContent=mn>0?`dans ${mn>=60?`${Math.floor(mn/60)} h ${String(mn%60).padStart(2,'0')}`:`${mn} min`}`:'';
   shWind();}
 /* vent : Open-Meteo (gratuit, sans compte), gardé 15 min ; direction rapportée au trou joué (départ → drapeau) */
 let shWx=null;try{shWx=JSON.parse(sessionStorage.getItem('tee.vent'));}catch(e){}
@@ -2658,7 +2704,8 @@ function shWind(){shWindShow();if(shWxBusy||(shWx&&Date.now()-shWx.t<15*60e3)||!
   const closeSoft=()=>{if(sheet.hidden||sheet.classList.contains('out'))return;stripHome();
     if(matchMedia('(prefers-reduced-motion:reduce)').matches){sheet.hidden=true;return;}
     sheet.classList.add('out');setTimeout(()=>{sheet.hidden=true;},260);};
-  document.getElementById('closeSheet').onclick=()=>{if(sheet.classList.contains('end')&&!REV){document.getElementById('bQuit').click();return;}closeSoft();}; // 3C : × = accueil
+  document.getElementById('closeSheet').onclick=()=>{if(sheet.classList.contains('end')&&!REV){document.getElementById('bQuit').click();return;}closeSoft();}; // 3C : × = accueil (une maison en fin de partie)
+  document.getElementById('shBack').onclick=()=>closeSoft(); // fin de partie : retour sur le parcours pour corriger un trou
   sheet.onclick=e=>{if(e.target===sheet||e.target.closest('.shTop')||e.target.id==='shWin')closeSoft();};}
 
 function checkZone(){} // the player moves to the next hole himself; the banner stays until then
@@ -2775,17 +2822,17 @@ function menuFrame(){if(mode!=='menu')return;if(mCache())mT0=performance.now()+2
   if(!anim&&k===mKey)return;mKey=anim?'':k;const f=v=>v.toFixed(1);
   const pos=D.holes.map(h=>h.p.map(q=>scr(q[0],q[1]))),T=pos.map(L=>[L[0][0],L[0][1]]);
   for(let it=0;it<40;it++)for(let i=0;i<T.length;i++)for(let j=i+1;j<T.length;j++){const a=T[i],b=T[j],dx=b[0]-a[0],dy=b[1]-a[1];
-    if(Math.abs(dx)<21&&Math.abs(dy)<17){if(Math.abs(dy)>=Math.abs(dx)*.6||Math.abs(dx)<1){const m=(17-Math.abs(dy))/2+.3,sg=dy>=0?1:-1;a[1]-=m*sg;b[1]+=m*sg;}
-      else{const m=(21-Math.abs(dx))/2+.3,sg=dx>=0?1:-1;a[0]-=m*sg;b[0]+=m*sg;}}}
+    if(Math.abs(dx)<28&&Math.abs(dy)<21){if(Math.abs(dy)>=Math.abs(dx)*.6||Math.abs(dx)<1){const m=(21-Math.abs(dy))/2+.3,sg=dy>=0?1:-1;a[1]-=m*sg;b[1]+=m*sg;}
+      else{const m=(28-Math.abs(dx))/2+.3,sg=dx>=0?1:-1;a[0]-=m*sg;b[0]+=m*sg;}}}
   let traits='',nums='';
   D.holes.forEach((h,i)=>{const on=ord.includes(h.n),idx=on?ord.indexOf(h.n):ord.length,prem1=h.n===prem;
     const p=anim?Math.max(0,Math.min(1,(now-mT0-idx*110)/380)):1;if(p<=0)return;
     const L=pos[i],seg=[];let tot=0;for(let q=1;q<L.length;q++){const d=Math.hypot(L[q][0]-L[q-1][0],L[q][1]-L[q-1][1]);seg.push(d);tot+=d;}
     let rest=tot*p;const pts=[L[0]];for(let q=1;q<L.length&&rest>0;q++){const d=seg[q-1];if(d<=rest){pts.push(L[q]);rest-=d;}else{const t=rest/d;pts.push([L[q-1][0]+(L[q][0]-L[q-1][0])*t,L[q-1][1]+(L[q][1]-L[q-1][1])*t]);rest=0;}}
     traits+=`<polyline points="${pts.map(v=>f(v[0])+','+f(v[1])).join(' ')}" fill="none" stroke="#2b2a26" stroke-opacity="${on?(prem1?1:.75):.2}" stroke-width="${prem1?1.4:1}" stroke-dasharray="2 3"/>`;
-    const w=h.n<10?15:19,[x,y]=T[i],op=(on?1:.35)*Math.min(1,p*3);
-    nums+=`<g opacity="${op.toFixed(2)}"><rect x="${f(x-w/2)}" y="${f(y-7.5)}" width="${w}" height="15" fill="${prem1?'#2b2a26':'#ece4d2'}" stroke="#2b2a26" stroke-width=".9"/>`
-      +`<text x="${f(x)}" y="${f(y+3.6)}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-weight="500" font-size="9.5" fill="${prem1?'#ece4d2':'#2b2a26'}">${h.n}</text></g>`;});
+    const w=h.n<10?19:26,[x,y]=T[i],op=(on?1:.35)*Math.min(1,p*3);
+    nums+=`<g opacity="${op.toFixed(2)}"><rect x="${f(x-w/2)}" y="${f(y-9.5)}" width="${w}" height="19" fill="${prem1?'#2b2a26':'#ece4d2'}" stroke="#2b2a26" stroke-width=".9"/>`
+      +`<text x="${f(x)}" y="${f(y+4.3)}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-weight="500" font-size="12" fill="${prem1?'#ece4d2':'#2b2a26'}">${h.n}</text></g>`;});
   mOv.innerHTML=traits+nums;}
 let rpKey='';
 function rpFrame(){if(mode!=='explore')return;
@@ -2901,13 +2948,14 @@ $i('explore').onclick=()=>{if(mode==='menu')rpOpen();};
 $i('chg').onclick=()=>{if(mode==='menu'){toPick();return;}if(mode==='explore'){$i('rpX').click();return;}toPick();};
 let mTeeOpen=false;
 const chev='<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
+const teeNom=c=>c==='orange'?'Orange':(TEEN[c]||'')+'s'; // Blancs, Jaunes, Bleus, Rouges
 function mTabUI(){const g=mode==='menu'&&G&&!G.fin?G:null;let s='<div class="tlDbl"></div>';
   const opts=(lab,key,list,cur)=>`<div class="mRow" role="radiogroup" aria-label="${lab}"><span class="l">${lab}</span><span class="v">${list.map(v=>`<button type="button" class="o${v===cur?' on':''}" data-${key}="${v}" role="radio" aria-checked="${v===cur}">${v}</button>`).join('')}</span></div>`;
   if(g){const [h,n]=gameInfo(g);s+=`<div class="mRow"><span class="l">En cours</span><span class="v"><span class="t">Trou ${h} · ${n} coup${n>1?'s':''}</span></span></div>`;
     s+=`<div class="mRow"><span class="l">Partie</span><span class="v"><button type="button" class="go" id="mNew2"><span class="t">Nouvelle</span><span class="chev">${chev}</span></button></span></div>`;}
   else{if(NH>9){s+=opts('Trous','nb',[18,9],nbT);s+=opts('1er trou','st',[1,10],startHole===10?10:1);}
-    if(!mTeeOpen)s+=`<div class="mRow"><span class="l">Repères</span><span class="v"><button type="button" class="one" id="mTeeB" aria-expanded="false" aria-label="Repères ${(TEEN[teeC]||'').toLowerCase()}s : changer"><span class="c"><i class="sw" style="--c:${TEEC[teeC]}"></i></span><span class="chev">${chev}</span></button></span></div>`;
-    else s+=`<div class="mRow" role="radiogroup" aria-label="Repères"><span class="l">Repères</span><span class="v">${TEES.map(c=>`<button type="button" class="o${c===teeC?' on':''}" data-tee="${c}" role="radio" aria-checked="${c===teeC}" aria-label="${TEEN[c]}"><i class="sw" style="--c:${TEEC[c]}"></i></button>`).join('')}</span></div>`;}
+    if(!mTeeOpen)s+=`<div class="mRow"><span class="l">Repères</span><span class="v"><button type="button" class="one" id="mTeeB" aria-expanded="false" aria-label="Repères ${(TEEN[teeC]||'').toLowerCase()}s : changer"><span class="c"><i class="sw" style="--c:${TEEC[teeC]}"></i><span class="tn">${teeNom(teeC)}</span></span><span class="chev">${chev}</span></button></span></div>`;
+    else s+=`<div class="mRow" role="radiogroup" aria-label="Repères"><span class="l">Repères</span><span class="v">${TEES.map(c=>`<button type="button" class="o tee${c===teeC?' on':''}" data-tee="${c}" role="radio" aria-checked="${c===teeC}" aria-label="${TEEN[c]}"><i class="sw" style="--c:${TEEC[c]}"></i><span class="tn">${teeNom(c)}</span></button>`).join('')}</span></div>`;}
   s+='<div class="tlDbl b"></div>';mTab.innerHTML=s;resumeB.hidden=!g;startB.hidden=!!g;}
 mTab.onclick=e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.nb){nbT=+b.dataset.nb;try{localStorage.setItem(CO.key+'.nb',nbT);}catch(_){}markNb();mTabUI();return;}

@@ -107,5 +107,13 @@ Ce dossier contient Tee Line telle qu'on la prépare, lot par lot, à partir des
 - **Lot 9 · La carte en aplats, piste H2b « tonte marquée »** (18 décembre 2026, page « Carte · sur un trou » de la toile)
   - Fairways en vert sauge avec des bandes de tonte, greens et départs plus soutenus, bunkers clairs, eau gris-bleu, rough un peu plus chaud. Sur tout le parcours (donc aussi sur l'écran du parcours) et sur le trou joué, pour qu'on ne voie pas de coupure autour du trou.
   - Le trou joué (en partie et en Repérage) garde maintenant les traits de la gravure : avant, il était peint à part en traits très fins, et on ne le distinguait presque plus.
+- **Lot 10 · Les corrections de l'audit** (18 décembre 2026, page « Audit · 18 décembre » de la toile)
+  - Couleurs : vert sous le par, rouge au-dessus (écart, mot du résultat, Mes parties) ; les cases sous le par en vert sur la carte de score ; ABANDONNER et le GPS faible en rouge. Le vermillon garde la cible.
+  - Partie : la précision du GPS écrite quand elle baisse (« ±8 m ») ; AU DRAPEAU en 13 px ; le mot du résultat de fin de trou en grand.
+  - Carte de score : le score ne compte que les trous finis (plus de −4 après un coup) ; le trou en cours sans couleur ; la nuit seulement si elle tombe avant la fin estimée.
+  - Fin de partie : la maison à la place de la croix, ‹ pour revenir corriger un trou, et toucher le numéro d'un trou y emmène.
+  - Lisibilité : Mesure en 44 px (MOI retiré sans position), Sortir et Pénalité plus grands, étiquettes en 12 px, couleur des repères écrite, numéros des trous en 12 px, tableau et grille de Repérage, onglets des statistiques en 44 px, « Pars sauvés » au lieu de « Scrambling ».
+  - Un seul nom par parcours (« Le Phare »), les sigles des clubs comme au choix du club, plus de ligne « Invités », le même en-tête sur Vos données.
+  - Écran du parcours : le bord du dessin s'efface au lieu d'être coupé ; sur ordinateur et tablette, les panneaux restent dans une colonne au centre (avant, le panneau du parcours sortait de l'écran).
 
 À la bascule : copier ces fichiers à la racine, remettre `RACINE` à `''` (ou retirer la constante), reprendre le manifeste et le service worker de la racine, puis supprimer ce dossier.
