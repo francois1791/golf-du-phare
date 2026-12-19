@@ -138,5 +138,5 @@ Ce dossier contient Tee Line telle qu'on la prépare, lot par lot, à partir des
   - Mon compte : deux grandes cases en tête, « Historique des parties » et « Statistiques », puis les rubriques Carte (style, survol), Contribution ou Master (selon le compte), Compte (pseudo, Face ID) et Aide (signaler, confidentialité).
   - « Mes parties » devient « Historique des parties » partout (Mon compte, titre de l'écran, message après inscription).
   - Interrupteurs carrés (`role="switch"`, `aria-checked`, toute la ligne se touche) pour le survol et Face ID. Face ID : le premier toucher enregistre la clé ; ensuite il reste activé (l'app ne sait pas encore retirer une clé) et un toucher l'explique.
-  - Accueil : pour un membre connecté, un carré « Statistiques » à côté de la lettre du compte, en haut à droite, ouvre directement les statistiques.
+  - Accueil : le carré « Statistiques » ajouté à côté de la lettre du compte a été retiré le jour même (sw v33) : l'accueil « Trois lignes » choisi ensuite mettra ton jeu à un toucher.
 À la bascule : copier ces fichiers à la racine, remettre `RACINE` à `''` (ou retirer la constante), reprendre le manifeste et le service worker de la racine, puis supprimer ce dossier.

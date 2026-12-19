@@ -53,7 +53,6 @@ async function refresh(){
 function labels(){
   const t=!ON?'Compte':user&&!anon()?(prof?.pseudo||'Mon compte'):'Espace membre';
   document.querySelectorAll('.acctBtn').forEach(b=>{b.querySelector('span').textContent=t;b.classList.toggle('in',!!user&&!anon());});
-  document.querySelectorAll('.hStat').forEach(b=>b.hidden=!(ON&&user&&!anon())); // accueil : l'accès direct aux statistiques, pour un membre connecté
   // accueil : rond monogramme (silhouette, puis initiale du pseudo une fois connecté)
   document.querySelectorAll('.memB').forEach(b=>{const i=b.querySelector('i');if(!i.dataset.ic)i.dataset.ic=i.innerHTML;
     const ini=user&&!anon()&&prof?.pseudo?[...prof.pseudo.trim()][0]?.toUpperCase():'';
@@ -286,7 +285,6 @@ async function open(){
 }
 $('accX').onclick=()=>{garde=null;if(user&&view==='ctb'){view='bug';msg='';draw();}else if(user&&view&&view!=='face'){view='';msg='';draw();}else{$('acc').hidden=true;view=view==='code'?'code':'';}};
 document.querySelectorAll('.acctBtn').forEach(b=>b.onclick=open);
-document.querySelectorAll('.hStat').forEach(b=>b.onclick=()=>import('./statistiques.js').then(m=>m.ouvrir()));
 labels();
 // retour depuis le lien de l'email : la session arrive dans l'adresse de la page
 const fromLink=/access_token=|[?&]code=|error_description=/.test(location.hash+location.search);
