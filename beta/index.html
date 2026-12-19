@@ -1312,6 +1312,51 @@ body.menu #mOv{display:block;position:fixed;left:0;top:0;width:100%;height:100%;
   border-bottom:1px solid rgba(43,42,38,.3)!important;border-radius:0!important;background:var(--pp)!important;color:var(--ac)!important;display:grid!important;place-items:center;box-sizing:border-box}
 .hSw:has(.der) .hX{border-bottom-color:var(--ik)!important}
 .hSw.gone{opacity:0;transition:opacity .18s linear}
+/* Accueil D « Trois lignes » (19 déc. 2026) : JOUER, TON JEU, PARCOURS ; la ligne JOUER passe à l'encre quand elle a quelque chose à dire */
+.hL{position:relative;isolation:isolate;display:grid!important;grid-template-columns:minmax(0,1fr) 32px;align-items:center;width:100%;min-height:0!important;box-sizing:border-box;margin:0!important;padding:20px 0!important;
+  border:0!important;border-bottom:1px solid rgba(43,42,38,.3)!important;border-radius:0!important;background:none!important;box-shadow:none!important;color:var(--ik)!important;text-align:left;text-transform:none!important;letter-spacing:0!important;-webkit-tap-highlight-color:transparent}
+.hL.der{border-bottom:0!important}
+.hL:focus-visible{outline:2px solid var(--ac);outline-offset:-2px}
+.hL>span:not(.ov):not(.hProg){display:flex;flex-direction:column;min-width:0}
+.hL k{display:flex;align-items:center;gap:8px;font:500 11px/14px "IBM Plex Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--mu)}
+.hL k i{width:14px;height:2px;background:var(--ac);flex:none}
+.hL k u{width:10px;height:10px;border-radius:50%;background:#3d6fb6;box-shadow:0 0 0 2px var(--pp);flex:none;text-decoration:none}
+.hL b{display:block;margin-top:8px;font:600 34px/1 "IBM Plex Sans Condensed",sans-serif;color:var(--ik);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hL b small{margin-left:8px;font:500 17px/1 "IBM Plex Sans Condensed",sans-serif;color:var(--mu)}
+.hL s{display:block;margin-top:9px;font:500 11px/14px "IBM Plex Mono",monospace;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hL.vide b{color:var(--mu)}
+.hL>.hV{display:flex!important;align-items:center;justify-content:center;color:var(--mu)}
+.hL .ov{position:absolute;left:-10px;right:-10px;top:0;bottom:0;z-index:-1;background:rgba(43,42,38,.08);opacity:0;transition:opacity .18s ease-out;pointer-events:none}
+.hL:active .ov,.hL.on .ov{opacity:1;transition:none}
+.home .hL>.hProg{position:absolute;left:0;right:0;bottom:0;height:2px;display:block;pointer-events:none}
+.hL.ink{padding:22px 20px!important;background:var(--ik)!important;border-bottom:0!important}
+.hL.ink b{color:var(--pp)}
+.hL.ink k,.hL.ink s,.hL.ink>.hV{color:rgba(236,228,210,.72)}
+.hL.ink .ov{left:0;right:0;background:rgba(236,228,210,.12)}
+.hL.ink k u{box-shadow:0 0 0 2px var(--ik),0 0 0 3px rgba(236,228,210,.7)}
+.hL .hBar{display:flex;gap:2px;margin-top:12px;height:12px}
+.hL .hBar>em{width:6px;border:1px solid rgba(236,228,210,.5);box-sizing:border-box}
+.hL .hBar>em.f{background:var(--pp);border-color:var(--pp)}
+.hL .hBar>em.c{background:var(--ac);border-color:var(--ac)}
+.hSw .hL.ink{z-index:1;touch-action:pan-y}
+.hSw .hL:not(.ink){z-index:1;background:var(--pp)!important;touch-action:pan-y}
+/* la liste des parcours : recherche, puis une table PARCOURS | KM (ou VILLE sans GPS), rangée par région sans GPS */
+.home.all .hTab,.home.all .hVip,.home.all .hHd{display:none!important}
+.hAll{position:relative;padding:max(16px,env(safe-area-inset-top)) 24px max(24px,env(safe-area-inset-bottom))}
+.hAll[hidden]{display:none}
+.hAllTop{display:flex;align-items:center;gap:14px;height:44px}
+.hAllTop button{width:44px;height:44px;min-height:0!important;margin:0!important;padding:0!important;border:1px solid var(--ik)!important;border-radius:0!important;background:none!important;box-shadow:none!important;color:var(--ik)!important;display:grid;place-items:center}
+.hAllTop span{font:500 12px/1 "IBM Plex Mono",monospace;letter-spacing:.2em;color:var(--mu)}
+.hFind{display:flex;align-items:center;gap:12px;height:48px;margin:20px 0 22px;padding:0 14px;border:1.5px solid var(--ik);color:var(--ik)}
+.hFind input{flex:1;min-width:0;height:100%;border:0;outline:0;background:none;color:var(--ik);font:500 16px "IBM Plex Mono",monospace;padding:0;caret-color:var(--ac);-webkit-appearance:none;appearance:none;border-radius:0}
+.hFind input::-webkit-search-cancel-button,.hFind input::-webkit-search-decoration{-webkit-appearance:none;appearance:none;display:none}
+.hFind input::placeholder{color:var(--mu);opacity:.8}
+.hReg{padding:16px 0 8px;font:500 11px/1 "IBM Plex Mono",monospace;letter-spacing:.16em;color:var(--mu);border-bottom:1px solid var(--ik)}
+.hAll .hRow .hN>s{font-size:11px;letter-spacing:.14em;text-decoration:none;text-transform:uppercase}
+.hAll .hRow>.hC{justify-content:flex-end;padding-right:12px}
+.hAll .hRow mark{background:none;color:inherit;box-shadow:inset 0 -2px 0 var(--ac)}
+.hNone{padding:18px 0;font:500 12px/1.5 "IBM Plex Mono",monospace;letter-spacing:.06em;color:var(--mu)}
+
 /* ===== 19 déc. · style de la carte (B : menu « ··· » de la partie ; C : Mon compte) ===== */
 html:not(.carteL) #gMenu [data-m="style"]{display:none!important}
 #gMenu.in button:nth-child(7){animation-delay:240ms}
@@ -1429,6 +1474,7 @@ body.menu #view>canvas{-webkit-mask-image:linear-gradient(90deg,transparent,#000
  <div class="hHd"><span class="tlLogo" role="img" aria-label="Tee Line"><svg width="26" height="26" aria-hidden="true"><use href="#tlSym"/></svg><span class="tlNm" aria-hidden="true">tee l<span class="tlI">ı</span>ne</span></span><button class="acctBtn memB"><span>Espace membre</span><i><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></i></button></div>
  <div id="pickVip" class="hVip"></div>
  <div id="pickList" class="hTab"></div>
+ <div id="pickAll" class="hAll" hidden></div>
  
 </div></div>
 <div id="load" role="status" aria-label="Chargement"><svg id="lLines" aria-hidden="true"></svg><span id="prog" class="lTxt" hidden></span><i id="loadP" hidden></i></div>
@@ -1547,7 +1593,8 @@ import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {CLUB,court,profilLocal,peutChoisirClub,matiere} from './clubs.js';
 import {ranger,joueurConnecte,lirePartie,partieVisible,garderInvite} from './parties.js';
-import {ON as COMPTES} from './compte.js';
+import {ON as COMPTES,client as clientCompte} from './compte.js';
+import {PARCOURS as PAR_DE} from './parcours.js';
 // Jeu à plusieurs : mis de côté pour l'instant (branche « multijoueur » du dépôt).
 import * as VIP from './vip.js';
 {
@@ -1572,13 +1619,13 @@ async function getJSON(url,total){
 }
 /* ---------- parcours disponibles : un fichier de données par golf ---------- */
 const COURSES={
- phare:{nh:18,par:69,lidar:'lidar/phare/',len:'5 371 m',lenT:'blancs',full:'Golf du Phare',zone:'Biarritz',pk:'18 trous · par 69',file:'data.json',name:'Golf du Phare',short:'Le Phare',sub:'Biarritz · 18 trous · par 69',key:'golfPhare',tees:['white','yellow','blue','red'],main:'white',
+ phare:{ll:[43.49215,-1.5441],nh:18,par:69,lidar:'lidar/phare/',len:'5 371 m',lenT:'blancs',full:'Golf du Phare',zone:'Biarritz',pk:'18 trous · par 69',file:'data.json',name:'Golf du Phare',short:'Le Phare',sub:'Biarritz · 18 trous · par 69',key:'golfPhare',tees:['white','yellow','blue','red'],main:'white',
   notes:['Relief : IGN RGE ALTI (sol nu, maille ≈ 2 m), exagéré ×2 pour la lisibilité.','Greens, départs, bunkers, fairways, lignes de jeu, par et distances : OpenStreetMap (© contributeurs, licence ODbL).','Bosquets entre les trous (zones vert foncé) : détourés sur la photo aérienne IGN (± 2 à 3 m).','Trous 14 et 17 (par 3) : pas de fairway dessiné, seule la ligne de jeu apparaît.','Drapeaux, personnage et numéros sont agrandis pour rester lisibles.','Distance au drapeau : à vol d\'oiseau, avec la précision du GPS du téléphone (souvent 3 à 10 m).']},
- ilbarritz:{nh:9,par:32,len:'1 868 m',lenT:'jaunes',full:"Golf d'Ilbarritz · Bidart",zone:'Biarritz',pk:'Bidart · 9 trous · par 32',file:'data-ilbarritz.json',name:"Golf d'Ilbarritz",short:'Ilbarritz',sub:'Bidart · 9 trous · par 32',key:'golfIlbarritz',tees:['white','yellow','blue','red'],main:'yellow',
+ ilbarritz:{ll:[43.4581,-1.57615],nh:9,par:32,len:'1 868 m',lenT:'jaunes',full:"Golf d'Ilbarritz · Bidart",zone:'Biarritz',pk:'Bidart · 9 trous · par 32',file:'data-ilbarritz.json',name:"Golf d'Ilbarritz",short:'Ilbarritz',sub:'Bidart · 9 trous · par 32',key:'golfIlbarritz',tees:['white','yellow','blue','red'],main:'yellow',
   notes:['Relief : IGN RGE ALTI (sol nu, maille ≈ 2 m), exagéré ×2 pour la lisibilité.','Greens, départs, bunkers, fairways, obstacles d\'eau et lignes de jeu : OpenStreetMap (© contributeurs, licence ODbL). Les greens et départs du centre d\'entraînement apparaissent aussi.','Par, handicaps et distances (blanc, jaune, bleu, rouge) : carte de score du Golf d\'Ilbarritz.','Pas de repères de départ dans OpenStreetMap : départs placés sur les aires de départ cartographiées, sinon estimés sur la ligne de jeu à la distance de la carte (± 10 à 15 m).','Distance au drapeau : à vol d\'oiseau, avec la précision du GPS du téléphone (souvent 3 à 10 m).']},
- chiberta:{nh:18,par:70,len:'5 236 m',lenT:'jaunes',full:'Golf de Chiberta',zone:'Anglet',pk:'18 trous · par 70',file:'data-chiberta.json',name:'Golf de Chiberta',short:'Chiberta',sub:'Anglet · 18 trous · par 70',key:'golfChiberta',tees:['white','yellow','blue','red'],main:'yellow',
+ chiberta:{ll:[43.5129,-1.52625],nh:18,par:70,len:'5 236 m',lenT:'jaunes',full:'Golf de Chiberta',zone:'Anglet',pk:'18 trous · par 70',file:'data-chiberta.json',name:'Golf de Chiberta',short:'Chiberta',sub:'Anglet · 18 trous · par 70',key:'golfChiberta',tees:['white','yellow','blue','red'],main:'yellow',
   notes:['Relief : IGN RGE ALTI (sol nu, maille ≈ 2,4 m), exagéré ×2 pour la lisibilité.','Greens, départs, bunkers, fairways, lignes de jeu et repères de départ par couleur : OpenStreetMap (© contributeurs, licence ODbL).','Par, handicaps et distances (blanc, jaune, bleu, rouge) : carte de score du Golf de Chiberta (trou 11 jaune : 347 m retenu, le site indique 247).','Départ rouge du trou 6 estimé sur la ligne de jeu (± 10 à 15 m).','Distance au drapeau : à vol d\'oiseau, avec la précision du GPS du téléphone (souvent 3 à 10 m).']},
- imperatrice:{nh:9,par:29,len:'1 404 m',lenT:'jaunes',full:'Golf de Chiberta',zone:'Anglet',pk:'Chiberta · 9 trous · par 29',file:'data-imperatrice.json',name:"L'Impératrice",short:"L'Impératrice",sub:'Anglet · Golf de Chiberta · 9 trous · par 29',key:'golfImperatrice',tees:['yellow','red','orange'],main:'yellow',
+ imperatrice:{ll:[43.5074,-1.526],nh:9,par:29,len:'1 404 m',lenT:'jaunes',full:'Golf de Chiberta',zone:'Anglet',pk:'Chiberta · 9 trous · par 29',file:'data-imperatrice.json',name:"L'Impératrice",short:"L'Impératrice",sub:'Anglet · Golf de Chiberta · 9 trous · par 29',key:'golfImperatrice',tees:['yellow','red','orange'],main:'yellow',
   notes:['Relief : IGN RGE ALTI (sol nu, maille ≈ 1,2 m), exagéré ×2 pour la lisibilité.','Greens, départs, bunkers, fairways, obstacles d\'eau et lignes de jeu : OpenStreetMap (© contributeurs, licence ODbL).','Par, handicaps et distances (jaune, rouge, orange) : carte de score du Golf de Chiberta.','Départs jaunes et rouges placés sur les aires de départ cartographiées ; départs orange des trous 1, 2, 3, 5, 6, 7 et 9 estimés sur la ligne de jeu, à la distance de la carte (± 10 à 15 m).','Distance au drapeau : à vol d\'oiseau, avec la précision du GPS du téléphone (souvent 3 à 10 m).']}
 };
 let CID=null;
@@ -1594,19 +1641,96 @@ function pickCourse(){return new Promise(res=>{
   const trouEnCours=id=>{const g=saved(id);if(!g||g.fin)return 0;const nh=COURSES[id].nh;return ((g.start||1)-1+(g.i||0))%nh+1;};
   const CHEV='<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
   const SORTIE='<svg viewBox="0 0 40 40" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 11h-6v18h6"/><path d="M16.5 20h13M25 15.5l4.5 4.5-4.5 4.5"/></svg>';
-  /* 3A · Section d'or : une table PARCOURS | VILLE, la partie en cours marquée « — TROU 7 » */
+  /* D · Trois lignes (19 déc.) : JOUER (reprendre, « tu es ici », ton habituel ou « où joues-tu ? »), TON JEU (dernière partie), PARCOURS (recherche, distance) */
+  const NB=ids.length,KM=d=>d<10?(Math.round(d*10)/10).toLocaleString('fr-FR'):String(Math.round(d)),ICI=1.5; // « tu es ici » : à moins de 1,5 km du centre du parcours
+  let POS=null;try{POS=JSON.parse(sessionStorage.getItem('tee.pos'))||null;}catch(_){}
+  const dist=id=>{const c=COURSES[id];if(!POS||!c.ll)return null;const R=6371,r=Math.PI/180,dl=(c.ll[0]-POS[0])*r,dg=(c.ll[1]-POS[1])*r;
+    const h=Math.sin(dl/2)**2+Math.cos(POS[0]*r)*Math.cos(c.ll[0]*r)*Math.sin(dg/2)**2;return 2*R*Math.asin(Math.sqrt(h));};
+  const parDistance=()=>ids.filter(i=>dist(i)!=null).sort((x,y)=>dist(x)-dist(y));
+  /* position : seulement si le téléphone l'a déjà permise (pas de question sur l'accueil) */
+  (async()=>{try{if(!navigator.geolocation)return;if(navigator.permissions){const st=await navigator.permissions.query({name:'geolocation'});if(st.state!=='granted')return;}
+    navigator.geolocation.getCurrentPosition(p=>{POS=[p.coords.latitude,p.coords.longitude];try{sessionStorage.setItem('tee.pos',JSON.stringify(POS));}catch(_){}
+      if(!pk.classList.contains('busy')){draw();if(!all.hidden)liste();}},()=>{},{maximumAge:300000,timeout:10000,enableHighAccuracy:false});}catch(_){}})();
+  /* dernière partie finie (compte connecté) : gardée dans ce téléphone pour s'afficher tout de suite, puis relue sur le serveur */
+  const DK='tee.dernier.v1';
+  const dernier=()=>{try{const d=JSON.parse(localStorage.getItem(DK));return d&&d.owner===joueurConnecte()?d:null;}catch(_){return null;}};
+  let lu=null;
+  async function relire(){const me=joueurConnecte();if(!me||lu===me)return;lu=me;
+    try{const c=await clientCompte();const r=await c.from('parties').select('parcours,debut,fin,scores,trou_debut').not('fin','is',null).order('debut',{ascending:false}).limit(1);
+      if(r.error)throw r.error;const g=(r.data||[])[0];
+      if(!g){localStorage.setItem(DK,JSON.stringify({owner:me,vide:true}));}
+      else{const par=PAR_DE[g.parcours]?.par||[],sc=g.scores||[];let coups=0,p=0;sc.forEach((x,k)=>{if(x!=null){coups+=x;p+=par[k]||0;}});
+        localStorage.setItem(DK,JSON.stringify({owner:me,parcours:g.parcours,debut:g.debut,coups,par:p}));}
+      if(!pk.classList.contains('busy'))draw();}catch(_){lu=null;}}
+  const jourL=d=>new Date(d).toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'short'});
+  const ligne=(o,i)=>`<button class="hL hG${o.ink?' ink':''}${o.vide?' vide':''}${o.der?' der':''}" style="--d:${60*(i+1)}ms"${o.g?` data-g="${o.g}"`:''}${o.r?' data-r="1"':''}${o.act?` data-act="${o.act}"`:''} aria-label="${o.aria}">`
+    +`<span class="ov" aria-hidden="true"></span><span aria-hidden="true"><k>${o.k}</k><b>${o.b}</b>${o.s}</span><span class="hV" aria-hidden="true">${CHEV}</span></button>`;
+  function jouer(){
+    const enCours=ids.filter(id=>trouEnCours(id));const rid=enCours.includes(last)?last:enCours[0];
+    if(rid){const c=COURSES[rid],t=trouEnCours(rid),g=saved(rid),fait=(g&&g.i)||0;
+      const bar='<span class="hBar">'+Array.from({length:c.nh},(_,k)=>`<em class="${k<fait?'f':k===fait?'c':''}"></em>`).join('')+'</span>';
+      return {o:{ink:1,g:rid,r:1,k:`<i></i>REPRENDRE · TROU ${t}`,b:c.short,s:bar,aria:`Reprendre la partie, ${c.short}, trou ${t}`},sw:rid,t};}
+    const pres=parDistance().filter(i=>dist(i)<ICI);
+    if(pres.length){const id=pres[0],c=COURSES[id];
+      return {o:{ink:1,g:id,k:'<u></u>TU ES ICI · DÉPART',b:c.short,s:`<s>${c.nh} TROUS</s>`,aria:`Tu es ici : ${c.short}, ${c.nh} trous. Départ`},ici:id};}
+    if(last&&COURSES[last]){const c=COURSES[last],d=dist(last);
+      return {o:{g:last,k:'JOUER',b:c.short,s:`<s>TON HABITUEL · ${d!=null?KM(d)+' KM':c.zone}</s>`,aria:`Jouer : ${c.short}, ton habituel`}};}
+    return {o:{ink:1,act:'all',k:'JOUER',b:'Où joues-tu ?',s:`<s>${NB} PARCOURS${POS?' · LE PLUS PROCHE':''}</s>`,aria:'Jouer : choisir un parcours'}};}
+  function jeu(){
+    const me=joueurConnecte();
+    if(!COMPTES||!me||profilLocal()?.anon)return {act:'membre',vide:1,k:'TON JEU',b:'Historique',s:'<s>ESPACE MEMBRE</s>',aria:'Ton jeu : espace membre, historique et statistiques'};
+    const d=dernier();relire();
+    if(!d||d.vide)return {act:'jeu',vide:1,k:'TON JEU · HISTORIQUE, STATS',b:'Partie 1',s:'<s>À JOUER</s>',aria:'Ton jeu : historique et statistiques'};
+    const e=d.coups-d.par,ec=e===0?'par':(e>0?'+':'−')+Math.abs(e),nom=PAR_DE[d.parcours]?.nom||d.parcours;
+    return {act:'jeu',k:'TON JEU · HISTORIQUE, STATS',b:`${d.coups}<small>${ec}</small>`,s:`<s>${nom} · ${jourL(d.debut)}</s>`,aria:`Ton jeu : dernière partie, ${d.coups} coups (${ec}), ${nom}. Historique et statistiques`};}
+  function parcoursL(j){
+    let sub='PAYS BASQUE';
+    if(j.ici){const autre=ids.find(i=>i!==j.ici&&COURSES[i].full===COURSES[j.ici].full);
+      if(autre)sub=`${COURSES[autre].short}, MÊME CLUB · ${COURSES[autre].nh} TROUS`;}
+    if(sub==='PAYS BASQUE'){const p=parDistance().filter(i=>i!==j.o.g)[0];if(p)sub=`LE PLUS PROCHE · ${COURSES[p].short} ${KM(dist(p))} KM`;}
+    return {act:'all',der:1,k:'PARCOURS',b:`${NB} parcours`,s:`<s>${sub}</s>`,aria:`Parcours : les ${NB} parcours, recherche`};}
   const draw=()=>{
-    el.innerHTML=`<div class="hG" style="--d:0ms"><div class="hTop"></div><div class="hHead"><span>PARCOURS</span><span>VILLE</span><span></span></div></div>`
-     +'<div class="hRows">'+ids.map((id,i)=>{const c=COURSES[id],t=trouEnCours(id);
-       const row=`<button class="hRow hG${i===ids.length-1?' der':''}" style="--d:${60*(i+1)}ms" data-g="${id}"${t?' data-r="1"':''} aria-label="${c.short}, ${c.zone}${t?`, partie en cours au trou ${t} : reprendre`:''}">`
-        +`<span class="ov" aria-hidden="true"></span><span class="hN"><b>${c.short}</b>${t?`<span class="hCur"><i></i>TROU ${t}</span>`:''}</span><span class="hC">${c.zone}</span><span class="hV">${CHEV}</span></button>`;
-       return t?`<div class="hSw"><button type="button" class="hX" data-x="${id}" tabindex="-1" aria-label="Abandonner la partie en cours (${c.short}, trou ${t})">${SORTIE}</button>${row}</div>`:row;}).join('')+'</div>'
-     +`<div class="hG" style="--d:${60*(ids.length+1)}ms"><div class="hBot"></div><div class="hFoot"><span>${ids.length} PARCOURS</span><span>PAYS BASQUE</span></div></div>`;
-    el.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{if(pk.classList.contains('busy'))return;pk.classList.add('busy');const id=b.dataset.g;
+    const j=jouer(),L1=ligne(j.o,0);
+    el.innerHTML=`<div class="hG" style="--d:0ms"><div class="hTop"></div></div>`
+     +(j.sw?`<div class="hSw"><button type="button" class="hX" data-x="${j.sw}" tabindex="-1" aria-label="Abandonner la partie en cours (${COURSES[j.sw].short}, trou ${j.t})">${SORTIE}</button>${L1}</div>`:L1)
+     +ligne(jeu(),1)+ligne(parcoursL(j),2)
+     +`<div class="hG" style="--d:240ms"><div class="hBot"></div></div>`;
+    brancher(el);armSwipe();};
+  const partir=b=>{if(pk.classList.contains('busy'))return;pk.classList.add('busy');const id=b.dataset.g;
       AUTO_RESUME=!!b.dataset.r&&!!saved(id);window.TEE_CID=id;removeEventListener('tee:compte',draw);
-      attendre(b);requestAnimationFrame(()=>requestAnimationFrame(()=>res(id)));});armSwipe();}; // le chargement part une fois le gris affiché
+      attendre(b);requestAnimationFrame(()=>requestAnimationFrame(()=>res(id)));}; // le chargement part une fois le gris affiché
+  function brancher(root){
+    root.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>partir(b));
+    root.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>{const a=b.dataset.act;
+      if(a==='all')ouvrirListe();
+      else if(a==='jeu')import('./mesparties.js').then(m=>m.ouvrir());
+      else document.querySelector('#pick .acctBtn')?.click();});}
+  /* la liste : recherche (nom, ville), distance si le GPS est permis, sinon rangée par région */
+  const all=document.getElementById('pickAll');
+  const plat=t=>String(t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+  let q='';
+  function ouvrirListe(){q='';pk.classList.add('all');all.hidden=false;pk.scrollTop=0;
+    all.innerHTML=`<div class="hAllTop"><button type="button" class="hAllX" aria-label="Retour"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span>PARCOURS</span></div>`
+      +`<label class="hFind"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="4" y="4" width="11" height="11"/><path d="M15 15l5 5"/></svg><input type="search" enterkeyhint="search" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Parcours, ville" aria-label="Chercher un parcours"></label><div class="hAllT"></div>`;
+    all.querySelector('.hAllX').onclick=fermerListe;
+    const inp=all.querySelector('input');inp.oninput=()=>{q=inp.value;liste();};
+    liste();}
+  function fermerListe(){pk.classList.remove('all');all.hidden=true;all.innerHTML='';}
+  function liste(){const T=all.querySelector('.hAllT');if(!T)return;
+    const f=plat(q.trim()),gps=parDistance().length>0;
+    let rows=ids.filter(i=>!f||plat(COURSES[i].short+' '+COURSES[i].name+' '+COURSES[i].zone).includes(f));
+    if(gps)rows.sort((x,y)=>dist(x)-dist(y));
+    const surl=t=>{if(!f)return t;const k=plat(t).indexOf(f);return k<0?t:t.slice(0,k)+'<mark>'+t.slice(k,k+f.length)+'</mark>'+t.slice(k+f.length);};
+    const row=(i,d)=>{const c=COURSES[i],tr=trouEnCours(i);return `<button class="hRow${d?' der':''}" data-g="${i}"${tr?' data-r="1"':''} aria-label="${c.short}, ${c.zone}${gps?', '+KM(dist(i))+' km':''}">`
+      +`<span class="ov" aria-hidden="true"></span><span class="hN"><b>${surl(c.short)}</b>${tr?`<span class="hCur"><i></i>TROU ${tr}</span>`:`<s>${surl(c.zone)}</s>`}</span><span class="hC">${gps?KM(dist(i)):''}</span><span class="hV">${CHEV}</span></button>`;};
+    let h=`<div class="hTop"></div><div class="hHead"><span>PARCOURS</span><span>${gps?'KM':''}</span><span></span></div>`;
+    if(!rows.length)h+=`<div class="hNone">Aucun parcours</div>`;
+    else if(gps||f)h+=rows.map((i,k)=>row(i,k===rows.length-1)).join('');
+    else{const z=[...new Set(rows.map(i=>COURSES[i].zone))];h+=z.map(n=>`<div class="hReg">${n.toUpperCase()}</div>`+rows.filter(i=>COURSES[i].zone===n).map(i=>row(i,false)).join('')).join('');}
+    h+=`<div class="hBot"></div><div class="hFoot"><span>${f?rows.length+' SUR '+NB:NB+' PARCOURS'}</span><span>${gps?'PAR DISTANCE':'PAR RÉGION'}</span></div>`;
+    T.innerHTML=h;brancher(T);}
   /* 5B + 5E (17 déc.) : la ligne de la partie en cours glisse vers la gauche et laisse voir l'icône sortie ; la toucher abandonne la partie */
-  function armSwipe(){el.querySelectorAll('.hSw').forEach(w=>{const row=w.querySelector('.hRow'),x=w.querySelector('.hX');let x0=0,y0=0,dx=0,base=0,drag=false,pid=null;
+  function armSwipe(){el.querySelectorAll('.hSw').forEach(w=>{const row=w.querySelector('.hRow,.hL'),x=w.querySelector('.hX');let x0=0,y0=0,dx=0,base=0,drag=false,pid=null;
     const mettre=(v,anim)=>{row.style.transition=anim&&!calme()?'transform .22s cubic-bezier(.2,.7,.2,1)':'none';row.style.transform=v?`translateX(${v}px)`:'';};
     const ouvrir=o=>{w.classList.toggle('open',o);x.tabIndex=o?0:-1;mettre(o?-56:0,true);};
     row.addEventListener('pointerdown',e=>{if(e.button>0)return;x0=e.clientX;y0=e.clientY;dx=0;drag=false;pid=e.pointerId;base=w.classList.contains('open')?-56:0;});

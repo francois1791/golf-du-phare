@@ -139,4 +139,9 @@ Ce dossier contient Tee Line telle qu'on la prépare, lot par lot, à partir des
   - « Mes parties » devient « Historique des parties » partout (Mon compte, titre de l'écran, message après inscription).
   - Interrupteurs carrés (`role="switch"`, `aria-checked`, toute la ligne se touche) pour le survol et Face ID. Face ID : le premier toucher enregistre la clé ; ensuite il reste activé (l'app ne sait pas encore retirer une clé) et un toucher l'explique.
   - Accueil : le carré « Statistiques » ajouté à côté de la lettre du compte a été retiré le jour même (sw v33) : l'accueil « Trois lignes » choisi ensuite mettra ton jeu à un toucher.
+- **Lot 15 · Accueil D « Trois lignes »** (19 décembre 2026, piste D faite avec Fable et choisie par François)
+  - JOUER : la partie en cours (« Reprendre · trou 7 », barre des trous, glisser pour abandonner) ; sinon « Tu es ici · Départ » à moins de 1,5 km d'un parcours ; sinon ton habituel (dernier parcours ouvert) et sa distance ; au premier lancement « Où joues-tu ? ». La ligne passe à l'encre quand elle a quelque chose à dire. Au golf, l'appli reste sur l'accueil (choix de François) : pas de lancement direct.
+  - TON JEU : score et écart de ta dernière partie finie, parcours et date (`tee.dernier.v1`, relu sur le serveur) ; ouvre l'Historique des parties. Sans compte : « Historique · Espace membre ».
+  - PARCOURS : nombre de parcours et le plus proche (ou l'autre parcours du même club). Ouvre la liste : recherche par nom ou ville, table PARCOURS | KM triée par distance avec le GPS, rangée par région sans GPS (une centaine de parcours prévus dans six mois).
+  - Position : demandée seulement si le téléphone l'a déjà permise, pas de question sur l'accueil. Centres des parcours dans `COURSES[id].ll`.
 À la bascule : copier ces fichiers à la racine, remettre `RACINE` à `''` (ou retirer la constante), reprendre le manifeste et le service worker de la racine, puis supprimer ce dossier.
