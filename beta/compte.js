@@ -2,7 +2,7 @@
 // puis Face ID / Touch ID (clé d'accès). Aucune donnée GPS envoyée ici.
 import {SUPABASE_URL,SUPABASE_KEY,APPLE} from './config.js';
 import {profilLocal,setProfilLocal,estAbonne} from './clubs.js';
-import {STYLES,STY,styleChoisi,choisirStyle,TRANSITIONS,transitionChoisie,choisirTransition} from './styles.js';
+import {STYLES,STY,styleChoisi,choisirStyle,survolActif,choisirSurvol} from './styles.js';
 
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -158,9 +158,6 @@ function draw(){
   }else if(view==='sty'){
     const cur=styleChoisi();
     h=`<h2 class="accH">Style de la carte</h2><div class="accSty">${STYLES.map(s=>`<button type="button" class="accStyR" data-sty="${s.id}" aria-pressed="${s.id===cur}"><span class="accStyI"><img src="img/styles/${s.id}.jpg" alt="" width="124" height="90"></span><span class="accStyT"><b>${esc(s.nom)}</b><small>${esc(s.desc)}</small></span><i class="accStyB"></i></button>`).join('')}</div>`;
-  }else if(view==='tr'){
-    const cur=transitionChoisie();
-    h=`<h2 class="accH">Transition (essai)</h2><p class="accTxt">Pour comparer. Elle se joue au Départ et en passant d’un trou pas encore commencé.</p><div class="accSty">${TRANSITIONS.map(t=>`<button type="button" class="accTrR" data-tr="${t.id}" aria-pressed="${t.id===cur}"><span class="accStyT"><b>${esc(t.nom)}</b><small>${esc(t.desc)}</small></span><i class="accStyB"></i></button>`).join('')}</div>`;
   }else if(view==='ps'){
     h=`<h2 class="accH">Pseudo</h2><p class="accTxt">Le nom affiché aux autres joueurs. Votre email n'est jamais montré.</p>
     <input id="accPseudo" maxlength="30" autocomplete="nickname" placeholder="Votre nom de joueur" value="${esc(prof?.pseudo||'')}">
@@ -187,7 +184,7 @@ function draw(){
     ${li('accMP','Mes parties',wait?'En attente':'')}
     ${li('accST','Statistiques')}
     ${li('accSty','Style de la carte',esc(STY[styleChoisi()].nom))}
-    ${li('accTr','Transition (essai)',esc(TRANSITIONS.find(t=>t.id===transitionChoisie()).nom))}
+    ${li('accSv','Survol au début des trous',survolActif()?'Activé':'Désactivé',false)}
     ${mst?li('accVM','Espace master',na+nRet+nCand?String(na+nRet+nCand):'',true,' acc')+'':''}
     ${vip&&!mst?li('accVR','Mes relevés',String(nv+na)+(nn?` · ${nn} nouveau${nn>1?'x':''}`:'')):''}
     ${li('accPs','Pseudo',esc(prof?.pseudo||'À choisir'))}
@@ -230,8 +227,7 @@ function draw(){
   on('accHome',()=>{view='';msg='';draw();});
   on('accPs',()=>{view='ps';msg='';draw();});
   on('accSty',()=>{view='sty';msg='';draw();});
-  on('accTr',()=>{view='tr';msg='';draw();});
-  b.querySelectorAll('[data-tr]').forEach(x=>x.onclick=()=>{choisirTransition(x.dataset.tr);draw();});
+  on('accSv',()=>{choisirSurvol(!survolActif());draw();});
   b.querySelectorAll('[data-sty]').forEach(x=>x.onclick=()=>{choisirStyle(x.dataset.sty);draw();});
   on('accInv',()=>{view='inv';msg='';draw();});
   on('accBug',()=>{view='bug';msg='';draw();});
