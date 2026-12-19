@@ -1892,21 +1892,47 @@ const poleM=new THREE.MeshLambertMaterial({color:'#ffffff'});
 const cupG=new THREE.CircleGeometry(1.4,20);cupG.rotateX(-Math.PI/2);
 const cupM=new THREE.MeshBasicMaterial({color:'#1d3b2c'});
 /* charte Trait fin : drapeau debout (mât fin à l'encre, fanion vermillon) */
-let pinT=null,pinK='';
-/* 1A (17 déc.) : fanion rectangulaire vermillon sur un mât fin ; le trou, un anneau d'encre sur un rond de papier ; tout dans le même dessin, par-dessus le relief */
-function pinDraw(q,mat,fl,trou){q.scale(2,2);q.lineJoin='round';q.fillStyle='rgba(236,228,210,.85)';
-  if(trou){q.beginPath();q.arc(26,112,18.3,0,7);q.fill();q.strokeStyle=mat;q.lineWidth=3.5;q.beginPath();q.arc(26,112,10.4,0,7);q.stroke();}
-  else{q.beginPath();q.arc(26,112,11.6,0,7);q.fill();q.fillStyle=mat;q.beginPath();q.arc(26,112,5,0,7);q.fill();}
-  q.strokeStyle=mat;q.lineWidth=2.9;q.beginPath();q.moveTo(26,112);q.lineTo(26,8);q.stroke();
-  q.fillStyle=fl;q.fillRect(27.5,8,46,31);q.strokeStyle=mat;q.lineWidth=1.7;q.strokeRect(27.5,8,46,31);}
-function pinTex(){if(pinT&&pinK===K.ink)return pinT;pinK=K.ink;pinT=canvasTex(q=>pinDraw(q,K.ink,K.acc,true),192,272);return pinT;}
-let pinTG=null;function pinTexG(){if(pinTG)return pinTG;pinTG=canvasTex(q=>pinDraw(q,'#8f897b','#a39d8f',false),192,272);return pinTG;}
+/* 19 déc. · les drapeaux dessinés avec Fable (page « Carte · drapeau qui flotte » de la toile) :
+   n° 21, rectangle à un pli, en partie ; n° 28, jalon de géomètre à rectangle ondulé, sur le trou joué quand on mesure et quand on édite le drapeau.
+   Le fanion flotte 4 s quand il apparaît (12 poses dessinées une fois, à la demande), puis se pose, ondulé. Rien ne bouge si le téléphone demande moins d'animations.
+   Mêmes dimensions à l'écran qu'avant : 96 × 136 unités, pied du mât en (26, 112). */
+const DRP=(()=>{
+  const TAU=Math.PI*2,NF=12,PAPIER='#ece4d2',DUREE=4000,TOURS=2.5;
+  const halo=(q,x,y,rx,ry,a)=>{q.fillStyle='rgba(236,228,210,'+a+')';q.beginPath();q.ellipse(x,y,rx,ry,0,0,7);q.fill();};
+  const mat=(q,y0,y1,c,w)=>{q.strokeStyle=c;q.lineWidth=w;q.lineCap='butt';q.beginPath();q.moveTo(26,y0);q.lineTo(26,y1);q.stroke();};
+  const poly=(q,pts)=>{q.beginPath();pts.forEach(([x,y],i)=>i?q.lineTo(x,y):q.moveTo(x,y));q.closePath();};
+  // le fanion ondulé : l'attache au mât ne bouge pas, la vague grandit vers le bout ; la face qui remonte est un peu plus sombre
+  function fanion(q,ink,acc,s,ph){const N=32,T=[],B=[],a=u=>TAU*s.k*u-ph,dy=u=>s.A*Math.pow(u,.65)*Math.sin(a(u));
+    for(let i=0;i<=N;i++){const u=i/N,x=s.x0+s.L*u,c=s.yc+dy(u);T.push([x,c-s.h/2]);B.push([x,c+s.h/2]);}
+    const bord=T.concat(B.slice().reverse());q.lineJoin='miter';q.miterLimit=3;poly(q,bord);q.fillStyle=acc;q.fill();
+    q.save();poly(q,bord);q.clip();q.fillStyle='rgba(43,42,38,.24)';
+    let i0=-1;for(let i=0;i<=N;i++){const on=i<N&&Math.cos(a((i+.5)/N))>.12&&(i+.5)/N>.2;if(on&&i0<0)i0=i;if(!on&&i0>=0){poly(q,T.slice(i0,i+1).concat(B.slice(i0,i+1).reverse()));q.fill();i0=-1;}}
+    q.restore();q.strokeStyle=ink;q.lineWidth=s.lw||1.4;poly(q,bord);q.stroke();}
+  const V={21:{pied(q,ink){halo(q,26,112,14,7.5,.85);q.fillStyle=ink;q.beginPath();q.ellipse(26,112,7.6,3.5,0,0,7);q.fill();mat(q,112,8,ink,2.2);}, // le trou en perspective, mât fin
+               s:{x0:27,yc:21,h:26,L:39,A:3.2,k:1}},
+           28:{pied(q,ink,acc){halo(q,26,112,13,13,.8);q.strokeStyle=ink;q.lineWidth=2;q.beginPath();q.moveTo(16,112);q.lineTo(36,112);q.moveTo(26,102);q.lineTo(26,122);q.stroke(); // croix de géomètre
+                 const w=4.4,n=6,h=(112-34)/n;for(let i=0;i<n;i++){q.fillStyle=i%2?PAPIER:acc;q.fillRect(26-w/2,34+i*h,w,h);}q.strokeStyle=ink;q.lineWidth=1.1;q.strokeRect(26-w/2,34,w,112-34);mat(q,34,8,ink,2);},
+               s:{x0:27,yc:19.5,h:21,L:33,lw:1.3,A:2.8,k:1}}};
+  const cache={};
+  function tex(n,i){const key=n+'·'+i+K.ink;
+    return cache[key]||(cache[key]=canvasTex(q=>{q.scale(2,2);q.lineJoin='round';const v=V[n];v.pied(q,K.ink,K.acc);fanion(q,K.ink,K.acc,v.s,.45*TAU+TAU*i/NF);},192,272));}
+  let cur=null,t0=-1e9,vn=21;
+  return {
+    repos:()=>tex(21,0),
+    // le drapeau du trou joué vient d'être placé : un nouveau trou relance la vague
+    joue(o){if(o!==cur){cur=o;t0=performance.now();}o.pin.material.map=tex(vn,0);},
+    // à chaque image que la carte dessine de toute façon : choisit le modèle et la pose, sans forcer aucun dessin
+    tick(now){if(!cur||!cur.pin.visible||mode!=='game')return;
+      const n=(MES.on&&MES.mode==='game')||(VED&&VED.on)?28:21;if(n!==vn){vn=n;t0=now;}
+      let i=0;const e=now-t0;if(!reduce&&e<DUREE){const x=e/DUREE,av=1-Math.pow(1-x,1.6);i=((Math.round(-TOURS*(1-av)*NF)%NF)+NF)%NF;}
+      const m=cur.pin.material,w=tex(vn,i);if(m.map!==w)m.map=w;}};
+})();
 const H18=D.holes.map(h=>{
   const flagT=canvasTex(q=>{q.fillStyle=K.acc;q.fillRect(0,0,160,104);},160,104);
   const o={h,line:null,flag:new THREE.Group(),lab:label(String(h.n))};o.texN=o.lab.material.map;o.texA=label(String(h.n),K.acc).material.map;
   const fl=new THREE.Mesh(flagG,new THREE.MeshLambertMaterial({map:flagT,side:THREE.DoubleSide}));
   o.flag.add(new THREE.Mesh(poleG,poleM),fl,new THREE.Mesh(cupG,cupM));o.flag.children.forEach(m=>m.castShadow=true);o.flagMesh=fl;
-  o.pin=new THREE.Sprite(new THREE.SpriteMaterial({fog:false,map:pinTex(),depthTest:false,transparent:true,sizeAttenuation:false}));o.pin.center.set(26/96,24/136);o.pin.scale.set(.0666,.0943,1);o.pin.renderOrder=12;o.pin.visible=false;o.flag.add(o.pin);
+  o.pin=new THREE.Sprite(new THREE.SpriteMaterial({fog:false,map:DRP.repos(),depthTest:false,transparent:true,sizeAttenuation:false}));o.pin.center.set(26/96,24/136);o.pin.scale.set(.0666,.0943,1);o.pin.renderOrder=12;o.pin.visible=false;o.flag.add(o.pin);
   holeGrp.add(o.flag);numGrp.add(o.lab);return o;});
 const teeGeo=new THREE.BoxGeometry(1.6,1.6,1.6);
 const teeMs=D.tees.filter(t=>TEEC[t.c]).map(t=>{const m=new THREE.Mesh(teeGeo,new THREE.MeshLambertMaterial({color:TEEC[t.c]}));m.castShadow=true;m.userData=t;holeGrp.add(m);return m;});
@@ -1929,14 +1955,14 @@ function setHoles(){
     if(o.line){holeGrp.remove(o.line);o.line.geometry.dispose();}
     const pts=densify(o.h.n===sel?playLine(o.h):o.h.p).map(([x,z])=>new THREE.Vector3(x,H(x,z)+1.2,z));
     o.line=new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),o.h.n===sel?lineSel:lineMat);o.line.computeLineDistances();o.line.renderOrder=5;holeGrp.add(o.line);
-    const gm=focusOn&&document.body.classList.contains('game'),nb=gm&&o.h.n!==sel; // en partie, les trous voisins gardent un drapeau et un numéro gris
-    o.line.visible=show;o.flag.visible=show||nb;
-    o.pin.visible=gm;if(nb)o.pin.scale.set(.042,.0594,1);else o.pin.scale.set(.0666,.0943,1);o.pin.renderOrder=nb?12:14;/* le drapeau du trou joué passe devant les numéros voisins */if(gm)o.pin.material.map=nb?pinTexG():pinTex();o.flag.children[0].visible=o.flag.children[1].visible=o.flag.children[2].visible=!gm;
+    const gm=focusOn&&document.body.classList.contains('game'),nb=gm&&o.h.n!==sel; // 19 déc. : en partie, seul le trou joué a son drapeau ; ni drapeau ni numéro pour les autres trous
+    o.line.visible=show;o.flag.visible=show;
+    o.pin.visible=gm;if(nb)o.pin.scale.set(.042,.0594,1);else o.pin.scale.set(.0666,.0943,1);o.pin.renderOrder=nb?12:14;/* le drapeau du trou joué passe devant les numéros voisins */if(gm&&!nb)DRP.joue(o);o.flag.children[0].visible=o.flag.children[1].visible=o.flag.children[2].visible=!gm;
     const [px,pz]=pinOf(o.h);o.flag.position.set(px,H(px,pz)+0.05,pz);
     const [tx,tz]=o.h.p[0];
     if(focusOn&&o.h.n===sel)o.lab.position.set(px,H(px,pz)+24,pz);else o.lab.position.set(tx,H(tx,tz)+20,tz);
     o.lab.visible=show;
-    if(nb){o.lab.visible=true;o.lab.position.set(px,H(px,pz)+16,pz);o.lab.material.opacity=.5;o.lab.scale.set(13,13,1);}else{o.lab.material.opacity=1;o.lab.scale.set(20,20,1);}
+    if(nb){o.lab.visible=false;}else{o.lab.material.opacity=1;o.lab.scale.set(20,20,1);}
   }
   {const bc=document.body.classList,mn=bc.contains('menu'),ex=bc.contains('explore'),gmV=focusOn&&bc.contains('game');
    for(const o of H18){const m=o.lab.material,nbV=gmV&&o.h.n!==sel,fix=((mn||ex)&&!focusOn)||nbV;if(m.sizeAttenuation===fix){m.sizeAttenuation=!fix;m.needsUpdate=true;}
@@ -1946,7 +1972,7 @@ function setHoles(){
     else if(fix){o.lab.scale.set(.032,.032,1);m.map=ex&&(o.h.n===sel||o.h.n===REP)?o.texA:o.texN;m.opacity=ex&&sel&&o.h.n!==sel?.6:1;if(mn)o.lab.visible=o.h.n===sel;}else m.map=o.texN;}}
   if(focusOn&&document.body.classList.contains('game')){numGrp.visible=true;for(const o of H18)if(o.h.n===sel)o.lab.visible=false;}
   for(const m of teeMs){const [x,z]=m.userData.p;m.position.set(x,H(x,z)+0.7,z);m.visible=!focusOn||(m.userData.hole===sel&&m.userData.c===teeC);}
-  {const bc=document.body.classList;if(bc.contains('explore')||bc.contains('menu')){numGrp.visible=false;for(const o of H18){if(o.line)o.line.visible=false;const on=bc.contains('explore')&&!!sel&&o.h.n===sel;o.flag.visible=on;o.flag.children[0].visible=o.flag.children[1].visible=false;o.pin.visible=on;if(on){o.pin.material.map=pinTex();o.pin.scale.set(.0128,.0256,1);}}for(const m of teeMs)m.visible=false;}}
+  {const bc=document.body.classList;if(bc.contains('explore')||bc.contains('menu')){numGrp.visible=false;for(const o of H18){if(o.line)o.line.visible=false;const on=bc.contains('explore')&&!!sel&&o.h.n===sel;o.flag.visible=on;o.flag.children[0].visible=o.flag.children[1].visible=false;o.pin.visible=on;if(on){o.pin.material.map=DRP.repos();o.pin.scale.set(.0128,.0256,1);}}for(const m of teeMs)m.visible=false;}}
   if(!focusOn){const L=H18.map(o=>o.lab.position),MIN=28;for(let it=0;it<6;it++)for(let i=0;i<L.length;i++)for(let j=i+1;j<L.length;j++){const a=L[i],b=L[j];let dx=b.x-a.x,dz=b.z-a.z,d=Math.hypot(dx,dz);if(d<MIN){if(d<0.01){dx=1;dz=0;d=1;}const k=(MIN-d)/2/d;a.x-=dx*k;a.z-=dz*k;b.x+=dx*k;b.z+=dz*k;}}}
 }
 /* focus: fade the board away from the hole being played */
@@ -3103,7 +3129,7 @@ const camBouge=()=>!!GC.tw||GC.pos.distanceToSquared(GC.gp)>0.04||GC.tgt.distanc
 renderer.setAnimationLoop(()=>{
   const now=performance.now();
   if(mode==='game'&&now-actif>2000&&now-lastF<62&&!camBouge())return;
-  const t=now/1000,dt=Math.min((now-lastF)/1000,0.1);lastF=now;
+  const t=now/1000,dt=Math.min((now-lastF)/1000,0.1);lastF=now;DRP.tick(now);
   if(mode==='game'){if(!(MES.on&&MES.mode==='game'))stepGameCam(dt);if(VED&&VED.on)veTaille();}
   else if(CT.on)camStep();
   else if(anim.t<1){anim.t=reduce?1:Math.min(1,(performance.now()-anim.s)/1800);const k=ease(anim.t);camera.position.lerpVectors(anim.p0,anim.p1,k);controls.target.lerpVectors(anim.t0,anim.t1,k);}
