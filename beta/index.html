@@ -2179,7 +2179,7 @@ function camGlisse(ms){GC.tw=reduce?null:{s:performance.now(),d:ms,t0:GC.tgt.clo
    (50 m de terrain), en passant des bornes de distance au drapeau : 50, 100, 150, 200 et 300 m.
    On le coupe dans Mon compte (« Survol au début des trous », tee.survol) : on retrouve alors le saut d'avant. */
 const TR={on:false,go:false,M:50/ZDEF,fd:0,f:null}; // M : mètres de terrain visibles en plan serré, avant le zoom de base (× 1,45 = 50 m)
-const SV={fixe:400,rampe:300,v:36,min:2200,max:16000,bornes:[50,100,150,200,250]}; // temps sur le green (ms), mise en route et arrêt de la descente (ms), vitesse de descente (m/s ; 90 au départ, 2,5 fois trop rapide selon François) et sa durée (ms), distances des bornes au drapeau (m) : celles des plots des clubs, sur les par 4 et 5 seulement
+const SV={fixe:400,rampe:300,v:36,v45:54,min:2200,max:16000,bornes:[50,100,150,200,250]}; // temps sur le green (ms), mise en route et arrêt de la descente (ms), vitesse de descente en m/s (36 sur les par 3, 54 sur les par 4 et 5) et sa durée (ms), distances des bornes au drapeau (m) : celles des plots des clubs, sur les par 4 et 5 seulement
 const survolOn=()=>{try{return localStorage.getItem('tee.survol')!=='0';}catch(e){return true;}};
 const serreH=()=>{const Hc=MAINH||innerHeight,[t]=freeH();return TR.M*Hc/(2*Math.tan(THREE.MathUtils.degToRad(camera.fov/2))*Math.max(150,Hc-t));}; // hauteur de caméra du plan serré
 function serreFin(){if(!GC.serre)return;GC.serre=0;TR.on=false;marquesVis(0);camGlisse(1400);} // le plan serré se relâche : glissé doux vers la vue habituelle
@@ -2225,7 +2225,7 @@ function trGo(h){const veut=GLIDE||TR.go,depart=TR.go;TR.go=TR.on=false;GC.serre
   let da=Math.atan2(GC.gu.x,GC.gu.z)-a0;da=Math.atan2(Math.sin(da),Math.cos(da));
   const h0=serreH()*ZDEF,Pg=new THREE.Vector3(Pn[0],y0,Pn[1]),d=Math.hypot(s0.t.x-Pn[0],s0.t.z-Pn[1]);
   const A=depart?{...s0,d:2200}:{...s0,d:Math.min(2200,Math.max(1400,1100+d*1.6)),hm:Math.max(h0*2,d*.8)}; // 1. l'arrivée : du ciel au Départ, par-dessus le parcours entre deux trous
-  Object.assign(TR,{on:true,n:0,mv:0,path,a0,da,y0,h0,Pg,A,dd:Math.max(SV.min,Math.min(SV.max,L/SV.v*1000))}); // 3. la descente : même vitesse partout (environ 3 s sur un par 3, 11 s sur le par 5 du 1)
+  Object.assign(TR,{on:true,n:0,mv:0,path,a0,da,y0,h0,Pg,A,dd:Math.max(SV.min,Math.min(SV.max,L/(h.par>=4?SV.v45:SV.v)*1000))}); // 3. la descente, à vitesse constante (environ 3 s sur un par 3, 8 s sur le par 5 du 1)
   trStep(performance.now());return true;}
 function trStep(now){const w=TR,A=w.A;if(w.n<2){w.n++;w.s=now;} // l'horloge part à la 3e image : la peinture du trou est finie, rien ne saute
   const e=now-w.s,E=GC.gt,h1=GC.gp.y-E.y;let ht,a;
