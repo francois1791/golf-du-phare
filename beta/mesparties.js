@@ -1,4 +1,4 @@
-// Tee Line : « Mes parties » (joueur connecté).
+// Tee Line : « Historique des parties » (joueur connecté).
 // Liste : une carte par partie, une barre par trou (orange = sous le par).
 // Partie ouverte : le journal des clubs, trou par trou ; toucher un trou le rejoue sur la carte.
 import {ON,client} from './compte.js';
@@ -68,7 +68,7 @@ function dessiner(){
     el.querySelectorAll('.mpRow').forEach(r=>r.onclick=()=>revoir(cur,+r.dataset.trou));
     const on=(id,f)=>{const e=$(id);if(e)e.onclick=f;};
     on('mpDelA',()=>{supp=1;dessiner();el.scrollTop=el.scrollHeight;});on('mpDelNo',()=>{supp=0;dessiner();});on('mpDelOk',()=>supprimer(cur));return;}
-  t.textContent='Mes parties';st.textContent='';bk.hidden=true;$('mpX').hidden=false;$('mp').classList.remove('mpIn');
+  t.textContent='Historique des parties';st.textContent='';bk.hidden=true;$('mpX').hidden=false;$('mp').classList.remove('mpIn');
   const ans=[...new Set(games.map(g=>new Date(g.debut).getFullYear()))].sort();
   el.innerHTML=(erreur?`<p class="mpErr">${esc(erreur)}</p>`:'')
     +(games.length?`<div class="mpTab"><div class="mpHd"><span>Date</span><span>Parcours</span><span>Score</span><span></span></div>${games.map(carte).join('')}<div class="mpDbl"></div></div>

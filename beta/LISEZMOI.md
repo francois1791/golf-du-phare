@@ -134,4 +134,9 @@ Ce dossier contient Tee Line telle qu'on la prépare, lot par lot, à partir des
   - On le coupe dans Mon compte, ligne « Survol au début des trous » (`tee.survol`, activé par défaut) : on retrouve alors le saut d'avant et la vue du trou entier.
   - Pas de survol avec les flèches trou précédent / suivant, avec « Reprendre », sur un trou commencé ou en partie relue.
   - La carte fine du trou est peinte avant le mouvement : rien ne saute pendant le trajet. La boucle de dessin est coupée en deux (`dessine()` pour le dessin seul).
+- **Lot 14 · Mon compte « Deux portes » et raccourci Statistiques** (19 décembre 2026, piste B faite avec Fable et choisie par François)
+  - Mon compte : deux grandes cases en tête, « Historique des parties » et « Statistiques », puis les rubriques Carte (style, survol), Contribution ou Master (selon le compte), Compte (pseudo, Face ID) et Aide (signaler, confidentialité).
+  - « Mes parties » devient « Historique des parties » partout (Mon compte, titre de l'écran, message après inscription).
+  - Interrupteurs carrés (`role="switch"`, `aria-checked`, toute la ligne se touche) pour le survol et Face ID. Face ID : le premier toucher enregistre la clé ; ensuite il reste activé (l'app ne sait pas encore retirer une clé) et un toucher l'explique.
+  - Accueil : pour un membre connecté, un carré « Statistiques » à côté de la lettre du compte, en haut à droite, ouvre directement les statistiques.
 À la bascule : copier ces fichiers à la racine, remettre `RACINE` à `''` (ou retirer la constante), reprendre le manifeste et le service worker de la racine, puis supprimer ce dossier.

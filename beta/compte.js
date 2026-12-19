@@ -53,6 +53,7 @@ async function refresh(){
 function labels(){
   const t=!ON?'Compte':user&&!anon()?(prof?.pseudo||'Mon compte'):'Espace membre';
   document.querySelectorAll('.acctBtn').forEach(b=>{b.querySelector('span').textContent=t;b.classList.toggle('in',!!user&&!anon());});
+  document.querySelectorAll('.hStat').forEach(b=>b.hidden=!(ON&&user&&!anon())); // accueil : l'accès direct aux statistiques, pour un membre connecté
   // accueil : rond monogramme (silhouette, puis initiale du pseudo une fois connecté)
   document.querySelectorAll('.memB').forEach(b=>{const i=b.querySelector('i');if(!i.dataset.ic)i.dataset.ic=i.innerHTML;
     const ini=user&&!anon()&&prof?.pseudo?[...prof.pseudo.trim()][0]?.toUpperCase():'';
@@ -98,7 +99,7 @@ function demoGo(k){demoI=(k+DEMO.length)%DEMO.length;const d=$('accDemo');if(!d)
 const GEO=(sz,c)=>`<svg viewBox="0 0 24 24" width="${sz}" height="${sz}" aria-hidden="true"><path d="M12 2.5 22 20.5H2z" fill="none" stroke="${c}" stroke-width="${sz>40?1.3:2}" stroke-linejoin="round"/><circle cx="12" cy="14.2" r="2.5" fill="${c}"/></svg>`;
 // rubrique « Devenir contributeur » : membre connecté, ni VIP ni master
 const peutContribuer=()=>ON&&!!user&&!anon()&&!!prof&&!prof.contributeur&&prof.type_compte!=='master';
-let sentAt=0,tick=0,bugTxt='';
+let sentAt=0,tick=0,bugTxt='',pkInfo=false;
 const depuis=()=>{const d=user?.created_at?new Date(user.created_at):null;return d?d.toLocaleDateString('fr-FR',{month:'short',year:'numeric'}):'';};
 // invité : on ajoute l'email à son compte provisoire (même identifiant, ses parties restent) ; sinon connexion classique
 const envoiCode=c=>anon()?c.auth.updateUser({email:mail},{emailRedirectTo:location.origin+location.pathname}):c.auth.signInWithOtp({email:mail,options:{shouldCreateUser:true,emailRedirectTo:location.origin+location.pathname}});
@@ -179,21 +180,34 @@ function draw(){
     const st=mst?['master','Master']:vip?['vip','VIP']:ty==='abonne'?['abonne','Abonné']:['','Gratuit'],ini=[...(prof?.pseudo||'?').trim()][0]?.toUpperCase()||'?';
     const dep=(vip&&!mst&&vd?vd:depuis()).replace('.','').toUpperCase();
     const li=(id,l,v='',chev=true,cls='')=>`<button ${id?`id="${id}"`:''} type="button" class="accLine${cls}"><span>${l}</span><em>${v}</em>${chev?'<i class="accCh"></i>':''}</button>`;
-    h=`<div class="accMe ${st[0]}"><span class="accIni">${esc(ini)}</span><span class="accWho"><b>${esc(prof?.pseudo||'Sans pseudo')}</b><span class="accSt">${st[0]?`<i>${st[1]}</i>`:`${st[1]}${dep?' · ':''}`}${dep?`<span>Depuis ${esc(dep)}</span>`:''}</span></span></div>
-    <div class="accLines"><div class="accDbl"></div>
-    ${li('accMP','Mes parties',wait?'En attente':'')}
-    ${li('accST','Statistiques')}
-    ${li('accSty','Style de la carte',esc(STY[styleChoisi()].nom))}
-    ${li('accSv','Survol au début des trous',survolActif()?'Activé':'Désactivé',false)}
-    ${mst?li('accVM','Espace master',na+nRet+nCand?String(na+nRet+nCand):'',true,' acc')+'':''}
-    ${vip&&!mst?li('accVR','Mes relevés',String(nv+na)+(nn?` · ${nn} nouveau${nn>1?'x':''}`:'')):''}
-    ${li('accPs','Pseudo',esc(prof?.pseudo||'À choisir'))}
-    ${PASSKEY?(keys.length?li('','Face ID','Activé',false):li('accAddPk','Face ID','Activer')):''}
-    ${li('accBug','Signaler un problème')}
-    <a class="accLine" href="confidentialite.html" target="_blank"><span>Confidentialité</span><em></em><i class="accCh"></i></a><div class="accDbl b"></div></div>
-    ${wait?`<p class="accSmall accWait">${wait} partie${wait>1?'s':''} en attente d'envoi : elle${wait>1?'s':''} partir${wait>1?'ont':'a'} dès que le réseau revient.</p>`:''}
+    // interrupteur carré : toute la ligne se touche (52 pt de haut), l'état est lu par VoiceOver (role switch)
+    const sw=(id,l,on,sub='')=>`<button id="${id}" type="button" role="switch" aria-checked="${!!on}" class="accLine accSw${sub?' accSw2':''}"><span>${l}${sub?`<small>${sub}</small>`:''}</span><i class="accTg" aria-hidden="true"></i></button>`;
+    const sec=(t,rows)=>`<section class="accGrp" aria-label="${t}"><h3 class="accSec">${t}</h3>${rows}</section>`;
+    const nT=na+nRet+nCand;
+    const tete=`<div class="accMe ${st[0]}"><span class="accIni">${esc(ini)}</span><span class="accWho"><b>${esc(prof?.pseudo||'Sans pseudo')}</b><span class="accSt">${st[0]?`<i>${st[1]}</i>`:`${st[1]}${dep?' · ':''}`}${dep?`<span>Depuis ${esc(dep)}</span>`:''}</span></span></div>`;
+    const rSty=li('accSty','Style de la carte',esc(STY[styleChoisi()].nom));
+    const rSv=sw('accSv','Survol au début des trous',survolActif());
+    const rCtb=mst?li('accVM','Espace master',nT?String(nT):'',true,' acc'):vip?li('accVR','Mes relevés',String(nv+na)+(nn?` · ${nn} nouveau${nn>1?'x':''}`:'')):'';
+    const rPs=li('accPs','Pseudo',esc(prof?.pseudo||'À choisir'));
+    const rBug=li('accBug','Signaler un problème');
+    const rConf=`<a class="accLine" href="confidentialite.html" target="_blank"><span>Confidentialité</span><em></em><i class="accCh"></i></a>`;
+    const pied=`${wait?`<p class="accSmall accWait">${wait} partie${wait>1?'s':''} en attente d'envoi : elle${wait>1?'s':''} partir${wait>1?'ont':'a'} dès que le réseau revient.</p>`:''}
     ${note}<button id="accOut" type="button" class="accOutB">Se déconnecter</button>
     <button id="accDel" type="button" class="accDelBtn">Supprimer mon compte</button>`;
+    // Face ID : un interrupteur qui enregistre la clé au premier toucher ; une fois activé il reste activé (on ne sait pas encore la retirer)
+    const rPk=PASSKEY?sw(keys.length?'accPkOn':'accAddPk','Face ID',keys.length)+(pkInfo&&keys.length?`<p class="accHint" role="status">Face ID est activé sur ce téléphone. On ne peut pas encore le retirer depuis l'app.</p>`:''):'';
+    h=`${tete}
+    <div class="accPortes">
+    <button id="accMP" type="button" class="accPorte">${ic('list',26,1.3)}<i class="accCh"></i><b>Historique<br>des parties</b>${wait?'<em>En attente</em>':''}</button>
+    <button id="accST" type="button" class="accPorte">${ic('chart',26,1.3)}<i class="accCh"></i><b>Statistiques</b></button>
+    </div>
+    <div class="accLines accB">
+    ${sec('Carte',rSty+rSv)}
+    ${rCtb?sec(mst?'Master':'Contribution',rCtb):''}
+    ${sec('Compte',rPs+rPk)}
+    ${sec('Aide',rBug+rConf)}
+    <div class="accDbl b"></div></div>
+    ${pied}`;
   }
   b.innerHTML=h;b.classList.toggle('busy',busy);b.parentElement.scrollTop=0;
   const on=(id,f)=>{const e=$(id);if(e)e.onclick=f;};
@@ -218,7 +232,7 @@ function draw(){
     if(user&&!anon()&&!prof?.pseudo){ // nouveau membre : pseudo tiré de l'email, modifiable ensuite
       const p=(mail.split('@')[0].split(/[._+\-]/)[0]||'Joueur').slice(0,20),ps=p[0].toUpperCase()+p.slice(1);
       try{const r=await c.from('profils').update({pseudo:ps}).eq('id',user.id);if(!r.error)await refresh();}catch(e){}}
-    if(garde){garde=null;msg='Votre partie est rangée dans « Mes parties ».';good=true;}
+    if(garde){garde=null;msg='Votre partie est rangée dans « Historique des parties ».';good=true;}
     view=PASSKEY&&c.auth.passkey&&!keys.length?'face':'';}));
   on('accPk',()=>act(async()=>{const c=await client();const {error}=await c.auth.signInWithPasskey();if(error)throw error;view='';await refresh();}));
   on('accApple',()=>act(async()=>{const c=await client();const {error}=await c.auth.signInWithOAuth({provider:'apple',options:{redirectTo:location.href.split('#')[0]}});if(error)throw error;}));
@@ -227,7 +241,8 @@ function draw(){
   on('accHome',()=>{view='';msg='';draw();});
   on('accPs',()=>{view='ps';msg='';draw();});
   on('accSty',()=>{view='sty';msg='';draw();});
-  on('accSv',()=>{choisirSurvol(!survolActif());draw();});
+  on('accSv',()=>{choisirSurvol(!survolActif());$('accSv').setAttribute('aria-checked',survolActif());}); // l'interrupteur bascule sur place, la page ne remonte pas
+  on('accPkOn',()=>{pkInfo=!pkInfo;const y=$('acc').scrollTop;draw();$('acc').scrollTop=y;}); // Face ID déjà activé : on explique qu'il reste activé
   b.querySelectorAll('[data-sty]').forEach(x=>x.onclick=()=>{choisirStyle(x.dataset.sty);draw();});
   on('accInv',()=>{view='inv';msg='';draw();});
   on('accBug',()=>{view='bug';msg='';draw();});
@@ -265,12 +280,13 @@ addEventListener('tee:envoi',()=>{if($('acc').hidden||!user||busy)return;draw();
 // fin de partie sans compte : ouvre directement « Devenez membre » (la partie est rangée dans le compte à la connexion)
 export function devenirMembre(info){garde=info||{};view='';open();}
 async function open(){
-  $('acc').hidden=false;msg='';
-  if(ON&&(!sb||user)){busy=true;draw();try{await refresh();}catch(e){msg=errFr(e);}busy=false;} // relit « Mes parties » à chaque ouverture
+  $('acc').hidden=false;msg='';pkInfo=false;
+  if(ON&&(!sb||user)){busy=true;draw();try{await refresh();}catch(e){msg=errFr(e);}busy=false;} // relit le compte à chaque ouverture
   draw();
 }
 $('accX').onclick=()=>{garde=null;if(user&&view==='ctb'){view='bug';msg='';draw();}else if(user&&view&&view!=='face'){view='';msg='';draw();}else{$('acc').hidden=true;view=view==='code'?'code':'';}};
 document.querySelectorAll('.acctBtn').forEach(b=>b.onclick=open);
+document.querySelectorAll('.hStat').forEach(b=>b.onclick=()=>import('./statistiques.js').then(m=>m.ouvrir()));
 labels();
 // retour depuis le lien de l'email : la session arrive dans l'adresse de la page
 const fromLink=/access_token=|[?&]code=|error_description=/.test(location.hash+location.search);
