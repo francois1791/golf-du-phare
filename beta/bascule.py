@@ -14,9 +14,10 @@ ICI = os.path.dirname(os.path.abspath(__file__))
 RACINE = os.path.dirname(ICI)
 
 # fichiers de l'app copiés tels quels, puis corrigés ci-dessous
+STYLES = ['sauge', 'carnet', 'lisere', 'talus']  # vignettes des quatre styles de la carte
 APP = ['index.html', 'clubs.js', 'compte.js', 'config.js', 'confidentialite.html', 'mesparties.js', 'nav.js',
-       'parcours.js', 'parties.js', 'statistiques.js', 'vip.js',
-       'icon-192.png', 'icon-512.png', 'apple-touch-icon.png']
+       'parcours.js', 'parties.js', 'statistiques.js', 'vip.js', 'carte.js', 'styles.js',
+       'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'] + [f'img/styles/{n}.jpg' for n in STYLES]
 
 # dans la bêta, les données, les tracés, les polices et les bibliothèques sont un cran plus haut
 CHEMINS = {
@@ -42,11 +43,14 @@ CACHE = ['./', 'index.html', 'nav.js', 'compte.js', 'clubs.js', 'parties.js', 'm
          'fonts/fonts.css'] + [f'fonts/{p}.woff2' for p in POLICES] + \
         ['data.json', 'data-imperatrice.json', 'data-ilbarritz.json', 'data-chiberta.json',
          'vendor/three.module.min.js', 'vendor/OrbitControls.js', 'vendor/BufferGeometryUtils.js',
-         'manifest.webmanifest', 'icon-192.png', 'apple-touch-icon.png']
+         'manifest.webmanifest', 'icon-192.png', 'apple-touch-icon.png', 'carte.js', 'styles.js'] + \
+        [f'img/styles/{n}.jpg' for n in STYLES] + \
+        [f'lidar/phare/{f}' for f in ('dem_mesh.f32', 'contours.json', 'canopy_vec.json', 'ao.png', 'greenbook.json', 'labels.json', 'bunkers.json', 'hachures.json')]
 
 
 def main():
     for f in APP:
+        os.makedirs(os.path.dirname(os.path.join(RACINE, f)), exist_ok=True)
         shutil.copyfile(os.path.join(ICI, f), os.path.join(RACINE, f))
     for f, regles in CHEMINS.items():
         p = os.path.join(RACINE, f); s = open(p, encoding='utf-8').read()

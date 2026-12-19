@@ -2,6 +2,7 @@
 // puis Face ID / Touch ID (clé d'accès). Aucune donnée GPS envoyée ici.
 import {SUPABASE_URL,SUPABASE_KEY,APPLE} from './config.js';
 import {profilLocal,setProfilLocal,estAbonne} from './clubs.js';
+import {STYLES,STY,styleChoisi,choisirStyle} from './styles.js';
 
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -154,6 +155,9 @@ function draw(){
     ${st==='attente'?`<div class="accCtbW"><i></i><span><b>Demande envoyée</b><small>Notre réponse arrivera ici.</small></span></div>${note}<button id="accHome" class="ghost">Retour</button>`
      :`${st==='refusee'?`<div class="accCtbW non"><span><b>Demande non retenue</b><small>Vous pouvez redemander plus tard.</small></span></div>`:''}
     ${note}<button id="accCtbOk" class="big">${st==='refusee'?'Redemander':'Demander'}</button><button id="accHome" class="ghost">Plus tard</button>`}`;
+  }else if(view==='sty'){
+    const cur=styleChoisi();
+    h=`<h2 class="accH">Style de la carte</h2><div class="accSty">${STYLES.map(s=>`<button type="button" class="accStyR" data-sty="${s.id}" aria-pressed="${s.id===cur}"><span class="accStyI"><img src="img/styles/${s.id}.jpg" alt="" width="124" height="90"></span><span class="accStyT"><b>${esc(s.nom)}</b><small>${esc(s.desc)}</small></span><i class="accStyB"></i></button>`).join('')}</div>`;
   }else if(view==='ps'){
     h=`<h2 class="accH">Pseudo</h2><p class="accTxt">Le nom affiché aux autres joueurs. Votre email n'est jamais montré.</p>
     <input id="accPseudo" maxlength="30" autocomplete="nickname" placeholder="Votre nom de joueur" value="${esc(prof?.pseudo||'')}">
@@ -179,6 +183,7 @@ function draw(){
     <div class="accLines"><div class="accDbl"></div>
     ${li('accMP','Mes parties',wait?'En attente':'')}
     ${li('accST','Statistiques')}
+    ${li('accSty','Style de la carte',esc(STY[styleChoisi()].nom))}
     ${mst?li('accVM','Espace master',na+nRet+nCand?String(na+nRet+nCand):'',true,' acc')+'':''}
     ${vip&&!mst?li('accVR','Mes relevés',String(nv+na)+(nn?` · ${nn} nouveau${nn>1?'x':''}`:'')):''}
     ${li('accPs','Pseudo',esc(prof?.pseudo||'À choisir'))}
@@ -220,6 +225,8 @@ function draw(){
   on('accLater',()=>{view='';msg='';draw();});
   on('accHome',()=>{view='';msg='';draw();});
   on('accPs',()=>{view='ps';msg='';draw();});
+  on('accSty',()=>{view='sty';msg='';draw();});
+  b.querySelectorAll('[data-sty]').forEach(x=>x.onclick=()=>{choisirStyle(x.dataset.sty);draw();});
   on('accInv',()=>{view='inv';msg='';draw();});
   on('accBug',()=>{view='bug';msg='';draw();});
   on('accCtb',()=>{view='ctb';msg='';demoI=0;draw();});
