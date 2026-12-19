@@ -2182,14 +2182,14 @@ const TR={on:false,go:false,M:50/ZDEF,fd:0,f:null}; // M : mètres de terrain vi
 const SV={fixe:400,rampe:300,v:36,v45:54,min:2200,max:16000,bornes:[50,100,150,200,250]}; // temps sur le green (ms), mise en route et arrêt de la descente (ms), vitesse de descente en m/s (36 sur les par 3, 54 sur les par 4 et 5) et sa durée (ms), distances des bornes au drapeau (m) : celles des plots des clubs, sur les par 4 et 5 seulement
 const survolOn=()=>{try{return localStorage.getItem('tee.survol')!=='0';}catch(e){return true;}};
 const serreH=()=>{const Hc=MAINH||innerHeight,[t]=freeH();return TR.M*Hc/(2*Math.tan(THREE.MathUtils.degToRad(camera.fov/2))*Math.max(150,Hc-t));}; // hauteur de caméra du plan serré
-function serreFin(){if(!GC.serre)return;GC.serre=0;TR.on=false;marquesVis(0);camGlisse(1400);} // le plan serré se relâche : glissé doux vers la vue habituelle
+function serreFin(){if(!GC.serre)return;GC.serre=0;TR.on=false;camGlisse(1400);} // le plan serré se relâche : glissé doux vers la vue habituelle (les bornes restent)
 /* le fondu : une photo de la carte posée par-dessus, qui s'efface. Ne coûte qu'une copie d'image. */
 function trPhoto(ms,attente=2){const c=renderer.domElement;if(!TR.f){TR.f=document.createElement('canvas');TR.f.style.cssText='position:absolute;left:0;top:0;pointer-events:none';c.after(TR.f);}
   dessine();TR.f.width=c.width;TR.f.height=c.height;TR.f.style.width=c.style.width;TR.f.style.height=c.style.height;const x=TR.f.getContext('2d');x.fillStyle=getComputedStyle(document.body).backgroundColor;x.fillRect(0,0,c.width,c.height);x.drawImage(c,0,0); // fond du papier d'abord : la photo ne laisse rien voir à travers
   TR.f.style.opacity=1;TR.f.style.display='block';TR.fd=ms;TR.fn=attente;TR.f0=performance.now();}
 function trFondu(now){if(!TR.fd)return;if(TR.fn>0){TR.fn--;TR.f0=now;return;} // les 2 premières images servent à peindre le trou : le fondu ne démarre qu'après
   const u=(now-TR.f0)/TR.fd;if(u>=1){TR.fd=0;TR.f.style.display='none';TR.f.width=TR.f.height=0;}else TR.f.style.opacity=1-u*u*(3-2*u);}
-/* les bornes de distance au drapeau, posées sur la ligne du trou (taille fixe à l'écran, comme le drapeau) */
+/* les bornes de distance au drapeau, posées sur la ligne du trou joué (taille fixe à l'écran, comme le drapeau) : pendant le survol puis toute la partie, trou par trou */
 const marqGrp=new THREE.Group();scene.add(marqGrp);const MQ={o:0,c:0};
 const BW=92,BHt=30,BX=6; // une borne : 92 × 30 points à l'écran, le point d'ancrage à 6 points du bord gauche
 function borneTex(D){return canvasTex(q=>{q.scale(4,4);q.lineJoin='miter';
@@ -2203,9 +2203,12 @@ function marques(h){for(const m of marqGrp.children){m.material.map.dispose();m.
   const Pn=pinOf(h),T=teeOf(h),pts=[Pn,...h.p.slice(1,-1).reverse(),T],k=2*Math.tan(THREE.MathUtils.degToRad(camera.fov/2))/(MAINH||innerHeight);
   for(const D of SV.bornes){const p=borne(pts,Pn,D);if(!p||Math.hypot(p[0]-T[0],p[1]-T[1])<15)continue; // pas de borne collée au départ
     const m=new THREE.Sprite(new THREE.SpriteMaterial({fog:false,map:borneTex(D),depthTest:false,transparent:true,sizeAttenuation:false,opacity:0}));
-    m.center.set(BX/BW,.5);m.scale.set(BW*k,BHt*k,1);m.renderOrder=11;m.position.set(p[0],H(p[0],p[1])+.5,p[1]);marqGrp.add(m);}}
+    m.center.set(BX/BW,.5);m.scale.set(BW*k,BHt*k,1);m.renderOrder=11;m.userData.D=D;m.position.set(p[0],H(p[0],p[1])+.5,p[1]);marqGrp.add(m);}}
 function marquesVis(on){MQ.c=on?1:0;if(reduce)MQ.o=MQ.c;}
-function marqFondu(dt){if(MQ.o===MQ.c)return;MQ.o=MQ.c>MQ.o?Math.min(1,MQ.o+dt/.3):Math.max(0,MQ.o-dt/.6);for(const m of marqGrp.children)m.material.opacity=MQ.o;}
+function marqFondu(dt){if(!marqGrp.children.length)return;const c=VED&&VED.on?0:MQ.c; // cachées pendant qu'on déplace un drapeau ou un départ
+  if(MQ.o!==c)MQ.o=reduce?c:c>MQ.o?Math.min(1,MQ.o+dt/.3):Math.max(0,MQ.o-dt/.6);
+  const pm=((FULLH?innerHeight:MAINH)||innerHeight)/(2*camera.position.distanceTo(GC.tgt)*Math.tan(THREE.MathUtils.degToRad(camera.fov/2))),loin=50*pm<44; // vue large : 50 m font moins de 44 points, on ne garde que 100 et 200 m
+  for(const m of marqGrp.children){const t=MQ.o*(loin&&m.userData.D%100?0:1),o=m.material.opacity;if(o!==t)m.material.opacity=reduce?t:t>o?Math.min(t,o+dt/.3):Math.max(t,o-dt/.4);}}
 addEventListener('tee:mode',()=>{if(mode!=='game')marques(null);});
 /* vitesse constante, avec une mise en route et un arrêt d'un tiers de seconde : la part du trajet faite au temps t, sur une durée d */
 function lin(t,d,r){t=Math.max(0,Math.min(d,t));const v=1/(d-r);return t<r?v*t*t/(2*r):t>d-r?1-v*(d-t)*(d-t)/(2*r):v*(r/2+t-r);}
@@ -2485,7 +2488,7 @@ function showHole(){closeClub();camReset();const n=curHole(),h=holeBy(n);sel=n;s
   rollTag(document.getElementById('gTagT'),'Trou',n);rollTag(document.getElementById('gTagP'),'Par',h.par);
   gT.textContent=`Trou ${n}`;gSub.textContent=REV?`par ${h.par} · ${REV.quand}`:`par ${h.par} · ${h.dist[teeC]||h.dist[CO.main]||'?'} m`;
   document.getElementById('prevH').disabled=G.i===0;document.getElementById('nextH').disabled=!!REV&&G.i>=GL()-1;
-  renderStrokes();setFocus(true);terrain.material.map=holeTexture(h);setStripCam();renderShots();updateDist();if(!trGo(h)){if(GLIDE)camGlisse(1400);gameCam(!GLIDE);}GLIDE=false;nextTee.hidden=true;gpsPill.hidden=false;markDone();if(G.done&&G.done[n])showDone();}
+  renderStrokes();setFocus(true);terrain.material.map=holeTexture(h);setStripCam();renderShots();updateDist();if(!trGo(h)){if(GLIDE)camGlisse(1400);gameCam(!GLIDE);if(mode==='game'){marques(h);marquesVis(1);}}GLIDE=false;nextTee.hidden=true;gpsPill.hidden=false;markDone();if(G.done&&G.done[n])showDone();} // sans survol (coupé, flèches, trou commencé), les bornes du trou apparaissent tout de suite
 function markDone(){const n=curHole(),d=!!(G&&G.done&&G.done[n]);ballB.classList.toggle('done',d);document.getElementById('holed').classList.toggle('on',d);document.getElementById('remV').classList.toggle('small',d);
   ballB.classList.toggle('drop',!d&&G.drop===n);ballB.classList.toggle('prov',!d&&G.prov===n);penB.disabled=d;penB.style.opacity=d?.35:'';
   ballB.setAttribute('aria-label',G.drop===n?'Drop ici':'Enregistrer le coup');provBar.hidden=d||G.prov!==n;}
@@ -3139,7 +3142,7 @@ var VED={on:false,g:null};
 function veOpen(){if(VED.on||mode!=='game'||!G||REV)return;if(MES.on)mesCloseNow();selectShot(-1);menuPartie(false);if(clubOpen)closeClub();
   VED.on=true;VED.g=null;setFull(true);GC.gt.copy(GC.tgt);GC.gp.copy(GC.pos);fade(gBotEl,false,100);}
 function veClose(){if(!VED.on)return;VED.on=false;VED.g=null;camReset();
-  if(mode!=='game')return;fade(gBotEl,false,0);fade(gBotEl,true,160);gameCam();
+  if(mode!=='game')return;marques(holeBy(curHole()));marquesVis(1);fade(gBotEl,false,0);fade(gBotEl,true,160);gameCam(); // le drapeau ou le départ a pu bouger : bornes recalculées
   setTimeout(()=>{if(mode==='game'&&!MES.on&&!REP&&!VED.on)setFull(false);},reduce?0:200);}
 /* la bande libre : sous l'en-tête, au-dessus du panneau du relevé */
 function veBand(){const t=document.getElementById('gTop').getBoundingClientRect().bottom,s=document.getElementById('vipSh'),b=s&&!s.hidden&&s.offsetHeight?s.getBoundingClientRect().top:innerHeight;return [t,b];}
