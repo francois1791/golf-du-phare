@@ -122,7 +122,7 @@ Ce dossier contient Tee Line telle qu'on la prépare, lot par lot, à partir des
   - Ilbarritz, Chiberta et L'Impératrice gardent la carte du lot 9 tant que leurs relevés ne sont pas préparés (ajouter `lidar:'lidar/<parcours>/'` à leur entrée dans `COURSES`). Si un fichier manque ou si le dessin échoue, la carte du lot 9 revient d'elle-même.
 
 - **Lot 12 · Le drapeau qui flotte** (19 décembre 2026, pages « Carte · drapeau » et « Carte · drapeau qui flotte » de la toile, dessins faits avec Fable)
-  - En partie, le drapeau est le n° 21 : un rectangle à un pli, sur un mât fin, le trou dessiné en perspective. Il flotte 4 s quand le trou s'affiche, puis se pose, ondulé (12 poses dessinées une seule fois). Rien ne bouge si le téléphone demande moins d'animations.
+  - En partie, le drapeau est le n° 21 : un rectangle à un pli, sur un mât fin, le trou dessiné en perspective. Il flotte en continu, doucement (12 poses dessinées une seule fois, 6 par seconde) : en partie la carte se redessine déjà 15 fois par seconde au repos, le fanion ne coûte donc presque rien. Rien ne bouge si le téléphone demande moins d'animations.
   - Le jalon de géomètre (n° 28, mât à bandes, croix au sol) n'apparaît que sur le trou joué, quand on mesure et quand un VIP édite le drapeau du jour.
   - En partie, on ne montre plus ni le drapeau ni le numéro des autres trous.
 À la bascule : copier ces fichiers à la racine, remettre `RACINE` à `''` (ou retirer la constante), reprendre le manifeste et le service worker de la racine, puis supprimer ce dossier.

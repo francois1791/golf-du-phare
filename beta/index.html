@@ -1894,10 +1894,11 @@ const cupM=new THREE.MeshBasicMaterial({color:'#1d3b2c'});
 /* charte Trait fin : drapeau debout (mât fin à l'encre, fanion vermillon) */
 /* 19 déc. · les drapeaux dessinés avec Fable (page « Carte · drapeau qui flotte » de la toile) :
    n° 21, rectangle à un pli, en partie ; n° 28, jalon de géomètre à rectangle ondulé, sur le trou joué quand on mesure et quand on édite le drapeau.
-   Le fanion flotte 4 s quand il apparaît (12 poses dessinées une fois, à la demande), puis se pose, ondulé. Rien ne bouge si le téléphone demande moins d'animations.
+   Le fanion flotte en continu, 6 poses par seconde (12 poses dessinées une fois, à la demande) : la carte se redessine de toute façon en partie (15 fois par seconde au repos),
+   le fanion ne force donc aucun dessin. Rien ne bouge si le téléphone demande moins d'animations. (Si un jour la carte s'arrête au repos : passer à la vignette 2D de Fable, façon C.)
    Mêmes dimensions à l'écran qu'avant : 96 × 136 unités, pied du mât en (26, 112). */
 const DRP=(()=>{
-  const TAU=Math.PI*2,NF=12,PAPIER='#ece4d2',DUREE=4000,TOURS=2.5;
+  const TAU=Math.PI*2,NF=12,PAPIER='#ece4d2',FPS=6;
   const halo=(q,x,y,rx,ry,a)=>{q.fillStyle='rgba(236,228,210,'+a+')';q.beginPath();q.ellipse(x,y,rx,ry,0,0,7);q.fill();};
   const mat=(q,y0,y1,c,w)=>{q.strokeStyle=c;q.lineWidth=w;q.lineCap='butt';q.beginPath();q.moveTo(26,y0);q.lineTo(26,y1);q.stroke();};
   const poly=(q,pts)=>{q.beginPath();pts.forEach(([x,y],i)=>i?q.lineTo(x,y):q.moveTo(x,y));q.closePath();};
@@ -1916,15 +1917,15 @@ const DRP=(()=>{
   const cache={};
   function tex(n,i){const key=n+'·'+i+K.ink;
     return cache[key]||(cache[key]=canvasTex(q=>{q.scale(2,2);q.lineJoin='round';const v=V[n];v.pied(q,K.ink,K.acc);fanion(q,K.ink,K.acc,v.s,.45*TAU+TAU*i/NF);},192,272));}
-  let cur=null,t0=-1e9,vn=21;
+  let cur=null,vn=21;
   return {
     repos:()=>tex(21,0),
-    // le drapeau du trou joué vient d'être placé : un nouveau trou relance la vague
-    joue(o){if(o!==cur){cur=o;t0=performance.now();}o.pin.material.map=tex(vn,0);},
+    // le drapeau du trou joué vient d'être placé
+    joue(o){cur=o;o.pin.material.map=tex(vn,0);},
     // à chaque image que la carte dessine de toute façon : choisit le modèle et la pose, sans forcer aucun dessin
     tick(now){if(!cur||!cur.pin.visible||mode!=='game')return;
-      const n=(MES.on&&MES.mode==='game')||(VED&&VED.on)?28:21;if(n!==vn){vn=n;t0=now;}
-      let i=0;const e=now-t0;if(!reduce&&e<DUREE){const x=e/DUREE,av=1-Math.pow(1-x,1.6);i=((Math.round(-TOURS*(1-av)*NF)%NF)+NF)%NF;}
+      vn=(MES.on&&MES.mode==='game')||(VED&&VED.on)?28:21;
+      const i=reduce?0:Math.floor(now/1000*FPS)%NF;
       const m=cur.pin.material,w=tex(vn,i);if(m.map!==w)m.map=w;}};
 })();
 const H18=D.holes.map(h=>{
