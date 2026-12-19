@@ -125,4 +125,9 @@ Ce dossier contient Tee Line telle qu'on la prépare, lot par lot, à partir des
   - En partie, le drapeau est le n° 21 : un rectangle à un pli, sur un mât fin, le trou dessiné en perspective. Il flotte en continu, doucement (12 poses dessinées une seule fois, 6 par seconde) : en partie la carte se redessine déjà 15 fois par seconde au repos, le fanion ne coûte donc presque rien. Rien ne bouge si le téléphone demande moins d'animations.
   - Le jalon de géomètre (n° 28, mât à bandes, croix au sol) n'apparaît que sur le trou joué, quand on mesure et quand un VIP édite le drapeau du jour.
   - En partie, on ne montre plus ni le drapeau ni le numéro des autres trous.
+- **Lot 13 · Les transitions d'arrivée sur un trou, en essai** (19 décembre 2026, faites avec Fable)
+  - Au Départ et en passant à un trou pas encore commencé : le green en plan serré, puis la caméra rejoint le départ. Six versions à comparer, choisies dans Mon compte, ligne « Transition (essai) » (`tee.transition`) ; par défaut « Mélange » : descente avec recul au Départ, fondu puis fin de descente entre les trous. « Comme avant » rend l'ancien comportement.
+  - À la fin, la vue reste serrée sur le départ jusqu'au premier coup, jusqu'à ce que le joueur quitte le départ (GPS), ou si l'on touche la carte ou le point GPS. Toucher l'écran pendant la transition l'arrête. Rien ne bouge si le téléphone demande moins d'animations.
+  - Pas de transition avec les flèches trou précédent / suivant, avec « Reprendre », sur un trou commencé ou en partie relue.
+  - La carte fine du trou est peinte avant le mouvement : rien ne saute pendant le trajet. La boucle de dessin est coupée en deux (`dessine()` pour le dessin seul) pour les fondus.
 À la bascule : copier ces fichiers à la racine, remettre `RACINE` à `''` (ou retirer la constante), reprendre le manifeste et le service worker de la racine, puis supprimer ce dossier.
