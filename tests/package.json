@@ -1,0 +1,22 @@
+{
+  "name": "tee-line-tests",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Tests automatiques de Tee Line (navigateur, GPS simulé, données, base de test). N'écrit jamais sur le serveur Supabase réel.",
+  "type": "module",
+  "scripts": {
+    "test": "node outils/tout.mjs",
+    "test:navigateur": "playwright test",
+    "test:chromium": "playwright test --project=chromium",
+    "test:webkit": "playwright test --project=webkit",
+    "test:base": "node --test \"base/*.test.mjs\"",
+    "test:statique": "node --test \"statique/*.test.mjs\"",
+    "rapport": "playwright show-report rapport-playwright"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.3",
+    "@playwright/test": "1.63.0",
+    "geographiclib-geodesic": "^2.2.0"
+  },
+  "engines": { "node": ">=22" }
+}
